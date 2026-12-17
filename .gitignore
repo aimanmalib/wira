@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.next/
+target/
+*.tsbuildinfo
+.env*
+video/demo.mp4
+test-results/
+playwright-report/

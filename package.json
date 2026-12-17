@@ -1,0 +1,10 @@
+{
+  "name": "wira",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Measured map of which Stellar tokens accept muxed (M and W) destinations, a pre-flight check for wallets, and a non-custodial router for tokens that do not.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  }
+}
