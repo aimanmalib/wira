@@ -7,3 +7,4 @@ target/
 video/demo.mp4
 test-results/
 playwright-report/
+test_snapshots/
