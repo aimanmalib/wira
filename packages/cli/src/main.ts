@@ -5,21 +5,28 @@ import { runAddress } from "./address.js";
 import { runCheck } from "./check.js";
 import { ExitCode, UsageError } from "./exit.js";
 import { OPTIONS, type Flags } from "./flags.js";
+import { runScan } from "./scan.js";
+import { runStats } from "./stats.js";
 import { runVerify } from "./verify.js";
 
 const USAGE = `Usage:
   wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--rpc <url>] [--json] [--save <file>]
   wira verify --offline
+  wira verify [--sample <n>] [--rpc <url>]
+  wira stats [--markdown]
+  wira scan [--out <directory>] [--rpc <url>]
   wira address encode <G or C address> <id>
   wira address decode <address>
 
-Exit codes: 0 done, 1 a replayed measurement differs, 2 wrong input, 3 no RPC endpoint answered.`;
+Exit codes: 0 done, 1 a measurement differs, 2 wrong input, 3 no RPC endpoint answered.`;
 
 /** Options each command accepts; an option it would ignore is refused. */
 const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], flags: Flags) => Promise<number> | number }> = {
   address: { flags: [], run: runAddress },
   check: { flags: ["network", "holder", "rpc", "json", "save"], run: runCheck },
-  verify: { flags: ["offline"], run: runVerify },
+  scan: { flags: ["out", "rpc"], run: runScan },
+  stats: { flags: ["markdown"], run: runStats },
+  verify: { flags: ["offline", "sample", "rpc"], run: runVerify },
 };
 
 async function main(argv: string[]): Promise<number> {

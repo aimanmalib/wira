@@ -1,0 +1,123 @@
+import { readFileSync, readdirSync } from "node:fs";
+import {
+  computeTotals,
+  recordFromEvidence,
+  type Atlas,
+  type AtlasSample,
+  type SavedMeasurement,
+  type TokenRecord,
+} from "@wira/core";
+import { describe, expect, it } from "vitest";
+import { auditAtlas } from "../src/atlas-files.js";
+import { unsupportedClaims } from "../src/claims.js";
+import { findings, headline } from "../src/stats.js";
+import { compareRecords, pickSample } from "../src/verify.js";
+import { wira } from "./wira.js";
+
+// An atlas made of the recorded measurements in fixtures/, so that a new scan does not change these tests.
+const directory = new URL("../../../fixtures/", import.meta.url);
+const measurements = readdirSync(directory).filter((file) => file.endsWith(".json"))
+  .map((file) => JSON.parse(readFileSync(new URL(file, directory), "utf8")) as SavedMeasurement)
+  .filter(({ record }) => record.verdict.w !== "not_sep41");
+
+function build(windows_failed = 0): Atlas {
+  const tokens: TokenRecord[] = measurements.map(({ evidence }) => ({
+    ...recordFromEvidence(evidence),
+    activity: { transfers: 7, window_ledgers: 100 },
+  }));
+  const of = (kind: string) => tokens.filter((token) => token.kind === kind).map(({ contract }) => contract);
+  const sample: AtlasSample = { custom: of("custom"), sac: of("sac"), added: [], not_tokens: [], not_deployed: [] };
+  const window = { from_ledger: 66000000, to_ledger: 66000100, windows_ok: 9, windows_failed, custom_contracts: 6, custom_transfers: 40 };
+  const totals = computeTotals(tokens, sample, window);
+  const { probe } = measurements[0]!.evidence;
+  return {
+    schema: 1, network: "mainnet", generated_at: "2026-12-28T00:00:00.000Z", ledger: Math.max(...tokens.map((t) => t.ledger)),
+    rpc_hosts: ["a"], window, probe, sample, totals, tokens,
+  };
+}
+
+describe("auditAtlas", () => {
+  it("accepts an atlas that follows from its evidence", () => {
+    expect(auditAtlas(build(), measurements)).toEqual([]);
+  });
+
+  it("reports a changed verdict, a changed total and missing evidence", () => {
+    const verdict = build();
+    verdict.tokens[0]!.verdict.w = "unknown";
+    expect(auditAtlas(verdict, measurements).join("\n")).toMatch(/verdict: saved.*\n?.*/);
+    const total = build();
+    total.totals.w.cannot_be_paid += 1;
+    expect(auditAtlas(total, measurements)).toEqual([expect.stringMatching(/^totals: w: /)]);
+    expect(auditAtlas(build(), measurements.slice(1)).join("\n")).toContain("no evidence file");
+  });
+});
+
+describe("unsupportedClaims", () => {
+  const atlas = build();
+  const { cannot_be_paid: refused } = atlas.totals.w;
+  const { custom_tokens: total, share_of_transfers_rejecting: share } = atlas.totals;
+
+  it("accepts the generated texts", () => {
+    expect(unsupportedClaims(headline(atlas), atlas)).toEqual([]);
+    expect(unsupportedClaims(findings(atlas), atlas)).toEqual([]);
+  });
+
+  it("accepts a count in digits, over a line break", () => {
+    expect(unsupportedClaims(`${refused} of\nthe ${total} most active custom tokens refuse.`, atlas)).toEqual([]);
+  });
+
+  it.each([
+    [`${refused + 1} of the ${total} tokens`],
+    [`${refused} of ${total + 1} tokens`],
+    [`${refused + 1}/${total} tokens`],
+    ["Eleven of twelve tokens"],
+    [`${share + 0.1}% of transfers`],
+    [`${share + 1} percent of transfers`],
+    [`at ledger ${atlas.ledger + 1}`],
+    ["ledger 65,896,059"],
+  ])("refuses %s", (text) => {
+    expect(unsupportedClaims(text, atlas)).toHaveLength(1);
+  });
+
+  it("refuses a claim about every token when a window could not be read", () => {
+    const text = "Wira measured every custom token that moved.";
+    expect(unsupportedClaims(text, atlas)).toEqual([]);
+    expect(unsupportedClaims(text, build(1))).toHaveLength(1);
+  });
+});
+
+describe("findings", () => {
+  it("does not let a symbol add markup to the page", () => {
+    const atlas = build();
+    atlas.tokens[0]!.symbol = "A|<b>[x](y)`";
+    expect(findings(atlas)).toContain("| A\\|\\<b\\>\\[x\\](y)\\` |");
+  });
+
+  it("states W and M apart when they differ", () => {
+    const atlas = build();
+    expect(headline(atlas)).toContain("muxed address (M or W)");
+    atlas.totals.m.cannot_be_paid += 1;
+    expect(headline(atlas)).toContain("to a W address");
+  });
+});
+
+describe("live verification", () => {
+  it("draws distinct rows and at most all of them", () => {
+    expect(new Set(pickSample([1, 2, 3, 4], "3")).size).toBe(3);
+    expect(pickSample([1, 2], "9").sort()).toEqual([1, 2]);
+    expect(pickSample([1, 2], undefined)).toEqual([1, 2]);
+    for (const size of ["0", "-1", "2.5", "x"]) expect(() => pickSample([1], size)).toThrow("--sample");
+  });
+
+  it("reports the worse of W and M", () => {
+    const saved = { verdict: { w: "rejects", m: "rejects" } } as const;
+    expect(compareRecords(saved, saved)).toBe("same");
+    expect(compareRecords(saved, { verdict: { w: "rejects", m: "rejects_static" } })).toBe("consistent");
+    expect(compareRecords(saved, { verdict: { w: "rejects_static", m: "tags_id" } })).toBe("different");
+  });
+
+  it("refuses options that do not go together", () => {
+    expect(wira("verify", "--offline", "--sample", "2").status).toBe(2);
+    expect(wira("stats", "--sample", "2").status).toBe(2);
+  });
+});

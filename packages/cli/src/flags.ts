@@ -7,6 +7,9 @@ export const OPTIONS = {
   json: { type: "boolean" },
   save: { type: "string" },
   offline: { type: "boolean" },
+  sample: { type: "string" },
+  markdown: { type: "boolean" },
+  out: { type: "string" },
   help: { type: "boolean", short: "h" },
 } as const;
 

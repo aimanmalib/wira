@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import type { SavedMeasurement } from "@wira/core";
 import { describe, expect, it } from "vitest";
-import { differences, replay } from "../src/verify.js";
+import { differences } from "../src/differences.js";
+import { replay } from "../src/verify.js";
 import { wira } from "./wira.js";
 
 const directory = new URL("../../../fixtures/", import.meta.url);

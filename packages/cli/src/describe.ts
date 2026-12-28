@@ -32,8 +32,10 @@ export function describe(record: TokenRecord): string {
   return lines.join("\n");
 }
 
-function label(verdict: Verdict, basis: Basis): string {
-  return basis === "sac" ? SAC_LABEL : `${VERDICT_LABELS[verdict]} [${basis}]`;
+export function label(verdict: Verdict, basis: Basis): string {
+  if (basis === "sac") return SAC_LABEL;
+  const text = VERDICT_LABELS[verdict];
+  return text.includes(basis) ? text : `${text} [${basis}]`;
 }
 
 function specLine(record: TokenRecord): string {

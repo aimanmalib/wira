@@ -1,0 +1,54 @@
+import { readFileSync, readdirSync } from "node:fs";
+import {
+  ATLAS_SCHEMA,
+  computeTotals,
+  recordFromEvidence,
+  toPlain,
+  type Atlas,
+  type Json,
+  type SavedMeasurement,
+} from "@wira/core";
+import { differences } from "./differences.js";
+import { repoPath } from "./files.js";
+
+export const ATLAS_FILE = "mainnet.json";
+export const EVIDENCE_DIRECTORY = "evidence";
+
+/** `atlas/seeds.json`: contracts to measure besides the most active ones, each with the reason. */
+export interface Seeds {
+  add: { contract: string; reason: string }[];
+}
+
+export function loadAtlas(directory = repoPath("atlas")): Atlas {
+  const atlas = JSON.parse(readFileSync(`${directory}/${ATLAS_FILE}`, "utf8")) as Atlas;
+  if (atlas.schema !== ATLAS_SCHEMA) throw new Error(`Atlas schema ${String(atlas.schema)} is not supported`);
+  return atlas;
+}
+
+export function loadAtlasEvidence(directory = repoPath("atlas")): SavedMeasurement[] {
+  const evidence = `${directory}/${EVIDENCE_DIRECTORY}`;
+  return readdirSync(evidence).filter((file) => file.endsWith(".json")).sort()
+    .map((file) => JSON.parse(readFileSync(`${evidence}/${file}`, "utf8")) as SavedMeasurement);
+}
+
+/** What in the atlas does not follow from its evidence; empty when everything does. */
+export function auditAtlas(atlas: Atlas, measurements: SavedMeasurement[]): string[] {
+  const problems: string[] = [];
+  const byContract = new Map(measurements.map((saved) => [saved.evidence.contract, saved.evidence]));
+  if (measurements.length !== atlas.tokens.length) {
+    problems.push(`${atlas.tokens.length} tokens, ${measurements.length} evidence files`);
+  }
+  for (const token of atlas.tokens) {
+    const evidence = byContract.get(token.contract);
+    if (!evidence) {
+      problems.push(`${token.contract}: no evidence file`);
+      continue;
+    }
+    // The label and the activity come from other sources than the simulations.
+    const derived = { ...recordFromEvidence(evidence), label: token.label, activity: token.activity };
+    problems.push(...differences(toPlain(token), toPlain(derived)).map((line) => `${token.contract}: ${line}`));
+  }
+  const totals: Json = toPlain(computeTotals(atlas.tokens, atlas.sample, atlas.window));
+  problems.push(...differences(toPlain(atlas.totals), totals).map((line) => `totals: ${line}`));
+  return problems;
+}
