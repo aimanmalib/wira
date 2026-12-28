@@ -21,12 +21,16 @@ recorded RPC answers. How a verdict is reached: [docs/decisions](docs/decisions)
 
 `contracts/router` pays an M or W address in a token that refuses one. The token goes from the payer straight to the
 base address, and a `routed` event carries the id and the amount that arrived. The router never holds the money.
-`sample-legacy-token` (a mock) and `omnibus-demo` exist for the testnet demo. None of them is deployed yet.
-Design: [docs/decisions/0004-contracts.md](docs/decisions/0004-contracts.md).
+`sample-legacy-token` (a mock) and `omnibus-demo` exist for the testnet demo. All three run on testnet, not on mainnet.
+Addresses and transactions: [docs/onchain.md](docs/onchain.md). Design: [docs/decisions/0004-contracts.md](docs/decisions/0004-contracts.md).
 
 ```sh
+npm run demo:testnet
 cd contracts && cargo test
 ```
+
+`demo:testnet` makes a new test account and pays one W address twice: the mock token through the router, after the
+direct transfer is refused, and XLM directly. Then `examples/receiver-indexer.ts` credits both payments to the same id.
 
 ## Built during the hackathon
 
