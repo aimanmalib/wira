@@ -21,6 +21,8 @@ export interface DynamicEvidence {
 /** One measured token. The CLI, the atlas file and the web API all return this shape. */
 export interface TokenRecord {
   contract: string;
+  /** Latest ledger when the simulations ran. */
+  ledger: number;
   kind: TokenKind;
   symbol: string | null;
   name: string | null;
@@ -40,7 +42,7 @@ export interface TokenRecord {
 }
 
 export interface TokenMeasurement
-  extends Pick<TokenRecord, "contract" | "symbol" | "name" | "decimals" | "wasm_hash" | "dynamic"> {
+  extends Pick<TokenRecord, "contract" | "ledger" | "symbol" | "name" | "decimals" | "wasm_hash" | "dynamic"> {
   network: string;
   token: TokenInterface;
   probeId: bigint;
@@ -56,6 +58,7 @@ export function buildTokenRecord(m: TokenMeasurement): TokenRecord {
   const account = classify(m.token, m.dynamic.account_dest, m.probeId);
   return {
     contract: m.contract,
+    ledger: m.ledger,
     kind: m.token.kind,
     symbol: m.symbol,
     name: m.name,

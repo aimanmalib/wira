@@ -9,6 +9,7 @@ const HOLDER = "GCRSQGJODU4HERIEJXVAXESW3W3RR2BT7AA65IYMTXECW64FZIDVNZ3E";
 const measurement: TokenMeasurement = {
   network: "mainnet",
   contract: solv.contract,
+  ledger: recorded.ledger,
   symbol: solv.symbol,
   name: "Solv BTC",
   decimals: 8,
