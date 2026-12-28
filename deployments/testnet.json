@@ -1,0 +1,47 @@
+{
+  "network": "testnet",
+  "deployer": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+  "router": {
+    "contract": "CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G",
+    "wasm_hash": "f60c378a68f500c92ffad2c4f81a7c50107821415d89704866aa2c397db23659",
+    "upload_tx": "b0b43b550d8f6564c5f0d9be5687e06c4401c42993fe1c20a2f427559027d385",
+    "deploy_tx": "e08b927b6d72900eb3b6d552a761b7ffb60952cb722faf8d6832e332e0e9435a"
+  },
+  "sample_token": {
+    "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+    "wasm_hash": "e9960d73efd1002fccfaae4aa5429a0f2004875170cc063fd553bae4d90e69c3",
+    "upload_tx": "f4a51fbcf06c3ad31a63f9e323796e1b441fd07a51fedc4057047e65b5a454d1",
+    "deploy_tx": "67ff9f58b60f1934d095496986a5eef435f6d88c0bded0c9739a3b8921c1fca8"
+  },
+  "receiver": {
+    "contract": "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5",
+    "wasm_hash": "8a6821937b8386dda877169c2fc89c838a39c4ae7d8e25210373c61cab44627b",
+    "upload_tx": "2248ed0a701ca526bcc2e8e9c96a51ccea0a5186ca5eaf5b82bc5210171d2fa1",
+    "deploy_tx": "61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d"
+  },
+  "demo": {
+    "payer": "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y",
+    "to": "WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZNDG66TPUN4OQG6ZO",
+    "id": "12999349670986092161",
+    "mint_tx": "e58029341b1577bcde92de3178113bc0cb302630948aa32bc5963ae600079590",
+    "rejected_simulation": {
+      "ledger": 6492709,
+      "plain": {
+        "to": "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5",
+        "ok": true,
+        "error": null,
+        "event_data": {
+          "i128": "1"
+        }
+      },
+      "muxed": {
+        "to": "WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZNDG66TPUN4OQG6ZO",
+        "ok": false,
+        "error": "Error(WasmVm, InvalidAction)",
+        "event_data": null
+      }
+    },
+    "router_pay_tx": "efa8d7bd5829e6ab0bf5fa8315206f7b4ee0058dbda5ac8e607d6bdb53406a23",
+    "sac_pay_tx": "92a5370595c710623b420e500248bee45337bbfc9621ecaf5c3921db4b3147bd"
+  }
+}

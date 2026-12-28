@@ -13,13 +13,16 @@
     "packages/cli"
   ],
   "scripts": {
-    "build": "tsc -b packages/core packages/cli",
+    "build": "tsc -b packages/core packages/cli scripts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:live": "vitest run --config vitest.live.config.ts",
+    "demo:testnet": "npm run --silent build && node dist/scripts/testnet/demo.js",
+    "deploy:testnet": "npm run --silent build && node dist/scripts/testnet/deploy.js",
     "gate": "bash scripts/gate.sh"
   },
   "devDependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
     "@types/node": "22.20.7",
     "typescript": "5.9.3",
     "vitest": "5.1.2"

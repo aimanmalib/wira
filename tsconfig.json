@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": { "noEmit": true },
-  "include": ["packages/*/src", "packages/*/test", "vitest.config.ts", "vitest.live.config.ts"]
+  "include": ["packages/*/src", "packages/*/test", "scripts/testnet", "examples", "vitest.config.ts", "vitest.live.config.ts"]
 }
