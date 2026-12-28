@@ -2,6 +2,7 @@ import {
   SAC_LABEL,
   VERDICT_LABELS,
   muxedIdOf,
+  printable,
   type Basis,
   type SimulationOutcome,
   type SimulationPair,
@@ -54,9 +55,4 @@ function outcome({ ok, error, event_data }: SimulationOutcome, muxed: boolean): 
   if (!muxed) return "succeeds";
   const id = muxedIdOf(event_data);
   return id === null ? "succeeds, no id in the transfer event" : printable(`succeeds, transfer event carries id ${id}`);
-}
-
-/** Names and errors come from the contract. Control characters could rewrite the terminal. */
-export function printable(text: string): string {
-  return text.replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, "\uFFFD");
 }

@@ -7,6 +7,7 @@ export * from "./evidence.js";
 export * from "./holders.js";
 export * from "./json.js";
 export * from "./measure.js";
+export * from "./printable.js";
 export * from "./rpc.js";
 export * from "./scan.js";
 export * from "./simulate.js";

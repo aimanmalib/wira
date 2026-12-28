@@ -9,6 +9,18 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./classify": {
+      "types": "./dist/classify.d.ts",
+      "default": "./dist/classify.js"
+    },
+    "./printable": {
+      "types": "./dist/printable.d.ts",
+      "default": "./dist/printable.js"
+    },
+    "./simulate": {
+      "types": "./dist/simulate.d.ts",
+      "default": "./dist/simulate.js"
     }
   },
   "dependencies": {

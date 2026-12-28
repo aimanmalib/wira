@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import {
   compareVerdicts,
   measureToken,
+  printable,
   recordFromEvidence,
   toPlain,
   type Agreement,
@@ -9,7 +10,6 @@ import {
   type TokenRecord,
 } from "@wira/core";
 import { auditAtlas, loadAtlas, loadAtlasEvidence } from "./atlas-files.js";
-import { printable } from "./describe.js";
 import { differences } from "./differences.js";
 import { ExitCode, UsageError } from "./exit.js";
 import { loadConfig, repoPath } from "./files.js";

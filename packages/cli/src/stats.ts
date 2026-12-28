@@ -1,6 +1,6 @@
-import { VERDICT_LABELS, type Atlas, type AtlasTotals, type TokenRecord } from "@wira/core";
+import { VERDICT_LABELS, printable, type Atlas, type AtlasTotals, type TokenRecord } from "@wira/core";
 import { loadAtlas } from "./atlas-files.js";
-import { label, printable } from "./describe.js";
+import { label } from "./describe.js";
 import { ExitCode, UsageError } from "./exit.js";
 import type { Flags } from "./flags.js";
 

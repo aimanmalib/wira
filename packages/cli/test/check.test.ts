@@ -1,5 +1,5 @@
 import { describe as group, expect, it } from "vitest";
-import { printable } from "../src/describe.js";
+import { printable } from "@wira/core";
 import { wira } from "./wira.js";
 
 const CONTRACT = "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN";
