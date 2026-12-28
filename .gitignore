@@ -9,3 +9,7 @@ video/demo.mp4
 test-results/
 playwright-report/
 test_snapshots/
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
+deploy/HISTORY.log
+deploy/.deploy.lock

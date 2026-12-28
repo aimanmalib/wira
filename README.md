@@ -47,6 +47,14 @@ npm run e2e --workspace @wira/web      # iPhone 13 (WebKit) and 1440 px (Chromiu
 `apps/web/messages/en.json`, the colours and sizes in `apps/web/design/tokens.json`, the limits of the check under `web`
 in `wira.config.json`. Design: [docs/decisions/0007-site.md](docs/decisions/0007-site.md).
 
+It runs at [wira.sasateguh.com](https://wira.sasateguh.com). To run the same image yourself:
+
+```sh
+docker build -t wira-web . && docker run --rm -p 3000:3000 wira-web
+```
+
+`deploy/` is how that address is updated: [docs/decisions/0008-hosting.md](docs/decisions/0008-hosting.md).
+
 ## Contracts
 
 `contracts/router` pays an M or W address in a token that refuses one. The token goes from the payer straight to the
@@ -66,8 +74,8 @@ direct transfer is refused, and XLM directly. Then `examples/receiver-indexer.ts
 
 The idea and a few feasibility simulations came before 14 December and are not in this repository.
 Every line of code and every number here is produced during the event. Two things are not original
-event work: `apps/web` started from my own Next.js template, of which the build setup, `proxy.ts`, `scripts/og.mjs` and
-the idea of generated design tokens remain, and the community files (code of conduct, issue templates), once they land,
+event work: `apps/web`, `Dockerfile` and `deploy/` started from my own Next.js template, of which the build setup,
+`proxy.ts`, `scripts/og.mjs`, the deploy script and the idea of generated design tokens remain, and the community files (code of conduct, issue templates), once they land,
 are copied from another of my repositories.
 
 ## License

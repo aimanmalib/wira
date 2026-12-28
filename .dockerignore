@@ -1,0 +1,15 @@
+.git
+.github
+**/node_modules
+**/dist
+**/.next
+**/*.tsbuildinfo
+**/.env*
+**/target
+**/test-results
+**/playwright-report
+contracts
+deploy
+docs
+video
+*.md

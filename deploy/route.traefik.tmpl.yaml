@@ -1,0 +1,37 @@
+# Written by deploy.sh from this template and site.env. Do not edit the copy inside the proxy.
+# One file for one host name: a name that does not resolve would fail the certificate of every other name in its router.
+# Undo: delete the file in the proxy.
+http:
+  routers:
+    __RID__:
+      entryPoints: [https]
+      service: __RID__-svc
+      rule: Host(`__HOST__`)
+      middlewares: [__RID__-compress, __RID__-robots]
+      tls:
+        certResolver: letsencrypt
+      priority: 100
+    __RID__-http:
+      entryPoints: [http]
+      service: __RID__-svc
+      rule: Host(`__HOST__`)
+      middlewares: [__RID__-https]
+      priority: 100
+  middlewares:
+    # Pages are sent with `Cache-Control: no-transform` (apps/web/proxy.ts), which also stops the CDN from compressing.
+    __RID__-compress:
+      compress: {}
+    # An empty value removes the header.
+    __RID__-robots:
+      headers:
+        customResponseHeaders:
+          X-Robots-Tag: "__ROBOTS__"
+    __RID__-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    __RID__-svc:
+      loadBalancer:
+        servers:
+          - url: http://__CTR__:3000

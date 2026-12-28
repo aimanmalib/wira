@@ -1,0 +1,27 @@
+# The site, reached by the Traefik proxy by name on the external `coolify` network. No published ports.
+# Normally started by deploy.sh. The service name is an alias on a shared network, so it carries the project's name.
+name: wira
+
+services:
+  wira-web:
+    image: wira-web:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: wira-web
+    restart: unless-stopped
+    networks: [coolify]
+    cpus: 0.5
+    mem_limit: 512m
+    read_only: true
+    tmpfs: [/tmp, "/app/apps/web/.next/cache:uid=1000,gid=1000"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    labels:
+      # The event this container belongs to, and the day after which it may be removed.
+      entri: 2026-stellar-hacks-full-orbit
+      entri.tamat: "2027-02-28"
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  coolify:
+    external: true
