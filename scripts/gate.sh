@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Everything that must pass before a change lands. Needs npm, not a Stellar RPC.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { printf '\n== %s\n' "$*"; }
+
+step "install"
+npm ci --no-audit --no-fund
+step "build core and cli"
+npm run build
+step "types"
+npm run typecheck
+step "unit tests"
+npm test
+
+echo "GATE PASSED"
