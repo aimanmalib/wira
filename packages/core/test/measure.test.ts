@@ -1,4 +1,4 @@
-import { nativeToScVal } from "@stellar/stellar-sdk/base";
+import { StrKey, nativeToScVal } from "@stellar/stellar-sdk/base";
 import type { Server } from "@stellar/stellar-sdk/rpc";
 import { describe, expect, it } from "vitest";
 import type { WiraConfig } from "../src/config.js";
@@ -22,6 +22,7 @@ const config: WiraConfig = {
   networks: { mainnet: { passphrase: "Public Global Stellar Network ; September 2015", rpc: ["https://a"], probe: PROBE } },
   rpc: { timeoutMs: 1000, concurrency: 2, retries: 0, backoffMs: 0 },
   holders: { candidates: 2, budgetMs: 1000, pageSize: 10, windowLedgers: 2000, windowEvents: 100 },
+  discover: { ledgers: 100, windowLedgers: 10, sacWindows: 2, sacWindowLedgers: 5, pageEvents: 10, custom: 2, sac: 1 },
   probe: { id: "4815162342" },
 };
 
@@ -48,6 +49,13 @@ describe("findHolders", () => {
   it("keeps distinct recipients, newest first, without the token and the probe", async () => {
     const events = [CONTRACT, PROBE.contract, EMPTY, EMPTY, FUNDED, ADMIN].map((to) => event("transfer", ADMIN, to));
     expect(await find({ queryEvents: async () => ({ events, scanStatus: "HAS_MORE", cursor: "1" }) })).toEqual([EMPTY, FUNDED]);
+  });
+
+  it("passes over a liquidity pool and a claimable balance, which cannot call transfer", async () => {
+    const ids = [StrKey.encodeLiquidityPool(Buffer.alloc(32, 1)), StrKey.encodeClaimableBalance(Buffer.alloc(33, 0))];
+    const events = [...ids, FUNDED].map((to) => event("transfer", ADMIN, to));
+    expect(ids.map((id) => id[0])).toEqual(["L", "B"]);
+    expect(await find({ queryEvents: async () => ({ events, scanStatus: "COMPLETE" }) })).toEqual([FUNDED]);
   });
 
   it("follows the cursor past an empty page and stops at the end of the history", async () => {

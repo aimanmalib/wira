@@ -6,6 +6,9 @@ import { MethodUnavailableError, RpcUnreachableError, type RpcPool } from "./rpc
 /** Events that leave a balance with the last address they name. */
 const CREDITING_EVENTS = ["transfer", "mint"].map((name) => nativeToScVal(name, { type: "symbol" }));
 
+/** Accounts and contracts. A claimable balance (B) or liquidity pool (L) can be paid but cannot call `transfer`. */
+const CAN_PAY = /^[GC]/;
+
 /**
  * Addresses that were paid most recently, newest first: likely to have a balance to simulate with.
  *
@@ -25,7 +28,7 @@ export async function findHolders(
   const collect = (events: { topic: unknown }[]) => {
     for (const { topic } of events) {
       const address = recipientOf(topic);
-      if (address !== null && !skip.has(address)) found.add(address);
+      if (address !== null && CAN_PAY.test(address) && !skip.has(address)) found.add(address);
     }
     return found.size > 0;
   };

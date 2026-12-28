@@ -27,6 +27,13 @@ const fails = (error = "Error(WasmVm, InvalidAction)"): SimulationOutcome => ({ 
 const pair = (control: SimulationOutcome, muxed: SimulationOutcome): SimulationPair => ({ control, muxed });
 
 describe("verdict table", () => {
+  it("sac: says why an account could not be paid when the probe has no trustline", () => {
+    const { verdict, basis, note } = classify(SAC, pair(fails("Error(Contract, #13)"), fails("Error(Contract, #13)")), ID);
+    expect({ verdict, basis }).toEqual({ verdict: "tags_id", basis: "sac" });
+    expect(note).toContain("no trustline");
+    expect(classify(PLAIN, pair(fails("Error(Contract, #13)"), fails()), ID).note).not.toContain("trustline");
+  });
+
   it("tags_id: control passes, muxed passes and the event carries the id sent", () => {
     const sent = pair(passes(tagged("void")), passes(tagged({ u64: ID.toString() })));
     for (const token of [MUXED, SAC]) {

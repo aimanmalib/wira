@@ -35,7 +35,20 @@
     "windowLedgers": 2000,
     "windowEvents": 1000
   },
+  "discover": {
+    "ledgers": 100000,
+    "windowLedgers": 1000,
+    "sacWindows": 20,
+    "sacWindowLedgers": 5,
+    "pageEvents": 10000,
+    "custom": 10,
+    "sac": 3
+  },
   "probe": {
     "id": "4815162342"
+  },
+  "claims": {
+    "measuredSince": "2026-12-14T16:00:00Z",
+    "files": ["README.md", "docs/findings.md"]
   }
 }

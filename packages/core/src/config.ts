@@ -33,10 +33,28 @@ export interface HoldersConfig {
   windowEvents: number;
 }
 
+export interface DiscoverConfig {
+  /** How far back to count, in ledgers. Has to fit the retention window of the endpoints (about seven days). */
+  ledgers: number;
+  /** Ledgers per `getEvents` call when counting custom tokens. */
+  windowLedgers: number;
+  /** Asset contracts emit far more transfers, so they are counted in this many short windows... */
+  sacWindows: number;
+  /** ...of this many ledgers each. */
+  sacWindowLedgers: number;
+  /** Most events per call. A window that fills a page is split in two. */
+  pageEvents: number;
+  /** How many of the most active custom tokens to measure. */
+  custom: number;
+  /** How many of the most active Stellar Asset Contracts to measure. */
+  sac: number;
+}
+
 export interface WiraConfig {
   networks: Record<string, NetworkConfig>;
   rpc: RpcConfig;
   holders: HoldersConfig;
+  discover: DiscoverConfig;
   probe: { id: string };
 }
 
@@ -50,6 +68,7 @@ export function readConfig(json: unknown): WiraConfig {
   for (const [group, keys] of [
     ["rpc", ["timeoutMs", "concurrency", "retries", "backoffMs"]],
     ["holders", ["candidates", "budgetMs", "pageSize", "windowLedgers", "windowEvents"]],
+    ["discover", ["ledgers", "windowLedgers", "sacWindows", "sacWindowLedgers", "pageEvents", "custom", "sac"]],
   ] as const) {
     const values = config?.[group] as unknown as Record<string, unknown> | undefined;
     for (const key of keys) {
