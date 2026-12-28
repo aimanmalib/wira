@@ -7,11 +7,19 @@
         "https://rpc.lightsail.network/",
         "https://soroban-rpc.mainnet.stellar.gateway.fm",
         "https://stellar.api.onfinality.io/public"
-      ]
+      ],
+      "probe": {
+        "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
+      }
     },
     "testnet": {
       "passphrase": "Test SDF Network ; September 2015",
-      "rpc": ["https://soroban-testnet.stellar.org"]
+      "rpc": ["https://soroban-testnet.stellar.org"],
+      "probe": {
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "account": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H"
+      }
     }
   },
   "rpc": {
@@ -19,6 +27,13 @@
     "concurrency": 2,
     "retries": 3,
     "backoffMs": 500
+  },
+  "holders": {
+    "candidates": 4,
+    "budgetMs": 10000,
+    "pageSize": 50,
+    "windowLedgers": 2000,
+    "windowEvents": 1000
   },
   "probe": {
     "id": "4815162342"
