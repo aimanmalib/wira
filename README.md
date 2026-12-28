@@ -17,6 +17,17 @@ npm ci && npm run build
 `check` measures one token on mainnet. `verify --offline` derives the records in `fixtures/` again from their
 recorded RPC answers. How a verdict is reached: [docs/decisions](docs/decisions).
 
+## Contracts
+
+`contracts/router` pays an M or W address in a token that refuses one. The token goes from the payer straight to the
+base address, and a `routed` event carries the id and the amount that arrived. The router never holds the money.
+`sample-legacy-token` (a mock) and `omnibus-demo` exist for the testnet demo. None of them is deployed yet.
+Design: [docs/decisions/0004-contracts.md](docs/decisions/0004-contracts.md).
+
+```sh
+cd contracts && cargo test
+```
+
 ## Built during the hackathon
 
 The idea and a few feasibility simulations came before 14 December and are not in this repository.
