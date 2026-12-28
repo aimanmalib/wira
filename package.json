@@ -10,7 +10,8 @@
   },
   "workspaces": [
     "packages/core",
-    "packages/cli"
+    "packages/cli",
+    "apps/web"
   ],
   "scripts": {
     "build": "tsc -b packages/core packages/cli scripts",
@@ -21,7 +22,8 @@
     "deploy:testnet": "npm run --silent build && node dist/scripts/testnet/deploy.js",
     "findings": "npm run --silent build && ./wira stats --markdown > docs/findings.md",
     "check:numbers": "node packages/cli/dist/check-numbers.js",
-    "gate": "bash scripts/gate.sh"
+    "gate": "bash scripts/gate.sh",
+    "build:web": "npm run --silent build && npm run build --workspace @wira/web"
   },
   "devDependencies": {
     "@stellar/stellar-sdk": "17.5.0",

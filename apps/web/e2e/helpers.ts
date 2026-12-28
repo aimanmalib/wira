@@ -1,0 +1,53 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page } from "@playwright/test";
+import type { Atlas, SavedMeasurement, TokenRecord, Verdict } from "@wira/core";
+
+const repository = join(import.meta.dirname, "..", "..", "..");
+const read = (file: string): unknown => JSON.parse(readFileSync(join(repository, file), "utf8"));
+
+export const en = read("apps/web/messages/en.json") as typeof import("../messages/en.json");
+export const atlas = read("atlas/mainnet.json") as Atlas;
+
+const recorded = readdirSync(join(repository, "fixtures"))
+  .filter((name) => name.endsWith(".json"))
+  .map((name) => (read(`fixtures/${name}`) as SavedMeasurement).record);
+
+/** A recorded measurement with this verdict, to answer the page with. */
+export function recordWith(verdict: Verdict): TokenRecord {
+  const record = recorded.find(({ verdict: { w, m }, kind }) => kind === "custom" && w === verdict && m === verdict);
+  if (!record) throw new Error(`No fixture has the verdict ${verdict}`);
+  return record;
+}
+
+/** Collects console errors, page errors and failed requests. */
+export function watch(page: Page) {
+  const problems: string[] = [];
+  page.on("console", (message) => message.type() === "error" && problems.push(`console: ${message.text()}`));
+  page.on("pageerror", (error) => problems.push(`page: ${error.message}`));
+  page.on("requestfailed", (request) => problems.push(`request: ${request.url()}`));
+  return { expectClean: () => expect(problems).toEqual([]) };
+}
+
+const TOUCH = 44;
+
+/** Nothing is wider than the screen, and everything that can be tapped is large enough. */
+export async function expectLayout(page: Page) {
+  const found = await page.evaluate((touch) => {
+    const { clientWidth, scrollWidth } = document.documentElement;
+    const visible = [...document.querySelectorAll("body *")].filter((element) => element.checkVisibility() && !element.closest(".sr-only"));
+    const name = (element: Element) => `${element.tagName} "${element.textContent?.trim().slice(0, 40)}"`;
+    const wide = visible.filter((element) => element.getBoundingClientRect().right > clientWidth + 0.5).map(name);
+    const small = visible
+      .filter((element) => element.matches("a, button, input, summary"))
+      // Links inside a sentence or a value follow the text size.
+      .filter((element) => !(element.matches("a") && getComputedStyle(element).display === "inline"))
+      .filter((element) => {
+        const { width, height } = element.getBoundingClientRect();
+        return width < touch - 0.5 || height < touch - 0.5;
+      })
+      .map(name);
+    return { overflow: scrollWidth - clientWidth, wide, small };
+  }, TOUCH);
+  expect(found).toEqual({ overflow: 0, wide: [], small: [] });
+}

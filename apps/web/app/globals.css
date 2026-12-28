@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Values come from app/tokens.css, which is generated. This file gives them Tailwind names. */
+
+@font-face {
+  font-family: B612;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/b612-latin-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: B612;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/b612-latin-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "B612 Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/b612-mono-latin-400.woff2") format("woff2");
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-field: var(--field);
+  --color-id: var(--id);
+  --color-yes: var(--yes);
+  --color-partial: var(--partial);
+  --color-no: var(--no);
+
+  --font-sans: var(--face-sans);
+  --font-mono: var(--face-mono);
+
+  --text-*: initial;
+  --text-title: var(--size-title);
+  --text-title--line-height: 1.16;
+  --text-heading: var(--size-heading);
+  --text-heading--line-height: 1.2;
+  --text-lead: var(--size-lead);
+  --text-lead--line-height: 1.5;
+  --text-body: var(--size-body);
+  --text-body--line-height: 1.55;
+  --text-note: var(--size-note);
+  --text-note--line-height: 1.5;
+  --text-small: var(--size-small);
+  --text-small--line-height: 1.45;
+
+  --spacing: var(--space-unit);
+  --spacing-section: var(--space-section);
+  --spacing-touch: var(--touch);
+  --container-page: var(--page-width);
+  --container-measure: var(--measure);
+
+  --radius-*: initial;
+  --radius-control: var(--corner);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page font-sans text-body text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+    text-wrap: balance;
+  }
+  a {
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--panel);
+  }
+  :focus-visible {
+    outline: calc(var(--space-unit) * 0.75) solid var(--ink);
+    outline-offset: calc(var(--space-unit) * 0.5);
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One column grid for the head and every row of the atlas. */
+@utility atlas-columns {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.6fr) minmax(0, 1.4fr) minmax(0, 1.4fr) auto;
+}

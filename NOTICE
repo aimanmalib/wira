@@ -7,3 +7,6 @@ Project names and links in atlas/labels.json, repeated in atlas/mainnet.json, ar
 Stellar Ecosystem DB by Lumen Loop, https://github.com/lumenloop/stellar-ecosystem-db,
 licensed under Creative Commons Attribution 4.0 International,
 https://creativecommons.org/licenses/by/4.0/. They were selected by contract address and reformatted.
+
+The fonts in apps/web/public/fonts are Latin subsets of B612 and B612 Mono, Copyright 2012 The B612 Project Authors
+(https://github.com/polarsys/b612), licensed under the SIL Open Font License 1.1. See OFL-B612.txt next to them.

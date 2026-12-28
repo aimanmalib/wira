@@ -1,0 +1,11 @@
+{
+  "name": "Wira",
+  "url": "https://wira.sasateguh.com",
+  "repo": "https://github.com/aimanmalib/wira",
+  "explorer": "https://stellar.expert/explorer",
+  "guide": "https://developers.stellar.org/docs/build/guides/transactions/send-and-receive-c-accounts",
+  "labels": "https://github.com/lumenloop/stellar-ecosystem-db",
+  "labelsLicense": "https://creativecommons.org/licenses/by/4.0/",
+  "locale": "en",
+  "examples": 3
+}
