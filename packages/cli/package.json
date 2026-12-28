@@ -1,0 +1,14 @@
+{
+  "name": "@wira/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The wira command line tool.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "wira": "./dist/main.js"
+  },
+  "dependencies": {
+    "@wira/core": "0.0.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "networks": {
+    "mainnet": {
+      "passphrase": "Public Global Stellar Network ; September 2015",
+      "rpc": [
+        "https://mainnet.sorobanrpc.com",
+        "https://rpc.lightsail.network/",
+        "https://soroban-rpc.mainnet.stellar.gateway.fm",
+        "https://stellar.api.onfinality.io/public"
+      ]
+    },
+    "testnet": {
+      "passphrase": "Test SDF Network ; September 2015",
+      "rpc": ["https://soroban-testnet.stellar.org"]
+    }
+  },
+  "rpc": {
+    "timeoutMs": 15000,
+    "concurrency": 2,
+    "retries": 3,
+    "backoffMs": 500
+  },
+  "probe": {
+    "id": "4815162342"
+  }
+}
