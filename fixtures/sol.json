@@ -1,0 +1,75 @@
+{
+ "evidence": {
+  "network": "mainnet",
+  "contract": "CDJXSUXNKP6YPEPRQUSMPP2IMPYOH5GLU7ZUZV5OZCMA3AMW7BT4TXAD",
+  "ledger": 66234984,
+  "probe": {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+   "id": "4815162342"
+  },
+  "kind": "custom",
+  "wasm_hash": "7bee8b951e8194861da6c8883890cc2ee671b404fdeb14fac1e4a8a19b145736",
+  "transfer_spec": {
+   "name": "transfer",
+   "inputs": [
+    {
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "name": "to",
+     "type": "muxed_address"
+    },
+    {
+     "name": "amount",
+     "type": "i128"
+    }
+   ]
+  },
+  "symbol": "SOL",
+  "name": "Solana",
+  "decimals": 9,
+  "holder": null,
+  "holders_tried": 0,
+  "contract_dest": null,
+  "account_dest": null
+ },
+ "record": {
+  "contract": "CDJXSUXNKP6YPEPRQUSMPP2IMPYOH5GLU7ZUZV5OZCMA3AMW7BT4TXAD",
+  "ledger": 66234984,
+  "kind": "custom",
+  "symbol": "SOL",
+  "name": "Solana",
+  "decimals": 9,
+  "wasm_hash": "7bee8b951e8194861da6c8883890cc2ee671b404fdeb14fac1e4a8a19b145736",
+  "label": null,
+  "activity": null,
+  "static": {
+   "transfer_params": [
+    "address",
+    "muxed_address",
+    "i128"
+   ],
+   "to_type": "muxed_address",
+   "sep41_shape": true
+  },
+  "dynamic": {
+   "holder": null,
+   "holders_tried": 0,
+   "contract_dest": null,
+   "account_dest": null
+  },
+  "verdict": {
+   "w": "accepts_static",
+   "m": "accepts_static"
+  },
+  "basis": {
+   "w": "spec",
+   "m": "spec"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CDJXSUXNKP6YPEPRQUSMPP2IMPYOH5GLU7ZUZV5OZCMA3AMW7BT4TXAD",
+  "notes": []
+ }
+}

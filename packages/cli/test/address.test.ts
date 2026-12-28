@@ -1,10 +1,5 @@
-import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-
-// Runs the built command, so `npm run build` has to come first (scripts/gate.sh does that).
-const main = fileURLToPath(new URL("../dist/main.js", import.meta.url));
-const wira = (...args: string[]) => spawnSync(process.execPath, [main, ...args], { encoding: "utf8" });
+import { wira } from "./wira.js";
 
 const C = "CA7QYNF7SOWQ3GLR2BGMZEHXAVIRZA4KVWLTJJFC7MGXUA74P7UJUWDA";
 const W = "WA7QYNF7SOWQ3GLR2BGMZEHXAVIRZA4KVWLTJJFC7MGXUA74P7UJVAAAAAAAAAAAACWJY";
@@ -18,9 +13,9 @@ describe("wira address", () => {
     });
   });
 
-  it("exits 1 on a bad address and 2 on bad usage", () => {
+  it("exits 2 on a bad address and on bad usage", () => {
     const bad = wira("address", "decode", `${W}A`);
-    expect(bad.status).toBe(1);
+    expect(bad.status).toBe(2);
     expect(bad.stderr).toContain("Not a valid G, C, M or W address");
     expect(wira("address", "encode", C).status).toBe(2);
     expect(wira().status).toBe(2);

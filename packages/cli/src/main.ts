@@ -1,34 +1,62 @@
 #!/usr/bin/env node
-import { AddressError, encodeMuxed, parseAddress } from "@wira/core";
+import { parseArgs } from "node:util";
+import { AddressError, ConfigError, ContractNotFoundError, RpcUnreachableError } from "@wira/core";
+import { runAddress } from "./address.js";
+import { runCheck } from "./check.js";
+import { ExitCode, UsageError } from "./exit.js";
+import { OPTIONS, type Flags } from "./flags.js";
+import { runVerify } from "./verify.js";
 
 const USAGE = `Usage:
+  wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--rpc <url>] [--json] [--save <file>]
+  wira verify --offline
   wira address encode <G or C address> <id>
-  wira address decode <address>`;
+  wira address decode <address>
 
-/** Returns the text to print. Throws AddressError when the input is not a usable address or id. */
-function run(args: string[]): string | undefined {
-  const [command, action, address, id, ...rest] = args;
-  if (command !== "address" || address === undefined || rest.length > 0) return undefined;
-  if (action === "encode" && id !== undefined) return encodeMuxed(address, id);
-  if (action === "decode" && id === undefined) {
-    const parsed = parseAddress(address);
-    const lines = [`kind  ${parsed.kind}`];
-    if ("base" in parsed) lines.push(`base  ${parsed.base}`, `id    ${parsed.id}`);
-    return lines.join("\n");
+Exit codes: 0 done, 1 a replayed measurement differs, 2 wrong input, 3 no RPC endpoint answered.`;
+
+/** Options each command accepts; an option it would ignore is refused. */
+const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], flags: Flags) => Promise<number> | number }> = {
+  address: { flags: [], run: runAddress },
+  check: { flags: ["network", "holder", "rpc", "json", "save"], run: runCheck },
+  verify: { flags: ["offline"], run: runVerify },
+};
+
+async function main(argv: string[]): Promise<number> {
+  const { values, positionals } = parse(argv);
+  if (values.help) {
+    console.log(USAGE);
+    return ExitCode.ok;
   }
-  return undefined;
+  const [name, ...args] = positionals;
+  const command = name !== undefined && Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : undefined;
+  if (!command) throw new UsageError(name === undefined ? "No command given" : `Unknown command "${name}"`);
+  const unused = (Object.keys(values) as (keyof Flags)[]).find((flag) => !command.flags.includes(flag));
+  if (unused) throw new UsageError(`"${name}" does not take --${unused}`);
+  return command.run(args, values);
+}
+
+function parse(argv: string[]) {
+  try {
+    return parseArgs({ args: argv, options: OPTIONS, allowPositionals: true });
+  } catch (error) {
+    throw new UsageError((error as Error).message);
+  }
 }
 
 try {
-  const output = run(process.argv.slice(2));
-  if (output === undefined) {
-    console.error(USAGE);
-    process.exitCode = 2;
-  } else {
-    console.log(output);
-  }
+  process.exitCode = await main(process.argv.slice(2));
 } catch (error) {
-  if (!(error instanceof AddressError)) throw error;
-  console.error(error.message);
-  process.exitCode = 1;
+  if (error instanceof UsageError) {
+    console.error(`${error.message}\n\n${USAGE}`);
+    process.exitCode = ExitCode.input;
+  } else if (error instanceof AddressError || error instanceof ConfigError || error instanceof ContractNotFoundError) {
+    console.error(error.message);
+    process.exitCode = ExitCode.input;
+  } else if (error instanceof RpcUnreachableError) {
+    console.error(`${error.message}\nTry another endpoint with --rpc <url>.`);
+    process.exitCode = ExitCode.unreachable;
+  } else {
+    throw error;
+  }
 }

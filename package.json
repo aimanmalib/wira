@@ -16,6 +16,7 @@
     "build": "tsc -b packages/core packages/cli",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
     "gate": "bash scripts/gate.sh"
   },
   "devDependencies": {

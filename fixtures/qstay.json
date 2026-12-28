@@ -1,0 +1,102 @@
+{
+ "evidence": {
+  "network": "mainnet",
+  "contract": "CCX2EEVMWOWHY65NOZBZACBIVR2ICNE2G4F56Z5Q2RHAADS5QW7ZPO3C",
+  "ledger": 66234987,
+  "probe": {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+   "id": "4815162342"
+  },
+  "kind": "custom",
+  "wasm_hash": "76d69e790aba28131d25188c3ea7a63ed8eb8faaa75e34d9b0038300244dddde",
+  "transfer_spec": {
+   "name": "transfer",
+   "inputs": [
+    {
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "name": "right_id",
+     "type": "u64"
+    },
+    {
+     "name": "expires_at",
+     "type": {
+      "option": {
+       "value_type": "u64"
+      }
+     }
+    },
+    {
+     "name": "proof",
+     "type": {
+      "udt": {
+       "name": "Proof"
+      }
+     }
+    },
+    {
+     "name": "public_signals",
+     "type": {
+      "vec": {
+       "element_type": "u256"
+      }
+     }
+    }
+   ]
+  },
+  "symbol": "QSTAY",
+  "name": "QuietStay Usage Rights",
+  "decimals": 0,
+  "holder": null,
+  "holders_tried": 0,
+  "contract_dest": null,
+  "account_dest": null
+ },
+ "record": {
+  "contract": "CCX2EEVMWOWHY65NOZBZACBIVR2ICNE2G4F56Z5Q2RHAADS5QW7ZPO3C",
+  "ledger": 66234987,
+  "kind": "custom",
+  "symbol": "QSTAY",
+  "name": "QuietStay Usage Rights",
+  "decimals": 0,
+  "wasm_hash": "76d69e790aba28131d25188c3ea7a63ed8eb8faaa75e34d9b0038300244dddde",
+  "label": null,
+  "activity": null,
+  "static": {
+   "transfer_params": [
+    "address",
+    "address",
+    "u64",
+    "option",
+    "udt",
+    "vec"
+   ],
+   "to_type": "address",
+   "sep41_shape": false
+  },
+  "dynamic": {
+   "holder": null,
+   "holders_tried": 0,
+   "contract_dest": null,
+   "account_dest": null
+  },
+  "verdict": {
+   "w": "not_sep41",
+   "m": "not_sep41"
+  },
+  "basis": {
+   "w": "spec",
+   "m": "spec"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CCX2EEVMWOWHY65NOZBZACBIVR2ICNE2G4F56Z5Q2RHAADS5QW7ZPO3C",
+  "notes": []
+ }
+}
