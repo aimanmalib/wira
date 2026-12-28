@@ -73,8 +73,10 @@ fn rejects_plain_destination() {
 fn rejects_zero_and_negative_amount() {
     let s = Setup::new();
     let to = MuxedAddress::from_str(&s.env, MUXED_CONTRACT);
+    // This token takes any amount, so the refusal can only come from the router.
+    let token = s.env.register(StuckToken, ());
     for amount in [0, -1, i128::MIN] {
-        assert_eq!(s.client().try_pay(&s.token, &s.payer, &to, &amount), Err(Ok(Error::NonPositiveAmount)));
+        assert_eq!(s.client().try_pay(&token, &s.payer, &to, &amount), Err(Ok(Error::NonPositiveAmount)));
     }
     assert_eq!(s.client().pay(&s.token, &s.payer, &to, &1), 1);
 }
