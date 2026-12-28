@@ -15,5 +15,7 @@ step "unit tests"
 npm test
 step "replay recorded measurements"
 node packages/cli/dist/main.js verify --offline
+step "figures in the texts"
+npm run check:numbers
 
 echo "GATE PASSED"

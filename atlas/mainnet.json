@@ -1,0 +1,1104 @@
+{
+ "schema": 1,
+ "network": "mainnet",
+ "generated_at": "2026-12-28T20:20:08.290Z",
+ "ledger": 66239543,
+ "rpc_hosts": [
+  "mainnet.sorobanrpc.com",
+  "rpc.lightsail.network",
+  "soroban-rpc.mainnet.stellar.gateway.fm",
+  "stellar.api.onfinality.io"
+ ],
+ "window": {
+  "from_ledger": 66139531,
+  "to_ledger": 66239531,
+  "windows_ok": 100,
+  "windows_failed": 0,
+  "custom_contracts": 44,
+  "custom_transfers": 37320
+ },
+ "probe": {
+  "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+  "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+  "id": "4815162342"
+ },
+ "sample": {
+  "custom": [
+   "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+   "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+   "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
+   "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+   "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+   "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
+   "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+   "CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC",
+   "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
+   "CDZHPQ5TLEXXLMQGW4ZHVT7IAQBEN5ZP3ACTS4X6JSK4PZP4IOGHAQ6K"
+  ],
+  "sac": [
+   "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC"
+  ],
+  "added": [],
+  "not_tokens": [
+   "CC3SNEOJKUYWNSZEYCPJ2UP4W76ETV3DYTO7RQSCJURKL4X36FH4CDFC"
+  ],
+  "not_deployed": [
+   "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW"
+  ]
+ },
+ "totals": {
+  "custom_tokens": 10,
+  "sac_checked": 3,
+  "w": {
+   "verdicts": {
+    "tags_id": 1,
+    "drops_id": 2,
+    "rejects": 3,
+    "rejects_static": 4,
+    "accepts_static": 0,
+    "not_sep41": 0,
+    "unknown": 0
+   },
+   "cannot_be_paid": 7,
+   "confirmed_by_simulation": 3,
+   "confirmed_by_spec": 4
+  },
+  "m": {
+   "verdicts": {
+    "tags_id": 1,
+    "drops_id": 2,
+    "rejects": 3,
+    "rejects_static": 4,
+    "accepts_static": 0,
+    "not_sep41": 0,
+    "unknown": 0
+   },
+   "cannot_be_paid": 7,
+   "confirmed_by_simulation": 3,
+   "confirmed_by_spec": 4
+  },
+  "share_of_transfers_rejecting": 98.8
+ },
+ "tokens": [
+  {
+   "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+   "ledger": 66239536,
+   "kind": "custom",
+   "symbol": "SolvBTC",
+   "name": "Solv BTC",
+   "decimals": 8,
+   "wasm_hash": "f11078394fd06b3992b4274611a7c47809707bdce61254cffa6dd40fcaad364f",
+   "label": {
+    "project": "Solv Protocol",
+    "url": "https://solv.finance",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/solv-protocol.yaml"
+   },
+   "activity": {
+    "transfers": 16659,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "address",
+     "i128"
+    ],
+    "to_type": "address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A",
+    "holders_tried": 1,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "rejects",
+    "m": "rejects"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "simulation"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A",
+   "notes": []
+  },
+  {
+   "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+   "ledger": 66239536,
+   "kind": "custom",
+   "symbol": "xSolvBTC",
+   "name": "xSolvBTC",
+   "decimals": 8,
+   "wasm_hash": "f11078394fd06b3992b4274611a7c47809707bdce61254cffa6dd40fcaad364f",
+   "label": {
+    "project": "Solv Protocol",
+    "url": "https://solv.finance",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/solv-protocol.yaml"
+   },
+   "activity": {
+    "transfers": 13295,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "address",
+     "i128"
+    ],
+    "to_type": "address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "GB4Y5BVL65HIM45OYJD2DJ6EOM75ESU3YEVRMYQQ2Z3FA2JWOZYQE2UI",
+    "holders_tried": 1,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "rejects",
+    "m": "rejects"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "simulation"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J --holder GB4Y5BVL65HIM45OYJD2DJ6EOM75ESU3YEVRMYQQ2Z3FA2JWOZYQE2UI",
+   "notes": []
+  },
+  {
+   "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
+   "ledger": 66239537,
+   "kind": "custom",
+   "symbol": "eurSAFO",
+   "name": "Spiko Amundi Overnight Swap Fund (EUR)",
+   "decimals": 5,
+   "wasm_hash": "83bf0a7fbe1502271f2e14d2a5a46c9cde1aa213be97616bd7c6b102b342692f",
+   "label": {
+    "project": "Spiko",
+    "url": "https://spiko.io",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/spiko.yaml"
+   },
+   "activity": {
+    "transfers": 6357,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "address",
+     "i128"
+    ],
+    "to_type": "address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "GDIT2MXU4S5OAWXYKTBLX54BSAAZYOT4DS4MRN6H45N2AC3436Q4ISSS",
+    "holders_tried": 4,
+    "contract_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "rejects_static",
+    "m": "rejects_static"
+   },
+   "basis": {
+    "w": "spec",
+    "m": "spec"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP --holder GDIT2MXU4S5OAWXYKTBLX54BSAAZYOT4DS4MRN6H45N2AC3436Q4ISSS",
+   "notes": [
+    "W: No working control transfer: Error(WasmVm, InvalidAction)",
+    "M: No working control transfer: Error(WasmVm, InvalidAction)"
+   ]
+  },
+  {
+   "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+   "ledger": 66239538,
+   "kind": "custom",
+   "symbol": "EUTBL",
+   "name": "Spiko EU T-Bills Money Market Fund",
+   "decimals": 5,
+   "wasm_hash": "f48f10d9c7d35fc7783b5e27578bf0e764e3a30ff26a3bd7d8e57758c17a9ea8",
+   "label": {
+    "project": "Spiko",
+    "url": "https://spiko.io",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/spiko.yaml"
+   },
+   "activity": {
+    "transfers": 416,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "address",
+     "i128"
+    ],
+    "to_type": "address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "GDQKZHL743Q3WTESDXT5HDQIBEVTQIFZMWXPX4GCBLJV6L7VUOYU5GHR",
+    "holders_tried": 4,
+    "contract_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "rejects_static",
+    "m": "rejects_static"
+   },
+   "basis": {
+    "w": "spec",
+    "m": "spec"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF --holder GDQKZHL743Q3WTESDXT5HDQIBEVTQIFZMWXPX4GCBLJV6L7VUOYU5GHR",
+   "notes": [
+    "W: No working control transfer: Error(WasmVm, InvalidAction)",
+    "M: No working control transfer: Error(WasmVm, InvalidAction)"
+   ]
+  },
+  {
+   "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+   "ledger": 66239538,
+   "kind": "custom",
+   "symbol": "XAUM",
+   "name": "Matrixdock Gold",
+   "decimals": 9,
+   "wasm_hash": "2f91a70d1a90673e280644e0489923858d135dab330fb5ef8e32e64029ecabdd",
+   "label": {
+    "project": "Matrixdock",
+    "url": "https://matrixdock.com",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/matrixdock.yaml"
+   },
+   "activity": {
+    "transfers": 115,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "muxed_address",
+     "i128"
+    ],
+    "to_type": "muxed_address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "CA4HVQTVHQWDIZSQQQBXYHCA4C5D6V2ZGRHJQIKHVDMBEXCMFH4NYURR",
+    "holders_tried": 1,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "amount"
+         },
+         "val": {
+          "i128": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "to_muxed_id"
+         },
+         "val": "void"
+        }
+       ]
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "amount"
+         },
+         "val": {
+          "i128": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "to_muxed_id"
+         },
+         "val": {
+          "u64": "4815162342"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "amount"
+         },
+         "val": {
+          "i128": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "to_muxed_id"
+         },
+         "val": "void"
+        }
+       ]
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "amount"
+         },
+         "val": {
+          "i128": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "to_muxed_id"
+         },
+         "val": {
+          "u64": "4815162342"
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "verdict": {
+    "w": "tags_id",
+    "m": "tags_id"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "simulation"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO --holder CA4HVQTVHQWDIZSQQQBXYHCA4C5D6V2ZGRHJQIKHVDMBEXCMFH4NYURR",
+   "notes": []
+  },
+  {
+   "contract": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
+   "ledger": 66239539,
+   "kind": "custom",
+   "symbol": "SAFO",
+   "name": "Spiko Amundi Overnight Swap Fund",
+   "decimals": 5,
+   "wasm_hash": "83bf0a7fbe1502271f2e14d2a5a46c9cde1aa213be97616bd7c6b102b342692f",
+   "label": {
+    "project": "Spiko",
+    "url": "https://spiko.io",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/spiko.yaml"
+   },
+   "activity": {
+    "transfers": 115,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "address",
+     "i128"
+    ],
+    "to_type": "address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "GAPOV5Y7KIMD6KTYK56YXRJGUM7BS77V75FUIGD4ZBRMTOOVZCN5BSOX",
+    "holders_tried": 4,
+    "contract_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "rejects_static",
+    "m": "rejects_static"
+   },
+   "basis": {
+    "w": "spec",
+    "m": "spec"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX --holder GAPOV5Y7KIMD6KTYK56YXRJGUM7BS77V75FUIGD4ZBRMTOOVZCN5BSOX",
+   "notes": [
+    "W: No working control transfer: Error(WasmVm, InvalidAction)",
+    "M: No working control transfer: Error(WasmVm, InvalidAction)"
+   ]
+  },
+  {
+   "contract": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+   "ledger": 66239540,
+   "kind": "custom",
+   "symbol": "CPAL",
+   "name": "Comet Pool Token",
+   "decimals": 7,
+   "wasm_hash": "d735c3395f59510172cf5cf838823a1389b97cfec6bf24e580e9bd77d2b3e687",
+   "label": null,
+   "activity": {
+    "transfers": 66,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "muxed_address",
+     "i128"
+    ],
+    "to_type": "muxed_address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ",
+    "holders_tried": 1,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     }
+    }
+   },
+   "verdict": {
+    "w": "drops_id",
+    "m": "drops_id"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "simulation"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE --holder CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ",
+   "notes": []
+  },
+  {
+   "contract": "CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC",
+   "ledger": 66239540,
+   "kind": "custom",
+   "symbol": "CPAL",
+   "name": "Comet Pool Token",
+   "decimals": 7,
+   "wasm_hash": "d735c3395f59510172cf5cf838823a1389b97cfec6bf24e580e9bd77d2b3e687",
+   "label": {
+    "project": "BLNT Protocol",
+    "url": "https://blnt.trade",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/blnt-protocol.yaml"
+   },
+   "activity": {
+    "transfers": 46,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "muxed_address",
+     "i128"
+    ],
+    "to_type": "muxed_address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "GCFJLCJ4HEB5OQRDSIEWQKAL7OBONG4SEWNEVW34SJQGCQ7ALFGQ22FV",
+    "holders_tried": 1,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     }
+    }
+   },
+   "verdict": {
+    "w": "drops_id",
+    "m": "drops_id"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "simulation"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC --holder GCFJLCJ4HEB5OQRDSIEWQKAL7OBONG4SEWNEVW34SJQGCQ7ALFGQ22FV",
+   "notes": []
+  },
+  {
+   "contract": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
+   "ledger": 66239541,
+   "kind": "custom",
+   "symbol": "gbpSAFO",
+   "name": "Spiko Amundi Overnight Swap Fund (GBP)",
+   "decimals": 5,
+   "wasm_hash": "83bf0a7fbe1502271f2e14d2a5a46c9cde1aa213be97616bd7c6b102b342692f",
+   "label": {
+    "project": "Spiko",
+    "url": "https://spiko.io",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/spiko.yaml"
+   },
+   "activity": {
+    "transfers": 23,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "address",
+     "i128"
+    ],
+    "to_type": "address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "GDNXXIDLHFFFVPS3DYUFHYFHXIGLGF5DYUT4OBAH3ZDBYRTYD4HBSVYW",
+    "holders_tried": 4,
+    "contract_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "rejects_static",
+    "m": "rejects_static"
+   },
+   "basis": {
+    "w": "spec",
+    "m": "spec"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP --holder GDNXXIDLHFFFVPS3DYUFHYFHXIGLGF5DYUT4OBAH3ZDBYRTYD4HBSVYW",
+   "notes": [
+    "W: No working control transfer: Error(WasmVm, InvalidAction)",
+    "M: No working control transfer: Error(WasmVm, InvalidAction)"
+   ]
+  },
+  {
+   "contract": "CDZHPQ5TLEXXLMQGW4ZHVT7IAQBEN5ZP3ACTS4X6JSK4PZP4IOGHAQ6K",
+   "ledger": 66239542,
+   "kind": "custom",
+   "symbol": "EURAUstg",
+   "name": "EURAUstg",
+   "decimals": 6,
+   "wasm_hash": "4098a4b7331bc965731333eb838649add4cf2fa786cf7d3c693dc4ad88111029",
+   "label": null,
+   "activity": {
+    "transfers": 23,
+    "window_ledgers": 100000
+   },
+   "static": {
+    "transfer_params": [
+     "address",
+     "address",
+     "i128"
+    ],
+    "to_type": "address",
+    "sep41_shape": true
+   },
+   "dynamic": {
+    "holder": "GBDVK2MDDLPTCCK5G5R3NQETFCIXMLMDCJ2D2LIMVPWNYM5XLRWQANEC",
+    "holders_tried": 1,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(WasmVm, InvalidAction)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "rejects",
+    "m": "rejects"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "simulation"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CDZHPQ5TLEXXLMQGW4ZHVT7IAQBEN5ZP3ACTS4X6JSK4PZP4IOGHAQ6K --holder GBDVK2MDDLPTCCK5G5R3NQETFCIXMLMDCJ2D2LIMVPWNYM5XLRWQANEC",
+   "notes": []
+  },
+  {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "ledger": 66239542,
+   "kind": "sac",
+   "symbol": "native",
+   "name": "native",
+   "decimals": 7,
+   "wasm_hash": null,
+   "label": null,
+   "activity": {
+    "transfers": 2095,
+    "window_ledgers": 100
+   },
+   "static": null,
+   "dynamic": {
+    "holder": "GD6C2MYLHYGEDOS2HUNA75OS5I6A7XCDFTRSVKVYQUNOHUKWJJ2ZMIOA",
+    "holders_tried": 1,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "amount"
+         },
+         "val": {
+          "i128": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "to_muxed_id"
+         },
+         "val": {
+          "u64": "4815162342"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "amount"
+         },
+         "val": {
+          "i128": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "to_muxed_id"
+         },
+         "val": {
+          "u64": "4815162342"
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "verdict": {
+    "w": "tags_id",
+    "m": "tags_id"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "simulation"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA --holder GD6C2MYLHYGEDOS2HUNA75OS5I6A7XCDFTRSVKVYQUNOHUKWJJ2ZMIOA",
+   "notes": []
+  },
+  {
+   "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "ledger": 66239542,
+   "kind": "sac",
+   "symbol": "USDC",
+   "name": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+   "decimals": 7,
+   "wasm_hash": null,
+   "label": {
+    "project": "Circle",
+    "url": "https://circle.com",
+    "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/circle.yaml"
+   },
+   "activity": {
+    "transfers": 1832,
+    "window_ledgers": 100
+   },
+   "static": null,
+   "dynamic": {
+    "holder": "CBVIJUEUD3PEOW4H7P43GGOZQ2F5DVXJ4XCAA7EUDAESNXB2L35YWAEU",
+    "holders_tried": 4,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "amount"
+         },
+         "val": {
+          "i128": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "to_muxed_id"
+         },
+         "val": {
+          "u64": "4815162342"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(Contract, #13)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(Contract, #13)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "tags_id",
+    "m": "tags_id"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "sac"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 --holder CBVIJUEUD3PEOW4H7P43GGOZQ2F5DVXJ4XCAA7EUDAESNXB2L35YWAEU",
+   "notes": [
+    "M: Not simulated to an account: the probe account has no trustline for this asset. The host implements every asset contract the same way."
+   ]
+  },
+  {
+   "contract": "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC",
+   "ledger": 66239543,
+   "kind": "sac",
+   "symbol": "yXLM",
+   "name": "yXLM:GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+   "decimals": 7,
+   "wasm_hash": null,
+   "label": null,
+   "activity": {
+    "transfers": 698,
+    "window_ledgers": 100
+   },
+   "static": null,
+   "dynamic": {
+    "holder": "GBD2QFZIFXZKKT22HJMDJRN7CYTBMQKRDKOSK57UUG3A4FTP4DCR37FB",
+    "holders_tried": 4,
+    "contract_dest": {
+     "control": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "i128": "1"
+      }
+     },
+     "muxed": {
+      "ok": true,
+      "error": null,
+      "event_data": {
+       "map": [
+        {
+         "key": {
+          "symbol": "amount"
+         },
+         "val": {
+          "i128": "1"
+         }
+        },
+        {
+         "key": {
+          "symbol": "to_muxed_id"
+         },
+         "val": {
+          "u64": "4815162342"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "account_dest": {
+     "control": {
+      "ok": false,
+      "error": "Error(Contract, #13)",
+      "event_data": null
+     },
+     "muxed": {
+      "ok": false,
+      "error": "Error(Contract, #13)",
+      "event_data": null
+     }
+    }
+   },
+   "verdict": {
+    "w": "tags_id",
+    "m": "tags_id"
+   },
+   "basis": {
+    "w": "simulation",
+    "m": "sac"
+   },
+   "conflict": false,
+   "reproduce": "./wira check CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC --holder GBD2QFZIFXZKKT22HJMDJRN7CYTBMQKRDKOSK57UUG3A4FTP4DCR37FB",
+   "notes": [
+    "M: Not simulated to an account: the probe account has no trustline for this asset. The host implements every asset contract the same way."
+   ]
+  }
+ ]
+}

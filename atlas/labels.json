@@ -1,0 +1,47 @@
+{
+ "CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC": {
+  "project": "BLNT Protocol",
+  "url": "https://blnt.trade",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/blnt-protocol.yaml"
+ },
+ "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP": {
+  "project": "Spiko",
+  "url": "https://spiko.io",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/spiko.yaml"
+ },
+ "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J": {
+  "project": "Solv Protocol",
+  "url": "https://solv.finance",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/solv-protocol.yaml"
+ },
+ "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF": {
+  "project": "Spiko",
+  "url": "https://spiko.io",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/spiko.yaml"
+ },
+ "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN": {
+  "project": "Solv Protocol",
+  "url": "https://solv.finance",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/solv-protocol.yaml"
+ },
+ "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP": {
+  "project": "Spiko",
+  "url": "https://spiko.io",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/spiko.yaml"
+ },
+ "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO": {
+  "project": "Matrixdock",
+  "url": "https://matrixdock.com",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/matrixdock.yaml"
+ },
+ "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {
+  "project": "Circle",
+  "url": "https://circle.com",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/circle.yaml"
+ },
+ "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX": {
+  "project": "Spiko",
+  "url": "https://spiko.io",
+  "source": "https://github.com/lumenloop/stellar-ecosystem-db/blob/main/contracts/spiko.yaml"
+ }
+}

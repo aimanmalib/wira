@@ -14,8 +14,24 @@ npm ci && npm run build
 ./wira verify --offline
 ```
 
-`check` measures one token on mainnet. `verify --offline` derives the records in `fixtures/` again from their
-recorded RPC answers. How a verdict is reached: [docs/decisions](docs/decisions).
+`check` measures one token on mainnet. `verify --offline` derives the records in `fixtures/` and `atlas/` again from
+their recorded RPC answers. How a verdict is reached: [docs/decisions](docs/decisions).
+
+## Atlas
+
+At ledger 66239543 (2026-12-28), 7 of the 10 most active custom tokens on Stellar mainnet could not be paid to a muxed
+address (M or W): 3 confirmed by simulation, 4 by the contract spec alone. The sampled tokens that refuse both emitted
+98.8% of the custom-token transfers counted.
+
+The table is in [docs/findings.md](docs/findings.md), the data in [atlas/mainnet.json](atlas/mainnet.json), and how the
+tokens were chosen in [docs/decisions/0006-atlas-sample.md](docs/decisions/0006-atlas-sample.md).
+
+```sh
+./wira verify --sample 5    # measure five random rows again
+./wira scan                 # count, choose and measure again; replaces atlas/, takes one to two minutes
+npm run findings            # write docs/findings.md from the atlas
+npm run check:numbers       # compare the figures in the texts with the atlas
+```
 
 ## Contracts
 
