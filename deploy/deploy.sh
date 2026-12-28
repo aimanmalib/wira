@@ -3,10 +3,10 @@
 #
 #   ./deploy/deploy.sh vX.Y.Z      build HEAD, start it, verify it; a failed verification goes back by itself
 #   ./deploy/deploy.sh --rollback  back to the previous tag
-#   ./deploy/deploy.sh --route     write the proxy route again, after a change in site.env
+#   ./deploy/deploy.sh --route     write the proxy route again, after a change in site.conf
 #   ./deploy/deploy.sh --status    what is recorded, what runs, what answers
 #
-# deploy/site.env describes the site. ~/.config/wira/deploy.env, optional, describes the host:
+# deploy/site.conf describes the site. ~/.config/wira/deploy.env, optional, describes the host:
 #   BUILD_BIN   takes the arguments of `docker build`                     (default: docker build)
 #   NOTIFY_BIN  called as <bin> "<message>" <info|warn|critical>          (default: none)
 #   META_BIN    checks the share card and favicon of an address           (default: none)
@@ -22,12 +22,12 @@ record() { echo "$(date -Is) $*" >> "$HIST"; }
 load() {
   ROOT=$(cd "$(dirname "$0")/.." && pwd)
   BUILD_BIN='' NOTIFY_BIN='' META_BIN='' PROXY_CTR=coolify-proxy PROXY_DIR=/traefik/dynamic
-  # shellcheck source=deploy/site.env
-  . "$ROOT/deploy/site.env"
+  # shellcheck source=deploy/site.conf
+  . "$ROOT/deploy/site.conf"
   local host_env="${XDG_CONFIG_HOME:-$HOME/.config}/wira/deploy.env"
   # shellcheck disable=SC1090
   if [ -f "$host_env" ]; then . "$host_env"; fi
-  : "${SITE_ID:?site.env: SITE_ID}" "${SITE_URL:?site.env: SITE_URL}"
+  : "${SITE_ID:?site.conf: SITE_ID}" "${SITE_URL:?site.conf: SITE_URL}"
   SITE=${SITE_URL%/} HOST=${SITE_URL#https://} CTR="$SITE_ID-web" RID="entri-$SITE_ID"
   HOST=${HOST%%/*}
   COMPOSE="$ROOT/deploy/compose.yaml" CUR="$ROOT/deploy/CURRENT_TAG" PREV="$ROOT/deploy/PREVIOUS_TAG"

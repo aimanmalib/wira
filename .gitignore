@@ -5,6 +5,7 @@ next-env.d.ts
 target/
 *.tsbuildinfo
 .env*
+*.env
 video/demo.mp4
 test-results/
 playwright-report/

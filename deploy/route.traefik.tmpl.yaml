@@ -1,4 +1,4 @@
-# Written by deploy.sh from this template and site.env. Do not edit the copy inside the proxy.
+# Written by deploy.sh from this template and site.conf. Do not edit the copy inside the proxy.
 # One file for one host name: a name that does not resolve would fail the certificate of every other name in its router.
 # Undo: delete the file in the proxy.
 http:

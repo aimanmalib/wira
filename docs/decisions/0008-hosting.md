@@ -16,7 +16,7 @@
   A version that fails goes back to the one before. `--rollback` does the same by hand, and a stopped container keeps the
   previous image on the machine.
 - **What is particular to the machine stays out of the repository**, in `~/.config/wira/deploy.env`.
-- **`X-Robots-Tag` is set by the proxy from `deploy/site.env`.** The site stays out of search engines until this repository
+- **`X-Robots-Tag` is set by the proxy from `deploy/site.conf`.** The site stays out of search engines until this repository
   is public. Letting them in is a change of route (`--route`), not a new image.
 - **The proxy compresses.** Pages are sent with `no-transform`, which stops the CDN from adding scripts and also from
   compressing.
