@@ -13,16 +13,17 @@ describe("computeTotals", () => {
     token("A", "rejects", "rejects_static", 100),
     token("B", "rejects_static", "rejects_static", 50),
     token("C", "tags_id", "rejects", 40),
+    token("D", "rejects", "tags_id", 30),
     token("SAC", "tags_id", "tags_id", 1000),
     token("ADDED", "rejects", "rejects", 60),
   ];
-  const totals = computeTotals(tokens, { custom: ["A", "B", "C"], sac: ["SAC"], added: ["ADDED"], not_tokens: [], not_deployed: [] }, window);
+  const totals = computeTotals(tokens, { custom: ["A", "B", "C", "D"], sac: ["SAC"], added: ["ADDED"], not_tokens: [], not_deployed: [] }, window);
 
   it("counts the sampled custom tokens only, W and M apart", () => {
-    expect(totals).toMatchObject({ custom_tokens: 3, sac_checked: 1 });
-    expect(totals.w).toMatchObject({ cannot_be_paid: 2, confirmed_by_simulation: 1, confirmed_by_spec: 1 });
+    expect(totals).toMatchObject({ custom_tokens: 4, sac_checked: 1 });
+    expect(totals.w).toMatchObject({ cannot_be_paid: 3, confirmed_by_simulation: 2, confirmed_by_spec: 1 });
     expect(totals.m).toMatchObject({ cannot_be_paid: 3, confirmed_by_simulation: 1, confirmed_by_spec: 2 });
-    expect(totals.w.verdicts).toMatchObject({ rejects: 1, rejects_static: 1, tags_id: 1, drops_id: 0 });
+    expect(totals.w.verdicts).toMatchObject({ rejects: 2, rejects_static: 1, tags_id: 1, drops_id: 0 });
   });
 
   it("gives the share of all custom transfers, for tokens that refuse both", () => {
