@@ -50,4 +50,12 @@ describe("sources", () => {
     expect(failures.length).toBeGreaterThan(5);
     for (const failure of [...failures, "offline"]) expect(t(`failure.${failure}`, { seconds: 1 })).not.toBe("");
   });
+
+  it.each([
+    ["public/og.png", 1200, 630],
+    ["app/apple-icon.png", 180, 180],
+  ])("has %s at the size it is announced with", (file, width, height) => {
+    const png = readFileSync(`${root}/${file}`);
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([width, height]);
+  });
 });

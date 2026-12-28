@@ -15,6 +15,8 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 1 });
 await page.goto(`${base}/share-card`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
+const { width, height } = await page.locator("[data-og=card]").boundingBox();
+if (width !== 1200 || height !== 630) throw new Error(`The card is ${width} by ${height}. Is ${base} serving the current build?`);
 const card = join(root, "public", "og.png");
 await page.locator("[data-og=card]").screenshot({ path: card });
 await page.locator("[data-og=icon]").screenshot({ path: join(root, "app", "apple-icon.png") });
