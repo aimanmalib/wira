@@ -255,7 +255,7 @@ fn a_payment_extends_the_life_of_the_router() {
     let s = Setup::new();
     let ttl = || s.env.as_contract(&s.router, || s.env.storage().instance().get_ttl());
     assert!(ttl() < TTL_THRESHOLD);
-    s.client().pay(&s.token, &s.payer, &MuxedAddress::from_str(&s.env, MUXED_CONTRACT), &1);
+    s.client().pay(&s.token, &s.payer, MuxedAddress::from_str(&s.env, MUXED_CONTRACT), &1);
     assert_eq!(ttl(), TTL_EXTEND_TO);
 }
 
