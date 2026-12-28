@@ -13,5 +13,7 @@ step "types"
 npm run typecheck
 step "unit tests"
 npm test
+step "replay recorded measurements"
+node packages/cli/dist/main.js verify --offline
 
 echo "GATE PASSED"
