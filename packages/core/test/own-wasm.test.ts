@@ -31,7 +31,7 @@ describe("the built contracts in fixtures/own-wasm", () => {
     expect(listed.map(([, file]) => file).sort()).toEqual(
       readdirSync(dir).filter((file) => file.endsWith(".wasm")).sort(),
     );
-    expect(listed).toHaveLength(3);
+    expect(listed).toHaveLength(4);
     for (const [sum, file] of listed) {
       expect(createHash("sha256").update(read(file)).digest("hex"), file).toBe(sum);
     }
@@ -46,6 +46,13 @@ describe("the built contracts in fixtures/own-wasm", () => {
   it("sample token: a standard transfer to a plain address", () => {
     const spec = Spec.fromWasm(read("sample_legacy_token.wasm"));
     expect(readTransferSpec(spec.funcs())).toMatchObject({ to_type: "address", sep41_shape: true });
+  });
+
+  it("sample token after the change: only the destination of transfer differs", () => {
+    const before = functions("sample_legacy_token.wasm");
+    const after = functions("sample_muxed_token.wasm");
+    expect(after).toEqual({ ...before, transfer: { ...before["transfer"], to: "muxed_address" } });
+    expect(before["transfer"]).toMatchObject({ to: "address" });
   });
 
   it("demo recipient: nothing but a version", () => {

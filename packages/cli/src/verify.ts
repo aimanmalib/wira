@@ -17,7 +17,8 @@ import { loadConfig, repoPath } from "./files.js";
 import type { Flags } from "./flags.js";
 import { openPool } from "./pool.js";
 
-const FIXTURES = "fixtures";
+/** Tokens on mainnet, and the two sample tokens on testnet. */
+const FIXTURES = ["fixtures", "fixtures/testnet"];
 
 export async function runVerify(args: string[], flags: Flags): Promise<number> {
   if (!flags.offline) return verifyLive(args, flags);
@@ -29,11 +30,12 @@ export async function runVerify(args: string[], flags: Flags): Promise<number> {
 
 /** Derives every saved record again from its recorded RPC answers, without a network. */
 function verifyOffline(): number {
-  const directory = repoPath(FIXTURES);
-  const files = readdirSync(directory).filter((file) => file.endsWith(".json")).sort();
+  const files = FIXTURES.flatMap((folder) =>
+    readdirSync(repoPath(folder)).filter((file) => file.endsWith(".json")).sort().map((file) => `${folder}/${file}`),
+  );
   let different = 0;
   for (const file of files) {
-    const saved = JSON.parse(readFileSync(`${directory}/${file}`, "utf8")) as SavedMeasurement;
+    const saved = JSON.parse(readFileSync(repoPath(file), "utf8")) as SavedMeasurement;
     const changed = replay(saved);
     if (changed.length > 0) different++;
     printRow(changed.length === 0 ? "same" : "DIFFERENT", saved.record, saved.record.ledger);

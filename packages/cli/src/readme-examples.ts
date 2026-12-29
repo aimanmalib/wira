@@ -1,8 +1,10 @@
-/** `npm run readme:examples`: writes the worked examples of the README again from `atlas/evidence`. */
+/** `npm run readme:examples`: writes the measured sections of the README again from `atlas/evidence` and `fixtures/testnet`. */
 import { readFileSync, writeFileSync } from "node:fs";
-import { loadExampleEvidence } from "./atlas-files.js";
+import { loadComparison, loadExampleEvidence } from "./atlas-files.js";
+import { comparisonTable, placeComparison } from "./comparison.js";
 import { repoPath } from "./files.js";
 import { placeExamples, workedExamples } from "./worked-examples.js";
 
 const readme = repoPath("README.md");
-writeFileSync(readme, placeExamples(readFileSync(readme, "utf8"), workedExamples(loadExampleEvidence())));
+const withExamples = placeExamples(readFileSync(readme, "utf8"), workedExamples(loadExampleEvidence()));
+writeFileSync(readme, placeComparison(withExamples, comparisonTable(loadComparison())));

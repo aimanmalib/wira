@@ -12,13 +12,19 @@ const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 const evidence = (hash: string) =>
   JSON.parse(read(`deployments/testnet-evidence/${hash}.json`)) as Api.RawGetTransactionResponse;
 
-const { router, sample_token, receiver, demo } = deployment;
-const contracts = { "router.wasm": router, "sample_legacy_token.wasm": sample_token, "omnibus_demo.wasm": receiver };
+const { router, sample_token, receiver, sample_muxed_token, demo, comparison } = deployment;
+const contracts = {
+  "router.wasm": router,
+  "sample_legacy_token.wasm": sample_token,
+  "omnibus_demo.wasm": receiver,
+  "sample_muxed_token.wasm": sample_muxed_token,
+};
 const transactions = [
   ...Object.values(contracts).flatMap(({ upload_tx, deploy_tx }) => [upload_tx, deploy_tx]),
   demo.mint_tx,
   demo.router_pay_tx,
   demo.sac_pay_tx,
+  comparison.pay_tx,
 ];
 
 const envelopeOf = (hash: string) =>
@@ -26,7 +32,7 @@ const envelopeOf = (hash: string) =>
 
 function depositsOf(hash: string) {
   const xlm = Asset.native().contractId(Networks.TESTNET);
-  const accepted = { address: receiver.contract, tokens: [sample_token.contract, xlm], router: router.contract };
+  const accepted = { address: receiver.contract, tokens: [sample_token.contract, sample_muxed_token.contract, xlm], router: router.contract };
   return evidence(hash).events!.contractEventsXdr!.flat().flatMap((text) => {
     const event = toPlain(xdr.ContractEvent.fromXDR(text, "base64"));
     const body = field(field(event, "body"), "v0");
@@ -63,6 +69,15 @@ describe("deployments/testnet.json", () => {
     for (const hash of [demo.router_pay_tx, demo.sac_pay_tx]) expect(envelopeOf(hash)).toContain(demo.to);
   });
 
+  it("the token after the change took a payment to a W address and named its id, without the router", () => {
+    const { to, id, amount, pay_tx, recorded_at } = comparison;
+    expect(parseAddress(to)).toMatchObject({ kind: "W", base: receiver.contract, id: BigInt(id) });
+    expect(depositsOf(pay_tx)).toMatchObject([{ id, token: sample_muxed_token.contract, amount: BigInt(amount), via: "transfer" }]);
+    expect(envelopeOf(pay_tx)).toContain(to);
+    expect(envelopeOf(pay_tx)).not.toContain(router.contract);
+    expect(Date.parse(recorded_at)).toBe(Number(evidence(pay_tx).createdAt) * 1000);
+  });
+
   it("the time and the amount are those of the router payment", () => {
     expect(depositsOf(demo.router_pay_tx)).toMatchObject([{ amount: BigInt(demo.routed_amount) }]);
     expect(Date.parse(demo.recorded_at)).toBe(Number(evidence(demo.router_pay_tx).createdAt) * 1000);
@@ -83,7 +98,7 @@ it("every id and hash in docs/onchain.md is one of the recorded ones", () => {
   expect([...hashes].sort()).toEqual([...transactions, ...sums].sort());
   const ids = new Set(own.match(/\b[GCW][A-Z2-7]{55,}\b/g));
   const listed = Object.values(contracts).map(({ contract }) => contract);
-  expect([...ids].sort()).toEqual([...listed, deployment.deployer, demo.payer, demo.to].sort());
+  expect([...ids].sort()).toEqual([...listed, deployment.deployer, demo.payer, demo.to, comparison.payer, comparison.to].sort());
 });
 
 it("the mainnet table in docs/onchain.md repeats the fixtures", () => {

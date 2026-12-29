@@ -43,6 +43,12 @@ export function loadExampleEvidence(): SavedMeasurement[] {
   return judge.tokens.map((contract) => JSON.parse(readFileSync(path(contract), "utf8")) as SavedMeasurement);
 }
 
+/** The two sample tokens on testnet, before and after the change, as `npm run compare:testnet -- --record` saved them. */
+export function loadComparison(): { before: SavedMeasurement; after: SavedMeasurement } {
+  const load = (part: string) => JSON.parse(readFileSync(repoPath(`fixtures/testnet/${part}.json`), "utf8")) as SavedMeasurement;
+  return { before: load("sample_token"), after: load("sample_muxed_token") };
+}
+
 /** What in the atlas does not follow from its evidence; empty when everything does. */
 export function auditAtlas(atlas: Atlas, measurements: SavedMeasurement[]): string[] {
   const problems: string[] = [];

@@ -19,6 +19,12 @@
     "upload_tx": "2248ed0a701ca526bcc2e8e9c96a51ccea0a5186ca5eaf5b82bc5210171d2fa1",
     "deploy_tx": "61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d"
   },
+  "sample_muxed_token": {
+    "contract": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+    "wasm_hash": "06a2a5b67cefd4f68d9d9c95a801f46b8acecb5601c0a7d76979d2fe68d13e0e",
+    "upload_tx": "2485c55032ab3384204f574fc3d0f5e99f88bb824736e9297c70e514856cd693",
+    "deploy_tx": "a804fbc78aa6839a8bf4fd821eb346a39b4b366be9190e71bb4a723cf691cf07"
+  },
   "demo": {
     "recorded_at": "2026-12-28T19:46:51.000Z",
     "payer": "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y",
@@ -45,5 +51,13 @@
     "routed_amount": "250000000",
     "router_pay_tx": "efa8d7bd5829e6ab0bf5fa8315206f7b4ee0058dbda5ac8e607d6bdb53406a23",
     "sac_pay_tx": "92a5370595c710623b420e500248bee45337bbfc9621ecaf5c3921db4b3147bd"
+  },
+  "comparison": {
+    "recorded_at": "2026-12-29T23:20:22.000Z",
+    "payer": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY",
+    "to": "WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZWDC22U4KJJSFZCBK",
+    "id": "15592260884555444782",
+    "amount": "250000000",
+    "pay_tx": "073455863f0a0bd706452647b8436e8200ca5ac8c3e714b687ea60283ed46588"
   }
 }

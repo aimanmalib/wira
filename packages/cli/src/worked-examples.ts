@@ -57,14 +57,14 @@ ${record.reproduce}
 \`\`\``;
 }
 
-function outcome({ ok, error, event_data }: SimulationOutcome): string {
+export function outcome({ ok, error, event_data }: SimulationOutcome): string {
   if (!ok) return `Fails: ${code(error ?? "unknown error")}`;
   const id = muxedIdOf(event_data);
   return `Works. Event data: ${code(plain(event_data))}${id === null ? "" : ", which names the id"}`;
 }
 
 /** `transfer(from: address, to: address, amount: i128)`, with the names the contract gives. */
-function signature(spec: Json): string {
+export function signature(spec: Json): string {
   const inputs = field(spec, "inputs");
   const list = Array.isArray(inputs) ? inputs : [];
   return `transfer(${list.map((input) => `${String(field(input, "name"))}: ${String(field(input, "type"))}`).join(", ")})`;
@@ -84,16 +84,21 @@ function short(address: string): string {
 }
 
 /** Names and errors come from contracts: they may not end the code span or the table cell. */
-function code(text: string): string {
+export function code(text: string): string {
   return `\`${printable(text).replace(/[`|]/g, "")}\``;
 }
 
-/** The README with the examples in place: from their heading up to the next one. */
+/** The README with the examples in place. */
 export function placeExamples(readme: string, examples: string): string {
-  const start = readme.indexOf(`\n${HEADING}\n`);
-  const end = readme.indexOf("\n### ", start + HEADING.length);
-  if (start === -1 || end === -1) throw new Error(`README.md needs the heading "${HEADING}", and another after it`);
-  return `${readme.slice(0, start)}\n${HEADING}\n\n${INTRODUCTION}\n\n${examples}\n${readme.slice(end)}`;
+  return placeSection(readme, HEADING, `${INTRODUCTION}\n\n${examples}`);
+}
+
+/** Replaces what stands between a heading and the next one. */
+export function placeSection(readme: string, heading: string, body: string): string {
+  const start = readme.indexOf(`\n${heading}\n`);
+  const length = readme.slice(start + heading.length + 1).search(/\n#{2,3} /);
+  if (start === -1 || length === -1) throw new Error(`README.md needs the heading "${heading}", and another after it`);
+  return `${readme.slice(0, start)}\n${heading}\n\n${body}\n${readme.slice(start + heading.length + 1 + length)}`;
 }
 
 const INTRODUCTION = `One token for each result, with the values from its saved evidence. Every payment is a simulation of the smallest unit on

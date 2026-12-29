@@ -129,8 +129,9 @@ npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 | Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
 | The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](#how-to-run) | `wira` in the list |
 | The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |
+| The change makes a token accept and name the id | `npm run compare:testnet` | the first sample token `rejects`, the second `tags_id`, then a payment credited to its id |
 | The site runs the router too | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | one line for each step: `refused`, then `routed` with a new transaction |
-| The router's rules hold | `cd contracts && cargo test` | passing tests; needs Rust |
+| The rules of the router and the sample tokens hold | `cd contracts && cargo test` | passing tests; needs Rust |
 | The recorded testnet run took place | [docs/onchain.md](docs/onchain.md) | links to each transaction |
 
 ## Test results
@@ -146,6 +147,7 @@ Everything I deployed is on testnet. The mainnet tokens belong to other teams an
 |---|---|
 | Router | [`CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G`](https://stellar.expert/explorer/testnet/contract/CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G) |
 | Sample token (mock) | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) |
+| Sample token after the change (mock) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
 | Demo recipient | [`CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5`](https://stellar.expert/explorer/testnet/contract/CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5) |
 
 The payment through the router is
@@ -226,7 +228,7 @@ All answers: [the evidence file](atlas/evidence/CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQC
 | Where | What runs there | Sends a transaction |
 |---|---|---|
 | Stellar mainnet | Reads of contract specs and events, and simulated transfers: `wira check`, `wira scan`, `wira verify` and the form on the site | Never |
-| Stellar testnet | [The router, the sample token and the demo recipient](docs/onchain.md), all deployed. `npm run demo:testnet` and the button on the site pay through them | Yes, with test keys and test funds |
+| Stellar testnet | [The router, two sample tokens and the demo recipient](docs/onchain.md), all deployed. `npm run demo:testnet` and the button on the site pay through the router, `npm run compare:testnet` pays the changed token directly | Yes, with test keys and test funds |
 | Your computer, no network | `./wira verify --offline` derives each verdict again from [atlas/evidence](atlas/evidence), with the same code as a live check | No |
 | [wira.sasateguh.com](https://wira.sasateguh.com) | The atlas as measured at the ledger shown, a live check when you ask, and the testnet button | On testnet only |
 
@@ -244,13 +246,35 @@ The router holds no money and has no storage, administrator or upgrade path. The
 router it knows; [examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how. Code:
 [contracts/router/src/lib.rs](contracts/router/src/lib.rs).
 
+### Before and after the change
+
+For a token team that can upgrade: two mock tokens on testnet, equal except for this change and their names. In the
+second one, `transfer` takes a `MuxedAddress`, and its event names the id when there is one. Both were measured by the
+code behind `wira check`. `npm run readme:examples` writes this section from the saved answers.
+
+|  | Before: `WMOCK` | After: `WMOCKM` |
+| --- | --- | --- |
+| Contract | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
+| Source | [sample-legacy-token](contracts/sample-legacy-token/src/lib.rs) | [sample-muxed-token](contracts/sample-muxed-token/src/lib.rs) |
+| Spec | `transfer(from: address, to: address, amount: i128)` | `transfer(from: address, to: muxed_address, amount: i128)` |
+| Pay a contract | Works. Event data: `1` | Works. Event data: `1` |
+| The same contract with an id | Fails: `Error(WasmVm, InvalidAction)` | Works. Event data: `amount: 1, to_muxed_id: 4815162342`, which names the id |
+| Pay an account | Works. Event data: `1` | Works. Event data: `1` |
+| The same account with an id | Fails: `Error(WasmVm, InvalidAction)` | Works. Event data: `amount: 1, to_muxed_id: 4815162342`, which names the id |
+| Verdict | W `rejects`, M `rejects` | W `tags_id`, M `tags_id` |
+| Ledger | 6512548 | 6512550 |
+| All answers | [sample_token.json](fixtures/testnet/sample_token.json) | [sample_muxed_token.json](fixtures/testnet/sample_muxed_token.json) |
+
+A payment without an id works as before, and the event it leaves is the same. `npm run compare:testnet` repeats both
+measurements with a new test key, then sends a payment with an id straight to the second token.
+
 ## Who needs this
 
 | Who | What to do |
 |---|---|
 | Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
-| Token teams | Measure your own contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id |
+| Token teams | Measure your own contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id. [Before and after, on testnet](#before-and-after-the-change) |
 | Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#the-router), which is on testnet |
 
 **Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM
@@ -295,6 +319,7 @@ Checked on 29 December 2026. I found no published list of which mainnet tokens a
 | `wira check` and the form on the site | Real, on public mainnet RPC endpoints when you ask |
 | Router | Real contract on testnet. Not audited, not on mainnet |
 | Token in the router demo | Mock, written so that something refuses W. No value |
+| Token after the change | Mock on testnet, not audited. It shows the change, and is not a complete token to copy |
 | Demo recipient | Only an address to receive at. It cannot send tokens on |
 | Button that runs the router on the site | Real testnet transactions, paid by a test key the server makes for each run |
 | Wallet connection on the site | Not done. You cannot pay from your own account there |

@@ -27,7 +27,8 @@ flowchart TD
 | `packages/cli` | The `wira` command, the figures check and `npm run judge` |
 | `apps/web` | A Next.js site: the atlas, a page about the [API](api.md), and a badge for each token. The table comes from files at build time, the check and the testnet run call the same functions as the commands |
 | `contracts/router` | `pay` moves a token from payer to base address and publishes the id |
-| `contracts/sample-legacy-token`, `contracts/omnibus-demo` | A mock token that refuses W, and an address to receive at |
+| `contracts/sample-legacy-token`, `contracts/sample-muxed-token` | A mock token that refuses W, and the same token after the change that lets it take W and name the id |
+| `contracts/omnibus-demo` | An address to receive at |
 | `scripts/testnet`, `examples` | Deploy and demo on testnet, and a recipient that credits deposits by id |
 
 Two rules hold it together:

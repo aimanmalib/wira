@@ -24,6 +24,9 @@
   saved evidence, and shows how a verdict is reached in a diagram.
 - `stellar wira …` runs the tool as a plugin of the Stellar CLI, from a clone with `node_modules/.bin` on the `PATH`.
 - `docs/api.md` shows what the live site answered.
+- A second sample token on testnet shows the change for token teams: `transfer` takes a `MuxedAddress` and its event names
+  the id. `npm run compare:testnet` measures the token before and after it. The README holds the result.
+- `npm run deploy:testnet -- --only <contract>` replaces one contract. `contracts/rust-toolchain.toml` pins the Rust version.
 - `GET /badge/<contract>.svg` is a badge with the result of the last scan, for the README of a token.
 - The GitHub action `wira-check` measures a token in a workflow and fails the job on the verdicts you name. `wira check`
   takes `--fail-on` for any other CI.

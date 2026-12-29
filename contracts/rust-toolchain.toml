@@ -1,0 +1,6 @@
+# The version that made the files in fixtures/own-wasm. Another one can give other bytes.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32v1-none"]

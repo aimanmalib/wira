@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["router", "sample-legacy-token", "omnibus-demo"]
+members = ["router", "sample-legacy-token", "sample-muxed-token", "omnibus-demo"]
 
 [workspace.package]
 version = "0.1.0"

@@ -4,7 +4,7 @@ Thanks for helping.
 
 ## Set up
 
-Node 22.12 or later. Rust is needed only for the contracts.
+Node 22.12 or later. Rust is needed only for the contracts; `contracts/rust-toolchain.toml` names the version.
 
 ```sh
 npm ci

@@ -6,7 +6,8 @@
  */
 import { readFileSync } from "node:fs";
 import type { Atlas, Demand } from "@wira/core";
-import { loadAtlas, loadExampleEvidence, loadSnapshot } from "./atlas-files.js";
+import { loadAtlas, loadComparison, loadExampleEvidence, loadSnapshot } from "./atlas-files.js";
+import { comparisonTable, placeComparison } from "./comparison.js";
 import { repoPath } from "./files.js";
 import { loadDemand, loadMentions } from "./demand.js";
 import { demandHeadline, demandReport, mentionsHeadline } from "./demand-text.js";
@@ -37,6 +38,9 @@ if (readFileSync(repoPath("docs/demand.md"), "utf8").trimEnd() !== demandReport(
 const written = readFileSync(repoPath("README.md"), "utf8");
 if (written !== placeExamples(written, workedExamples(loadExampleEvidence()))) {
   problems.push("README.md: the worked examples are not what atlas/evidence gives. Run npm run readme:examples");
+}
+if (written !== placeComparison(written, comparisonTable(loadComparison()))) {
+  problems.push("README.md: the table before and after the change is not what fixtures/testnet gives. Run npm run readme:examples");
 }
 const readme = written.replace(/\s+/g, " ");
 for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions), buildsHeadline(atlas)]) {
