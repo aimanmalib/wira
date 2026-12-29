@@ -20,6 +20,8 @@
 - A token that refuses the test address is measured with a payment to an address that moved it before. This turns most
   "spec only" verdicts into simulated ones. The record names the address in `to`, `wira check` takes `--recipient`, and the
   numbers go up: `schema` 3 for the atlas, `schema` 2 for `/api/check`.
+- The README explains one token for each result step by step, with values that `npm run readme:examples` takes from the
+  saved evidence, and shows how a verdict is reached in a diagram.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 

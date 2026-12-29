@@ -36,6 +36,13 @@ export function loadAtlasEvidence(directory = repoPath("atlas")): SavedMeasureme
     .map((file) => JSON.parse(readFileSync(`${evidence}/${file}`, "utf8")) as SavedMeasurement);
 }
 
+/** The saved evidence of the tokens that `npm run judge` measures, in that order. The README explains the same ones. */
+export function loadExampleEvidence(): SavedMeasurement[] {
+  const { judge } = JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")) as { judge: { tokens: string[] } };
+  const path = (contract: string) => repoPath(`atlas/${EVIDENCE_DIRECTORY}/${contract}.json`);
+  return judge.tokens.map((contract) => JSON.parse(readFileSync(path(contract), "utf8")) as SavedMeasurement);
+}
+
 /** What in the atlas does not follow from its evidence; empty when everything does. */
 export function auditAtlas(atlas: Atlas, measurements: SavedMeasurement[]): string[] {
   const problems: string[] = [];

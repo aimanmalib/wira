@@ -6,12 +6,13 @@
  */
 import { readFileSync } from "node:fs";
 import type { Atlas, Demand } from "@wira/core";
-import { loadAtlas, loadSnapshot } from "./atlas-files.js";
+import { loadAtlas, loadExampleEvidence, loadSnapshot } from "./atlas-files.js";
 import { repoPath } from "./files.js";
 import { loadDemand, loadMentions } from "./demand.js";
 import { demandHeadline, demandReport, mentionsHeadline } from "./demand-text.js";
 import { buildsHeadline } from "./builds-text.js";
 import { findings } from "./stats.js";
+import { placeExamples, workedExamples } from "./worked-examples.js";
 import { coverageGaps, unsupportedClaims } from "./claims.js";
 
 const { claims } = JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")) as {
@@ -33,7 +34,11 @@ if (readFileSync(repoPath("docs/demand.md"), "utf8").trimEnd() !== demandReport(
   problems.push("docs/demand.md is not what atlas/demand.json and atlas/github-mentions.json give. Run npm run demand");
 }
 // The figures alone would also fit the wrong asset, so the README has to hold the sentences themselves.
-const readme = readFileSync(repoPath("README.md"), "utf8").replace(/\s+/g, " ");
+const written = readFileSync(repoPath("README.md"), "utf8");
+if (written !== placeExamples(written, workedExamples(loadExampleEvidence()))) {
+  problems.push("README.md: the worked examples are not what atlas/evidence gives. Run npm run readme:examples");
+}
+const readme = written.replace(/\s+/g, " ");
 for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions), buildsHeadline(atlas)]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }

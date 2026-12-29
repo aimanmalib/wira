@@ -11,6 +11,10 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 16 of the 35 custom tokens that moved in the last 100,000 ledgers could not be paid to one: 15 confirmed by simulation, 1
 by the contract spec alone. 13 of the 35 took the payment and dropped the id.
 
+Protocol 30 lets one contract receive at any number of W addresses, one for each customer. The Ideas tab of this event asks
+for it: "One contract, a million deposit addresses." Before a team builds that, it needs to know which tokens such a
+contract can receive. Wira measures it.
+
 ![The Wira site: 16 of the 35 custom tokens that moved on Stellar mainnet cannot be paid to a muxed address, next to a form that checks a token](docs/images/site.png)
 
 ## Check it in two minutes
@@ -126,14 +130,93 @@ The other hashes, with the recorded RPC answer for each, are in [docs/onchain.md
 
 A verdict rests on two kinds of evidence. The contract spec says which address type `transfer` declares. A pair of
 simulations, equal except for the id, says what happens. The plain transfer is the control: if it fails too, the muxed
-failure proves nothing. A token with an allow list refuses the usual test address, so Wira pays an address that moved
-the token before. Only when that fails as well is the verdict marked "spec only". Method:
-[docs/method.md](docs/method.md). Parts and data flow: [docs/architecture.md](docs/architecture.md).
+failure proves nothing.
 
-**The router** has one function, `pay(token, from, to, amount)`. The token moves from the payer straight to the base
-address, and a `routed` event names the id and the amount that arrived. The router holds no money and has no storage,
-administrator or upgrade path. The recipient has to read events from a router it knows;
-[examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how.
+![How a verdict is reached: read the spec, pay a plain address as the control, pay the same address with an id, then look for the id in the event](docs/images/verdict.svg)
+
+This runs twice for each token: to a contract without and with an id (C and W), and to an account without and with an id
+(G and M). If the spec declares a plain `Address` and the payment with an id still works, or the event names another id,
+Wira gives no verdict and marks the token for review.
+
+A token with an allow list refuses the usual test address, so Wira pays an address that moved the token before. Only when
+that fails as well is the verdict marked "spec only". Method: [docs/method.md](docs/method.md). Parts and data flow:
+[docs/architecture.md](docs/architecture.md).
+
+### Worked examples
+
+One token for each result, with the values from its saved evidence. Every payment is a simulation of the smallest unit on
+mainnet, from an address that received the token before. `npm run readme:examples` writes this section.
+
+**`SolvBTC` refuses the payment.** Ledger 66255356, payer `GCRSQGJO…DVNZ3E`, id `4815162342`.
+All answers: [the evidence file](atlas/evidence/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN.json).
+
+| Step | Input | Answer |
+|---|---|---|
+| 1. Read the spec | `transfer(from: address, to: address, amount: i128)` | The destination is a plain `Address`, so an id should be refused |
+| 2. Control: pay a contract | `CAS3J7GY…4XOWMA` | Works. Event data: `1` |
+| 3. The same contract with the id | `WAS3J7GY…L43L2C` | Fails: `Error(WasmVm, InvalidAction)` |
+| 4. Control: pay an account | `GAAZI4TC…OCCWN7` | Works. Event data: `1` |
+| 5. The same account with the id | `MAAZI4TC…L42QWS` | Fails: `Error(WasmVm, InvalidAction)` |
+| 6. Verdict | W `rejects`, M `rejects` | The payment works without the id and fails with it, and nothing else differs. So the id is what the token refuses. |
+
+```sh
+./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder GCRSQGJODU4HERIEJXVAXESW3W3RR2BT7AA65IYMTXECW64FZIDVNZ3E
+```
+
+**`XAUM` takes the payment and names the id.** Ledger 66255357, payer `CAXYSVTP…BCGGH4`, id `4815162342`.
+All answers: [the evidence file](atlas/evidence/CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO.json).
+
+| Step | Input | Answer |
+|---|---|---|
+| 1. Read the spec | `transfer(from: address, to_muxed: muxed_address, amount: i128)` | The destination is a `MuxedAddress`, so an id should be accepted. Whether it is kept, the spec cannot say |
+| 2. Control: pay a contract | `CAS3J7GY…4XOWMA` | Works. Event data: `amount: 1, to_muxed_id: void` |
+| 3. The same contract with the id | `WAS3J7GY…L43L2C` | Works. Event data: `amount: 1, to_muxed_id: 4815162342`, which names the id |
+| 4. Control: pay an account | `GAAZI4TC…OCCWN7` | Works. Event data: `amount: 1, to_muxed_id: void` |
+| 5. The same account with the id | `MAAZI4TC…L42QWS` | Works. Event data: `amount: 1, to_muxed_id: 4815162342`, which names the id |
+| 6. Verdict | W `tags_id`, M `tags_id` | Both payments work, and the event of the second names the id that was sent. The recipient can credit the right customer. |
+
+```sh
+./wira check CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO --holder CAXYSVTPAU6JLPI7V6XJWLFWIYMFIHHFF7D7QCFH2YB2Z4BSI3BCGGH4
+```
+
+**`CPAL` takes the payment and drops the id.** Ledger 66255357, payer `CCS4AZ5O…FHOQMJ`, id `4815162342`.
+All answers: [the evidence file](atlas/evidence/CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE.json).
+
+| Step | Input | Answer |
+|---|---|---|
+| 1. Read the spec | `transfer(from: address, to: muxed_address, amount: i128)` | The destination is a `MuxedAddress`, so an id should be accepted. Whether it is kept, the spec cannot say |
+| 2. Control: pay a contract | `CAS3J7GY…4XOWMA` | Works. Event data: `1` |
+| 3. The same contract with the id | `WAS3J7GY…L43L2C` | Works. Event data: `1` |
+| 4. Control: pay an account | `GAAZI4TC…OCCWN7` | Works. Event data: `1` |
+| 5. The same account with the id | `MAAZI4TC…L42QWS` | Works. Event data: `1` |
+| 6. Verdict | W `drops_id`, M `drops_id` | Both payments work, but the event of the second does not name the id. The money arrives and nothing says whose it is. |
+
+```sh
+./wira check CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE --holder CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ
+```
+
+### What runs where
+
+| Where | What runs there | Sends a transaction |
+|---|---|---|
+| Stellar mainnet | Reads of contract specs and events, and simulated transfers: `wira check`, `wira scan`, `wira verify` and the form on the site | Never |
+| Stellar testnet | [The router, the sample token and the demo recipient](docs/onchain.md), all deployed. `npm run demo:testnet` and the button on the site pay through them | Yes, with test keys and test funds |
+| Your computer, no network | `./wira verify --offline` derives each verdict again from [atlas/evidence](atlas/evidence), with the same code as a live check | No |
+| [wira.sasateguh.com](https://wira.sasateguh.com) | The atlas as measured at the ledger shown, a live check when you ask, and the testnet button | On testnet only |
+
+### The router
+
+The router has one function, `pay(token, from, to, amount)`:
+
+1. The payer authorizes all four arguments, so nobody else can change the id.
+2. The router splits `to` into its base address and its id. An address without an id is refused.
+3. It reads the balance of the base address and calls the token's own `transfer`, from the payer straight to that address.
+4. It reads the balance again. The difference is the amount that arrived, which is smaller if the token takes a fee.
+5. It emits a `routed` event with the base address, the token, the payer, that amount and the id.
+
+The router holds no money and has no storage, administrator or upgrade path. The recipient has to read events from a
+router it knows; [examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how. Code:
+[contracts/router/src/lib.rs](contracts/router/src/lib.rs).
 
 ## Who needs this
 
@@ -142,7 +225,7 @@ administrator or upgrade path. The recipient has to read events from a router it
 | Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
 | Token teams | Measure your own contract with `./wira check <contract>`. If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id |
-| Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#how-it-works), which is on testnet |
+| Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#the-router), which is on testnet |
 
 **Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM
 transfers (9.4%) and 522 of the last 5,000 USDC transfers (10.4%) carried a deposit tag (memo or muxed id). A tag is not

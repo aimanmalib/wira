@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="15" fill="#13211f" role="img" aria-labelledby="t">
+  <title id="t">How a verdict is reached for one token</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#4c5b58"/></marker>
+  </defs>
+  <rect width="1000" height="590" rx="8" fill="#eef2f1"/>
+  <g fill="#ffffff" stroke="#7b8a86" stroke-width="1.5">
+    <rect x="30" y="30" width="940" height="92" rx="5"/>
+    <rect x="30" y="180" width="250" height="120" rx="5"/>
+    <rect x="370" y="180" width="250" height="120" rx="5"/>
+    <rect x="710" y="180" width="260" height="120" rx="5"/>
+    <rect x="30" y="368" width="250" height="92" rx="5"/>
+  </g>
+  <g fill="none" stroke="#4c5b58" stroke-width="2" marker-end="url(#a)">
+    <path d="M155 122V178"/>
+    <path d="M280 220H368"/>
+    <path d="M620 240H708"/>
+    <path d="M155 300V366"/>
+    <path d="M280 414H325V262H368"/>
+    <path d="M155 460V506"/>
+    <path d="M495 300V366"/>
+    <path d="M772 300V366"/>
+    <path d="M907 300V366"/>
+  </g>
+  <g font-size="14" fill="#4c5b58">
+    <text x="324" y="211" text-anchor="middle">works</text>
+    <text x="664" y="231" text-anchor="middle">works</text>
+    <text x="167" y="339">fails</text>
+    <text x="318" y="345" text-anchor="end">works</text>
+    <text x="167" y="488">fails</text>
+    <text x="507" y="339">fails</text>
+    <text x="784" y="339">yes</text>
+    <text x="919" y="339">no</text>
+  </g>
+  <g font-weight="bold" font-size="16">
+    <text x="50" y="62">1. Read the contract spec</text>
+    <text x="50" y="212">2. Control</text>
+    <text x="390" y="212">3. With the id</text>
+    <text x="730" y="212">4. The event</text>
+    <text x="50" y="399">Another address</text>
+  </g>
+  <text x="50" y="86">Address: a payment with an id should fail.</text>
+  <text x="50" y="108">MuxedAddress: it should work. Whether the token keeps the id, the spec cannot say.</text>
+  <text x="50" y="240">Simulate a payment</text>
+  <text x="50" y="262">to a plain address</text>
+  <text x="50" y="284">(C or G).</text>
+  <text x="390" y="240">Simulate the same</text>
+  <text x="390" y="262">payment to the same</text>
+  <text x="390" y="284">address plus an id (W or M).</text>
+  <text x="730" y="240">Does the transfer event</text>
+  <text x="730" y="262">name the id that</text>
+  <text x="730" y="284">was sent?</text>
+  <text x="50" y="423">Pay one that moved</text>
+  <text x="50" y="445">the token before.</text>
+  <g font-weight="bold" text-anchor="middle" fill="#ffffff">
+    <rect x="370" y="368" width="250" height="92" rx="5" fill="#a5231c"/>
+    <text x="495" y="408">Rejects</text>
+    <rect x="710" y="368" width="125" height="92" rx="5" fill="#0a6645"/>
+    <text x="772" y="408">Tags the id</text>
+    <rect x="845" y="368" width="125" height="92" rx="5" fill="#874a00"/>
+    <text x="907" y="408">Drops the id</text>
+    <g font-weight="normal" font-size="13">
+      <text x="495" y="434">the payment fails</text>
+      <text x="772" y="434">id in the event</text>
+      <text x="907" y="434">no id in event</text>
+    </g>
+  </g>
+  <rect x="30" y="508" width="590" height="52" rx="5" fill="none" stroke="#4c5b58" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="50" y="540">The spec decides alone, and the verdict is marked "spec only".</text>
+</svg>

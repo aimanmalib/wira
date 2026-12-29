@@ -1,6 +1,6 @@
 import { StrKey, nativeToScVal } from "@stellar/stellar-sdk/base";
 import type { Server } from "@stellar/stellar-sdk/rpc";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { WiraConfig } from "../src/config.js";
 import { recordFromEvidence } from "../src/evidence.js";
 import { Participants, recipientOf } from "../src/holders.js";
@@ -37,6 +37,14 @@ const event = (name: string, ...addresses: string[]) => ({
 function poolOf(server: Record<string, unknown>): RpcPool {
   return new RpcPool(["https://a"], config.rpc, { connect: () => server as unknown as Server });
 }
+
+/** The clock of these tests moves only when a test moves it, so a busy machine cannot spend a time budget. */
+let now = 0;
+beforeEach(() => {
+  now = 1_000_000;
+  vi.spyOn(Date, "now").mockImplementation(() => now);
+});
+afterEach(() => vi.restoreAllMocks());
 
 const missing = async () => Promise.reject({ code: -32601, message: "method not found" });
 
@@ -98,13 +106,14 @@ describe("Participants", () => {
     let asked = 0;
     const slow = { ...config.holders, budgetMs: 60 };
     const queryEvents = async () => {
-      asked++;
-      await new Promise((resolve) => setTimeout(resolve, 40));
+      // Without the limit the search would never end, because each page names another.
+      if (++asked > 5) throw new Error("The search did not stop");
+      now += 40;
       return { events: asked === 1 ? [event("mint", FUNDED)] : [], scanStatus: "HAS_MORE", cursor: "x" };
     };
     const participants = new Participants(poolOf({ queryEvents }), CONTRACT, slow, []);
     await participants.payers();
-    await new Promise((resolve) => setTimeout(resolve, 80));
+    now += 80;
     expect(await participants.recipients([FUNDED], ["G"])).toEqual([]);
     expect(asked).toBe(2);
   });
