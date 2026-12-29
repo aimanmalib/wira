@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
-  "ledger": 66247830,
+  "ledger": 66255369,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -14,7 +14,7 @@
   "symbol": "USDC",
   "name": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
   "decimals": 7,
-  "holder": "GDQJ6ZIOEFMEB7P3FXOZ4OWJ2HLACVBHLW2DCJGVXEW56JNXJY3BEOHU",
+  "holder": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV",
   "holders_tried": 4,
   "contract_dest": {
    "control": {
@@ -43,7 +43,7 @@
           "data": {
            "vec": [
             {
-             "address": "GDQJ6ZIOEFMEB7P3FXOZ4OWJ2HLACVBHLW2DCJGVXEW56JNXJY3BEOHU"
+             "address": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV"
             },
             {
              "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
@@ -70,7 +70,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GDQJ6ZIOEFMEB7P3FXOZ4OWJ2HLACVBHLW2DCJGVXEW56JNXJY3BEOHU"
+            "address": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV"
            },
            {
             "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
@@ -136,7 +136,7 @@
           "data": {
            "vec": [
             {
-             "address": "GDQJ6ZIOEFMEB7P3FXOZ4OWJ2HLACVBHLW2DCJGVXEW56JNXJY3BEOHU"
+             "address": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV"
             },
             {
              "address": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C"
@@ -163,7 +163,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GDQJ6ZIOEFMEB7P3FXOZ4OWJ2HLACVBHLW2DCJGVXEW56JNXJY3BEOHU"
+            "address": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV"
            },
            {
             "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
@@ -223,22 +223,213 @@
   },
   "account_dest": {
    "control": {
-    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+    "to": "GBICEF24L2X36FCOAQ4WNYPUK5M3R4XJKWRIX4MECTG3RKMLUM7GOHOR",
     "response": {
-     "error": "HostError: Error(Contract, #13)"
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "adefce59aee52968f76061d494c2525b75659fa4296a65f499ef29e56477e496"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV"
+            },
+            {
+             "address": "GBICEF24L2X36FCOAQ4WNYPUK5M3R4XJKWRIX4MECTG3RKMLUM7GOHOR"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV"
+           },
+           {
+            "address": "GBICEF24L2X36FCOAQ4WNYPUK5M3R4XJKWRIX4MECTG3RKMLUM7GOHOR"
+           },
+           {
+            "string": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
     }
    },
    "muxed": {
-    "to": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS",
+    "to": "MBICEF24L2X36FCOAQ4WNYPUK5M3R4XJKWRIX4MECTG3RKMLUM7GOAAAAAAR6AML4YRGM",
     "response": {
-     "error": "HostError: Error(Contract, #13)"
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "adefce59aee52968f76061d494c2525b75659fa4296a65f499ef29e56477e496"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV"
+            },
+            {
+             "address": "MBICEF24L2X36FCOAQ4WNYPUK5M3R4XJKWRIX4MECTG3RKMLUM7GOAAAAAAR6AML4YRGM"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV"
+           },
+           {
+            "address": "GBICEF24L2X36FCOAQ4WNYPUK5M3R4XJKWRIX4MECTG3RKMLUM7GOHOR"
+           },
+           {
+            "string": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+           }
+          ],
+          "data": {
+           "map": [
+            {
+             "key": {
+              "symbol": "amount"
+             },
+             "val": {
+              "i128": "1"
+             }
+            },
+            {
+             "key": {
+              "symbol": "to_muxed_id"
+             },
+             "val": {
+              "u64": "4815162342"
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
     }
    }
   }
  },
  "record": {
   "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
-  "ledger": 66247830,
+  "ledger": 66255369,
   "kind": "sac",
   "symbol": "USDC",
   "name": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
@@ -248,9 +439,10 @@
   "activity": null,
   "static": null,
   "dynamic": {
-   "holder": "GDQJ6ZIOEFMEB7P3FXOZ4OWJ2HLACVBHLW2DCJGVXEW56JNXJY3BEOHU",
+   "holder": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV",
    "holders_tried": 4,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": true,
      "error": null,
@@ -284,15 +476,37 @@
     }
    },
    "account_dest": {
+    "to": "GBICEF24L2X36FCOAQ4WNYPUK5M3R4XJKWRIX4MECTG3RKMLUM7GOHOR",
     "control": {
-     "ok": false,
-     "error": "Error(Contract, #13)",
-     "event_data": null
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
     },
     "muxed": {
-     "ok": false,
-     "error": "Error(Contract, #13)",
-     "event_data": null
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "map": [
+       {
+        "key": {
+         "symbol": "amount"
+        },
+        "val": {
+         "i128": "1"
+        }
+       },
+       {
+        "key": {
+         "symbol": "to_muxed_id"
+        },
+        "val": {
+         "u64": "4815162342"
+        }
+       }
+      ]
+     }
     }
    }
   },
@@ -302,12 +516,10 @@
   },
   "basis": {
    "w": "simulation",
-   "m": "sac"
+   "m": "simulation"
   },
   "conflict": false,
-  "reproduce": "./wira check CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 --holder GDQJ6ZIOEFMEB7P3FXOZ4OWJ2HLACVBHLW2DCJGVXEW56JNXJY3BEOHU",
-  "notes": [
-   "M: Not simulated to an account: the probe account has no trustline for this asset. The host implements every asset contract the same way."
-  ]
+  "reproduce": "./wira check CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 --holder GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV --recipient GBICEF24L2X36FCOAQ4WNYPUK5M3R4XJKWRIX4MECTG3RKMLUM7GOHOR",
+  "notes": []
  }
 }

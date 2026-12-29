@@ -3,6 +3,7 @@ import type { parseArgs } from "node:util";
 export const OPTIONS = {
   network: { type: "string" },
   holder: { type: "string" },
+  recipient: { type: "string", multiple: true },
   rpc: { type: "string" },
   json: { type: "boolean" },
   save: { type: "string" },

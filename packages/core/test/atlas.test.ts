@@ -6,6 +6,12 @@ import { recorded } from "./recorded.js";
 const { solv } = recorded.tokens;
 const HOLDER = "GCRSQGJODU4HERIEJXVAXESW3W3RR2BT7AA65IYMTXECW64FZIDVNZ3E";
 
+const OTHER = "GD3YZRXK4IO2XA7G3PHXGRKR3KWDPVZLI6MSQK45WQUNGX72ENQK7PPZ";
+const PROBE = {
+  contract: "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+  account: "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+};
+
 const measurement: TokenMeasurement = {
   network: "mainnet",
   contract: solv.contract,
@@ -14,7 +20,7 @@ const measurement: TokenMeasurement = {
   name: "Solv BTC",
   decimals: 8,
   wasm_hash: null,
-  probeId: BigInt(recorded.probe_id),
+  probe: { ...PROBE, id: recorded.probe_id },
   token: {
     kind: "custom",
     static: { transfer_params: ["address", "address", "i128"], to_type: "address", sep41_shape: true },
@@ -23,10 +29,12 @@ const measurement: TokenMeasurement = {
     holder: HOLDER,
     holders_tried: 1,
     contract_dest: {
+      to: PROBE.contract,
       control: readSimulation(solv.contract, solv.control),
       muxed: readSimulation(solv.contract, solv.muxed),
     },
     account_dest: {
+      to: PROBE.account,
       control: { ok: false, error: "Error(Contract, #10)", event_data: null },
       muxed: { ok: false, error: "Error(WasmVm, InvalidAction)", event_data: null },
     },
@@ -43,6 +51,14 @@ describe("buildTokenRecord", () => {
       reproduce: `./wira check ${solv.contract} --holder ${HOLDER}`,
       notes: ["M: No working control transfer: Error(Contract, #10)"],
     });
+  });
+
+  it("names a recipient that was not the probe in the command that repeats it", () => {
+    const { contract_dest, account_dest } = measurement.dynamic;
+    const dynamic = { ...measurement.dynamic, contract_dest, account_dest: { ...account_dest!, to: OTHER } };
+    expect(buildTokenRecord({ ...measurement, dynamic }).reproduce).toBe(
+      `./wira check ${solv.contract} --holder ${HOLDER} --recipient ${OTHER}`,
+    );
   });
 
   it("names the network when it is not mainnet and omits an unknown holder", () => {

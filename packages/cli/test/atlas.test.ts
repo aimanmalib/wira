@@ -12,7 +12,7 @@ import { auditAtlas, loadSnapshot } from "../src/atlas-files.js";
 import { buildsHeadline } from "../src/builds-text.js";
 import { coverageGaps, unsupportedClaims } from "../src/claims.js";
 import { findings, headline } from "../src/stats.js";
-import { compareRecords, pickRows, pickSample } from "../src/verify.js";
+import { compareRecords, paidParticipants, pickRows, pickSample } from "../src/verify.js";
 import { repoPath } from "../src/files.js";
 import { wira } from "./wira.js";
 
@@ -33,7 +33,7 @@ function build(windows_failed = 0): Atlas {
   const totals = computeTotals(tokens, sample, window);
   const { probe } = measurements[0]!.evidence;
   return {
-    schema: 2, network: "mainnet", generated_at: "2026-12-28T00:00:00.000Z", ledger: Math.max(...tokens.map((t) => t.ledger)),
+    schema: 3, network: "mainnet", generated_at: "2026-12-28T00:00:00.000Z", ledger: Math.max(...tokens.map((t) => t.ledger)),
     rpc_hosts: ["a"], window, probe, sample, totals, tokens,
   };
 }
@@ -266,5 +266,15 @@ describe("live verification", () => {
   it("refuses options that do not go together", () => {
     expect(wira("verify", "--offline", "--sample", "2").status).toBe(2);
     expect(wira("stats", "--sample", "2").status).toBe(2);
+  });
+});
+
+describe("paidParticipants", () => {
+  it("names the recipients to use again, and leaves out the probe addresses", () => {
+    const { tokens, probe } = build();
+    const row = structuredClone(tokens.find(({ dynamic }) => dynamic.contract_dest && dynamic.account_dest)!);
+    expect(paidParticipants(row, probe)).toEqual([]);
+    row.dynamic.account_dest!.to = row.dynamic.holder!;
+    expect(paidParticipants(row, probe)).toEqual([row.dynamic.holder]);
   });
 });

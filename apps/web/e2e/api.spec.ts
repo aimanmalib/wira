@@ -25,7 +25,7 @@ test("a page on another origin can read the atlas and an error", async ({ page, 
     const failure = await fetch(`${api}/api/check?token=SolvBTC`);
     return { schema: (await atlas.json()).schema, status: failure.status, failure: await failure.json() };
   }, baseURL!);
-  expect(read).toEqual({ schema: atlas.schema, status: 400, failure: { schema: 1, error: "invalid_address" } });
+  expect(read).toEqual({ schema: atlas.schema, status: 400, failure: { schema: 2, error: "invalid_address" } });
   const closed = await page.evaluate((api) => fetch(`${api}/api/demo/router`, { method: "POST", body: "x" }).then(() => "read", () => "refused"), baseURL!);
   expect(closed).toBe("refused");
 });

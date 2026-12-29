@@ -9,7 +9,7 @@ export async function warningBeforeSend(token: string, to: string): Promise<stri
   const response = await fetch(`${WIRA}/api/check?${new URLSearchParams({ token })}`).catch(() => null);
   if (!response?.ok) return unchecked;
   const answer = (await response.json()) as { schema: number; verdict: { w: string; m: string } };
-  if (answer.schema !== 1) return unchecked;
+  if (answer.schema !== 2) return unchecked;
 
   switch (answer.verdict[kind]) {
     case "tags_id":

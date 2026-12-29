@@ -105,8 +105,8 @@ ${TABLE_HEAD}
 ${rows(sample.custom)}
 
 A verdict marked [simulation] comes from a transfer that worked to the plain address and was then simulated to the muxed
-one. A verdict that says "spec" comes from the declared parameter type alone, because no payer was found that could make
-the plain transfer.
+one. A verdict that says "spec" comes from the declared parameter type alone, because no plain transfer worked, neither
+to the probe address nor to an address that moved the token before.
 
 ## By build
 

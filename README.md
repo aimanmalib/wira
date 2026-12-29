@@ -8,10 +8,10 @@
 <a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/1LVo3ptTxFI">▶︎ video, 67 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-18 of the 38 custom tokens that moved in the last 100,000 ledgers could not be paid to one: 9 confirmed by simulation, 9 by
-the contract spec alone. 13 of the 38 took the payment and dropped the id.
+16 of the 35 custom tokens that moved in the last 100,000 ledgers could not be paid to one: 15 confirmed by simulation, 1
+by the contract spec alone. 13 of the 35 took the payment and dropped the id.
 
-![The Wira site: 18 of the 38 custom tokens that moved on Stellar mainnet cannot be paid to a muxed address, next to a form that checks a token](docs/images/site.png)
+![The Wira site: 16 of the 35 custom tokens that moved on Stellar mainnet cannot be paid to a muxed address, next to a form that checks a token](docs/images/site.png)
 
 ## Check it in two minutes
 
@@ -44,16 +44,16 @@ Wira does three things about it:
 
 ## Findings
 
-At ledger 66247835 (2026-12-29), 18 of the 38 custom tokens that moved on Stellar mainnet in the last 100,000 ledgers could
-not be paid to a muxed address (M or W): 9 confirmed by simulation, 9 by the contract spec alone. The tokens that refuse
+At ledger 66255376 (2026-12-29), 16 of the 35 custom tokens that moved on Stellar mainnet in the last 100,000 ledgers could
+not be paid to a muxed address (M or W): 15 confirmed by simulation, 1 by the contract spec alone. The tokens that refuse
 both emitted 99.1% of the custom-token transfers counted.
 
-The 38 custom tokens run on 21 builds of contract code. The 3 busiest builds emitted 98.9% of the custom-token transfers
+The 35 custom tokens run on 18 builds of contract code. The 3 busiest builds emitted 98.9% of the custom-token transfers
 counted, and each of them refuses both M and W: SolvBTC and xSolvBTC (Solv Protocol); eurSAFO, SAFO, gbpSAFO and chfSAFO
 (Spiko); EUTBL, USTBL and UKTBL (Spiko). 10 of the 13 tokens that drop the id share one build. The names come from the
 public labels of tokens in each build; the same code does not prove the same publisher.
 
-Most of the tokens are small: 24 of the 38 had fewer than 10 transfers, and the table shows the number for each. Two other
+Most of the tokens are small: 22 of the 35 had fewer than 10 transfers, and the table shows the number for each. Two other
 contracts moved and are listed apart, because their `transfer` is not the one of a fungible token.
 
 ![The top of the atlas: the custom tokens with the most transfers, with a verdict for W and M addresses](docs/images/atlas.png)
@@ -126,8 +126,9 @@ The other hashes, with the recorded RPC answer for each, are in [docs/onchain.md
 
 A verdict rests on two kinds of evidence. The contract spec says which address type `transfer` declares. A pair of
 simulations, equal except for the id, says what happens. The plain transfer is the control: if it fails too, the muxed
-failure proves nothing, and the verdict is marked "spec only". Method: [docs/method.md](docs/method.md). Parts and data
-flow: [docs/architecture.md](docs/architecture.md).
+failure proves nothing. A token with an allow list refuses the usual test address, so Wira pays an address that moved
+the token before. Only when that fails as well is the verdict marked "spec only". Method:
+[docs/method.md](docs/method.md). Parts and data flow: [docs/architecture.md](docs/architecture.md).
 
 **The router** has one function, `pay(token, from, to, amount)`. The token moves from the payer straight to the base
 address, and a `routed` event names the id and the amount that arrived. The router holds no money and has no storage,

@@ -24,7 +24,7 @@ describe("the example for wallets", () => {
   });
 
   it("reads the verdict for the kind of address that is paid", async () => {
-    const fetch = answer(200, { schema: 1, verdict: { w: "rejects", m: "tags_id" } });
+    const fetch = answer(200, { schema: 2, verdict: { w: "rejects", m: "tags_id" } });
     expect(await warningBeforeSend(contract, W)).toMatch(/cannot be paid/);
     expect(await warningBeforeSend(contract, M)).toBeNull();
     expect(new URL(fetch.mock.calls[0]![0]).searchParams.get("token")).toBe(contract);
@@ -36,14 +36,14 @@ describe("the example for wallets", () => {
     ["accepts_static", /not confirmed/],
     ["unknown", /not confirmed/],
   ])("warns for %s", async (verdict, warning) => {
-    answer(200, { schema: 1, verdict: { w: verdict, m: verdict } });
+    answer(200, { schema: 2, verdict: { w: verdict, m: verdict } });
     expect(await warningBeforeSend(contract, W)).toMatch(warning);
   });
 
   it("says that nothing was checked after an error, another version or no connection", async () => {
-    answer(429, { schema: 1, error: "rate_limited" });
+    answer(429, { schema: 2, error: "rate_limited" });
     expect(await warningBeforeSend(contract, W)).toMatch(/could not be checked/);
-    answer(200, { schema: 2, verdict: { w: "tags_id", m: "tags_id" } });
+    answer(200, { schema: 1, verdict: { w: "tags_id", m: "tags_id" } });
     expect(await warningBeforeSend(contract, W)).toMatch(/could not be checked/);
     vi.stubGlobal("fetch", () => Promise.reject(new TypeError("offline")));
     expect(await warningBeforeSend(contract, W)).toMatch(/could not be checked/);

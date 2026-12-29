@@ -2,8 +2,11 @@ import type { TokenRecord } from "./atlas.js";
 import type { Verdict } from "./classify.js";
 import type { ProbeAddresses } from "./config.js";
 
-/** 2: `sample.not_tokens` holds the transfers and the declared parameters of each contract, not only its address. */
-export const ATLAS_SCHEMA = 2;
+/**
+ * 2: `sample.not_tokens` holds the transfers and the declared parameters of each contract, not only its address.
+ * 3: each pair of simulations names the address it paid in `to`.
+ */
+export const ATLAS_SCHEMA = 3;
 
 /** The file `atlas/mainnet.json`. */
 export interface Atlas {

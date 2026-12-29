@@ -31,6 +31,11 @@ to a G address, and to the same address with an id (M). The simulations change n
 The payer is a recent recipient of the token, found through its events. The destinations and the id are in
 `wira.config.json`.
 
+**Tokens with an allow list** refuse these destinations even without an id, so the control fails. Wira then takes the
+recipient from the token's own events too: an address that sent or received it before, a contract for W and an account for
+M. The same rule holds. The plain payment to that address has to work before the one with an id counts. The record names
+the address in `to`, and `--recipient` repeats it. Reasons: [decision 0015](decisions/0015-recipients.md).
+
 ## Verdicts
 
 | Verdict | Meaning |
@@ -38,8 +43,8 @@ The payer is a recent recipient of the token, found through its events. The dest
 | `tags_id` | The payment works and its event names the id |
 | `drops_id` | The payment works, but its event does not name the id |
 | `rejects` | The plain payment works and the same payment with an id fails |
-| `rejects_static` | The spec declares `Address`, and no payer was found that could make the control |
-| `accepts_static` | The spec declares `MuxedAddress`, and no payer was found that could make the control |
+| `rejects_static` | The spec declares `Address`, and no control worked, neither to the probe address nor to a participant |
+| `accepts_static` | The spec declares `MuxedAddress`, and no control worked either |
 | `not_sep41` | `transfer` is not that of a fungible token |
 | `unknown` | The two kinds of evidence disagree |
 

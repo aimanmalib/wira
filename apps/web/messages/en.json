@@ -45,7 +45,7 @@
     "tags_id": "The payment works and its event names the id.",
     "drops_id": "The payment works, but its event does not name the id.",
     "rejects": "A payment to the plain address works. The same payment with an id fails.",
-    "rejects_static": "The contract declares a plain address. No payer was found to simulate with."
+    "rejects_static": "The contract declares a plain address. No plain payment worked to compare with."
   },
   "check": {
     "title": "Check a token",
@@ -54,7 +54,7 @@
     "placeholder": "C…",
     "submit": "Check token",
     "working": "Checking",
-    "workingNote": "Simulating transfers on public RPC endpoints. This takes 2 to 20 seconds.",
+    "workingNote": "Simulating transfers on public RPC endpoints. This takes 2 to 30 seconds.",
     "examples": "Try one from the atlas:",
     "resultTitle": "Result for {symbol}",
     "unnamed": "unnamed token",
@@ -176,6 +176,7 @@
   "evidence": {
     "toW": "To a W address",
     "toM": "To an M address",
+    "recipient": "Paid to",
     "plain": "Without the id",
     "muxed": "With the id",
     "works": "Works",
@@ -265,8 +266,8 @@
     "tags_id": "Nothing. The id arrives with the payment.",
     "drops_id": "The payment would arrive, and nothing on it would say whose it is.",
     "rejects": "The payment would fail.",
-    "rejects_static": "The payment should fail. The contract declares a plain address, and no payer was found to simulate with.",
-    "accepts_static": "It is not confirmed that the id arrives. No payer was found to simulate with.",
+    "rejects_static": "The payment should fail. The contract declares a plain address, and no plain payment worked to compare with.",
+    "accepts_static": "It is not confirmed that the id arrives. No plain payment worked to compare with.",
     "not_sep41": "This contract does not have the transfer function of a fungible token.",
     "unknown": "The evidence contradicts itself. Treat the token as not checked.",
     "errors": "When there is no verdict",
@@ -279,7 +280,7 @@
     "limits": "Limits",
     "limitChecks": "One IP address can start {checks} new measurements a minute. Servers with many users should keep a copy of the atlas.",
     "limitCache": "An answer is kept for {minutes} minutes. A repeated one has cache set to hit, and does not count.",
-    "limitTime": "A check takes 2 to 20 seconds, and stops after {seconds}. Let the payer continue when no answer comes.",
+    "limitTime": "A check takes 2 to 30 seconds, and stops after {seconds}. Let the payer continue when no answer comes.",
     "limitVersion": "The field schema is the version of the answer. It goes up when a field is added, removed or changes its meaning.",
     "docs": "The same page in the repository"
   },

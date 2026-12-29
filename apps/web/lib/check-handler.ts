@@ -4,7 +4,7 @@ import type { FindClient } from "./client-ip";
 import { ANY_ORIGIN } from "./cors";
 
 /** Version of the answer, described in docs/schema/check.schema.json. It goes up when a field changes. */
-export const CHECK_SCHEMA = 1;
+export const CHECK_SCHEMA = 2;
 
 /** What went wrong, for a program to read. The page has a sentence for each. */
 export type CheckFailure =

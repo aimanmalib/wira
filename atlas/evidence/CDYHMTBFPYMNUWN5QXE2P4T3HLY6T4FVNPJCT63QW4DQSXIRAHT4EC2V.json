@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CDYHMTBFPYMNUWN5QXE2P4T3HLY6T4FVNPJCT63QW4DQSXIRAHT4EC2V",
-  "ledger": 66247828,
+  "ledger": 66255366,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -30,7 +30,7 @@
   "symbol": "zw12",
   "name": "zw12",
   "decimals": 1,
-  "holder": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR",
+  "holder": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST",
   "holders_tried": 1,
   "contract_dest": {
    "control": {
@@ -59,7 +59,7 @@
           "data": {
            "vec": [
             {
-             "address": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR"
+             "address": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST"
             },
             {
              "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
@@ -86,7 +86,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR"
+            "address": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST"
            },
            {
             "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
@@ -164,7 +164,7 @@
           "data": {
            "vec": [
             {
-             "address": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR"
+             "address": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST"
             },
             {
              "address": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C"
@@ -191,7 +191,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR"
+            "address": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST"
            },
            {
             "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
@@ -273,7 +273,7 @@
           "data": {
            "vec": [
             {
-             "address": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR"
+             "address": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST"
             },
             {
              "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
@@ -300,7 +300,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR"
+            "address": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST"
            },
            {
             "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
@@ -378,7 +378,7 @@
           "data": {
            "vec": [
             {
-             "address": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR"
+             "address": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST"
             },
             {
              "address": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS"
@@ -405,7 +405,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR"
+            "address": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST"
            },
            {
             "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
@@ -463,7 +463,7 @@
  },
  "record": {
   "contract": "CDYHMTBFPYMNUWN5QXE2P4T3HLY6T4FVNPJCT63QW4DQSXIRAHT4EC2V",
-  "ledger": 66247828,
+  "ledger": 66255366,
   "kind": "custom",
   "symbol": "zw12",
   "name": "zw12",
@@ -481,9 +481,10 @@
    "sep41_shape": true
   },
   "dynamic": {
-   "holder": "GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR",
+   "holder": "GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST",
    "holders_tried": 1,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": true,
      "error": null,
@@ -532,6 +533,7 @@
     }
    },
    "account_dest": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
     "control": {
      "ok": true,
      "error": null,
@@ -589,7 +591,7 @@
    "m": "simulation"
   },
   "conflict": false,
-  "reproduce": "./wira check CDYHMTBFPYMNUWN5QXE2P4T3HLY6T4FVNPJCT63QW4DQSXIRAHT4EC2V --holder GDHKZH3E6VT6WN3MOCJEIKUBVKK7PSPRIESI3GCYPH7FZNEU6FJORWPR",
+  "reproduce": "./wira check CDYHMTBFPYMNUWN5QXE2P4T3HLY6T4FVNPJCT63QW4DQSXIRAHT4EC2V --holder GDYCC6YADKSTH2E6EQITEPOMB4BZ4D2JTUC55RVQBZWSLE7HZBSM33ST",
   "notes": []
  }
 }

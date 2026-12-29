@@ -22,7 +22,7 @@
       ],
       "properties": {
         "schema": {
-          "const": 1
+          "const": 2
         },
         "checked_at": {
           "type": "string",
@@ -48,7 +48,7 @@
       ],
       "properties": {
         "schema": {
-          "const": 1
+          "const": 2
         },
         "error": {
           "enum": [

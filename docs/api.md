@@ -26,9 +26,9 @@ This is the atlas row of SolvBTC in the form of `/api/check`, shortened. A live 
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
-  "ledger": 66247791,
+  "ledger": 66255356,
   "kind": "custom",
   "symbol": "SolvBTC",
   "decimals": 8,
@@ -43,6 +43,7 @@ This is the atlas row of SolvBTC in the form of `/api/check`, shortened. A live 
   },
   "dynamic": {
     "contract_dest": {
+      "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
       "control": {
         "ok": true,
         "error": null,
@@ -66,23 +67,23 @@ This is the atlas row of SolvBTC in the form of `/api/check`, shortened. A live 
     "m": "simulation"
   },
   "conflict": false,
-  "reproduce": "./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW",
+  "reproduce": "./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder GCRSQGJODU4HERIEJXVAXESW3W3RR2BT7AA65IYMTXECW64FZIDVNZ3E",
   "notes": []
 }
 ```
 
-`verdict.w` is the result for a W address and `verdict.m` for an M address. `dynamic` holds the simulations: `control` pays
-the plain address, and `muxed` pays the same address with an id. A live answer adds `checked_at`, and `cache`, which is
-`hit` when a recent answer is repeated. `symbol` and `name` are whatever the contract answers, so escape them before you
-show them.
+`verdict.w` is the result for a W address and `verdict.m` for an M address. `dynamic` holds the simulations: `control`
+pays the plain address, and `muxed` pays the same address with an id. `to` is that address. A live answer adds
+`checked_at`, and `cache`, which is `hit` when a recent answer is repeated. `symbol` and `name` are whatever the
+contract answers, so escape them before you show them.
 
 | Verdict | What to tell the payer |
 |---|---|
 | `tags_id` | Nothing. The id arrives with the payment |
 | `drops_id` | The payment would arrive, and nothing on it would say whose it is |
 | `rejects` | The payment would fail |
-| `rejects_static` | The payment should fail. The contract declares a plain address, and no payer was found to simulate with |
-| `accepts_static` | It is not confirmed that the id arrives. No payer was found to simulate with |
+| `rejects_static` | The payment should fail. The contract declares a plain address, and no plain payment worked to compare with |
+| `accepts_static` | It is not confirmed that the id arrives. No plain payment worked to compare with |
 | `not_sep41` | This contract does not have the `transfer` function of a fungible token |
 | `unknown` | The evidence contradicts itself. Treat the token as not checked |
 
@@ -103,7 +104,7 @@ export async function warningBeforeSend(token: string, to: string): Promise<stri
   const response = await fetch(`${WIRA}/api/check?${new URLSearchParams({ token })}`).catch(() => null);
   if (!response?.ok) return unchecked;
   const answer = (await response.json()) as { schema: number; verdict: { w: string; m: string } };
-  if (answer.schema !== 1) return unchecked;
+  if (answer.schema !== 2) return unchecked;
 
   switch (answer.verdict[kind]) {
     case "tags_id":
@@ -121,7 +122,7 @@ export async function warningBeforeSend(token: string, to: string): Promise<stri
 
 ## Errors
 
-Every other status has the same `schema` and a code in `error`, for example `{"schema":1,"error":"not_found"}`.
+Every other status has the same `schema` and a code in `error`, for example `{"schema":2,"error":"not_found"}`.
 
 | Status | `error` | Meaning |
 |---|---|---|
@@ -136,7 +137,7 @@ Every other status has the same `schema` and a code in `error`, for example `{"s
 - One IP address can start 10 new measurements a minute, and the site runs 4 at a time. A server with many users should
   keep a copy of the atlas.
 - An answer is kept for 10 minutes. A repeated one does not count against the limit.
-- A check takes 2 to 20 seconds, and stops after 20. Let the payer continue when no answer comes.
+- A check takes 2 to 30 seconds, and stops after 30. Let the payer continue when no answer comes.
 - `schema` goes up when a field is added, removed or changes its meaning.
 - The atlas does not refresh by itself. Compare its `ledger` with the current one.
 - One person runs this service, on one server and without a promise of uptime. To depend on nobody, run

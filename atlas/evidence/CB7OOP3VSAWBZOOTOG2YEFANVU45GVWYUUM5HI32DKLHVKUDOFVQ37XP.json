@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CB7OOP3VSAWBZOOTOG2YEFANVU45GVWYUUM5HI32DKLHVKUDOFVQ37XP",
-  "ledger": 66247824,
+  "ledger": 66255367,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -433,7 +433,7 @@
  },
  "record": {
   "contract": "CB7OOP3VSAWBZOOTOG2YEFANVU45GVWYUUM5HI32DKLHVKUDOFVQ37XP",
-  "ledger": 66247824,
+  "ledger": 66255367,
   "kind": "custom",
   "symbol": "XRP",
   "name": "XRP",
@@ -454,6 +454,7 @@
    "holder": "GD55HOOAN2CE6DFHHTQNW4QJSUCZFNEPBN3YBXNTOHMZRAW6B5VE67VV",
    "holders_tried": 1,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": true,
      "error": null,
@@ -487,6 +488,7 @@
     }
    },
    "account_dest": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
     "control": {
      "ok": true,
      "error": null,

@@ -24,7 +24,9 @@ export interface RpcConfig {
 export interface HoldersConfig {
   /** How many recent recipients to try. */
   candidates: number;
-  /** No new event query starts after this long. */
+  /** How many recent participants of each kind to try as the recipient, when the probe address cannot be paid. */
+  recipients: number;
+  /** No new event query starts once the queries for one token took this long. */
   budgetMs: number;
   pageSize: number;
   /** Ledgers per `getEvents` call, the fallback for endpoints without `queryEvents`. */
@@ -103,7 +105,7 @@ export function readConfig(json: unknown): WiraConfig {
   const config = json as WiraConfig;
   for (const [group, keys] of [
     ["rpc", ["timeoutMs", "concurrency", "retries", "backoffMs"]],
-    ["holders", ["candidates", "budgetMs", "pageSize", "windowLedgers", "windowEvents"]],
+    ["holders", ["candidates", "recipients", "budgetMs", "pageSize", "windowLedgers", "windowEvents"]],
     ["discover", ["ledgers", "windowLedgers", "sacWindows", "sacWindowLedgers", "pageEvents", "custom", "sac", "smallBelow"]],
     ["demand", ["events", "windowLedgers", "maxWindows", "pageEvents"]],
     ["builds", ["busiest"]],

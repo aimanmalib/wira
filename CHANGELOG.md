@@ -4,7 +4,7 @@
 
 - The atlas covers each custom token that moved in the last 100,000 ledgers, instead of the 10 most active, and eight
   Stellar Asset Contracts instead of three.
-- Contracts that are passed over are listed with their transfers and what their `transfer` declares. The atlas file has
+- Contracts that are passed over are listed with their transfers and what their `transfer` declares. The atlas file got
   `schema` 2.
 - `wira demand` counts how many of the latest XLM and USDC transfers carry a deposit tag (memo or muxed id). The result is
   in `docs/demand.md`, in the README and on the site.
@@ -17,6 +17,9 @@
   then arrives through the router. `npm run demo:testnet` runs the same code.
 - `GET /api/check` and `GET /api/atlas.json` can be called from a page on any site. Each answer has a `schema` number and a
   JSON Schema in `docs/schema/`. `docs/api.md` and the API page of the site describe both, with an example for wallets.
+- A token that refuses the test address is measured with a payment to an address that moved it before. This turns most
+  "spec only" verdicts into simulated ones. The record names the address in `to`, `wira check` takes `--recipient`, and the
+  numbers go up: `schema` 3 for the atlas, `schema` 2 for `/api/check`.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 

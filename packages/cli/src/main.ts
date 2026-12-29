@@ -11,7 +11,8 @@ import { runStats } from "./stats.js";
 import { runVerify } from "./verify.js";
 
 const USAGE = `Usage:
-  wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--rpc <url>] [--json] [--save <file>]
+  wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--recipient <address>]...
+             [--rpc <url>] [--json] [--save <file>]
   wira verify --offline
   wira verify [<token contract>... | --sample <n>] [--rpc <url>]
   wira stats [--json | --markdown]
@@ -26,7 +27,7 @@ Exit codes: 0 done, 1 a measurement differs, 2 wrong input, 3 no RPC endpoint an
 /** Options each command accepts; an option it would ignore is refused. */
 const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], flags: Flags) => Promise<number> | number }> = {
   address: { flags: [], run: runAddress },
-  check: { flags: ["network", "holder", "rpc", "json", "save"], run: runCheck },
+  check: { flags: ["network", "holder", "recipient", "rpc", "json", "save"], run: runCheck },
   demand: { flags: ["ledger", "save", "rpc", "markdown"], run: runDemand },
   scan: { flags: ["out", "rpc"], run: runScan },
   stats: { flags: ["json", "markdown"], run: runStats },

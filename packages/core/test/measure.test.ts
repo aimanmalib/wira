@@ -3,7 +3,7 @@ import type { Server } from "@stellar/stellar-sdk/rpc";
 import { describe, expect, it } from "vitest";
 import type { WiraConfig } from "../src/config.js";
 import { recordFromEvidence } from "../src/evidence.js";
-import { findHolders, recipientOf } from "../src/holders.js";
+import { Participants, recipientOf } from "../src/holders.js";
 import { toPlain } from "../src/json.js";
 import { measureToken } from "../src/measure.js";
 import { RpcPool } from "../src/rpc.js";
@@ -16,12 +16,13 @@ const PROBE = {
 };
 const EMPTY = "GCRSQGJODU4HERIEJXVAXESW3W3RR2BT7AA65IYMTXECW64FZIDVNZ3E";
 const FUNDED = "GD3YZRXK4IO2XA7G3PHXGRKR3KWDPVZLI6MSQK45WQUNGX72ENQK7PPZ";
+const HOLDING = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const ADMIN = "GCHGNYQDWCOEKS5JIQ7QLI6V4MR6VACXVGENRDP35D2ZSDR4COTURRFB";
 
 const config: WiraConfig = {
   networks: { mainnet: { passphrase: "Public Global Stellar Network ; September 2015", rpc: ["https://a"], probe: PROBE } },
   rpc: { timeoutMs: 1000, concurrency: 2, retries: 0, backoffMs: 0 },
-  holders: { candidates: 2, budgetMs: 1000, pageSize: 10, windowLedgers: 2000, windowEvents: 100 },
+  holders: { candidates: 2, recipients: 2, budgetMs: 1000, pageSize: 10, windowLedgers: 2000, windowEvents: 100 },
   discover: { ledgers: 100, windowLedgers: 10, sacWindows: 2, sacWindowLedgers: 5, pageEvents: 10, custom: 2, sac: 1, smallBelow: 10 },
   demand: { events: 1, windowLedgers: 1, maxWindows: 1, pageEvents: 1, assets: [] },
   builds: { busiest: 3 },
@@ -39,8 +40,9 @@ function poolOf(server: Record<string, unknown>): RpcPool {
 
 const missing = async () => Promise.reject({ code: -32601, message: "method not found" });
 
-describe("findHolders", () => {
-  const find = (server: Record<string, unknown>) => findHolders(poolOf(server), CONTRACT, config.holders, [PROBE.contract]);
+describe("Participants", () => {
+  const open = (server: Record<string, unknown>) => new Participants(poolOf(server), CONTRACT, config.holders, [PROBE.contract]);
+  const find = (server: Record<string, unknown>) => open(server).payers();
 
   it("takes the recipient of transfers and of both mint forms", () => {
     expect(recipientOf(event("transfer", ADMIN, FUNDED).topic)).toBe(FUNDED);
@@ -77,6 +79,34 @@ describe("findHolders", () => {
     const events = [event("transfer", ADMIN, EMPTY), event("transfer", ADMIN, FUNDED)];
     const server = { queryEvents: missing, getLatestLedger: async () => ({ sequence: 5000 }), getEvents: async () => ({ events }) };
     expect(await find(server)).toEqual([FUNDED, EMPTY]);
+  });
+
+  it("reads on for a contract to pay, and continues where the search for a payer stopped", async () => {
+    const pages = [
+      { events: [event("mint", ADMIN, FUNDED), event("transfer", EMPTY, FUNDED)], scanStatus: "HAS_MORE", cursor: "2" },
+      { events: [], scanStatus: "HAS_MORE", cursor: "3" },
+      { events: [event("transfer", FUNDED, HOLDING)], scanStatus: "HAS_MORE", cursor: "4" },
+    ];
+    const participants = open({ queryEvents: async () => pages.shift() });
+    expect(await participants.payers()).toEqual([FUNDED]);
+    expect(pages).toHaveLength(2);
+    // The administrator of a mint need not hold the token. A payer cannot be its own recipient.
+    expect(await participants.recipients([FUNDED], ["G", "C"])).toEqual([EMPTY, HOLDING]);
+  });
+
+  it("stops asking when the queries took their time, however long the simulations between them take", async () => {
+    let asked = 0;
+    const slow = { ...config.holders, budgetMs: 60 };
+    const queryEvents = async () => {
+      asked++;
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      return { events: asked === 1 ? [event("mint", FUNDED)] : [], scanStatus: "HAS_MORE", cursor: "x" };
+    };
+    const participants = new Participants(poolOf({ queryEvents }), CONTRACT, slow, []);
+    await participants.payers();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    expect(await participants.recipients([FUNDED], ["G"])).toEqual([]);
+    expect(asked).toBe(2);
   });
 
   it("returns nothing when no endpoint can list events", async () => {
@@ -131,13 +161,78 @@ describe("measureToken", () => {
     expect(record.dynamic).toMatchObject({ holder: ADMIN, holders_tried: 1 });
   });
 
-  it("refuses evidence whose destinations are not the probe, without and with the id", async () => {
+  it("refuses evidence whose two destinations are not one address without and with the id", async () => {
     const { evidence } = await measureToken(sac([FUNDED]), config, CONTRACT, { network: "mainnet" });
     const otherId = structuredClone(evidence);
     otherId.contract_dest!.muxed.to = encodeMuxed(PROBE.contract, "1");
-    expect(() => recordFromEvidence(otherId)).toThrow("do not match the probe");
+    expect(() => recordFromEvidence(otherId)).toThrow("not one address");
     const otherControl = structuredClone(evidence);
     otherControl.account_dest!.control.to = ADMIN;
-    expect(() => recordFromEvidence(otherControl)).toThrow("do not match the probe");
+    expect(() => recordFromEvidence(otherControl)).toThrow("not one address");
+    const itself = structuredClone(evidence);
+    itself.account_dest!.control.to = FUNDED;
+    itself.account_dest!.muxed.to = encodeMuxed(FUNDED, config.probe.id);
+    expect(() => recordFromEvidence(itself)).toThrow("not one address");
+    const otherKind = structuredClone(evidence);
+    otherKind.account_dest = otherKind.contract_dest;
+    expect(() => recordFromEvidence(otherKind)).toThrow("not one address");
+  });
+});
+
+/** An allow list as Spiko tokens have one: the recorded answers show it refusing the probe and accepting participants. */
+describe("measureToken with a token that refuses the probe address", () => {
+  const REFUSED = { error: "HostError: Error(WasmVm, InvalidAction)", latestLedger: 9 };
+
+  /** `listed` may take part. A muxed destination always fails. `asked` collects each destination of a transfer. */
+  function allowList(listed: string[], asked: string[] = []) {
+    const destination = (call: string) =>
+      [...Object.values(PROBE), HOLDING, EMPTY, FUNDED, ADMIN].flatMap((a) => [a, encodeMuxed(a, config.probe.id)])
+        .filter((address) => call.includes(address));
+    return poolOf({
+      getContractInstance: async () => ({ executable: { type: "contractExecutableStellarAsset" } }),
+      queryEvents: async () => ({
+        events: [event("transfer", HOLDING, FUNDED), event("transfer", FUNDED, EMPTY), event("transfer", ADMIN, HOLDING)],
+        scanStatus: "COMPLETE",
+      }),
+      simulateTransaction: async (transaction: { operations: unknown[] }) => {
+        const call = JSON.stringify(toPlain(transaction.operations[0]));
+        if (!call.includes('"transfer"')) return REFUSED;
+        // An address that pays itself is named once.
+        const [from, to = from] = destination(call).sort((a, b) => call.indexOf(a) - call.indexOf(b)) as [string, string?];
+        asked.push(`${from} ${to}`);
+        return listed.includes(from) && listed.includes(to) ? { events: [], latestLedger: 9 } : REFUSED;
+      },
+    });
+  }
+
+  it("pays another participant of each kind and says which", async () => {
+    const { evidence, record } = await measureToken(allowList([FUNDED, EMPTY, HOLDING]), config, CONTRACT, { network: "mainnet" });
+    expect(record).toMatchObject({
+      dynamic: {
+        holder: FUNDED,
+        holders_tried: 2,
+        contract_dest: { to: HOLDING, control: { ok: true }, muxed: { ok: false } },
+        account_dest: { to: EMPTY, control: { ok: true }, muxed: { ok: false } },
+      },
+      verdict: { w: "rejects", m: "rejects" },
+      basis: { w: "simulation", m: "simulation" },
+      reproduce: `./wira check ${CONTRACT} --holder ${FUNDED} --recipient ${HOLDING} --recipient ${EMPTY}`,
+    });
+    expect(recordFromEvidence(JSON.parse(JSON.stringify(evidence)))).toEqual(record);
+  });
+
+  it("does not count a refusal when the plain payment to the participant failed too", async () => {
+    const { record } = await measureToken(allowList([FUNDED, EMPTY]), config, CONTRACT, { network: "mainnet" });
+    expect(record.basis).toEqual({ w: "sac", m: "simulation" });
+    expect(record.dynamic.contract_dest).toMatchObject({ to: PROBE.contract, control: { ok: false } });
+    expect(record.notes).toEqual(["W: No working control transfer: Error(WasmVm, InvalidAction)"]);
+  });
+
+  it("pays only the recipients it is given, never the payer itself", async () => {
+    const asked: string[] = [];
+    const options = { network: "mainnet", holder: FUNDED, recipients: [FUNDED, HOLDING] };
+    const { record } = await measureToken(allowList([FUNDED, EMPTY, HOLDING], asked), config, CONTRACT, options);
+    expect(record.basis).toEqual({ w: "simulation", m: "sac" });
+    expect(asked.some((pair) => pair.includes(EMPTY) || pair === `${FUNDED} ${FUNDED}`)).toBe(false);
   });
 });

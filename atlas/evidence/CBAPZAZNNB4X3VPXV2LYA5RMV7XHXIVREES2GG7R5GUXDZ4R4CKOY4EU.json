@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CBAPZAZNNB4X3VPXV2LYA5RMV7XHXIVREES2GG7R5GUXDZ4R4CKOY4EU",
-  "ledger": 66247812,
+  "ledger": 66255363,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -231,7 +231,7 @@
  },
  "record": {
   "contract": "CBAPZAZNNB4X3VPXV2LYA5RMV7XHXIVREES2GG7R5GUXDZ4R4CKOY4EU",
-  "ledger": 66247812,
+  "ledger": 66255363,
   "kind": "custom",
   "symbol": "HITZ",
   "name": "Gravity HITZ",
@@ -252,6 +252,7 @@
    "holder": "GBGDMD6IVTECE3WLTZB6F7FHAVZLO6SLTBSFTHRIKWG3ZPOZI3WMNGPQ",
    "holders_tried": 1,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": true,
      "error": null,
@@ -266,6 +267,7 @@
     }
    },
    "account_dest": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
     "control": {
      "ok": true,
      "error": null,

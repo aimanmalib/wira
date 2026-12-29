@@ -5,7 +5,7 @@ import {
   printable,
   type Basis,
   type SimulationOutcome,
-  type SimulationPair,
+  type PaidPair,
   type TokenRecord,
   type Verdict,
 } from "@wira/core";
@@ -45,9 +45,9 @@ function specLine(record: TokenRecord): string {
   return to_type === null ? "no transfer with a destination" : `transfer(${transfer_params.join(", ")})`;
 }
 
-function pairLines(plain: string, muxed: string, pair: SimulationPair | null): string[] {
+function pairLines(plain: string, muxed: string, pair: PaidPair | null): string[] {
   if (pair === null) return [];
-  return [`pay to ${plain}   ${outcome(pair.control, false)}`, `pay to ${muxed}   ${outcome(pair.muxed, true)}`];
+  return [`recipient  ${pair.to}`, `pay to ${plain}   ${outcome(pair.control, false)}`, `pay to ${muxed}   ${outcome(pair.muxed, true)}`];
 }
 
 function outcome({ ok, error, event_data }: SimulationOutcome, muxed: boolean): string {

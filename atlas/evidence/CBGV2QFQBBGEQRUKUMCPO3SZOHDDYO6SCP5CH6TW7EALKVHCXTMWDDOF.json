@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
-  "ledger": 66247794,
+  "ledger": 66255357,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -30,17 +30,213 @@
   "symbol": "EUTBL",
   "name": "Spiko EU T-Bills Money Market Fund",
   "decimals": 5,
-  "holder": "GCTJGRNORIPKFKVZ65DV4VI6XB5BI7HGDVAMAI2BVVRYW3GTDYGUGHZU",
+  "holder": "GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5",
   "holders_tried": 4,
   "contract_dest": {
    "control": {
-    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+    "to": "CAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEDBS",
     "response": {
-     "error": "HostError: Error(WasmVm, InvalidAction)"
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "4d5d40b0084c48468aa304f76e5971c63c3bd213fa23fa76f900b554e2bcd961"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5"
+            },
+            {
+             "address": "CAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEDBS"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "4c75c657e8fb8605ed5732665269a1ca89ff06b99348b3ab2b73f0facd95d669"
+           },
+           {
+            "symbol": "has_role"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5"
+            },
+            {
+             "symbol": "WLISTED"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGHLRSX5D5YMBPNK4ZGMUTJUHFIT7YGXGJURM5LFNZ7B6WNSXLGS26M",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "has_role"
+           }
+          ],
+          "data": {
+           "u32": 20929
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "4c75c657e8fb8605ed5732665269a1ca89ff06b99348b3ab2b73f0facd95d669"
+           },
+           {
+            "symbol": "has_role"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "CAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEDBS"
+            },
+            {
+             "symbol": "WLISTED"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGHLRSX5D5YMBPNK4ZGMUTJUHFIT7YGXGJURM5LFNZ7B6WNSXLGS26M",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "has_role"
+           }
+          ],
+          "data": {
+           "u32": 0
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5"
+           },
+           {
+            "address": "CAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEDBS"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
     }
    },
    "muxed": {
-    "to": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C",
+    "to": "WAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEAAAAAAR6AML4YOAM",
     "response": {
      "error": "HostError: Error(WasmVm, InvalidAction)"
     }
@@ -48,13 +244,209 @@
   },
   "account_dest": {
    "control": {
-    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+    "to": "GCXKYSLDZR52LJFTHHDHBW23J7BETEYLUCBIRF7P3NHUDITT7CO3EITQ",
     "response": {
-     "error": "HostError: Error(WasmVm, InvalidAction)"
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "4d5d40b0084c48468aa304f76e5971c63c3bd213fa23fa76f900b554e2bcd961"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5"
+            },
+            {
+             "address": "GCXKYSLDZR52LJFTHHDHBW23J7BETEYLUCBIRF7P3NHUDITT7CO3EITQ"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "4c75c657e8fb8605ed5732665269a1ca89ff06b99348b3ab2b73f0facd95d669"
+           },
+           {
+            "symbol": "has_role"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5"
+            },
+            {
+             "symbol": "WLISTED"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGHLRSX5D5YMBPNK4ZGMUTJUHFIT7YGXGJURM5LFNZ7B6WNSXLGS26M",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "has_role"
+           }
+          ],
+          "data": {
+           "u32": 20929
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "4c75c657e8fb8605ed5732665269a1ca89ff06b99348b3ab2b73f0facd95d669"
+           },
+           {
+            "symbol": "has_role"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "GCXKYSLDZR52LJFTHHDHBW23J7BETEYLUCBIRF7P3NHUDITT7CO3EITQ"
+            },
+            {
+             "symbol": "WLISTED"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGHLRSX5D5YMBPNK4ZGMUTJUHFIT7YGXGJURM5LFNZ7B6WNSXLGS26M",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "has_role"
+           }
+          ],
+          "data": {
+           "u32": 19298
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5"
+           },
+           {
+            "address": "GCXKYSLDZR52LJFTHHDHBW23J7BETEYLUCBIRF7P3NHUDITT7CO3EITQ"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
     }
    },
    "muxed": {
-    "to": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS",
+    "to": "MCXKYSLDZR52LJFTHHDHBW23J7BETEYLUCBIRF7P3NHUDITT7CO3EAAAAAAR6AML4Z6HI",
     "response": {
      "error": "HostError: Error(WasmVm, InvalidAction)"
     }
@@ -63,7 +455,7 @@
  },
  "record": {
   "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
-  "ledger": 66247794,
+  "ledger": 66255357,
   "kind": "custom",
   "symbol": "EUTBL",
   "name": "Spiko EU T-Bills Money Market Fund",
@@ -81,13 +473,16 @@
    "sep41_shape": true
   },
   "dynamic": {
-   "holder": "GCTJGRNORIPKFKVZ65DV4VI6XB5BI7HGDVAMAI2BVVRYW3GTDYGUGHZU",
+   "holder": "GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5",
    "holders_tried": 4,
    "contract_dest": {
+    "to": "CAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEDBS",
     "control": {
-     "ok": false,
-     "error": "Error(WasmVm, InvalidAction)",
-     "event_data": null
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
     },
     "muxed": {
      "ok": false,
@@ -96,10 +491,13 @@
     }
    },
    "account_dest": {
+    "to": "GCXKYSLDZR52LJFTHHDHBW23J7BETEYLUCBIRF7P3NHUDITT7CO3EITQ",
     "control": {
-     "ok": false,
-     "error": "Error(WasmVm, InvalidAction)",
-     "event_data": null
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
     },
     "muxed": {
      "ok": false,
@@ -109,18 +507,15 @@
    }
   },
   "verdict": {
-   "w": "rejects_static",
-   "m": "rejects_static"
+   "w": "rejects",
+   "m": "rejects"
   },
   "basis": {
-   "w": "spec",
-   "m": "spec"
+   "w": "simulation",
+   "m": "simulation"
   },
   "conflict": false,
-  "reproduce": "./wira check CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF --holder GCTJGRNORIPKFKVZ65DV4VI6XB5BI7HGDVAMAI2BVVRYW3GTDYGUGHZU",
-  "notes": [
-   "W: No working control transfer: Error(WasmVm, InvalidAction)",
-   "M: No working control transfer: Error(WasmVm, InvalidAction)"
-  ]
+  "reproduce": "./wira check CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF --holder GC24TA6HRQXBKGMZ7NZAG6OLCHZPWA5TQA27VEHH2FQZ54XV3QK4WEF5 --recipient CAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEDBS --recipient GCXKYSLDZR52LJFTHHDHBW23J7BETEYLUCBIRF7P3NHUDITT7CO3EITQ",
+  "notes": []
  }
 }

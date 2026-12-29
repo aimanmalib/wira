@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N",
-  "ledger": 66247824,
+  "ledger": 66255366,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -63,7 +63,7 @@
  },
  "record": {
   "contract": "CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N",
-  "ledger": 66247824,
+  "ledger": 66255366,
   "kind": "custom",
   "symbol": "xvXLMUSDC",
   "name": "Zenex XLM USDC Vault",
@@ -84,6 +84,7 @@
    "holder": "CAOZCITWHWAXH5FRU4EULQ5EN2HMTCHICRNC4R5ZAOVD7XHCCQSJ42IB",
    "holders_tried": 1,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": false,
      "error": "Error(Contract, #100)",
@@ -96,6 +97,7 @@
     }
    },
    "account_dest": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
     "control": {
      "ok": false,
      "error": "Error(Contract, #100)",

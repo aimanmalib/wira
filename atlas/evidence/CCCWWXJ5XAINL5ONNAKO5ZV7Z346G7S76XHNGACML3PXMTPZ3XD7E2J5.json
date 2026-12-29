@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CCCWWXJ5XAINL5ONNAKO5ZV7Z346G7S76XHNGACML3PXMTPZ3XD7E2J5",
-  "ledger": 66247807,
+  "ledger": 66255361,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -463,7 +463,7 @@
  },
  "record": {
   "contract": "CCCWWXJ5XAINL5ONNAKO5ZV7Z346G7S76XHNGACML3PXMTPZ3XD7E2J5",
-  "ledger": 66247807,
+  "ledger": 66255361,
   "kind": "custom",
   "symbol": "LUMEN",
   "name": "Lumen",
@@ -484,6 +484,7 @@
    "holder": "CDBZ5OVSAA2NAI3D35DVMTBQVBQPXZDLU7IHX7C3WQKK3BAWVU4C63M2",
    "holders_tried": 1,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": true,
      "error": null,
@@ -532,6 +533,7 @@
     }
    },
    "account_dest": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
     "control": {
      "ok": true,
      "error": null,

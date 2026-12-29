@@ -1,9 +1,10 @@
-import { buildTokenRecord, type DynamicEvidence, type TokenRecord } from "./atlas.js";
+import { buildTokenRecord, type DynamicEvidence, type PaidPair, type TokenRecord } from "./atlas.js";
 import type { ProbeAddresses } from "./config.js";
+import type { RecipientKind } from "./holders.js";
 import type { Json } from "./json.js";
-import { readSimulation, type SimulationPair } from "./simulate.js";
+import { readSimulation } from "./simulate.js";
 import { readTransferSpec } from "./spec.js";
-import { encodeMuxed } from "./strkey.js";
+import { encodeMuxed, parseAddress } from "./strkey.js";
 import type { RecordedTransfer } from "./transfer.js";
 
 export interface RecordedPair {
@@ -44,8 +45,8 @@ export function recordFromEvidence(e: TokenEvidence): TokenRecord {
   const dynamic: DynamicEvidence = {
     holder: e.holder,
     holders_tried: e.holders_tried,
-    contract_dest: readPair(e, e.contract_dest, e.probe.contract),
-    account_dest: readPair(e, e.account_dest, e.probe.account),
+    contract_dest: readPair(e, e.contract_dest, "C"),
+    account_dest: readPair(e, e.account_dest, "G"),
   };
   return buildTokenRecord({
     network: e.network,
@@ -56,7 +57,7 @@ export function recordFromEvidence(e: TokenEvidence): TokenRecord {
     decimals: e.decimals,
     wasm_hash: e.wasm_hash,
     dynamic,
-    probeId: BigInt(e.probe.id),
+    probe: e.probe,
     token:
       e.kind === "sac"
         ? { kind: "sac" }
@@ -65,12 +66,14 @@ export function recordFromEvidence(e: TokenEvidence): TokenRecord {
 }
 
 /** Refuses a pair whose two destinations differ in anything but the id: it would prove nothing. */
-function readPair(e: TokenEvidence, pair: RecordedPair | null, base: string): SimulationPair | null {
+function readPair(e: TokenEvidence, pair: RecordedPair | null, kind: RecipientKind): PaidPair | null {
   if (pair === null) return null;
-  if (pair.control.to !== base || pair.muxed.to !== encodeMuxed(base, e.probe.id)) {
-    throw new Error(`${e.contract}: the simulated destinations do not match the probe address and id`);
+  const { to } = pair.control;
+  if (parseAddress(to).kind !== kind || to === e.holder || pair.muxed.to !== encodeMuxed(to, e.probe.id)) {
+    throw new Error(`${e.contract}: the two simulated destinations are not one address without and with the probe id`);
   }
   return {
+    to,
     control: readSimulation(e.contract, pair.control.response),
     muxed: readSimulation(e.contract, pair.muxed.response),
   };

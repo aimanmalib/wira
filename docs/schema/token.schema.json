@@ -305,10 +305,16 @@
       "type": "object",
       "description": "Two simulations that differ only in the destination.",
       "required": [
+        "to",
         "control",
         "muxed"
       ],
       "properties": {
+        "to": {
+          "type": "string",
+          "pattern": "^[CG][A-Z2-7]{55}$",
+          "description": "The plain address paid in `control`. In `muxed` the same address carries the id. It is the probe address of the network, or an address that moved the token before when the probe could not be paid."
+        },
         "control": {
           "$ref": "#/$defs/simulation"
         },

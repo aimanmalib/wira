@@ -25,10 +25,10 @@ export const VERDICT_LABELS: Record<Verdict, string> = {
   unknown: "Needs review",
 };
 
-/** What a Stellar Asset Contract answers when the paid account does not hold the asset. */
+/** What a Stellar Asset Contract answers when one of the two accounts does not hold the asset. */
 const NO_TRUSTLINE = "Error(Contract, #13)";
 const NO_TRUSTLINE_NOTE =
-  "Not simulated to an account: the probe account has no trustline for this asset. The host implements every asset contract the same way.";
+  "No simulation: an account in the payment has no trustline for this asset. The host implements every asset contract the same way.";
 
 /** Shown instead of the verdict label when the basis is `sac`. */
 export const SAC_LABEL = "Stellar Asset Contract (host behaviour)";

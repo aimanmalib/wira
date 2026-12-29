@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV",
-  "ledger": 66247813,
+  "ledger": 66255365,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -231,7 +231,7 @@
  },
  "record": {
   "contract": "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV",
-  "ledger": 66247813,
+  "ledger": 66255365,
   "kind": "custom",
   "symbol": "deJTRSY",
   "name": "deJTRSY",
@@ -252,6 +252,7 @@
    "holder": "GAARDUWF4EXF4U23BBARBL64JEXVNGC6VRCKIBXUWUUUGYH2DKI3ERJI",
    "holders_tried": 1,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": true,
      "error": null,
@@ -266,6 +267,7 @@
     }
    },
    "account_dest": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
     "control": {
      "ok": true,
      "error": null,

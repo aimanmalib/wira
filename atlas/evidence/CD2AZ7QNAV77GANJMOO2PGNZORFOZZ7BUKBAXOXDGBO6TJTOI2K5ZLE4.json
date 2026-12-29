@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CD2AZ7QNAV77GANJMOO2PGNZORFOZZ7BUKBAXOXDGBO6TJTOI2K5ZLE4",
-  "ledger": 66247802,
+  "ledger": 66255360,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -433,7 +433,7 @@
  },
  "record": {
   "contract": "CD2AZ7QNAV77GANJMOO2PGNZORFOZZ7BUKBAXOXDGBO6TJTOI2K5ZLE4",
-  "ledger": 66247802,
+  "ledger": 66255360,
   "kind": "custom",
   "symbol": "agUSD",
   "name": "Agama USD",
@@ -454,6 +454,7 @@
    "holder": "GDPASKDIBY5SOPVWNYYVFMN7H4NJTXX5YOVIPC7WE4PTQIWUSAZ3EKTJ",
    "holders_tried": 1,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": true,
      "error": null,
@@ -487,6 +488,7 @@
     }
    },
    "account_dest": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
     "control": {
      "ok": true,
      "error": null,

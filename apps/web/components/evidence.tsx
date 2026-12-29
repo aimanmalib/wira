@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import type { TokenRecord } from "@wira/core";
+import type { PaidPair, TokenRecord } from "@wira/core";
 import type { Basis, Verdict } from "@wira/core/classify";
 import { printable } from "@wira/core/printable";
-import { muxedIdOf, type SimulationOutcome, type SimulationPair } from "@wira/core/simulate";
+import { muxedIdOf, type SimulationOutcome } from "@wira/core/simulate";
 import { explorerUrl } from "@/lib/site";
 import { t } from "@/lib/text";
 import { CopyCommand } from "./copy-command";
@@ -53,7 +53,7 @@ export function Evidence({ record }: { record: TokenRecord }) {
   );
 }
 
-function Destination({ title, verdict, basis, pair }: { title: string; verdict: Verdict; basis: Basis; pair: SimulationPair | null }) {
+function Destination({ title, verdict, basis, pair }: { title: string; verdict: Verdict; basis: Basis; pair: PaidPair | null }) {
   return (
     <section>
       <h4 className="text-note font-bold">{title}</h4>
@@ -62,6 +62,7 @@ function Destination({ title, verdict, basis, pair }: { title: string; verdict: 
         <p className="mt-3 text-note text-muted">{t("evidence.notSimulated")}</p>
       ) : (
         <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] border-t border-rule text-note">
+          <Outcome name={t("evidence.recipient")}><code className="text-small break-all">{pair.to}</code></Outcome>
           <Outcome name={t("evidence.plain")}>{outcome(pair.control, false)}</Outcome>
           <Outcome name={t("evidence.muxed")}>{outcome(pair.muxed, true)}</Outcome>
         </dl>

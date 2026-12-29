@@ -13,6 +13,7 @@ group("wira check", () => {
     [[CONTRACT, "--network", "toString"], "Unknown network"],
     [[CONTRACT, "--rpc", "http://localhost"], "https"],
     [[CONTRACT, "--offline"], "does not take --offline"],
+    [[CONTRACT, "--recipient", "CABC"], "Not a valid"],
     [[CONTRACT, "--what"], "--what"],
   ])("exits 2 on wrong input: %j", (args, message) => {
     const { status, stderr, stdout } = wira("check", ...args);

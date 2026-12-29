@@ -13,6 +13,9 @@ export async function runCheck(args: string[], flags: Flags): Promise<number> {
   if (flags.holder !== undefined && !["G", "C"].includes(parseAddress(flags.holder).kind)) {
     throw new AddressError(`A holder is a G or C address, got "${flags.holder}"`);
   }
+  for (const recipient of flags.recipient ?? []) {
+    if (!["G", "C"].includes(parseAddress(recipient).kind)) throw new AddressError(`A recipient is a G or C address, got "${recipient}"`);
+  }
 
   const config = loadConfig();
   const network = flags.network ?? "mainnet";
@@ -20,6 +23,7 @@ export async function runCheck(args: string[], flags: Flags): Promise<number> {
   const measurement = await measureToken(pool, config, contract, {
     network,
     ...(flags.holder === undefined ? {} : { holder: flags.holder }),
+    ...(flags.recipient === undefined ? {} : { recipients: flags.recipient }),
   });
   if (flags.save !== undefined) writeFileSync(flags.save, `${JSON.stringify(measurement, null, 1)}\n`);
   console.log(flags.json ? JSON.stringify(measurement.record, null, 2) : describe(measurement.record));

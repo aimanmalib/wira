@@ -12,11 +12,13 @@ What Wira does not do, and what its results do not say.
   [findings.md](findings.md) with what they declare.
 - **It is a snapshot.** Each row was measured at the ledger shown. A token team can upgrade its contract at any time.
   Nothing refreshes the atlas by itself.
-- **A "spec only" verdict is weaker.** It rests on the declared parameter type, because no address was found that could
-  make even the plain transfer. That can mean an allow list, a paused token, or holders without a spendable balance.
+- **A "spec only" verdict is weaker.** It rests on the declared parameter type, because even the plain transfer failed, to the
+  probe address and to addresses that moved the token before. That can mean a paused token, an allow list that changed, or
+  holders without a spendable balance.
 - **A simulation is not a payment.** It runs the contract against the current ledger state on one RPC endpoint. Wira
   trusts what that endpoint says.
-- **One payer stands for the token.** A contract could treat other payers, amounts or destinations differently.
+- **One payer and one recipient stand for the token.** A contract could treat other payers, amounts or destinations
+  differently. For a token with an allow list, the recipient is an address that took part before.
 - **"Accepts but drops the id" is about the event of the token.** A token could record the id somewhere Wira does not look.
 - **A build is a code hash, not a publisher.** Two tokens with the same hash run the same code. They can have different
   administrators, settings and owners, and each contract is upgraded on its own.

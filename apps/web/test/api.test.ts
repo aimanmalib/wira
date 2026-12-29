@@ -62,7 +62,7 @@ describe("the schemas", () => {
     expect(recorded.length).toBeGreaterThan(2);
     for (const record of recorded) {
       const answer = await (await api(async () => record)(request(record.contract))).json();
-      expect(answer.schema).toBe(1);
+      expect(answer.schema).toBe(2);
       expect(problems("check", answer)).toEqual([]);
     }
   });
@@ -71,10 +71,11 @@ describe("the schemas", () => {
     ["a missing verdict", (record) => delete record.verdict.m],
     ["an unknown verdict", (record) => (record.verdict.w = "accepted")],
     ["a field nobody described", (record) => (record.score = 5)],
-    ["another version", (record) => (record.schema = 2)],
+    ["another version", (record) => (record.schema = 1)],
     ["a ledger as text", (record) => (record.ledger = String(record.ledger))],
     ["a contract that is not one", (record) => (record.contract = "SolvBTC")],
     ["a simulation without its control", (record) => delete record.dynamic.contract_dest.control],
+    ["a simulation that does not say whom it paid", (record) => delete record.dynamic.contract_dest.to],
     ["a custom token without its declared parameters", (record) => (record.static = null)],
   ])("refuse %s", async (_, damage) => {
     const record = atlas.tokens.find(({ kind, dynamic }) => kind === "custom" && dynamic.contract_dest !== null)!;
@@ -107,7 +108,7 @@ describe("docs/api.md", () => {
 
   it("shows an answer that the atlas holds", () => {
     const { schema, ...shown } = JSON.parse(block("json"));
-    expect(schema).toBe(1);
+    expect(schema).toBe(2);
     expect(atlas.tokens.find((token) => token.contract === shown.contract)).toMatchObject(shown);
   });
 

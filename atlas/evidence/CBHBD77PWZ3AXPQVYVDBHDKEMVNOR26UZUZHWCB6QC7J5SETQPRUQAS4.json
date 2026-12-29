@@ -1,8 +1,8 @@
 {
  "evidence": {
   "network": "mainnet",
-  "contract": "CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK",
-  "ledger": 66247833,
+  "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4",
+  "ledger": 66255373,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -11,10 +11,10 @@
   "kind": "sac",
   "wasm_hash": null,
   "transfer_spec": null,
-  "symbol": "EURMTL",
-  "name": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+  "symbol": "SSLX",
+  "name": "SSLX:GBHFGY3ZNEJWLNO4LBUKLYOCEK4V7ENEBJGPRHHX7JU47GWHBREH37UR",
   "decimals": 7,
-  "holder": "GBJYPVVFUQYB242YYPZLXZGVM4NHURDSIHCL7BECAIGNJ6L2VFUNTEBP",
+  "holder": "GD77RS525TLPXBSFTZSHDEVDSCDO3NQBTATLRJQVHBOTKUC2PMGPTQEF",
   "holders_tried": 4,
   "contract_dest": {
    "control": {
@@ -46,20 +46,21 @@
   }
  },
  "record": {
-  "contract": "CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK",
-  "ledger": 66247833,
+  "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4",
+  "ledger": 66255373,
   "kind": "sac",
-  "symbol": "EURMTL",
-  "name": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+  "symbol": "SSLX",
+  "name": "SSLX:GBHFGY3ZNEJWLNO4LBUKLYOCEK4V7ENEBJGPRHHX7JU47GWHBREH37UR",
   "decimals": 7,
   "wasm_hash": null,
   "label": null,
   "activity": null,
   "static": null,
   "dynamic": {
-   "holder": "GBJYPVVFUQYB242YYPZLXZGVM4NHURDSIHCL7BECAIGNJ6L2VFUNTEBP",
+   "holder": "GD77RS525TLPXBSFTZSHDEVDSCDO3NQBTATLRJQVHBOTKUC2PMGPTQEF",
    "holders_tried": 4,
    "contract_dest": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
     "control": {
      "ok": false,
      "error": "Error(Contract, #13)",
@@ -72,6 +73,7 @@
     }
    },
    "account_dest": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
     "control": {
      "ok": false,
      "error": "Error(Contract, #13)",
@@ -93,10 +95,10 @@
    "m": "sac"
   },
   "conflict": false,
-  "reproduce": "./wira check CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK --holder GBJYPVVFUQYB242YYPZLXZGVM4NHURDSIHCL7BECAIGNJ6L2VFUNTEBP",
+  "reproduce": "./wira check CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4 --holder GD77RS525TLPXBSFTZSHDEVDSCDO3NQBTATLRJQVHBOTKUC2PMGPTQEF",
   "notes": [
-   "W: Not simulated to an account: the probe account has no trustline for this asset. The host implements every asset contract the same way.",
-   "M: Not simulated to an account: the probe account has no trustline for this asset. The host implements every asset contract the same way."
+   "W: No simulation: an account in the payment has no trustline for this asset. The host implements every asset contract the same way.",
+   "M: No simulation: an account in the payment has no trustline for this asset. The host implements every asset contract the same way."
   ]
  }
 }

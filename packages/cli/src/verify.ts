@@ -6,6 +6,7 @@ import {
   recordFromEvidence,
   toPlain,
   type Agreement,
+  type ProbeAddresses,
   type SavedMeasurement,
   type TokenRecord,
 } from "@wira/core";
@@ -63,7 +64,12 @@ async function verifyLive(contracts: string[], flags: Flags): Promise<number> {
   let different = 0;
   for (const saved of rows) {
     const { holder } = saved.dynamic;
-    let now = (await measureToken(pool, config, saved.contract, { network, ...(holder && { holder }) })).record;
+    const recipients = paidParticipants(saved, atlas.probe);
+    let now = (await measureToken(pool, config, saved.contract, {
+      network,
+      ...(holder && { holder }),
+      ...(recipients.length > 0 && { recipients }),
+    })).record;
     // The payer may have spent its balance since. Then look for another one.
     if (holder && weaker(now, saved)) now = (await measureToken(pool, config, saved.contract, { network })).record;
     const agreement = compareRecords(saved, now);
@@ -73,6 +79,13 @@ async function verifyLive(contracts: string[], flags: Flags): Promise<number> {
   }
   console.log(`${rows.length - different}/${rows.length} atlas rows agree with the network now`);
   return different === 0 ? ExitCode.ok : ExitCode.differs;
+}
+
+/** The recipients of a saved row that were not the probe addresses. */
+export function paidParticipants({ dynamic }: Pick<TokenRecord, "dynamic">, probe: ProbeAddresses): string[] {
+  return [dynamic.contract_dest?.to, dynamic.account_dest?.to].filter(
+    (to) => to !== undefined && to !== probe.contract && to !== probe.account,
+  ) as string[];
 }
 
 /** The worse of the two destinations. */
