@@ -78,7 +78,10 @@
       "docs/method.md",
       "docs/limits.md",
       "docs/architecture.md",
-      "apps/web/messages/en.json"
+      "apps/web/messages/en.json",
+      "video/README.md",
+      "video/narration.md",
+      "video/captions.srt"
     ]
   }
 }

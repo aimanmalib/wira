@@ -1,0 +1,111 @@
+1
+00:00:00,450 --> 00:00:01,450
+On Stellar mainnet,
+
+2
+00:00:01,460 --> 00:00:03,720
+this token can be paid to a plain address.
+
+3
+00:00:03,730 --> 00:00:05,130
+Put a customer id in the address,
+
+4
+00:00:05,140 --> 00:00:07,630
+and the same payment fails.
+
+5
+00:00:08,070 --> 00:00:12,680
+Exchanges and wallets take deposits from many people at one address.
+
+6
+00:00:12,690 --> 00:00:14,510
+The id says whose money it is.
+
+7
+00:00:14,520 --> 00:00:16,540
+Whether that works is up to each token,
+
+8
+00:00:16,550 --> 00:00:18,130
+and I could not find a list.
+
+9
+00:00:18,570 --> 00:00:19,170
+So I built Wira.
+
+10
+00:00:19,180 --> 00:00:20,700
+It reads the contract spec,
+
+11
+00:00:20,710 --> 00:00:24,770
+then simulates the same transfer with and without the id.
+
+12
+00:00:24,780 --> 00:00:26,050
+No wallet, no key,
+
+13
+00:00:26,060 --> 00:00:26,870
+no fee.
+
+14
+00:00:27,810 --> 00:00:31,320
+7 of the 10 most active custom tokens could not be paid
+
+15
+00:00:31,330 --> 00:00:34,420
+to a muxed address: 3 confirmed by simulation,
+
+16
+00:00:34,430 --> 00:00:36,590
+4 by the contract spec alone.
+
+17
+00:00:37,030 --> 00:00:38,520
+Two more accept the payment,
+
+18
+00:00:38,530 --> 00:00:40,930
+but leave the id out of the event.
+
+19
+00:00:41,660 --> 00:00:43,060
+Each row opens to its evidence.
+
+20
+00:00:43,070 --> 00:00:47,000
+One command measures tokens again from your own machine.
+
+21
+00:00:49,130 --> 00:00:49,920
+For a token that refuses,
+
+22
+00:00:49,930 --> 00:00:52,370
+there is a small router contract,
+
+23
+00:00:52,380 --> 00:00:53,240
+live on testnet.
+
+24
+00:00:53,250 --> 00:00:53,870
+You pay through it,
+
+25
+00:00:53,880 --> 00:00:55,880
+the token goes straight to the receiver,
+
+26
+00:00:55,890 --> 00:00:57,360
+and the router records the id.
+
+27
+00:00:57,370 --> 00:00:59,270
+It never holds the funds.
+
+28
+00:01:00,350 --> 00:01:03,050
+Paste a token and see for yourself. Wira.

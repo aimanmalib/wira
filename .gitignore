@@ -6,7 +6,11 @@ target/
 *.tsbuildinfo
 .env*
 *.env
-video/demo.mp4
+# The film and the material it is cut from stay out; its words and captions are in the repository.
+video/*
+!video/README.md
+!video/narration.md
+!video/captions.srt
 test-results/
 playwright-report/
 test_snapshots/
