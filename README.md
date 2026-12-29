@@ -95,6 +95,20 @@ stellar wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
 
 I tried it with Stellar CLI 30.1.0. It is not published on npm, so it runs from a clone only.
 
+To measure a token of your own on each push, add the action to a GitHub workflow. It fails the job when the token refuses
+the address or drops the id:
+
+```yaml
+- uses: aimanmalib/wira/.github/actions/wira-check@v1.1.0
+  with:
+    token: C... # your token contract
+    network: testnet
+```
+
+A README can show the result of the last scan, as here for SolvBTC:
+[![muxed: rejects](https://wira.sasateguh.com/badge/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN.svg)](https://wira.sasateguh.com/#atlas)
+The badge and the inputs of the action are described in [docs/api.md](docs/api.md#a-badge-for-your-token).
+
 The mainnet endpoints are listed in [wira.config.json](wira.config.json). To run the site locally:
 
 ```sh
@@ -236,7 +250,7 @@ router it knows; [examples/receiver-indexer.ts](examples/receiver-indexer.ts) sh
 |---|---|
 | Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
-| Token teams | Measure your own contract with `./wira check <contract>`, or `stellar wira check <contract>`. If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id |
+| Token teams | Measure your own contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id |
 | Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#the-router), which is on testnet |
 
 **Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM

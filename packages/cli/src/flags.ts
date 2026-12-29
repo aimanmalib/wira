@@ -4,6 +4,7 @@ export const OPTIONS = {
   network: { type: "string" },
   holder: { type: "string" },
   recipient: { type: "string", multiple: true },
+  "fail-on": { type: "string" },
   rpc: { type: "string" },
   json: { type: "boolean" },
   save: { type: "string" },

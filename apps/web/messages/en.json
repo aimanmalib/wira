@@ -47,6 +47,19 @@
     "unknown": "Needs review",
     "sac": "Stellar Asset Contract (host behaviour)"
   },
+  "badge": {
+    "label": "muxed",
+    "tags_id": "tags id",
+    "drops_id": "drops id",
+    "rejects": "rejects",
+    "rejects_static": "rejects (by spec)",
+    "accepts_static": "accepts (by spec)",
+    "not_sep41": "not a token",
+    "unknown": "needs review",
+    "notMeasured": "not measured",
+    "apart": "W {w}, M {m}",
+    "ledger": "measured at ledger {ledger}"
+  },
   "meaning": {
     "tags_id": "The payment works and its event names the id.",
     "drops_id": "The payment works, but its event does not name the id.",

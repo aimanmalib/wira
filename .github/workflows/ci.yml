@@ -36,6 +36,30 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run judge
+  action:
+    name: wira-check action, SolvBTC
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOLVBTC: CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: solvbtc
+        uses: ./.github/actions/wira-check
+        with:
+          token: ${{ env.SOLVBTC }}
+          fail-on: none
+      # Both are empty when no public RPC endpoint answered. The action leaves a notice then.
+      - name: SolvBTC refuses W and M
+        if: ${{ steps.solvbtc.outputs.w != '' }}
+        run: test "$RESULTS" = "rejects rejects"
+        env:
+          RESULTS: ${{ steps.solvbtc.outputs.w }} ${{ steps.solvbtc.outputs.m }}
   contracts:
     name: contract tests
     if: ${{ !github.event.repository.private }}

@@ -23,6 +23,7 @@ npm run build
 | `npm run gate` | npm registry | all offline checks and the site build; ends with `GATE PASSED` |
 | `npm run test:live` | mainnet RPC | three tokens, one for each kind of verdict |
 | `./wira check <contract>` | mainnet RPC | verdict for W and M, 2 to 20 seconds |
+| `./wira check <contract> --fail-on rejects,drops_id` | mainnet RPC | the same, with exit code 1 when a verdict is one of these |
 | `stellar wira check <contract>` | mainnet RPC | the same command as a Stellar CLI plugin; needs `node_modules/.bin` on the `PATH` |
 | `./wira demand` | mainnet RPC | share of the latest XLM and USDC transfers that carry a deposit tag, about 30 seconds |
 | `npm run demand:github` | GitHub search, no key | public repositories whose README names these addresses, under a minute |
@@ -30,7 +31,7 @@ npm run build
 | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | the live site, testnet | the same router payment, one JSON line for each step; a few runs an hour |
 | `cd contracts && cargo test` | crates.io | contract tests; needs Rust |
 
-`wira` exits with 0 when done, 1 when a measurement differs, 2 for wrong input and 3 when no RPC endpoint answered.
+`wira` exits with 0 when done, 1 when a measurement differs or has a verdict named in `--fail-on`, 2 for wrong input and 3 when no RPC endpoint answered.
 
 ## Layout
 
@@ -38,6 +39,7 @@ npm run build
 - `apps/web`: the site. Its text is in `messages/en.json`.
 - `contracts`: `router`, `sample-legacy-token` (a mock) and `omnibus-demo` (the demo recipient).
 - `atlas`, `fixtures`: recorded measurements. `deployments`: testnet addresses and recorded transactions.
+- `.github/actions/wira-check`: the GitHub action. It runs `./wira check` from its own checkout.
 - `docs/schema`: JSON Schemas of the API answers and the atlas. A changed field needs a new `schema` number there and in the code.
 - `docs/decisions`: why things are the way they are.
 

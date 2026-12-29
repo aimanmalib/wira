@@ -151,6 +151,52 @@ export async function warningBeforeSend(token: string, to: string): Promise<stri
 }
 ```
 
+## A badge for your token
+
+`https://wira.sasateguh.com/badge/<contract>.svg` is an image with the result of the last scan. In the README of a token:
+
+```md
+[![muxed address support](https://wira.sasateguh.com/badge/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN.svg)](https://wira.sasateguh.com/#atlas)
+```
+
+| Badge | Meaning |
+|---|---|
+| `muxed: tags id` | A payment to a W or M address works, and its event names the id |
+| `muxed: drops id` | The payment works, and its event does not name the id |
+| `muxed: rejects` | The payment fails |
+| `muxed: rejects (by spec)`, `muxed: accepts (by spec)` | The contract declares it, and no simulation confirmed it |
+| `muxed: W …, M …` | The two kinds of address have different results |
+| `muxed: not measured` | The token is not in the atlas. `/api/check` can measure it |
+
+The badge reads the atlas, so it changes with the next scan and not when you upgrade the contract. Its title gives the
+ledger. A copy is kept for up to 1 hour. An address that is not a contract gets status 400.
+
+## A check in your workflow
+
+The action [wira-check](../.github/actions/wira-check/action.yml) measures the token on each run and does not use this
+site. It builds the tool from this repository on the runner, so it needs Linux or macOS and Node 22.12 or later:
+
+```yaml
+- uses: actions/setup-node@v7
+  with:
+    node-version: 22
+- uses: aimanmalib/wira/.github/actions/wira-check@v1.1.0
+  with:
+    token: C... # your token contract
+    network: testnet
+    fail-on: rejects,rejects_static,drops_id
+```
+
+| Input | Meaning |
+|---|---|
+| `token` | The token contract. Required |
+| `network` | `mainnet` or `testnet`. Without it, `mainnet` |
+| `fail-on` | The [verdicts](#the-answers) that fail the job, separated by commas. Without it, the three in the example. `none` only reports |
+
+The outputs `w` and `m` hold the verdicts, and the job summary shows the evidence. Wrong input fails the job. When no
+public RPC endpoint answers, the action leaves a notice, the job goes on and both outputs are empty. In any other CI, use
+`./wira check <contract> --fail-on rejects,rejects_static,drops_id`. It exits with 1 when a verdict is one of these.
+
 ## Errors
 
 Every other status has the same `schema` and a code in `error`, for example `{"schema":2,"error":"not_found"}`.

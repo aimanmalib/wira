@@ -1,0 +1,29 @@
+name: Wira check
+description: Measures whether a Stellar token can be paid to a muxed address (M or W), and fails the job on the results you name.
+inputs:
+  token:
+    description: The token contract, a C address.
+    required: true
+  network:
+    description: mainnet or testnet.
+    default: mainnet
+  fail-on:
+    description: Verdicts that fail the job, separated by commas, or "none" to only report. The verdicts are listed in docs/api.md.
+    default: rejects,rejects_static,drops_id
+outputs:
+  w:
+    description: Verdict for a W address. Empty when no public RPC endpoint answered.
+    value: ${{ steps.check.outputs.w }}
+  m:
+    description: Verdict for an M address. Empty when no public RPC endpoint answered.
+    value: ${{ steps.check.outputs.m }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/run.sh"
+      env:
+        WIRA_TOKEN: ${{ inputs.token }}
+        WIRA_NETWORK: ${{ inputs.network }}
+        WIRA_FAIL_ON: ${{ inputs.fail-on }}

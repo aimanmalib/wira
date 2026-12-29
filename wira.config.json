@@ -74,6 +74,7 @@
     "id": "4815162342"
   },
   "web": {
+    "badgeCacheSeconds": 3600,
     "cacheMs": 600000,
     "cacheEntries": 500,
     "checksPerMinute": 10,
