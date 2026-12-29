@@ -6,10 +6,12 @@ import { AtlasViews } from "@/components/atlas-views";
 import { BuildTable } from "@/components/build-table";
 import { CheckPanel } from "@/components/check-panel";
 import { DemandSection } from "@/components/demand-section";
+import { RouterRun } from "@/components/router-run";
 import { RouterSection } from "@/components/router-section";
 import { WhoSection } from "@/components/who-section";
 import { Wired } from "@/components/wired";
 import { atlas, buildsFinding, examples, headline, rows, utc } from "@/lib/atlas";
+import { recordedRun } from "@/lib/recorded-run";
 import { site } from "@/lib/site";
 import { t } from "@/lib/text";
 
@@ -69,6 +71,7 @@ export default function Home() {
         </p>
       </section>
 
+      {settings.routerDemo.enabled && <RouterRun recorded={recordedRun()} />}
       <WhoSection />
       <DemandSection />
       <RouterSection />

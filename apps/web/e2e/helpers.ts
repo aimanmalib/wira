@@ -54,3 +54,28 @@ export async function expectLayout(page: Page) {
   }, TOUCH);
   expect(found).toEqual({ overflow: 0, wide: [], small: [] });
 }
+
+/** Answers POST /api/demo/router from the page itself: each `send` is one line, `end` closes the answer. */
+export async function stubRun(page: Page) {
+  await page.addInitScript(() => {
+    const real = window.fetch;
+    window.fetch = async (input, init) => {
+      if (input !== "/api/demo/router") return real(input, init);
+      const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+          Object.assign(window, {
+            runSend: (line: unknown) => controller.enqueue(new TextEncoder().encode(`${JSON.stringify(line)}\n`)),
+            runEnd: () => controller.close(),
+          });
+        },
+      });
+      return new Response(body, { status: 200 });
+    };
+  });
+  return {
+    send: (line: object) => page.evaluate((value) => (window as unknown as { runSend(line: unknown): void }).runSend(value), line),
+    end: () => page.evaluate(() => (window as unknown as { runEnd(): void }).runEnd()),
+  };
+}
+
+export const deployment = read("deployments/testnet.json") as typeof import("../../../deployments/testnet.json");

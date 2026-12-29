@@ -1,20 +1,9 @@
-import { RpcPool, measureToken, readConfig } from "@wira/core";
+import { measureToken } from "@wira/core";
 import settings from "../../../../../wira.config.json" with { type: "json" };
 import { checkHandler } from "@/lib/check-handler";
 import { CheckService } from "@/lib/check-service";
 import { clientFinder } from "@/lib/client-ip";
-
-const config = readConfig(settings);
-
-/** One pool for each network: its limit on parallel requests then covers all visitors together. */
-const pools = new Map(
-  Object.entries(config.networks).map(([name, { rpc }]) => [
-    name,
-    new RpcPool(rpc, config.rpc, {
-      onFailure: ({ host, method, message }) => console.error(`rpc: ${host} ${method}: ${message}`),
-    }),
-  ]),
-);
+import { config, pools } from "@/lib/rpc-pools";
 
 const service = new CheckService(
   async (network, token) => (await measureToken(pools.get(network)!, config, token, { network })).record,

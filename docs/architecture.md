@@ -16,14 +16,16 @@ flowchart TD
   A --> F[docs/findings.md]
   RPC --> T[demand: count deposit tags]
   T --> SITE
+  T2[router demo: four steps on testnet] --> SITE
+  T2 --> DEMO[npm run demo:testnet]
   G[GitHub search: new repositories that name these addresses] --> SITE
 ```
 
 | Part | Role |
 |---|---|
-| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code |
+| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code, `router-demo.ts` runs the router on testnet |
 | `packages/cli` | The `wira` command, the figures check and `npm run judge` |
-| `apps/web` | One Next.js page. The table comes from files at build time, the check calls the same function as the command |
+| `apps/web` | One Next.js page. The table comes from files at build time, the check and the testnet run call the same functions as the commands |
 | `contracts/router` | `pay` moves a token from payer to base address and publishes the id |
 | `contracts/sample-legacy-token`, `contracts/omnibus-demo` | A mock token that refuses W, and an address to receive at |
 | `scripts/testnet`, `examples` | Deploy and demo on testnet, and a recipient that credits deposits by id |

@@ -1,0 +1,70 @@
+import type { FindClient } from "./client-ip";
+import { RunRefusedError, type RouterDemoService, type RunLine, type RunRefusal } from "./router-demo-service";
+
+export type RunRejection = RunRefusal | "unexpected_input" | "disabled";
+
+interface Options {
+  service: Pick<RouterDemoService, "start">;
+  enabled: boolean;
+  findClient: FindClient;
+}
+
+/**
+ * POST /api/demo/router
+ *
+ * Takes no input: the scenario is fixed. Answers one JSON object a line, each sent as soon as its step is done.
+ */
+export function routerDemoHandler({ service, enabled, findClient }: Options) {
+  return async (request: Request): Promise<Response> => {
+    if (!enabled) return rejection(404, "disabled");
+    if (new URL(request.url).search !== "" || (await hasBody(request))) return rejection(400, "unexpected_input");
+    const visit = new AbortController();
+    const leave = () => visit.abort();
+    try {
+      const lines = service.start(findClient(request.headers), visit.signal);
+      request.signal.addEventListener("abort", leave, { once: true });
+      if (request.signal.aborted) leave();
+      return new Response(stream(lines, leave), {
+        headers: { ...HEADERS, "Content-Type": "application/x-ndjson; charset=utf-8" },
+      });
+    } catch (error) {
+      if (!(error instanceof RunRefusedError)) throw error;
+      return rejection(429, error.reason, { "Retry-After": String(error.retryAfterSeconds) });
+    }
+  };
+}
+
+/** `no-transform` also keeps proxies from holding the lines back to compress them. */
+const HEADERS = { "Cache-Control": "no-store, no-transform" };
+
+function rejection(status: number, error: RunRejection, headers: Record<string, string> = {}): Response {
+  return Response.json({ error }, { status, headers: { ...HEADERS, ...headers } });
+}
+
+async function hasBody({ body }: Request): Promise<boolean> {
+  if (!body) return false;
+  const reader = body.getReader();
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return false;
+    if (value.length === 0) continue;
+    await reader.cancel();
+    return true;
+  }
+}
+
+function stream(lines: AsyncGenerator<RunLine, void, undefined>, leave: () => void): ReadableStream<Uint8Array> {
+  const encoder = new TextEncoder();
+  let gone = false;
+  return new ReadableStream({
+    // Reads the lines to the end, also for a visitor who has left: that is what gives the place back.
+    async start(controller) {
+      for await (const line of lines) if (!gone) controller.enqueue(encoder.encode(`${JSON.stringify(line)}\n`));
+      if (!gone) controller.close();
+    },
+    cancel() {
+      gone = true;
+      leave();
+    },
+  });
+}
