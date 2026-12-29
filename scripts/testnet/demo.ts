@@ -2,32 +2,23 @@
  * The router on testnet, from a refused payment to two credited deposits.
  *
  * Every run makes a new payer key and a new id. The key stays in memory and is never printed. `--record` also saves
- * the run in `deployments/`.
+ * the run in `deployments/`. The first steps are the ones the site runs, from `@wira/core/router-demo`.
  */
-import { randomBytes } from "node:crypto";
 import { parseArgs } from "node:util";
-import {
-  ContractNotFoundError,
-  encodeMuxed,
-  readContract,
-  readSimulation,
-  RpcPool,
-  simulateTransfer,
-} from "@wira/core";
+import { ContractNotFoundError, readContract, RpcPool } from "@wira/core";
+import { DEMO_AMOUNT, DEMO_UNIT, runRouterDemo, TestnetClient, type DemoStep } from "@wira/core/router-demo";
 import { Address, Asset, Keypair, nativeToScVal } from "@stellar/stellar-sdk/base";
 import { creditDeposits, findDeposits } from "../../examples/receiver-indexer.js";
-import { run, TestnetClient } from "./client.js";
 import { loadConfig, loadDeployment, saveDeployment, saveEvidence } from "./files.js";
+import { run } from "./run.js";
 
-const UNIT = 10_000_000n; // Both tokens have 7 decimals.
-const SAMPLE_AMOUNT = 25n * UNIT;
-const XLM_AMOUNT = 2n * UNIT;
+const XLM_AMOUNT = 2n * DEMO_UNIT;
+
+type Found<Name extends DemoStep["step"]> = Extract<DemoStep, { step: Name }>;
 
 const step = (text: string) => console.log(`\n${text}`);
 const show = (label: string, value: string) => console.log(`  ${label.padEnd(12)} ${value}`);
-const units = (amount: bigint) => `${amount / UNIT}.${String(amount % UNIT).padStart(7, "0")}`;
-const address = (value: string) => new Address(value).toScVal();
-const i128 = (value: bigint) => nativeToScVal(value, { type: "i128" });
+const units = (amount: bigint) => `${amount / DEMO_UNIT}.${String(amount % DEMO_UNIT).padStart(7, "0")}`;
 
 await run(async () => {
   const { values } = parseArgs({ options: { record: { type: "boolean" } } });
@@ -37,6 +28,7 @@ await run(async () => {
   const deployment = loadDeployment();
   const token = deployment.sample_token.contract;
   const router = deployment.router.contract;
+  const receiver = deployment.receiver.contract;
   const xlm = Asset.native().contractId(passphrase);
   const symbols = new Map([[token, "WMOCK"], [xlm, "XLM"]]);
 
@@ -55,65 +47,71 @@ await run(async () => {
   }
 
   const payer = Keypair.random();
-  const from = payer.publicKey();
-  const id = randomBytes(8).readBigUInt64BE();
-  const to = encodeMuxed(deployment.receiver.contract, id);
-  const client = new TestnetClient(pool, passphrase, payer);
+  const steps = runRouterDemo({ pool, passphrase, contracts: { router, token, receiver }, payer });
+  async function next<Name extends DemoStep["step"]>(name: Name): Promise<Found<Name>> {
+    const { value } = await steps.next();
+    if (value?.step !== name) throw new Error(`expected the step "${name}"`);
+    return value as Found<Name>;
+  }
+
   step("1. A new payer with test XLM and 25 WMOCK (a mock token whose transfer takes a plain address)");
-  await client.fund();
-  const mint = await client.call(token, "mint", address(from), i128(SAMPLE_AMOUNT));
-  show("payer", from);
+  const funded = await next("funded");
+  const { to, id } = funded;
+  show("payer", funded.payer);
   show("to", to);
-  show("id", String(id));
+  show("id", id);
 
   step("2. WMOCK straight to the W address: simulated, refused");
-  const { plain, muxed } = await pool.call("simulateTransaction", async (server) => ({
-    plain: await simulateTransfer(server, passphrase, token, from, deployment.receiver.contract),
-    muxed: await simulateTransfer(server, passphrase, token, from, to),
-  }));
-  const control = readSimulation(token, plain.transfer.response);
-  const refused = readSimulation(token, muxed.transfer.response);
-  show("to C", control.ok ? "accepted" : `refused, ${control.error}`);
-  show("to W", refused.ok ? "accepted" : `refused, ${refused.error}`);
-  if (!control.ok || refused.ok) throw new Error("expected the C address to be accepted and the W address refused");
+  const refused = await next("refused");
+  show("to C", "accepted");
+  show("to W", `refused, ${refused.error}`);
 
   step("3. The same payment through the router");
-  const routed = await client.call(router, "pay", address(token), address(from), address(to), i128(SAMPLE_AMOUNT));
-  show("tx", routed.txHash);
+  const routed = await next("routed");
+  show("tx", routed.tx);
+  const event = await next("event");
+  show("routed", `${units(BigInt(event.amount))} to id ${event.id}`);
 
   step("4. XLM straight to the same W address: its contract accepts one, no router needed");
-  const direct = await client.call(xlm, "transfer", address(from), address(to), i128(XLM_AMOUNT));
+  const client = new TestnetClient(pool, passphrase, payer);
+  const accounts = [payer.publicKey(), to].map((value) => new Address(value).toScVal());
+  const direct = await client.call(xlm, "transfer", ...accounts, nativeToScVal(XLM_AMOUNT, { type: "i128" }));
   show("tx", direct.txHash);
 
   step("5. What the recipient sees (examples/receiver-indexer.ts)");
-  const receiver = { address: deployment.receiver.contract, tokens: [token, xlm], router };
-  const deposits = (await findDeposits(pool, receiver, mint.ledger)).filter((deposit) => deposit.id === String(id));
+  const recipient = { address: receiver, tokens: [token, xlm], router };
+  const deposits = (await findDeposits(pool, recipient, funded.ledger)).filter((deposit) => deposit.id === id);
   for (const { token: paid, amount, via, tx } of deposits) {
     show(symbols.get(paid)!, `${units(amount)}  ${via.padEnd(8)}  ${tx}`);
   }
-  const totals = creditDeposits(deposits).get(String(id));
-  if (deposits.length !== 2 || totals?.get(token) !== SAMPLE_AMOUNT || totals.get(xlm) !== XLM_AMOUNT) {
+  const totals = creditDeposits(deposits).get(id);
+  if (deposits.length !== 2 || totals?.get(token) !== DEMO_AMOUNT || totals.get(xlm) !== XLM_AMOUNT) {
     throw new Error(`expected both payments under id ${id}, found ${deposits.length}`);
   }
   console.log(`\nBoth deposits are credited to id ${id}.`);
 
   if (!values.record) return;
-  for (const { txHash } of [mint, routed, direct]) {
-    saveEvidence(txHash, await pool.call("getTransaction", (server) => server._getTransaction(txHash)));
+  let recordedAt = 0;
+  for (const hash of [funded.tx, routed.tx, direct.txHash]) {
+    const answer = await pool.call("getTransaction", (server) => server._getTransaction(hash));
+    if (hash === routed.tx) recordedAt = Number(answer.createdAt);
+    saveEvidence(hash, answer);
   }
   saveDeployment({
     ...deployment,
     demo: {
-      payer: from,
+      recorded_at: new Date(recordedAt * 1000).toISOString(),
+      payer: funded.payer,
       to,
-      id: String(id),
-      mint_tx: mint.txHash,
+      id,
+      mint_tx: funded.tx,
       rejected_simulation: {
-        ledger: muxed.ledger,
-        plain: { to: plain.transfer.to, ...control },
-        muxed: { to, ...refused },
+        ledger: refused.ledger,
+        plain: { to: receiver, ...refused.plain },
+        muxed: { to, ...refused.muxed },
       },
-      router_pay_tx: routed.txHash,
+      routed_amount: event.amount,
+      router_pay_tx: routed.tx,
       sac_pay_tx: direct.txHash,
     },
   });

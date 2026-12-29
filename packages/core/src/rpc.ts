@@ -57,24 +57,29 @@ export class RpcPool {
     this.servers = urls.map(connect);
   }
 
-  /** Runs `request` on an endpoint that works. `method` names the RPC method it depends on. */
-  async call<T>(method: string, request: (server: Server) => Promise<T>): Promise<T> {
+  /**
+   * Runs `request` on an endpoint that works. `method` names the RPC method it depends on.
+   * Once `signal` is aborted, nothing more is asked and the call rejects with its reason.
+   */
+  async call<T>(method: string, request: (server: Server) => Promise<T>, signal?: AbortSignal): Promise<T> {
     await this.acquire();
     try {
-      return await this.attempt(method, request);
+      return await this.attempt(method, request, signal);
     } finally {
       this.release();
     }
   }
 
-  private async attempt<T>(method: string, request: (server: Server) => Promise<T>): Promise<T> {
+  private async attempt<T>(method: string, request: (server: Server) => Promise<T>, signal?: AbortSignal): Promise<T> {
     const failures: string[] = [];
     while (failures.length <= this.config.retries) {
+      signal?.throwIfAborted();
       const index = this.pick(method);
       if (index === undefined) throw new MethodUnavailableError(`No endpoint offers ${method}`);
       try {
         return await request(this.servers[index]!);
       } catch (error) {
+        signal?.throwIfAborted();
         if (error instanceof ContractNotFoundError) throw error;
         const host = this.hosts[index]!;
         const message = errorMessage(error);

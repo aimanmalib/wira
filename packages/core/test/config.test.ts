@@ -24,6 +24,12 @@ describe("wira.config.json", () => {
     const swapped = load();
     swapped.networks.mainnet.probe.account = swapped.networks.mainnet.probe.contract;
     expect(() => readConfig(swapped)).toThrow(ConfigError);
+    const switched = load();
+    switched.routerDemo.enabled = "yes";
+    expect(() => readConfig(switched)).toThrow("routerDemo.enabled");
+    const unlimited = load();
+    delete unlimited.routerDemo.runsPerHour;
+    expect(() => readConfig(unlimited)).toThrow("routerDemo.runsPerHour");
     const empty = load();
     empty.networks.testnet.rpc = [];
     expect(() => readConfig(empty)).toThrow("networks.testnet.rpc");

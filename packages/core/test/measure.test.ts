@@ -25,6 +25,7 @@ const config: WiraConfig = {
   discover: { ledgers: 100, windowLedgers: 10, sacWindows: 2, sacWindowLedgers: 5, pageEvents: 10, custom: 2, sac: 1, smallBelow: 10 },
   demand: { events: 1, windowLedgers: 1, maxWindows: 1, pageEvents: 1, assets: [] },
   builds: { busiest: 3 },
+  routerDemo: { enabled: true, concurrentRuns: 1, queue: 1, runsPerClientPerHour: 1, runsPerHour: 1, timeoutMs: 1 },
   probe: { id: "4815162342" },
 };
 

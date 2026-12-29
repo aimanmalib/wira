@@ -86,6 +86,14 @@
       "2a06:98c0::/29", "2c0f:f248::/32"
     ]
   },
+  "routerDemo": {
+    "enabled": true,
+    "concurrentRuns": 1,
+    "queue": 3,
+    "runsPerClientPerHour": 3,
+    "runsPerHour": 30,
+    "timeoutMs": 60000
+  },
   "judge": {
     "tokens": [
       "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",

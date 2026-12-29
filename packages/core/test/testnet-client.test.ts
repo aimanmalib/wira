@@ -1,8 +1,8 @@
-import { RpcPool } from "@wira/core";
 import { Account, Keypair, Networks } from "@stellar/stellar-sdk/base";
 import type { Server } from "@stellar/stellar-sdk/rpc";
 import { expect, it } from "vitest";
-import { CallRefusedError, TestnetClient } from "../../../scripts/testnet/client.js";
+import { RpcPool } from "../src/rpc.js";
+import { CallRefusedError, TestnetClient } from "../src/testnet-client.js";
 
 const CONTRACT = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 

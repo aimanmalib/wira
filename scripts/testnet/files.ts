@@ -21,12 +21,16 @@ export interface Deployment {
 
 /** The recorded run of `npm run demo:testnet`. */
 export interface Demo {
+  /** When the router payment closed, ISO 8601. */
+  recorded_at: string;
   payer: string;
   /** W address: the receiver contract plus `id`. */
   to: string;
   id: string;
   mint_tx: string;
   rejected_simulation: { ledger: number; plain: Json; muxed: Json };
+  /** Smallest unit of the token, as the `routed` event reported it. */
+  routed_amount: string;
   router_pay_tx: string;
   sac_pay_tx: string;
 }

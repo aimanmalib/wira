@@ -70,6 +70,19 @@ export interface BuildsConfig {
   busiest: number;
 }
 
+/** The button on the site that runs the router on testnet. */
+export interface RouterDemoConfig {
+  enabled: boolean;
+  /** Runs at the same time, for all visitors together. */
+  concurrentRuns: number;
+  /** Visitors that may wait for a run. */
+  queue: number;
+  runsPerClientPerHour: number;
+  runsPerHour: number;
+  /** One run, without the wait before it. */
+  timeoutMs: number;
+}
+
 export interface WiraConfig {
   networks: Record<string, NetworkConfig>;
   rpc: RpcConfig;
@@ -77,6 +90,7 @@ export interface WiraConfig {
   discover: DiscoverConfig;
   demand: DemandConfig;
   builds: BuildsConfig;
+  routerDemo: RouterDemoConfig;
   probe: { id: string };
 }
 
@@ -93,16 +107,18 @@ export function readConfig(json: unknown): WiraConfig {
     ["discover", ["ledgers", "windowLedgers", "sacWindows", "sacWindowLedgers", "pageEvents", "custom", "sac", "smallBelow"]],
     ["demand", ["events", "windowLedgers", "maxWindows", "pageEvents"]],
     ["builds", ["busiest"]],
+    ["routerDemo", ["concurrentRuns", "queue", "runsPerClientPerHour", "runsPerHour", "timeoutMs"]],
   ] as const) {
     const values = config?.[group] as unknown as Record<string, unknown> | undefined;
     for (const key of keys) {
       const value = values?.[key];
-      const min = key === "retries" || key === "backoffMs" ? 0 : 1;
+      const min = key === "retries" || key === "backoffMs" || key === "queue" ? 0 : 1;
       if (!Number.isInteger(value) || (value as number) < min) {
         throw new ConfigError(`${group}.${key} must be an integer of at least ${min}`);
       }
     }
   }
+  if (typeof config.routerDemo.enabled !== "boolean") throw new ConfigError("routerDemo.enabled must be true or false");
   if (!Array.isArray(config.demand.assets) || config.demand.assets.length === 0) throw new ConfigError("demand.assets is empty");
   for (const { code, contract } of config.demand.assets) {
     if (!code || parseAddress(contract).kind !== "C") throw new ConfigError("demand.assets needs a code and a C address for each asset");

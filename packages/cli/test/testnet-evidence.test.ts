@@ -63,6 +63,11 @@ describe("deployments/testnet.json", () => {
     for (const hash of [demo.router_pay_tx, demo.sac_pay_tx]) expect(envelopeOf(hash)).toContain(demo.to);
   });
 
+  it("the time and the amount are those of the router payment", () => {
+    expect(depositsOf(demo.router_pay_tx)).toMatchObject([{ amount: BigInt(demo.routed_amount) }]);
+    expect(Date.parse(demo.recorded_at)).toBe(Number(evidence(demo.router_pay_tx).createdAt) * 1000);
+  });
+
   it("the refused simulation differs from the accepted one only in the id", () => {
     const { plain, muxed } = demo.rejected_simulation;
     expect(plain).toMatchObject({ to: receiver.contract, ok: true });

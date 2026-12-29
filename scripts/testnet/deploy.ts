@@ -5,9 +5,10 @@
  * is enough: no contract gives its deployer any rights.
  */
 import { RpcPool } from "@wira/core";
+import { TestnetClient } from "@wira/core/router-demo";
 import { Address, Keypair, Operation } from "@stellar/stellar-sdk/base";
-import { run, TestnetClient } from "./client.js";
 import { loadConfig, readOwnWasm, saveDeployment, saveEvidence, type Deployed } from "./files.js";
+import { run } from "./run.js";
 
 /** 120 days, at about five seconds per ledger. */
 const LIFE_IN_LEDGERS = 120 * 17_280;

@@ -1,4 +1,3 @@
-import { errorMessage, shortError, type RpcPool } from "@wira/core";
 import {
   Contract,
   Operation,
@@ -8,7 +7,9 @@ import {
   type nativeToScVal,
   xdr,
 } from "@stellar/stellar-sdk/base";
-import { Api, assembleTransaction } from "@stellar/stellar-sdk/rpc";
+import { Api, assembleTransaction, type Server } from "@stellar/stellar-sdk/rpc";
+import type { RpcPool } from "./rpc.js";
+import { shortError } from "./simulate.js";
 
 type SorobanData = ReturnType<SorobanDataBuilder["build"]>;
 type ScVal = ReturnType<typeof nativeToScVal>;
@@ -21,19 +22,25 @@ export class CallRefusedError extends Error {
 const FEE = "1000000";
 const TIMEOUT_S = 120;
 const POLL_ATTEMPTS = 60;
+const POLL_MS = 1000;
 
-/** Signs with one test account and waits for every transaction. */
+/** Signs with one test account and waits for every transaction. Once `signal` is aborted, it sends nothing more. */
 export class TestnetClient {
   constructor(
     private readonly pool: RpcPool,
     private readonly passphrase: string,
     private readonly signer: Keypair,
+    private readonly signal?: AbortSignal,
   ) {}
+
+  private ask<T>(method: string, request: (server: Server) => Promise<T>): Promise<T> {
+    return this.pool.call(method, request, this.signal);
+  }
 
   /** Creates the account with friendbot. A retry finds it already there. */
   async fund(): Promise<void> {
     const address = this.signer.publicKey();
-    await this.pool.call("friendbot", async (server) => {
+    await this.ask("friendbot", async (server) => {
       try {
         await server.getAccount(address);
       } catch {
@@ -58,37 +65,33 @@ export class TestnetClient {
     operation: ReturnType<typeof Operation.extendFootprintTtl>,
     footprint?: SorobanData,
   ): Promise<Api.GetSuccessfulTransactionResponse> {
-    const account = await this.pool.call("getLedgerEntries", (server) => server.getAccount(this.signer.publicKey()));
+    const account = await this.ask("getLedgerEntries", (server) => server.getAccount(this.signer.publicKey()));
     const builder = new TransactionBuilder(account, { fee: FEE, networkPassphrase: this.passphrase })
       .addOperation(operation)
       .setTimeout(TIMEOUT_S);
     if (footprint) builder.setSorobanData(footprint);
     const draft = builder.build();
-    const simulation = await this.pool.call("simulateTransaction", (server) => server.simulateTransaction(draft));
+    const simulation = await this.ask("simulateTransaction", (server) => server.simulateTransaction(draft));
     if (Api.isSimulationError(simulation)) throw new CallRefusedError(shortError(simulation.error));
     const transaction = assembleTransaction(draft, simulation).build();
     transaction.sign(this.signer);
 
     // Sending the same signed transaction again is harmless: it can only be applied once.
-    const { hash } = await this.pool.call("sendTransaction", async (server) => {
+    const { hash } = await this.ask("sendTransaction", async (server) => {
       const sent = await server.sendTransaction(transaction);
       if (sent.status === "TRY_AGAIN_LATER") throw new Error("the network asked to try again later");
       return sent;
     });
-    const result = await this.pool.call("getTransaction", (server) =>
-      server.pollTransaction(hash, { attempts: POLL_ATTEMPTS }),
+    const result = await this.ask("getTransaction", (server) =>
+      server.pollTransaction(hash, {
+        attempts: POLL_ATTEMPTS,
+        sleepStrategy: () => {
+          this.signal?.throwIfAborted();
+          return POLL_MS;
+        },
+      }),
     );
     if (result.status !== Api.GetTransactionStatus.SUCCESS) throw new Error(`Transaction ${hash}: ${result.status}`);
     return result;
-  }
-}
-
-/** Runs a script. Only the message of an error is printed, never the objects behind it. */
-export async function run(main: () => Promise<void>): Promise<void> {
-  try {
-    await main();
-  } catch (error) {
-    console.error(`Failed: ${errorMessage(error)}`);
-    process.exitCode = 1;
   }
 }

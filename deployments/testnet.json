@@ -20,6 +20,7 @@
     "deploy_tx": "61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d"
   },
   "demo": {
+    "recorded_at": "2026-12-28T19:46:51.000Z",
     "payer": "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y",
     "to": "WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZNDG66TPUN4OQG6ZO",
     "id": "12999349670986092161",
@@ -41,6 +42,7 @@
         "event_data": null
       }
     },
+    "routed_amount": "250000000",
     "router_pay_tx": "efa8d7bd5829e6ab0bf5fa8315206f7b4ee0058dbda5ac8e607d6bdb53406a23",
     "sac_pay_tx": "92a5370595c710623b420e500248bee45337bbfc9621ecaf5c3921db4b3147bd"
   }

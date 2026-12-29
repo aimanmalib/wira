@@ -18,6 +18,10 @@
       "types": "./dist/printable.d.ts",
       "default": "./dist/printable.js"
     },
+    "./router-demo": {
+      "types": "./dist/router-demo.d.ts",
+      "default": "./dist/router-demo.js"
+    },
     "./simulate": {
       "types": "./dist/simulate.d.ts",
       "default": "./dist/simulate.js"
