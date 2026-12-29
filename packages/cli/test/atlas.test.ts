@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { auditAtlas } from "../src/atlas-files.js";
 import { unsupportedClaims } from "../src/claims.js";
 import { findings, headline } from "../src/stats.js";
-import { compareRecords, pickSample } from "../src/verify.js";
+import { compareRecords, pickRows, pickSample } from "../src/verify.js";
 import { wira } from "./wira.js";
 
 // An atlas made of the recorded measurements in fixtures/, so that a new scan does not change these tests.
@@ -79,6 +79,36 @@ describe("unsupportedClaims", () => {
     expect(unsupportedClaims(text, atlas)).toHaveLength(1);
   });
 
+  const { confirmed_by_simulation: simulated, confirmed_by_spec: declared } = atlas.totals.w;
+
+  it.each([
+    [`${simulated} confirmed by simulation, ${declared} by the contract spec alone`],
+    [`**${simulated}** confirmed\nby simulation, ${declared} by their contract spec`],
+    [`Simulation confirmed ${simulated}. By specification: ${declared}`],
+  ])("accepts the split %j", (text) => {
+    expect(unsupportedClaims(text, atlas)).toEqual([]);
+  });
+
+  it.each([
+    [`${simulated + 1} confirmed by simulation`],
+    [`**${simulated + 1}** confirmed\nby simulation`],
+    ["Eleven were confirmed by simulation"],
+    [`${declared + 1} by the contract spec alone`],
+    [`${declared + 1} by their contract spec`],
+    [`${declared + 1} known only from the specification`],
+    [`simulation confirmed ${simulated + 1}`],
+    [`by the contract spec: ${declared + 1}`],
+  ])("refuses the split %j", (text) => {
+    expect(unsupportedClaims(text, atlas)).toHaveLength(1);
+  });
+
+  it("does not accept the two halves of the split in each other's place", () => {
+    const apart = build();
+    for (const totals of [apart.totals.w, apart.totals.m]) Object.assign(totals, { confirmed_by_simulation: 3, confirmed_by_spec: 4 });
+    expect(unsupportedClaims("3 confirmed by simulation, 4 by the contract spec alone", apart)).toEqual([]);
+    expect(unsupportedClaims("4 confirmed by simulation, 3 by the contract spec alone", apart)).toHaveLength(2);
+  });
+
   it("refuses a claim about every token when a window could not be read", () => {
     const text = "Wira measured every custom token that moved.";
     expect(unsupportedClaims(text, atlas)).toEqual([]);
@@ -102,6 +132,12 @@ describe("findings", () => {
 });
 
 describe("live verification", () => {
+  it("takes named rows in the order given and refuses a contract outside the atlas", () => {
+    const rows = [{ contract: "A" }, { contract: "B" }, { contract: "C" }];
+    expect(pickRows(rows, ["C", "A", "C"])).toEqual([{ contract: "C" }, { contract: "A" }]);
+    expect(() => pickRows(rows, ["A", "D"])).toThrow('"D" is not in the atlas');
+  });
+
   it("draws distinct rows and at most all of them", () => {
     expect(new Set(pickSample([1, 2, 3, 4], "3")).size).toBe(3);
     expect(pickSample([1, 2], "9").sort()).toEqual([1, 2]);

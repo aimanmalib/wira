@@ -12,7 +12,7 @@ import { runVerify } from "./verify.js";
 const USAGE = `Usage:
   wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--rpc <url>] [--json] [--save <file>]
   wira verify --offline
-  wira verify [--sample <n>] [--rpc <url>]
+  wira verify [<token contract>... | --sample <n>] [--rpc <url>]
   wira stats [--markdown]
   wira scan [--out <directory>] [--rpc <url>]
   wira address encode <G or C address> <id>

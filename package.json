@@ -18,6 +18,7 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:live": "vitest run --config vitest.live.config.ts",
+    "judge": "npm run --silent build && node packages/cli/dist/judge.js",
     "demo:testnet": "npm run --silent build && node dist/scripts/testnet/demo.js",
     "deploy:testnet": "npm run --silent build && node dist/scripts/testnet/deploy.js",
     "findings": "npm run --silent build && ./wira stats --markdown > docs/findings.md",

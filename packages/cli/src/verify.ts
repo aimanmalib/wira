@@ -19,8 +19,8 @@ import { openPool } from "./pool.js";
 const FIXTURES = "fixtures";
 
 export async function runVerify(args: string[], flags: Flags): Promise<number> {
-  if (args.length > 0) throw new UsageError(`Unexpected argument "${args[0]}"`);
-  if (!flags.offline) return verifyLive(flags);
+  if (!flags.offline) return verifyLive(args, flags);
+  if (args.length > 0) throw new UsageError("--offline replays every recorded token and takes no contract");
   const online = (["sample", "rpc"] as const).find((flag) => flags[flag] !== undefined);
   if (online) throw new UsageError(`--${online} has no use with --offline`);
   return verifyOffline();
@@ -52,10 +52,11 @@ export function replay({ evidence, record }: SavedMeasurement): string[] {
   return differences(toPlain(record), toPlain(recordFromEvidence(evidence)));
 }
 
-/** Measures rows of the atlas again on the network, all of them or a random sample. */
-async function verifyLive(flags: Flags): Promise<number> {
+/** Measures rows of the atlas again on the network: the named ones, a random sample, or all of them. */
+async function verifyLive(contracts: string[], flags: Flags): Promise<number> {
+  if (contracts.length > 0 && flags.sample !== undefined) throw new UsageError("Name the contracts or use --sample, not both");
   const atlas = loadAtlas();
-  const rows = pickSample(atlas.tokens, flags.sample);
+  const rows = contracts.length > 0 ? pickRows(atlas.tokens, contracts) : pickSample(atlas.tokens, flags.sample);
   const config = loadConfig();
   const pool = openPool(config, atlas.network, flags);
   const { network } = atlas;
@@ -82,6 +83,14 @@ export function compareRecords(saved: Pick<TokenRecord, "verdict">, now: Pick<To
 
 function weaker(now: TokenRecord, saved: TokenRecord): boolean {
   return (["w", "m"] as const).some((kind) => saved.basis[kind] === "simulation" && now.basis[kind] !== "simulation");
+}
+
+export function pickRows<T extends { contract: string }>(rows: T[], contracts: string[]): T[] {
+  return [...new Set(contracts)].map((contract) => {
+    const row = rows.find((candidate) => candidate.contract === contract);
+    if (!row) throw new UsageError(`"${contract}" is not in the atlas. To measure it, use wira check`);
+    return row;
+  });
 }
 
 export function pickSample<T>(rows: T[], size: string | undefined): T[] {

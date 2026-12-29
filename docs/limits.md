@@ -1,0 +1,43 @@
+# Limits
+
+What Wira does not do, and what its results do not say.
+
+## The atlas
+
+- **It is a small sample.** Ten custom tokens, chosen by number of transfer events. That says nothing about value held or
+  number of holders, and a token near the end of the list has few transfers.
+- **It is a snapshot.** Each row was measured at the ledger shown. A token team can upgrade its contract at any time.
+  Nothing refreshes the atlas by itself.
+- **A "spec only" verdict is weaker.** It rests on the declared parameter type, because no address was found that could
+  make even the plain transfer. That can mean an allow list, a paused token, or holders without a spendable balance.
+- **A simulation is not a payment.** It runs the contract against the current ledger state on one RPC endpoint. Wira
+  trusts what that endpoint says.
+- **One payer stands for the token.** A contract could treat other payers, amounts or destinations differently.
+- **"Accepts but drops the id" is about the event of the token.** A token could record the id somewhere Wira does not look.
+- **A verdict is about compatibility only.** It is not a review of a token's safety or quality.
+
+## The check
+
+- It depends on public RPC endpoints, which limit requests and are sometimes slow or unavailable.
+- Payers are found in events the endpoints still keep, about seven days. A token without a recent transfer or mint gets a
+  verdict from its spec.
+- The site keeps an answer for ten minutes and limits how many checks a visitor can start.
+
+## The router
+
+- **Testnet only, and not audited.** Do not use it with real funds.
+- **The recipient has to take part.** An exchange that does not read `routed` events from this router will see the tokens
+  arrive without an id.
+- **An event is worth as much as the token in it.** A dishonest token can report any balance. A recipient has to list the
+  tokens and the router it accepts, as `examples/receiver-indexer.ts` does.
+- **It cannot be changed.** A fix means a new contract with a new address.
+- The demo pays a mock token. No third-party token was paid through the router.
+- Testnet is reset from time to time. After that the links stop working, and `deployments/testnet-evidence/` keeps the
+  recorded answers.
+
+## Not done
+
+- Wallet connection on the site.
+- Automatic refresh of the atlas.
+- Packages on npm or crates.io. Use a clone.
+- Use by an exchange, a wallet or a token team.

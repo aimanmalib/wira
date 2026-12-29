@@ -1,0 +1,34 @@
+# Architecture
+
+```mermaid
+flowchart TD
+  RPC[Public Stellar RPC endpoints] --> D[discover: count transfer events]
+  RPC --> S[spec: read the transfer signature]
+  RPC --> M[holders and simulate: paired transfers]
+  D --> E[Saved evidence]
+  S --> E
+  M --> E
+  E --> C[classify: a pure function]
+  C --> A[atlas/mainnet.json]
+  C --> CLI[wira check]
+  C --> API[site: /api/check]
+  A --> SITE[site: table]
+  A --> F[docs/findings.md]
+```
+
+| Part | Role |
+|---|---|
+| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals |
+| `packages/cli` | The `wira` command, the figures check and `npm run judge` |
+| `apps/web` | One Next.js page. The table comes from files at build time, the check calls the same function as the command |
+| `contracts/router` | `pay` moves a token from payer to base address and publishes the id |
+| `contracts/sample-legacy-token`, `contracts/omnibus-demo` | A mock token that refuses W, and an address to receive at |
+| `scripts/testnet`, `examples` | Deploy and demo on testnet, and a recipient that credits deposits by id |
+
+Two rules hold it together:
+
+- **Evidence first.** A live check saves parsed RPC answers and derives the record from them. The same function derives it
+  again offline, so a reader can repeat the reasoning without a network.
+- **One record for a token.** `wira check --json`, the atlas and `/api/check` return the same fields.
+
+The router and the measurement do not depend on each other. Reasons are in [decisions](decisions).

@@ -120,7 +120,7 @@ function cell(text: string): string {
   return printable(text).replace(/[\\`*_[\]<>|&~#!]/g, "\\$&");
 }
 
-/** Every pair, percentage and ledger that a text about this atlas may state. */
+/** Every pair, split, percentage and ledger that a text about this atlas may state. */
 export function facts(atlas: Atlas) {
   const { totals, window, tokens } = atlas;
   const total = totals.custom_tokens;
@@ -133,6 +133,9 @@ export function facts(atlas: Atlas) {
   const windows = window.windows_ok + window.windows_failed;
   return {
     pairs: new Set([...parts.map((n) => `${n} of ${total}`), `${window.windows_ok} of ${windows}`]),
+    splits: new Set(
+      [totals.w, totals.m].flatMap((t) => [`${t.confirmed_by_simulation} by simulation`, `${t.confirmed_by_spec} by spec`]),
+    ),
     shares: new Set([totals.share_of_transfers_rejecting]),
     ledgers: new Set([atlas.ledger, window.from_ledger, window.to_ledger, ...tokens.map(({ ledger }) => ledger)]),
   };

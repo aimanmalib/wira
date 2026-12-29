@@ -9,17 +9,33 @@ const NUMBER = `\\d[\\d,]*|${WORDS.join("|")}`;
 const PAIR = new RegExp(`\\b(${NUMBER})(?: (?:out )?of (?:the |these |those )?|/)(${NUMBER})\\b`, "gi");
 const SHARE = /(\d+(?:\.\d+)?)\s?(?:%|percent\b|per cent\b)/gi;
 const LEDGER = /\bledgers?\s+(\d[\d,]*)/gi;
+/** "3 confirmed by simulation", "four by their contract spec". The words between may not cross punctuation. */
+const SPLIT = new RegExp(
+  `\\b(${NUMBER})(?: [a-z-]+){0,4}? (?:by|from|in|on|through|with)(?: [a-z-]+){0,2}? (simulation|spec)(?:s|ification)?\\b`,
+  "gi",
+);
+/** "simulation confirmed 3", "by the contract spec: 4". */
+const SPLIT_AFTER = new RegExp(`\\b(simulation|spec)(?:s|ification)?(?::| \\(| (?:confirms|confirmed|shows|showed|found|proves))? ?\\b(${NUMBER})\\b`, "gi");
 /** "every token", "all custom tokens on mainnet", "each of the active tokens". */
 const COMPLETE = /\b(?:every|all)\b(?: [\w-]+){0,4} tokens?\b/gi;
 
 /** One line for each statement the atlas does not support. */
 export function unsupportedClaims(text: string, atlas: Atlas): string[] {
   const known = facts(atlas);
-  // A claim may run over a line break.
-  const flat = text.replace(/\s+/g, " ");
+  // A claim may run over a line break or be partly bold.
+  const flat = text.replace(/\*+/g, "").replace(/\s+/g, " ");
   const problems: string[] = [];
   for (const [claim, part, whole] of flat.matchAll(PAIR)) {
     if (!known.pairs.has(`${toNumber(part!)} of ${toNumber(whole!)}`)) problems.push(`"${claim}" is not a count in the atlas`);
+  }
+  const splits = [
+    ...[...flat.matchAll(SPLIT)].map(([claim, count, basis]) => ({ claim, count, basis })),
+    ...[...flat.matchAll(SPLIT_AFTER)].map(([claim, basis, count]) => ({ claim, count, basis })),
+  ];
+  for (const { claim, count, basis } of splits) {
+    if (!known.splits.has(`${toNumber(count!)} by ${basis!.toLowerCase()}`)) {
+      problems.push(`"${claim}" is not the split in the atlas`);
+    }
   }
   for (const [claim, share] of flat.matchAll(SHARE)) {
     if (!known.shares.has(Number(share))) problems.push(`"${claim}" is not a share in the atlas`);
