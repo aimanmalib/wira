@@ -1,6 +1,7 @@
 # Demo film
 
-About a minute, 1920 × 1080, with sound. The film itself is not kept in Git.
+[Watch it on YouTube](https://youtu.be/1LVo3ptTxFI): 67 seconds, 1920 × 1080, with sound. The file is not kept in Git. It is
+attached to the [v1.0.0 release](https://github.com/aimanmalib/wira/releases/tag/v1.0.0) as `demo.mp4`.
 
 - [narration.md](narration.md): the words, and what is on screen.
 - [captions.srt](captions.srt): the captions with their times.
