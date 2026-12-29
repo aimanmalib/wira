@@ -139,7 +139,7 @@ administrator or upgrade path. The recipient has to read events from a router it
 | Who | What to do |
 |---|---|
 | Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
-| Wallets | Run `./wira check <contract> --json`, or read [atlas/mainnet.json](atlas/mainnet.json), before the payer signs. Warn when the payment would fail or arrive without its id |
+| Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
 | Token teams | Measure your own contract with `./wira check <contract>`. If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id |
 | Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#how-it-works), which is on testnet |
 
@@ -202,7 +202,7 @@ and the contracts were made during the event. Two things are not original event 
 
 ## Documentation
 
-[Method](docs/method.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) ·
+[Method](docs/method.md) · [API](docs/api.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) ·
 [Test results](docs/TEST-RESULTS.md) · [Findings](docs/findings.md) · [On-chain references](docs/onchain.md) ·
 [Decisions](docs/decisions) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 

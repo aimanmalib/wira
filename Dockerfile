@@ -1,4 +1,4 @@
-# The Wira site: one page and /api/check. Build it from the root of the repository:
+# The Wira site: its pages and its API. Build it from the root of the repository:
 #   docker build -t wira-web . && docker run --rm -p 3000:3000 wira-web
 # No secret is needed, at build time or at run time.
 FROM node:22-alpine AS builder

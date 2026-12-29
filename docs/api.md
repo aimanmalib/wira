@@ -1,0 +1,145 @@
+# API for wallets
+
+Two addresses answer in JSON, so a wallet can ask before the payer signs. You need no key, and a page on any site can call
+them from the browser. Both only read: nothing is sent to the network.
+
+| Address | Answer | Schema |
+|---|---|---|
+| `GET /api/check?token=<contract>` | One token, simulated on mainnet when you ask. Add `network=testnet` for a testnet token | [check.schema.json](schema/check.schema.json) |
+| `GET /api/atlas.json` | Every token of the last scan. The same file as [atlas/mainnet.json](../atlas/mainnet.json) | [atlas.schema.json](schema/atlas.schema.json) |
+
+## Two calls
+
+```sh
+CONTRACT=CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
+curl "https://wira.sasateguh.com/api/check?token=$CONTRACT"
+```
+
+```sh
+curl "https://wira.sasateguh.com/api/atlas.json"
+```
+
+## The answer
+
+This is the atlas row of SolvBTC in the form of `/api/check`, shortened. A live answer has every field in
+[token.schema.json](schema/token.schema.json), and its own ledger.
+
+```json
+{
+  "schema": 1,
+  "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+  "ledger": 66247791,
+  "kind": "custom",
+  "symbol": "SolvBTC",
+  "decimals": 8,
+  "static": {
+    "transfer_params": [
+      "address",
+      "address",
+      "i128"
+    ],
+    "to_type": "address",
+    "sep41_shape": true
+  },
+  "dynamic": {
+    "contract_dest": {
+      "control": {
+        "ok": true,
+        "error": null,
+        "event_data": {
+          "i128": "1"
+        }
+      },
+      "muxed": {
+        "ok": false,
+        "error": "Error(WasmVm, InvalidAction)",
+        "event_data": null
+      }
+    }
+  },
+  "verdict": {
+    "w": "rejects",
+    "m": "rejects"
+  },
+  "basis": {
+    "w": "simulation",
+    "m": "simulation"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW",
+  "notes": []
+}
+```
+
+`verdict.w` is the result for a W address and `verdict.m` for an M address. `dynamic` holds the simulations: `control` pays
+the plain address, and `muxed` pays the same address with an id. A live answer adds `checked_at`, and `cache`, which is
+`hit` when a recent answer is repeated. `symbol` and `name` are whatever the contract answers, so escape them before you
+show them.
+
+| Verdict | What to tell the payer |
+|---|---|
+| `tags_id` | Nothing. The id arrives with the payment |
+| `drops_id` | The payment would arrive, and nothing on it would say whose it is |
+| `rejects` | The payment would fail |
+| `rejects_static` | The payment should fail. The contract declares a plain address, and no payer was found to simulate with |
+| `accepts_static` | It is not confirmed that the id arrives. No payer was found to simulate with |
+| `not_sep41` | This contract does not have the `transfer` function of a fungible token |
+| `unknown` | The evidence contradicts itself. Treat the token as not checked |
+
+## Check before you send
+
+[examples/check-before-send.ts](../examples/check-before-send.ts) returns a sentence for the payer, or `null` when the id
+will arrive:
+
+```ts
+const WIRA = "https://wira.sasateguh.com";
+
+/** What to tell the payer before they sign, or null when the id will arrive with the payment. */
+export async function warningBeforeSend(token: string, to: string): Promise<string | null> {
+  const kind = to.startsWith("W") ? "w" : to.startsWith("M") ? "m" : null;
+  if (kind === null) return null; // A plain address carries no id.
+
+  const unchecked = "This token could not be checked. Send a small amount first.";
+  const response = await fetch(`${WIRA}/api/check?${new URLSearchParams({ token })}`).catch(() => null);
+  if (!response?.ok) return unchecked;
+  const answer = (await response.json()) as { schema: number; verdict: { w: string; m: string } };
+  if (answer.schema !== 1) return unchecked;
+
+  switch (answer.verdict[kind]) {
+    case "tags_id":
+      return null;
+    case "drops_id":
+      return "The payment would arrive without its id. The receiver may not know it is yours.";
+    case "rejects":
+    case "rejects_static":
+      return "This token cannot be paid to this kind of address.";
+    default:
+      return "It is not confirmed that the id arrives with this token. Send a small amount first.";
+  }
+}
+```
+
+## Errors
+
+Every other status has the same `schema` and a code in `error`, for example `{"schema":1,"error":"not_found"}`.
+
+| Status | `error` | Meaning |
+|---|---|---|
+| 400 | `missing_token`, `invalid_address`, `account_address`, `muxed_address`, `unknown_network` | The request is wrong. Asking again gives the same answer |
+| 404 | `not_found` | There is no contract at this address on that network |
+| 429 | `rate_limited` | Too many checks. The `Retry-After` header gives the seconds to wait |
+| 500 | `failed` | The check stopped on an answer it could not read |
+| 502 | `unreachable`, `timeout` | The public RPC endpoints did not answer in time. Ask again in a minute |
+
+## Limits
+
+- One IP address can start 10 new measurements a minute, and the site runs 4 at a time. A server with many users should
+  keep a copy of the atlas.
+- An answer is kept for 10 minutes. A repeated one does not count against the limit.
+- A check takes 2 to 20 seconds, and stops after 20. Let the payer continue when no answer comes.
+- `schema` goes up when a field is added, removed or changes its meaning.
+- The atlas does not refresh by itself. Compare its `ledger` with the current one.
+- One person runs this service, on one server and without a promise of uptime. To depend on nobody, run
+  `./wira check <contract> --json` or the site from a clone.
+
+A verdict is about compatibility at the ledger shown. See [limits.md](limits.md) for what it does not tell you.

@@ -25,7 +25,7 @@ flowchart TD
 |---|---|
 | `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code, `router-demo.ts` runs the router on testnet |
 | `packages/cli` | The `wira` command, the figures check and `npm run judge` |
-| `apps/web` | One Next.js page. The table comes from files at build time, the check and the testnet run call the same functions as the commands |
+| `apps/web` | A Next.js site: the atlas, and a page about the [API](api.md). The table comes from files at build time, the check and the testnet run call the same functions as the commands |
 | `contracts/router` | `pay` moves a token from payer to base address and publishes the id |
 | `contracts/sample-legacy-token`, `contracts/omnibus-demo` | A mock token that refuses W, and an address to receive at |
 | `scripts/testnet`, `examples` | Deploy and demo on testnet, and a recipient that credits deposits by id |
@@ -34,6 +34,7 @@ Two rules hold it together:
 
 - **Evidence first.** A live check saves parsed RPC answers and derives the record from them. The same function derives it
   again offline, so a reader can repeat the reasoning without a network.
-- **One record for a token.** `wira check --json`, the atlas and `/api/check` return the same fields.
+- **One record for a token.** `wira check --json`, the atlas and `/api/check` return the same fields, described
+  in [schema](schema).
 
 The router and the measurement do not depend on each other. Reasons are in [decisions](decisions).

@@ -15,6 +15,8 @@
 - The README opens with a two-minute check, and gives the event dates up to the extended deadline, 1 January 2027.
 - `POST /api/demo/router` and a button on the site run the router demo on testnet: a payment to a W address is refused,
   then arrives through the router. `npm run demo:testnet` runs the same code.
+- `GET /api/check` and `GET /api/atlas.json` can be called from a page on any site. Each answer has a `schema` number and a
+  JSON Schema in `docs/schema/`. `docs/api.md` and the API page of the site describe both, with an example for wallets.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 

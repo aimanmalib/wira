@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aimanmalib/wira/main/docs/schema/atlas.schema.json",
+  "title": "The atlas: atlas/mainnet.json and GET /api/atlas.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "network",
+    "generated_at",
+    "ledger",
+    "rpc_hosts",
+    "window",
+    "probe",
+    "sample",
+    "totals",
+    "tokens"
+  ],
+  "properties": {
+    "schema": {
+      "const": 2
+    },
+    "network": {
+      "const": "mainnet"
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO 8601 time in UTC.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "ledger": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Latest ledger at which a token was measured."
+    },
+    "rpc_hosts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "window": {
+      "type": "object",
+      "description": "The ledgers in which transfers were counted.",
+      "required": [
+        "from_ledger",
+        "to_ledger",
+        "windows_ok",
+        "windows_failed",
+        "custom_contracts",
+        "custom_transfers",
+        "small_below"
+      ],
+      "properties": {
+        "from_ledger": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "to_ledger": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Not included."
+        },
+        "windows_ok": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "windows_failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_contracts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_transfers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "small_below": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "probe": {
+      "type": "object",
+      "description": "The destination of the simulated payments.",
+      "required": [
+        "contract",
+        "account",
+        "id"
+      ],
+      "properties": {
+        "contract": {
+          "type": "string",
+          "pattern": "^C[A-Z2-7]{55}$"
+        },
+        "account": {
+          "type": "string",
+          "pattern": "^[CG][A-Z2-7]{55}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sample": {
+      "type": "object",
+      "description": "How the tokens were chosen.",
+      "required": [
+        "custom",
+        "sac",
+        "added",
+        "not_tokens",
+        "not_deployed"
+      ],
+      "properties": {
+        "custom": {
+          "$ref": "#/$defs/contracts"
+        },
+        "sac": {
+          "$ref": "#/$defs/contracts"
+        },
+        "added": {
+          "$ref": "#/$defs/contracts"
+        },
+        "not_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "contract",
+              "transfers",
+              "transfer_params"
+            ],
+            "properties": {
+              "contract": {
+                "type": "string",
+                "pattern": "^C[A-Z2-7]{55}$"
+              },
+              "transfers": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "transfer_params": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "not_deployed": {
+          "$ref": "#/$defs/contracts"
+        }
+      },
+      "additionalProperties": false
+    },
+    "totals": {
+      "type": "object",
+      "description": "Counts over `sample.custom`.",
+      "required": [
+        "custom_tokens",
+        "sac_checked",
+        "w",
+        "m",
+        "share_of_transfers_rejecting",
+        "small_tokens"
+      ],
+      "properties": {
+        "custom_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sac_checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "w": {
+          "$ref": "#/$defs/destination"
+        },
+        "m": {
+          "$ref": "#/$defs/destination"
+        },
+        "share_of_transfers_rejecting": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "small_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "token.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^C[A-Z2-7]{55}$"
+      }
+    },
+    "destination": {
+      "type": "object",
+      "required": [
+        "verdicts",
+        "cannot_be_paid",
+        "confirmed_by_simulation",
+        "confirmed_by_spec"
+      ],
+      "properties": {
+        "verdicts": {
+          "type": "object",
+          "required": [
+            "tags_id",
+            "drops_id",
+            "rejects",
+            "rejects_static",
+            "accepts_static",
+            "not_sep41",
+            "unknown"
+          ],
+          "properties": {
+            "tags_id": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "drops_id": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rejects": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rejects_static": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "accepts_static": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "not_sep41": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "cannot_be_paid": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confirmed_by_simulation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confirmed_by_spec": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

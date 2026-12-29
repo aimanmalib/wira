@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aimanmalib/wira/main/docs/schema/token.schema.json",
+  "title": "One measured token",
+  "description": "A row of the atlas. GET /api/check returns the same fields, with three of its own.",
+  "type": "object",
+  "$ref": "#/$defs/record",
+  "unevaluatedProperties": false,
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "contract",
+        "ledger",
+        "kind",
+        "symbol",
+        "name",
+        "decimals",
+        "wasm_hash",
+        "label",
+        "activity",
+        "static",
+        "dynamic",
+        "verdict",
+        "basis",
+        "conflict",
+        "reproduce",
+        "notes"
+      ],
+      "properties": {
+        "contract": {
+          "type": "string",
+          "pattern": "^C[A-Z2-7]{55}$"
+        },
+        "ledger": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Latest ledger when the simulations ran."
+        },
+        "kind": {
+          "enum": [
+            "custom",
+            "sac"
+          ],
+          "description": "`sac` is a Stellar Asset Contract, which the network itself implements."
+        },
+        "symbol": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What the contract answers. Escape it before you show it."
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What the contract answers. Escape it before you show it."
+        },
+        "decimals": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "wasm_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Project name from a public list. Only in the atlas.",
+              "required": [
+                "project",
+                "url",
+                "source"
+              ],
+              "properties": {
+                "project": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activity": {
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Transfers counted by the scan. Only in the atlas.",
+              "required": [
+                "transfers",
+                "window_ledgers"
+              ],
+              "properties": {
+                "transfers": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "window_ledgers": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "static": {
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "What the contract spec declares for `transfer`. Null for a Stellar Asset Contract.",
+              "required": [
+                "transfer_params",
+                "to_type",
+                "sep41_shape"
+              ],
+              "properties": {
+                "transfer_params": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "to_type": {
+                  "enum": [
+                    "address",
+                    "muxed_address",
+                    "other",
+                    null
+                  ]
+                },
+                "sep41_shape": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dynamic": {
+          "type": "object",
+          "required": [
+            "holder",
+            "holders_tried",
+            "contract_dest",
+            "account_dest"
+          ],
+          "properties": {
+            "holder": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[CG][A-Z2-7]{55}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The address the simulated payment came from. Null when none was found."
+            },
+            "holders_tried": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "contract_dest": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/pair"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Payment to a C address, then to the same address with an id (W)."
+            },
+            "account_dest": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/pair"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Payment to a G address, then to the same address with an id (M)."
+            }
+          },
+          "additionalProperties": false
+        },
+        "verdict": {
+          "type": "object",
+          "description": "The result for a W and for an M destination.",
+          "required": [
+            "w",
+            "m"
+          ],
+          "properties": {
+            "w": {
+              "$ref": "#/$defs/verdict"
+            },
+            "m": {
+              "$ref": "#/$defs/verdict"
+            }
+          },
+          "additionalProperties": false
+        },
+        "basis": {
+          "type": "object",
+          "description": "Which evidence decided each verdict.",
+          "required": [
+            "w",
+            "m"
+          ],
+          "properties": {
+            "w": {
+              "$ref": "#/$defs/basis"
+            },
+            "m": {
+              "$ref": "#/$defs/basis"
+            }
+          },
+          "additionalProperties": false
+        },
+        "conflict": {
+          "type": "boolean",
+          "description": "The spec and the simulation contradict each other."
+        },
+        "reproduce": {
+          "type": "string",
+          "description": "Command that repeats this measurement."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "sac"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "static": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "static": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "verdict": {
+      "enum": [
+        "tags_id",
+        "drops_id",
+        "rejects",
+        "rejects_static",
+        "accepts_static",
+        "not_sep41",
+        "unknown"
+      ]
+    },
+    "basis": {
+      "enum": [
+        "simulation",
+        "spec",
+        "sac"
+      ]
+    },
+    "pair": {
+      "type": "object",
+      "description": "Two simulations that differ only in the destination.",
+      "required": [
+        "control",
+        "muxed"
+      ],
+      "properties": {
+        "control": {
+          "$ref": "#/$defs/simulation"
+        },
+        "muxed": {
+          "$ref": "#/$defs/simulation"
+        }
+      },
+      "additionalProperties": false
+    },
+    "simulation": {
+      "type": "object",
+      "required": [
+        "ok",
+        "error",
+        "event_data"
+      ],
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_data": {
+          "description": "Data of the token's own transfer event, as XDR-JSON."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

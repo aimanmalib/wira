@@ -2,22 +2,14 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { Footer, Header } from "@/components/chrome";
-import { atlas, headline } from "@/lib/atlas";
+import { pageMetadata } from "@/lib/page-metadata";
 import { site, siteUrl } from "@/lib/site";
 import { t } from "@/lib/text";
 
-const title = t("meta.title");
-const description = t("meta.description");
-const image = { url: "/og.png", width: 1200, height: 630, alt: headline(atlas).title };
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
-  description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: site.name, title, description, url: "/", images: [image] },
-  twitter: { card: "summary_large_image", title, description, images: [image] },
+  ...pageMetadata("/", t("meta.title"), t("meta.description")),
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

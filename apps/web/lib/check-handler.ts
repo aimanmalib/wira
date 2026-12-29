@@ -1,6 +1,10 @@
 import { AddressError, ContractNotFoundError, RpcUnreachableError, parseAddress } from "@wira/core";
 import { CheckTimeoutError, RateLimitedError, type CheckService } from "./check-service";
 import type { FindClient } from "./client-ip";
+import { ANY_ORIGIN } from "./cors";
+
+/** Version of the answer, described in docs/schema/check.schema.json. It goes up when a field changes. */
+export const CHECK_SCHEMA = 1;
 
 /** What went wrong, for a program to read. The page has a sentence for each. */
 export type CheckFailure =
@@ -34,7 +38,8 @@ export function checkHandler({ service, networks, findClient, onError = console.
       const { kind } = parseAddress(token);
       if (kind === "G") return failure(400, "account_address");
       if (kind !== "C") return failure(400, "muxed_address");
-      return Response.json(await service.check(network, token, findClient(request.headers)), { headers: HEADERS });
+      const answer = await service.check(network, token, findClient(request.headers));
+      return Response.json({ schema: CHECK_SCHEMA, ...answer }, { headers: HEADERS });
     } catch (error) {
       if (error instanceof AddressError) return failure(400, "invalid_address");
       if (error instanceof ContractNotFoundError) return failure(404, "not_found");
@@ -49,8 +54,8 @@ export function checkHandler({ service, networks, findClient, onError = console.
   };
 }
 
-const HEADERS = { "Cache-Control": "no-store" };
+const HEADERS = { ...ANY_ORIGIN, "Cache-Control": "no-store" };
 
 function failure(status: number, error: CheckFailure, headers: Record<string, string> = {}): Response {
-  return Response.json({ error }, { status, headers: { ...HEADERS, ...headers } });
+  return Response.json({ schema: CHECK_SCHEMA, error }, { status, headers: { ...HEADERS, ...headers } });
 }

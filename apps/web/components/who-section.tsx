@@ -7,7 +7,7 @@ const LINK = "inline-flex min-h-touch items-center underline";
 /** One reader a row, with the one thing to do. */
 const READERS = [
   { reader: "exchange", href: "#atlas" },
-  { reader: "wallet", href: "#check" },
+  { reader: "wallet", href: "/api" },
   { reader: "token", href: `${site.repo}/blob/main/docs/method.md`, command: true },
   { reader: "vault", href: "#router" },
 ];

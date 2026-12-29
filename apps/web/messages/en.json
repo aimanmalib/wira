@@ -11,7 +11,8 @@
     "who": "Who needs it",
     "router": "Router",
     "limits": "What is wired",
-    "source": "Source code"
+    "source": "Source code",
+    "api": "API"
   },
   "headline": {
     "title": "{refused} of the {total} custom tokens that moved on Stellar mainnet in the last {span} ledgers cannot be paid to a muxed address.",
@@ -148,7 +149,7 @@
     "exchangeLink": "Find a token in the atlas",
     "wallet": "Wallets",
     "walletDo": "Check the token before the payer signs, and warn when the payment would fail or arrive without its id.",
-    "walletLink": "Check a token now",
+    "walletLink": "Ask from your wallet",
     "token": "Token teams",
     "tokenDo": "Measure your own contract with one command. If you can upgrade it, the change is one type and one event field: the destination becomes a MuxedAddress, and the event names the id.",
     "tokenCommand": "./wira check <your token contract>",
@@ -245,6 +246,43 @@
     "wallet": "Wallet connection",
     "walletNote": "The site never asks for a signature. The button above pays from a test account that the server makes for each run."
   },
+  "api": {
+    "metaTitle": "{name} API: check a Stellar token before you send",
+    "metaDescription": "Two addresses that say in JSON whether a Stellar token can be paid to an M or W address, for wallets and exchanges. No key is needed.",
+    "title": "Check a token before you send",
+    "lead": "A wallet can ask here before the payer signs, and warn when the payment would fail or arrive without its id. The answers are JSON. You need no key, and a page on any site can call them from the browser.",
+    "check": "One token, measured now",
+    "checkLead": "Simulates transfers of the token on mainnet, as the form on the home page does. Nothing is sent. Add network=testnet to ask about a testnet token.",
+    "atlas": "The atlas",
+    "atlasLead": "Every token of the last scan in one file, for a wallet that keeps its own copy. It does not refresh by itself: compare its ledger with the current one.",
+    "schemaOf": "JSON Schema of this answer",
+    "example": "An example for a wallet",
+    "exampleLead": "It returns a sentence for the payer, or nothing when the id will arrive.",
+    "exampleLabel": "Example code in TypeScript",
+    "exampleSource": "This file in the repository",
+    "verdicts": "What to tell the payer",
+    "verdictsLead": "The answer has one verdict for a W address, verdict.w, and one for an M address, verdict.m.",
+    "tags_id": "Nothing. The id arrives with the payment.",
+    "drops_id": "The payment would arrive, and nothing on it would say whose it is.",
+    "rejects": "The payment would fail.",
+    "rejects_static": "The payment should fail. The contract declares a plain address, and no payer was found to simulate with.",
+    "accepts_static": "It is not confirmed that the id arrives. No payer was found to simulate with.",
+    "not_sep41": "This contract does not have the transfer function of a fungible token.",
+    "unknown": "The evidence contradicts itself. Treat the token as not checked.",
+    "errors": "When there is no verdict",
+    "errorsLead": "Every other status has a code in the field error.",
+    "wrongInput": "The request is wrong. Asking again gives the same answer.",
+    "notFound": "There is no contract at this address on that network.",
+    "rateLimited": "Too many checks. The Retry-After header gives the seconds to wait.",
+    "failed": "The check stopped on an answer it could not read.",
+    "unreachable": "The public RPC endpoints did not answer in time. Ask again in a minute.",
+    "limits": "Limits",
+    "limitChecks": "One IP address can start {checks} new measurements a minute. Servers with many users should keep a copy of the atlas.",
+    "limitCache": "An answer is kept for {minutes} minutes. A repeated one has cache set to hit, and does not count.",
+    "limitTime": "A check takes 2 to 20 seconds, and stops after {seconds}. Let the payer continue when no answer comes.",
+    "limitVersion": "The field schema is the version of the answer. It goes up when a field is added, removed or changes its meaning.",
+    "docs": "The same page in the repository"
+  },
   "footer": {
     "disclaimer": "Not affiliated with the Stellar Development Foundation or with any token listed. Each verdict is a measurement at the ledger shown. Token teams can measure again with",
     "labels": "Project names and links come from the Stellar Ecosystem DB by Lumen Loop, selected and reformatted, under",
@@ -253,7 +291,7 @@
   },
   "notFound": {
     "title": "There is no page at this address",
-    "lead": "Everything is on one page: the atlas, the check and the router.",
+    "lead": "The atlas, the check and the router are on the home page.",
     "home": "Go to the atlas"
   }
 }

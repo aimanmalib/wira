@@ -50,7 +50,7 @@ describe("GET /api/check", () => {
     const { get, onError } = setup(() => Promise.reject(thrown));
     const answer = await get({ token: contract });
     expect(answer).toMatchObject({ status, body: { error } });
-    expect(Object.keys(answer.body)).toEqual(["error"]);
+    expect(Object.keys(answer.body)).toEqual(["schema", "error"]);
     expect(answer.headers.get("Retry-After")).toBe(status === 429 ? "12" : null);
     expect(onError).toHaveBeenCalledTimes(status === 500 ? 1 : 0);
   });

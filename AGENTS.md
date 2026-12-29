@@ -37,6 +37,7 @@ npm run build
 - `apps/web`: the site. Its text is in `messages/en.json`.
 - `contracts`: `router`, `sample-legacy-token` (a mock) and `omnibus-demo` (the demo recipient).
 - `atlas`, `fixtures`: recorded measurements. `deployments`: testnet addresses and recorded transactions.
+- `docs/schema`: JSON Schemas of the API answers and the atlas. A changed field needs a new `schema` number there and in the code.
 - `docs/decisions`: why things are the way they are.
 
 ## Rules

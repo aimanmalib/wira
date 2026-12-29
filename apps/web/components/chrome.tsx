@@ -2,7 +2,7 @@ import icon from "@/app/icon.svg";
 import { site } from "@/lib/site";
 import { t } from "@/lib/text";
 
-const LINK = "inline-flex min-h-touch min-w-touch items-center underline-offset-4 hover:underline";
+const LINK = "inline-flex min-h-touch min-w-touch items-center justify-center underline-offset-4 hover:underline";
 
 export function Mark({ className = "size-7" }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element -- a small SVG gains nothing from the image loader
@@ -17,10 +17,11 @@ export function Header() {
         {site.name}
       </a>
       <nav aria-label={t("nav.sections")} className="flex flex-wrap gap-x-5 text-note">
-        <a href="#atlas" className={`${LINK} max-sm:hidden`}>{t("nav.atlas")}</a>
-        <a href="#who" className={LINK}>{t("nav.who")}</a>
-        <a href="#router" className={`${LINK} max-sm:hidden`}>{t("nav.router")}</a>
-        <a href="#limits" className={`${LINK} max-sm:hidden`}>{t("nav.limits")}</a>
+        <a href="/#atlas" className={`${LINK} max-sm:hidden`}>{t("nav.atlas")}</a>
+        <a href="/#who" className={LINK}>{t("nav.who")}</a>
+        <a href="/#router" className={`${LINK} max-sm:hidden`}>{t("nav.router")}</a>
+        <a href="/#limits" className={`${LINK} max-sm:hidden`}>{t("nav.limits")}</a>
+        <a href="/api" className={LINK}>{t("nav.api")}</a>
         <a href={site.repo} className={LINK}>{t("nav.source")}</a>
       </nav>
     </header>

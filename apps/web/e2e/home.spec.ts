@@ -80,7 +80,7 @@ test("the menu leads to who needs it, with a next step for each reader and the s
     const row = page.locator("#who li").filter({ has: page.getByRole("heading", { name: en.who[reader], exact: true }) });
     const href = await row.getByRole("link", { name: en.who[`${reader}Link`] }).getAttribute("href");
     if (href!.startsWith("#")) await expect(page.locator(href!)).toHaveCount(1);
-    else expect(href).toMatch(/^https:/);
+    else expect(href).toMatch(/^(https:|\/api$)/);
   }
   for (const { url, total_count } of mentions.searches) {
     await expect(page.getByTestId("mentions").locator(`a[href="${url}"]`).locator("b")).toHaveText(total_count.toLocaleString("en-US"));
