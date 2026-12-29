@@ -23,6 +23,7 @@ npm run build
 | `npm run gate` | npm registry | all offline checks and the site build; ends with `GATE PASSED` |
 | `npm run test:live` | mainnet RPC | three tokens, one for each kind of verdict |
 | `./wira check <contract>` | mainnet RPC | verdict for W and M, 2 to 20 seconds |
+| `stellar wira check <contract>` | mainnet RPC | the same command as a Stellar CLI plugin; needs `node_modules/.bin` on the `PATH` |
 | `./wira demand` | mainnet RPC | share of the latest XLM and USDC transfers that carry a deposit tag, about 30 seconds |
 | `npm run demand:github` | GitHub search, no key | public repositories whose README names these addresses, under a minute |
 | `npm run demo:testnet` | testnet RPC, friendbot | router demo with a new test key, about 30 seconds |

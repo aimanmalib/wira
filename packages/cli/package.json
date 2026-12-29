@@ -6,7 +6,8 @@
   "license": "Apache-2.0",
   "type": "module",
   "bin": {
-    "wira": "./dist/main.js"
+    "stellar-wira": "./bin/wira.js",
+    "wira": "./bin/wira.js"
   },
   "dependencies": {
     "@wira/core": "0.0.0"

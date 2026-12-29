@@ -22,6 +22,8 @@
   numbers go up: `schema` 3 for the atlas, `schema` 2 for `/api/check`.
 - The README explains one token for each result step by step, with values that `npm run readme:examples` takes from the
   saved evidence, and shows how a verdict is reached in a diagram.
+- `stellar wira …` runs the tool as a plugin of the Stellar CLI, from a clone with `node_modules/.bin` on the `PATH`.
+- `docs/api.md` shows what the live site answered.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 

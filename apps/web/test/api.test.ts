@@ -106,10 +106,17 @@ describe("docs/api.md", () => {
     expect(block("ts")).toBe(read("examples/check-before-send.ts").trim());
   });
 
-  it("shows an answer that the atlas holds", () => {
-    const { schema, ...shown } = JSON.parse(block("json"));
-    expect(schema).toBe(2);
-    expect(atlas.tokens.find((token) => token.contract === shown.contract)).toMatchObject(shown);
+  it("shows a whole answer that agrees with the atlas", () => {
+    const shown = JSON.parse(block("json"));
+    expect(problems("check", shown)).toEqual([]);
+    const { wasm_hash, static: spec, verdict, basis } = atlas.tokens.find(({ contract }) => contract === shown.contract)!;
+    expect(shown).toMatchObject({ wasm_hash, static: spec, verdict, basis });
+  });
+
+  it("shows the start of the atlas as it is served", async () => {
+    const start = block("text");
+    expect(start).toContain('"ledger":');
+    expect((await getAtlas().text()).startsWith(start)).toBe(true);
   });
 
   it("names every verdict and every error of the schemas", () => {

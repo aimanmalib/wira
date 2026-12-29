@@ -19,19 +19,24 @@ curl "https://wira.sasateguh.com/api/check?token=$CONTRACT"
 curl "https://wira.sasateguh.com/api/atlas.json"
 ```
 
-## The answer
+Each answer, also an error, carries `Access-Control-Allow-Origin: *`.
 
-This is the atlas row of SolvBTC in the form of `/api/check`, shortened. A live answer has every field in
-[token.schema.json](schema/token.schema.json), and its own ledger.
+## The answers
+
+The first call returned this on 2026-12-29. It is the whole answer, with line breaks added:
 
 ```json
 {
   "schema": 2,
   "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
-  "ledger": 66255356,
+  "ledger": 66256343,
   "kind": "custom",
   "symbol": "SolvBTC",
+  "name": "Solv BTC",
   "decimals": 8,
+  "wasm_hash": "f11078394fd06b3992b4274611a7c47809707bdce61254cffa6dd40fcaad364f",
+  "label": null,
+  "activity": null,
   "static": {
     "transfer_params": [
       "address",
@@ -42,8 +47,25 @@ This is the atlas row of SolvBTC in the form of `/api/check`, shortened. A live 
     "sep41_shape": true
   },
   "dynamic": {
+    "holder": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A",
+    "holders_tried": 1,
     "contract_dest": {
       "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+      "control": {
+        "ok": true,
+        "error": null,
+        "event_data": {
+          "i128": "1"
+        }
+      },
+      "muxed": {
+        "ok": false,
+        "error": "Error(WasmVm, InvalidAction)",
+        "event_data": null
+      }
+    },
+    "account_dest": {
+      "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
       "control": {
         "ok": true,
         "error": null,
@@ -67,15 +89,24 @@ This is the atlas row of SolvBTC in the form of `/api/check`, shortened. A live 
     "m": "simulation"
   },
   "conflict": false,
-  "reproduce": "./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder GCRSQGJODU4HERIEJXVAXESW3W3RR2BT7AA65IYMTXECW64FZIDVNZ3E",
-  "notes": []
+  "reproduce": "./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A",
+  "notes": [],
+  "checked_at": "2026-12-29T19:40:22.467Z",
+  "cache": "hit"
 }
 ```
 
+The second call returns the published atlas. It starts like this, and `tokens` holds one record for each token, in the same
+form as above:
+
+```text
+{"schema":3,"network":"mainnet","generated_at":"2026-12-29T18:19:47.646Z","ledger":66255376,"rpc_hosts":["mainnet.sorobanrpc.com","rpc.lightsail.network","soroban-rpc.mainnet.stellar.gateway.fm","stellar.api.onfinality.io"],"window":{"from_ledger":66155353,"to_ledger":66255353
+```
+
 `verdict.w` is the result for a W address and `verdict.m` for an M address. `dynamic` holds the simulations: `control`
-pays the plain address, and `muxed` pays the same address with an id. `to` is that address. A live answer adds
-`checked_at`, and `cache`, which is `hit` when a recent answer is repeated. `symbol` and `name` are whatever the
-contract answers, so escape them before you show them.
+pays the plain address, and `muxed` pays the same address with an id. `to` is that address. `/api/check` adds `schema`,
+`checked_at`, and `cache`, which is `hit` when a recent answer is repeated. `symbol` and `name` are whatever the contract
+answers, so escape them before you show them. Every field is described in [token.schema.json](schema/token.schema.json).
 
 | Verdict | What to tell the payer |
 |---|---|

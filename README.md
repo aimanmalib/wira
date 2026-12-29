@@ -85,6 +85,16 @@ Then check any token:
 ./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
 ```
 
+The same tool is a plugin for the [Stellar CLI](https://developers.stellar.org/docs/tools/cli), which finds it on your
+`PATH`. From the clone, after `npm run judge` or `npm run build`:
+
+```sh
+export PATH="$PWD/node_modules/.bin:$PATH"
+stellar wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
+```
+
+I tried it with Stellar CLI 30.1.0. It is not published on npm, so it runs from a clone only.
+
 The mainnet endpoints are listed in [wira.config.json](wira.config.json). To run the site locally:
 
 ```sh
@@ -102,6 +112,8 @@ npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 | Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
+| Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
+| The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](#how-to-run) | `wira` in the list |
 | The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |
 | The site runs the router too | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | one line for each step: `refused`, then `routed` with a new transaction |
 | The router's rules hold | `cd contracts && cargo test` | passing tests; needs Rust |
@@ -224,7 +236,7 @@ router it knows; [examples/receiver-indexer.ts](examples/receiver-indexer.ts) sh
 |---|---|
 | Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
-| Token teams | Measure your own contract with `./wira check <contract>`. If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id |
+| Token teams | Measure your own contract with `./wira check <contract>`, or `stellar wira check <contract>`. If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id |
 | Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#the-router), which is on testnet |
 
 **Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM
