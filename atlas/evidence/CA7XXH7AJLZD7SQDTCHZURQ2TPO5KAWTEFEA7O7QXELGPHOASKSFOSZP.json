@@ -1,0 +1,126 @@
+{
+ "evidence": {
+  "network": "mainnet",
+  "contract": "CA7XXH7AJLZD7SQDTCHZURQ2TPO5KAWTEFEA7O7QXELGPHOASKSFOSZP",
+  "ledger": 66247816,
+  "probe": {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+   "id": "4815162342"
+  },
+  "kind": "custom",
+  "wasm_hash": "61ec4bfa817780d65ed439b01dc39d703162c6801346427df7a05d4256f94726",
+  "transfer_spec": {
+   "name": "transfer",
+   "inputs": [
+    {
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "name": "token_id",
+     "type": "i128"
+    }
+   ]
+  },
+  "symbol": "FSNFT",
+  "name": "Fundable Stream NFT",
+  "decimals": null,
+  "holder": "GB3IPIX73YHPPBKG4QWBQMERYPQDPJNSL4ZOGH2YN76NZMSQODZNIZJ3",
+  "holders_tried": 2,
+  "contract_dest": {
+   "control": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+    "response": {
+     "error": "HostError: Error(Contract, #202)"
+    }
+   },
+   "muxed": {
+    "to": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C",
+    "response": {
+     "error": "HostError: Error(WasmVm, InvalidAction)"
+    }
+   }
+  },
+  "account_dest": {
+   "control": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+    "response": {
+     "error": "HostError: Error(Contract, #202)"
+    }
+   },
+   "muxed": {
+    "to": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS",
+    "response": {
+     "error": "HostError: Error(WasmVm, InvalidAction)"
+    }
+   }
+  }
+ },
+ "record": {
+  "contract": "CA7XXH7AJLZD7SQDTCHZURQ2TPO5KAWTEFEA7O7QXELGPHOASKSFOSZP",
+  "ledger": 66247816,
+  "kind": "custom",
+  "symbol": "FSNFT",
+  "name": "Fundable Stream NFT",
+  "decimals": null,
+  "wasm_hash": "61ec4bfa817780d65ed439b01dc39d703162c6801346427df7a05d4256f94726",
+  "label": null,
+  "activity": null,
+  "static": {
+   "transfer_params": [
+    "address",
+    "address",
+    "i128"
+   ],
+   "to_type": "address",
+   "sep41_shape": true
+  },
+  "dynamic": {
+   "holder": "GB3IPIX73YHPPBKG4QWBQMERYPQDPJNSL4ZOGH2YN76NZMSQODZNIZJ3",
+   "holders_tried": 2,
+   "contract_dest": {
+    "control": {
+     "ok": false,
+     "error": "Error(Contract, #202)",
+     "event_data": null
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(WasmVm, InvalidAction)",
+     "event_data": null
+    }
+   },
+   "account_dest": {
+    "control": {
+     "ok": false,
+     "error": "Error(Contract, #202)",
+     "event_data": null
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(WasmVm, InvalidAction)",
+     "event_data": null
+    }
+   }
+  },
+  "verdict": {
+   "w": "rejects_static",
+   "m": "rejects_static"
+  },
+  "basis": {
+   "w": "spec",
+   "m": "spec"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CA7XXH7AJLZD7SQDTCHZURQ2TPO5KAWTEFEA7O7QXELGPHOASKSFOSZP --holder GB3IPIX73YHPPBKG4QWBQMERYPQDPJNSL4ZOGH2YN76NZMSQODZNIZJ3",
+  "notes": [
+   "W: No working control transfer: Error(Contract, #202)",
+   "M: No working control transfer: Error(Contract, #202)"
+  ]
+ }
+}

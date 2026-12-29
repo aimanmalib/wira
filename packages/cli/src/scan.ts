@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { AddressError, parseAddress, scanNetwork, type TokenLabel } from "@wira/core";
+import { AddressError, notReached, parseAddress, scanNetwork, type TokenLabel } from "@wira/core";
 import { ATLAS_FILE, EVIDENCE_DIRECTORY, type Seeds } from "./atlas-files.js";
 import { ExitCode, UsageError } from "./exit.js";
 import { loadConfig, repoPath } from "./files.js";
@@ -8,7 +8,7 @@ import { openPool } from "./pool.js";
 
 const NETWORK = "mainnet";
 
-/** Measures the most active tokens and replaces the atlas and its evidence. */
+/** Measures the tokens that moved and replaces the atlas and its evidence. */
 export async function runScan(args: string[], flags: Flags): Promise<number> {
   if (args.length > 0) throw new UsageError(`Unexpected argument "${args[0]}"`);
   const config = loadConfig();
@@ -34,6 +34,8 @@ export async function runScan(args: string[], flags: Flags): Promise<number> {
   for (const file of readdirSync(evidence)) if (/^C[A-Z2-7]{55}\.json$/.test(file) && !names.has(file)) rmSync(`${evidence}/${file}`);
   writeJson(`${directory}/${ATLAS_FILE}`, atlas);
   console.log(`${atlas.tokens.length} tokens measured, latest ledger ${atlas.ledger}: ${directory}/${ATLAS_FILE}`);
+  const missed = notReached(atlas);
+  if (missed > 0) console.error(`${missed} contracts that moved were not measured. Raise discover.custom in wira.config.json`);
   return ExitCode.ok;
 }
 

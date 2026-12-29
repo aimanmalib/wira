@@ -1,0 +1,467 @@
+{
+ "evidence": {
+  "network": "mainnet",
+  "contract": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+  "ledger": 66247806,
+  "probe": {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+   "id": "4815162342"
+  },
+  "kind": "custom",
+  "wasm_hash": "d735c3395f59510172cf5cf838823a1389b97cfec6bf24e580e9bd77d2b3e687",
+  "transfer_spec": {
+   "name": "transfer",
+   "inputs": [
+    {
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "name": "to",
+     "type": "muxed_address"
+    },
+    {
+     "name": "amount",
+     "type": "i128"
+    }
+   ]
+  },
+  "symbol": "CPAL",
+  "name": "Comet Pool Token",
+  "decimals": 7,
+  "holder": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO",
+  "holders_tried": 1,
+  "contract_dest": {
+   "control": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+    "response": {
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "e0c42907503b4c6cb04ea839adb7d99cf1eccf6e6d27cdc1ab8e4a320985dcf1"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+            },
+            {
+             "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+           },
+           {
+            "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "muxed": {
+    "to": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C",
+    "response": {
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "e0c42907503b4c6cb04ea839adb7d99cf1eccf6e6d27cdc1ab8e4a320985dcf1"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+            },
+            {
+             "address": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+           },
+           {
+            "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "account_dest": {
+   "control": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+    "response": {
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "e0c42907503b4c6cb04ea839adb7d99cf1eccf6e6d27cdc1ab8e4a320985dcf1"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+            },
+            {
+             "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+           },
+           {
+            "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "muxed": {
+    "to": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS",
+    "response": {
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "e0c42907503b4c6cb04ea839adb7d99cf1eccf6e6d27cdc1ab8e4a320985dcf1"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+            },
+            {
+             "address": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO"
+           },
+           {
+            "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "record": {
+  "contract": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+  "ledger": 66247806,
+  "kind": "custom",
+  "symbol": "CPAL",
+  "name": "Comet Pool Token",
+  "decimals": 7,
+  "wasm_hash": "d735c3395f59510172cf5cf838823a1389b97cfec6bf24e580e9bd77d2b3e687",
+  "label": null,
+  "activity": null,
+  "static": {
+   "transfer_params": [
+    "address",
+    "muxed_address",
+    "i128"
+   ],
+   "to_type": "muxed_address",
+   "sep41_shape": true
+  },
+  "dynamic": {
+   "holder": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO",
+   "holders_tried": 1,
+   "contract_dest": {
+    "control": {
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
+    },
+    "muxed": {
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
+    }
+   },
+   "account_dest": {
+    "control": {
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
+    },
+    "muxed": {
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
+    }
+   }
+  },
+  "verdict": {
+   "w": "drops_id",
+   "m": "drops_id"
+  },
+  "basis": {
+   "w": "simulation",
+   "m": "simulation"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3 --holder CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO",
+  "notes": []
+ }
+}

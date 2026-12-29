@@ -8,10 +8,10 @@
 <a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/1LVo3ptTxFI">▶︎ video, 67 s</a> · <a href="#how-to-run">how to run</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-In the first sample, 7 of the 10 most active custom tokens could not be paid to one: 3 confirmed by simulation, 4 by the
-contract spec alone.
+18 of the 38 custom tokens that moved in the last 100,000 ledgers could not be paid to one: 9 confirmed by simulation, 9 by
+the contract spec alone. 13 of the 38 took the payment and dropped the id.
 
-![The Wira site: 7 of the 10 most active custom tokens on Stellar mainnet cannot be paid to a muxed address, next to a form that checks a token](docs/images/site.png)
+![The Wira site: 18 of the 38 custom tokens that moved on Stellar mainnet cannot be paid to a muxed address, next to a form that checks a token](docs/images/site.png)
 
 Built for Stellar Hacks: Full Orbit, 14 to 29 December 2026.
 
@@ -28,18 +28,21 @@ leave the id out of the event. You cannot tell from the token's name or symbol.
 Wira does three things about it:
 
 - **Measures.** It reads the contract spec and simulates the same transfer with and without an id. Nothing is sent.
-- **Publishes.** The atlas holds the result for each sampled token, with the recorded answers it follows from.
+- **Publishes.** The atlas holds the result for each custom token that moved, with the recorded answers it follows from.
 - **Works around it.** A small router contract, on testnet, pays an M or W address in a token that refuses one.
 
 ## Findings
 
-At ledger 66239543 (2026-12-28), 7 of the 10 most active custom tokens on Stellar mainnet could not be paid to a muxed
-address (M or W): 3 confirmed by simulation, 4 by the contract spec alone. The sampled tokens that refuse both emitted
-98.8% of the custom-token transfers counted.
+At ledger 66247835 (2026-12-29), 18 of the 38 custom tokens that moved on Stellar mainnet in the last 100,000 ledgers could
+not be paid to a muxed address (M or W): 9 confirmed by simulation, 9 by the contract spec alone. The tokens that refuse
+both emitted 99.1% of the custom-token transfers counted.
 
-![The atlas: ten custom tokens and three Stellar Asset Contracts with a verdict for W and M addresses](docs/images/atlas.png)
+Most of the tokens are small: 24 of the 38 had fewer than 10 transfers, and the table shows the number for each. Two other
+contracts moved and are listed apart, because their `transfer` is not the one of a fungible token.
 
-This is a compatibility note about a small sample. A token that takes only plain addresses works as designed, and
+![The top of the atlas: the custom tokens with the most transfers, with a verdict for W and M addresses](docs/images/atlas.png)
+
+This is a compatibility note. A token that takes only plain addresses works as designed, and
 accepting an id is a choice of each token team. Full table: [docs/findings.md](docs/findings.md). Data:
 [atlas/mainnet.json](atlas/mainnet.json).
 

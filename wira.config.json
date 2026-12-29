@@ -41,8 +41,9 @@
     "sacWindows": 20,
     "sacWindowLedgers": 5,
     "pageEvents": 10000,
-    "custom": 10,
-    "sac": 3
+    "custom": 60,
+    "sac": 8,
+    "smallBelow": 10
   },
   "probe": {
     "id": "4815162342"
@@ -78,10 +79,13 @@
       "docs/method.md",
       "docs/limits.md",
       "docs/architecture.md",
-      "apps/web/messages/en.json",
-      "video/README.md",
-      "video/narration.md",
-      "video/captions.srt"
+      "apps/web/messages/en.json"
+    ],
+    "snapshots": [
+      {
+        "atlas": "atlas/snapshots/66239543.json",
+        "files": ["video/README.md", "video/narration.md", "video/captions.srt"]
+      }
     ]
   }
 }

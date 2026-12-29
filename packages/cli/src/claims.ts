@@ -1,11 +1,12 @@
 /** Finds figures in a text that the atlas does not support. */
-import type { Atlas } from "@wira/core";
+import { notReached, type Atlas } from "@wira/core";
 import { facts } from "./stats.js";
 
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+  "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const NUMBER = `\\d[\\d,]*|${WORDS.join("|")}`;
 
-/** "5 of the 10 most active custom tokens", "five of ten", "3/10 tokens". */
+/** "5 of the 10 custom tokens", "five of ten", "3/10 tokens". */
 const PAIR = new RegExp(`\\b(${NUMBER})(?: (?:out )?of (?:the |these |those )?|/)(${NUMBER})\\b`, "gi");
 const SHARE = /(\d+(?:\.\d+)?)\s?(?:%|percent\b|per cent\b)/gi;
 const LEDGER = /\bledgers?\s+(\d[\d,]*)/gi;
@@ -18,6 +19,15 @@ const SPLIT = new RegExp(
 const SPLIT_AFTER = new RegExp(`\\b(simulation|spec)(?:s|ification)?(?::| \\(| (?:confirms|confirmed|shows|showed|found|proves))? ?\\b(${NUMBER})\\b`, "gi");
 /** "every token", "all custom tokens on mainnet", "each of the active tokens". */
 const COMPLETE = /\b(?:every|all)\b(?: [\w-]+){0,4} tokens?\b/gi;
+
+/** Why the atlas may not be described as "the custom tokens that moved"; empty when it covers each of them. */
+export function coverageGaps(atlas: Atlas): string[] {
+  const gaps: string[] = [];
+  const missed = notReached(atlas);
+  if (missed !== 0) gaps.push(`${missed} contracts that moved were not measured`);
+  if (atlas.window.windows_failed > 0) gaps.push(`${atlas.window.windows_failed} windows could not be read`);
+  return gaps;
+}
 
 /** One line for each statement the atlas does not support. */
 export function unsupportedClaims(text: string, atlas: Atlas): string[] {

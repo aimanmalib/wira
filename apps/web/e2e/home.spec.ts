@@ -18,7 +18,7 @@ test("the first screen states the measured result and offers the check", async (
   const log = watch(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    `${totals.w.cannot_be_paid} of the ${totals.custom_tokens} most active custom tokens`,
+    `${totals.w.cannot_be_paid} of the ${totals.custom_tokens} custom tokens that moved`,
   );
   await expect(page.getByText(`${totals.w.confirmed_by_simulation} confirmed by simulation, ${totals.w.confirmed_by_spec} by`)).toBeInViewport();
   await expect(page.getByTestId("measured")).toContainText(String(atlas.ledger));
@@ -30,6 +30,7 @@ test("the first screen states the measured result and offers the check", async (
 test("a row of the atlas opens to its evidence and the command that repeats it", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
+  await expect(page.getByTestId("passed-over").getByRole("listitem")).toHaveCount(sample.not_tokens.length);
   await expect(page.locator("#atlas li[data-contract]")).toHaveCount(sample.custom.length + sample.sac.length);
   const record = atlas.tokens.find(({ verdict }) => verdict.w === "rejects")!;
   const row = page.locator(`#atlas li[data-contract=${record.contract}]`);

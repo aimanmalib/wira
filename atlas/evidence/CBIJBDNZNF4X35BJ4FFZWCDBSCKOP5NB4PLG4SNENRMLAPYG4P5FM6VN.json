@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
-  "ledger": 66239536,
+  "ledger": 66247791,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -30,7 +30,7 @@
   "symbol": "SolvBTC",
   "name": "Solv BTC",
   "decimals": 8,
-  "holder": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A",
+  "holder": "GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW",
   "holders_tried": 1,
   "contract_dest": {
    "control": {
@@ -59,7 +59,7 @@
           "data": {
            "vec": [
             {
-             "address": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A"
+             "address": "GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW"
             },
             {
              "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
@@ -86,7 +86,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A"
+            "address": "GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW"
            },
            {
             "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
@@ -157,7 +157,7 @@
           "data": {
            "vec": [
             {
-             "address": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A"
+             "address": "GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW"
             },
             {
              "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
@@ -184,7 +184,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A"
+            "address": "GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW"
            },
            {
             "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
@@ -231,7 +231,7 @@
  },
  "record": {
   "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
-  "ledger": 66239536,
+  "ledger": 66247791,
   "kind": "custom",
   "symbol": "SolvBTC",
   "name": "Solv BTC",
@@ -249,7 +249,7 @@
    "sep41_shape": true
   },
   "dynamic": {
-   "holder": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A",
+   "holder": "GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW",
    "holders_tried": 1,
    "contract_dest": {
     "control": {
@@ -289,7 +289,7 @@
    "m": "simulation"
   },
   "conflict": false,
-  "reproduce": "./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A",
+  "reproduce": "./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --holder GARHAVEWMUR4X2T2IMMGZNYFMUF2OHEIVWCVBEZPS6V2HTU7FIA6DNQW",
   "notes": []
  }
 }

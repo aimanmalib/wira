@@ -13,8 +13,8 @@
     "source": "Source code"
   },
   "headline": {
-    "title": "{refused} of the {total} most active custom tokens on Stellar mainnet cannot be paid to a muxed address.",
-    "titleApart": "Of the {total} most active custom tokens on Stellar mainnet, {refusedW} cannot be paid to a W address and {refusedM} cannot be paid to an M address.",
+    "title": "{refused} of the {total} custom tokens that moved on Stellar mainnet in the last {span} ledgers cannot be paid to a muxed address.",
+    "titleApart": "Of the {total} custom tokens that moved on Stellar mainnet in the last {span} ledgers, {refusedW} cannot be paid to a W address and {refusedM} cannot be paid to an M address.",
     "split": "{simulated} confirmed by simulation, {spec} by the contract spec alone.",
     "splitW": "W: {simulated} confirmed by simulation, {spec} by the contract spec alone.",
     "splitM": "M: {simulated} confirmed by simulation, {spec} by the contract spec alone.",
@@ -75,17 +75,20 @@
   },
   "atlas": {
     "title": "The atlas",
-    "lead": "The sample is the custom tokens with the most transfer events between ledger {from} and ledger {to}. The sampled tokens that refuse both kinds of address emitted {share}% of the custom-token transfers counted. Open a row for its evidence.",
-    "note": "This is a compatibility note about a sample. A token that takes only plain addresses works as designed, and accepting an id is a choice of each token team.",
+    "lead": "These are the custom tokens that moved between ledger {from} and ledger {to}. Most of them are small: {small} of the {total} had fewer than {below} transfers, and the table shows the number for each. The tokens that refuse both kinds of address emitted {share}% of the custom-token transfers counted. Open a row for its evidence.",
+    "note": "This is a compatibility note. A token that takes only plain addresses works as designed, and accepting an id is a choice of each token team.",
     "token": "Token",
     "transfers": "Transfers",
     "w": "To a W address",
     "m": "To an M address",
+    "passedOver": "Contracts that moved but are not in the table: {count}. Their transfer is not the one of a fungible token, which takes an amount of type i128.",
+    "passedOverRow": "declares {params}. Transfers: {transfers}",
+    "passedOverNone": "no transfer function",
     "sacTitle": "Stellar Asset Contracts",
     "sacLead": "The network itself implements these, so they behave alike. Their transfers were counted in fewer and shorter windows and cannot be compared with the numbers above.",
     "legend": "Signs in the table",
     "download": "Atlas as JSON",
-    "method": "How the sample was chosen"
+    "method": "How the tokens were found"
   },
   "evidence": {
     "toW": "To a W address",

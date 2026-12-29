@@ -1,6 +1,6 @@
 import settings from "../../../wira.config.json" with { type: "json" };
 import { Anatomy } from "@/components/anatomy";
-import { AtlasTable, Legend } from "@/components/atlas-table";
+import { AtlasTable, Legend, PassedOver } from "@/components/atlas-table";
 import { CheckPanel } from "@/components/check-panel";
 import { RouterSection } from "@/components/router-section";
 import { Wired } from "@/components/wired";
@@ -39,17 +39,21 @@ export default function Home() {
             from: String(window.from_ledger),
             to: String(window.to_ledger),
             share: totals.share_of_transfers_rejecting,
+            small: totals.small_tokens,
+            total: totals.custom_tokens,
+            below: window.small_below,
           })}
         </p>
         <div className="mt-6"><AtlasTable records={rows(atlas, sample.custom)} label={t("atlas.title")} /></div>
         <p className="mt-4 max-w-measure text-note text-muted">{t("atlas.note")}</p>
+        <PassedOver contracts={sample.not_tokens} />
         <Legend />
         <h3 className="mt-12 text-lead">{t("atlas.sacTitle")}</h3>
         <p className="mt-2 max-w-measure text-note text-muted">{t("atlas.sacLead")}</p>
         <div className="mt-4"><AtlasTable records={rows(atlas, sample.sac)} label={t("atlas.sacTitle")} /></div>
         <p className="mt-4 flex flex-wrap gap-x-6 text-note">
           <a href="/api/atlas.json" className="inline-flex min-h-touch items-center underline">{t("atlas.download")}</a>
-          <a href={`${site.repo}/blob/main/docs/decisions/0006-atlas-sample.md`} className="inline-flex min-h-touch items-center underline">
+          <a href={`${site.repo}/blob/main/docs/decisions/0009-token-census.md`} className="inline-flex min-h-touch items-center underline">
             {t("atlas.method")}
           </a>
         </p>

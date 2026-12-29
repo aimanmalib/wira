@@ -2,7 +2,8 @@ import type { TokenRecord } from "./atlas.js";
 import type { Verdict } from "./classify.js";
 import type { ProbeAddresses } from "./config.js";
 
-export const ATLAS_SCHEMA = 1;
+/** 2: `sample.not_tokens` holds the transfers and the declared parameters of each contract, not only its address. */
+export const ATLAS_SCHEMA = 2;
 
 /** The file `atlas/mainnet.json`. */
 export interface Atlas {
@@ -32,22 +33,32 @@ export interface AtlasWindow {
   /** Contracts that emitted a transfer in the form custom tokens use. */
   custom_contracts: number;
   custom_transfers: number;
+  /** A custom token with fewer transfers than this is counted in `totals.small_tokens`. */
+  small_below: number;
 }
 
 export interface AtlasSample {
-  /** The most active custom tokens, most active first. The totals describe these. */
+  /** Custom tokens, most active first. The totals describe these. */
   custom: string[];
   /** The most active Stellar Asset Contracts. */
   sac: string[];
   /** Added by hand in `atlas/seeds.json`. Not in the totals. */
   added: string[];
   /** Active contracts that were passed over, because their `transfer` is not that of a fungible token. */
-  not_tokens: string[];
+  not_tokens: PassedOver[];
   /**
    * Active assets whose contract nobody deployed. Classic payments emit transfer events under the reserved
    * address, but there is nothing to call.
    */
   not_deployed: string[];
+}
+
+export interface PassedOver {
+  contract: string;
+  /** Transfer events counted in the window. */
+  transfers: number;
+  /** What its `transfer` declares. Null when it publishes no such function. */
+  transfer_params: string[] | null;
 }
 
 export interface DestinationTotals {
@@ -64,8 +75,10 @@ export interface AtlasTotals {
   sac_checked: number;
   w: DestinationTotals;
   m: DestinationTotals;
-  /** Percent of `window.custom_transfers` emitted by sampled tokens that refuse both W and M. One decimal. */
+  /** Percent of `window.custom_transfers` emitted by measured tokens that refuse both W and M. One decimal. */
   share_of_transfers_rejecting: number;
+  /** Measured custom tokens with fewer than `window.small_below` transfers. */
+  small_tokens: number;
 }
 
 export function computeTotals(tokens: TokenRecord[], sample: AtlasSample, window: AtlasWindow): AtlasTotals {
@@ -79,7 +92,13 @@ export function computeTotals(tokens: TokenRecord[], sample: AtlasSample, window
     m: countVerdicts(custom.map(({ verdict }) => verdict.m)),
     share_of_transfers_rejecting:
       window.custom_transfers === 0 ? 0 : Math.round((moved / window.custom_transfers) * 1000) / 10,
+    small_tokens: custom.filter(({ activity }) => (activity?.transfers ?? 0) < window.small_below).length,
   };
+}
+
+/** Contracts that moved in the window but were neither measured nor passed over, because `discover.custom` was reached. */
+export function notReached({ sample, window }: Pick<Atlas, "sample" | "window">): number {
+  return window.custom_contracts - sample.custom.length - sample.not_tokens.length;
 }
 
 export function isRefusal(verdict: Verdict): boolean {

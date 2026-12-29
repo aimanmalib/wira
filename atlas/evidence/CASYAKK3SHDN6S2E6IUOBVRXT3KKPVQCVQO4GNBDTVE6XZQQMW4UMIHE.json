@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
-  "ledger": 66239540,
+  "ledger": 66247797,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -399,7 +399,7 @@
  },
  "record": {
   "contract": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
-  "ledger": 66239540,
+  "ledger": 66247797,
   "kind": "custom",
   "symbol": "CPAL",
   "name": "Comet Pool Token",

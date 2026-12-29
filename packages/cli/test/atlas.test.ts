@@ -8,10 +8,11 @@ import {
   type TokenRecord,
 } from "@wira/core";
 import { describe, expect, it } from "vitest";
-import { auditAtlas } from "../src/atlas-files.js";
-import { unsupportedClaims } from "../src/claims.js";
+import { auditAtlas, loadSnapshot } from "../src/atlas-files.js";
+import { coverageGaps, unsupportedClaims } from "../src/claims.js";
 import { findings, headline } from "../src/stats.js";
 import { compareRecords, pickRows, pickSample } from "../src/verify.js";
+import { repoPath } from "../src/files.js";
 import { wira } from "./wira.js";
 
 // An atlas made of the recorded measurements in fixtures/, so that a new scan does not change these tests.
@@ -27,11 +28,11 @@ function build(windows_failed = 0): Atlas {
   }));
   const of = (kind: string) => tokens.filter((token) => token.kind === kind).map(({ contract }) => contract);
   const sample: AtlasSample = { custom: of("custom"), sac: of("sac"), added: [], not_tokens: [], not_deployed: [] };
-  const window = { from_ledger: 66000000, to_ledger: 66000100, windows_ok: 9, windows_failed, custom_contracts: 6, custom_transfers: 40 };
+  const window = { from_ledger: 66000000, to_ledger: 66000100, windows_ok: 9, windows_failed, custom_contracts: sample.custom.length, custom_transfers: 40, small_below: 10 };
   const totals = computeTotals(tokens, sample, window);
   const { probe } = measurements[0]!.evidence;
   return {
-    schema: 1, network: "mainnet", generated_at: "2026-12-28T00:00:00.000Z", ledger: Math.max(...tokens.map((t) => t.ledger)),
+    schema: 2, network: "mainnet", generated_at: "2026-12-28T00:00:00.000Z", ledger: Math.max(...tokens.map((t) => t.ledger)),
     rpc_hosts: ["a"], window, probe, sample, totals, tokens,
   };
 }
@@ -63,7 +64,7 @@ describe("unsupportedClaims", () => {
   });
 
   it("accepts a count in digits, over a line break", () => {
-    expect(unsupportedClaims(`${refused} of\nthe ${total} most active custom tokens refuse.`, atlas)).toEqual([]);
+    expect(unsupportedClaims(`${refused} of\nthe ${total} custom tokens refuse.`, atlas)).toEqual([]);
   });
 
   it.each([
@@ -71,6 +72,7 @@ describe("unsupportedClaims", () => {
     [`${refused} of ${total + 1} tokens`],
     [`${refused + 1}/${total} tokens`],
     ["Eleven of twelve tokens"],
+    ["Thirteen of nineteen tokens"],
     [`${share + 0.1}% of transfers`],
     [`${share + 1} percent of transfers`],
     [`at ledger ${atlas.ledger + 1}`],
@@ -116,7 +118,68 @@ describe("unsupportedClaims", () => {
   });
 });
 
+describe("coverageGaps", () => {
+  it("is empty when each contract that moved was measured or passed over", () => {
+    const atlas = build();
+    expect(coverageGaps(atlas)).toEqual([]);
+    atlas.window.custom_contracts += 1;
+    expect(coverageGaps(atlas)).toEqual(["1 contracts that moved were not measured"]);
+    atlas.sample.not_tokens.push({ contract: "NFT", transfers: 1, transfer_params: null });
+    expect(coverageGaps(atlas)).toEqual([]);
+  });
+
+  it("names windows that could not be read", () => {
+    expect(coverageGaps(build(2))).toEqual(["2 windows could not be read"]);
+  });
+});
+
+describe("the snapshot behind the demo film", () => {
+  const { claims } = JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")) as {
+    claims: { snapshots: { atlas: string; files: string[] }[] };
+  };
+
+  it.each(claims.snapshots)("$atlas has totals that follow from its rows", ({ atlas: path }) => {
+    const snapshot = loadSnapshot(repoPath(path));
+    const { w, m, share_of_transfers_rejecting: share } = computeTotals(snapshot.tokens, snapshot.sample, snapshot.window);
+    expect(snapshot.totals).toMatchObject({ w, m, share_of_transfers_rejecting: share });
+  });
+
+  it.each(claims.snapshots.flatMap(({ atlas, files }) => files.map((file) => ({ atlas, file }))))(
+    "$file states its figures and no others", ({ atlas: path, file }) => {
+      const snapshot = loadSnapshot(repoPath(path));
+      const text = readFileSync(repoPath(file), "utf8");
+      expect(unsupportedClaims(text, snapshot)).toEqual([]);
+      const { cannot_be_paid: refused, confirmed_by_spec: declared } = snapshot.totals.w;
+      snapshot.ledger += 1;
+      snapshot.window.to_ledger += 1;
+      snapshot.tokens.forEach((token) => (token.ledger += 1000));
+      Object.assign(snapshot.totals.w, { cannot_be_paid: refused + 1, confirmed_by_spec: declared + 1 });
+      Object.assign(snapshot.totals.m, { cannot_be_paid: refused + 1, confirmed_by_spec: declared + 1 });
+      expect(unsupportedClaims(text, snapshot)).not.toEqual([]);
+    },
+  );
+});
+
 describe("findings", () => {
+  it("lists what was passed over with its declaration, and leaves the section out when there is nothing", () => {
+    const atlas = build();
+    expect(findings(atlas)).not.toContain("## Passed over");
+    atlas.sample.not_tokens = [
+      { contract: "NFT", transfers: 34, transfer_params: ["address", "address", "u32"] },
+      { contract: "OTHER", transfers: 1, transfer_params: null },
+    ];
+    expect(findings(atlas)).toContain("| `NFT` | 34 | address, address, u32 |\n| `OTHER` | 1 | none published |");
+  });
+
+  it("says over how many ledgers the tokens moved and how many are small", () => {
+    const atlas = build();
+    const { small_tokens: small, custom_tokens: total } = atlas.totals;
+    expect(small).toBe(total);
+    expect(headline(atlas)).toContain(`${total} custom tokens that moved on Stellar mainnet in the last 100 ledgers`);
+    expect(findings(atlas)).toContain(`${small} of the ${total} had fewer than 10 transfers`);
+    expect(unsupportedClaims(`${small} of ${total} are small`, atlas)).toEqual([]);
+  });
+
   it("does not let a symbol add markup to the page", () => {
     const atlas = build();
     atlas.tokens[0]!.symbol = "A|<b>[x](y)`";

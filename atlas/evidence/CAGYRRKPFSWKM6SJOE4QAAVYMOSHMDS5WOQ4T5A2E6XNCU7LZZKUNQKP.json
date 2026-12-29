@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
-  "ledger": 66239541,
+  "ledger": 66247799,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -63,7 +63,7 @@
  },
  "record": {
   "contract": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
-  "ledger": 66239541,
+  "ledger": 66247799,
   "kind": "custom",
   "symbol": "gbpSAFO",
   "name": "Spiko Amundi Overnight Swap Fund (GBP)",

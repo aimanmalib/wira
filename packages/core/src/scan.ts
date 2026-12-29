@@ -8,7 +8,7 @@ import { ATLAS_SCHEMA, computeTotals, type Atlas, type AtlasSample } from "./sta
 
 export interface ScanInput {
   network: string;
-  /** Contracts to measure in addition to the most active ones. */
+  /** Contracts to measure in addition to the ones found. */
   added: string[];
   labels: Record<string, TokenLabel>;
   onProgress?: (line: string) => void;
@@ -20,7 +20,7 @@ export interface ScanResult {
   measurements: SavedMeasurement[];
 }
 
-/** Counts recent transfers, measures the most active tokens and builds the atlas. */
+/** Counts recent transfers, measures the tokens that moved and builds the atlas. */
 export async function scanNetwork(pool: RpcPool, config: WiraConfig, input: ScanInput): Promise<ScanResult> {
   const { network, added, labels, onProgress = () => {} } = input;
   const net = config.networks[network];
@@ -54,11 +54,11 @@ export async function scanNetwork(pool: RpcPool, config: WiraConfig, input: Scan
     });
   };
 
-  for (const { contract } of custom.contracts) {
+  for (const { contract, transfers } of custom.contracts) {
     if (sample.custom.length === discover.custom) break;
     const measurement = await measure(contract);
     if (measurement.record.verdict.w === "not_sep41" || measurement.record.kind === "sac") {
-      sample.not_tokens.push(contract);
+      sample.not_tokens.push({ contract, transfers, transfer_params: measurement.record.static?.transfer_params ?? null });
       continue;
     }
     sample.custom.push(contract);
@@ -94,6 +94,7 @@ export async function scanNetwork(pool: RpcPool, config: WiraConfig, input: Scan
     windows_failed: custom.windows_failed,
     custom_contracts: custom.contracts.length,
     custom_transfers: custom.transfers,
+    small_below: discover.smallBelow,
   };
   const atlas: Atlas = {
     schema: ATLAS_SCHEMA,

@@ -1,0 +1,126 @@
+{
+ "evidence": {
+  "network": "mainnet",
+  "contract": "CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N",
+  "ledger": 66247824,
+  "probe": {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+   "id": "4815162342"
+  },
+  "kind": "custom",
+  "wasm_hash": "464026c214f8700408715b370fcc26e1eb8b688d3ff468bfc6ade751e0aab20e",
+  "transfer_spec": {
+   "name": "transfer",
+   "inputs": [
+    {
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "name": "to",
+     "type": "muxed_address"
+    },
+    {
+     "name": "amount",
+     "type": "i128"
+    }
+   ]
+  },
+  "symbol": "xvXLMUSDC",
+  "name": "Zenex XLM USDC Vault",
+  "decimals": 13,
+  "holder": "CAOZCITWHWAXH5FRU4EULQ5EN2HMTCHICRNC4R5ZAOVD7XHCCQSJ42IB",
+  "holders_tried": 1,
+  "contract_dest": {
+   "control": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+    "response": {
+     "error": "HostError: Error(Contract, #100)"
+    }
+   },
+   "muxed": {
+    "to": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C",
+    "response": {
+     "error": "HostError: Error(Contract, #100)"
+    }
+   }
+  },
+  "account_dest": {
+   "control": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+    "response": {
+     "error": "HostError: Error(Contract, #100)"
+    }
+   },
+   "muxed": {
+    "to": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS",
+    "response": {
+     "error": "HostError: Error(Contract, #100)"
+    }
+   }
+  }
+ },
+ "record": {
+  "contract": "CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N",
+  "ledger": 66247824,
+  "kind": "custom",
+  "symbol": "xvXLMUSDC",
+  "name": "Zenex XLM USDC Vault",
+  "decimals": 13,
+  "wasm_hash": "464026c214f8700408715b370fcc26e1eb8b688d3ff468bfc6ade751e0aab20e",
+  "label": null,
+  "activity": null,
+  "static": {
+   "transfer_params": [
+    "address",
+    "muxed_address",
+    "i128"
+   ],
+   "to_type": "muxed_address",
+   "sep41_shape": true
+  },
+  "dynamic": {
+   "holder": "CAOZCITWHWAXH5FRU4EULQ5EN2HMTCHICRNC4R5ZAOVD7XHCCQSJ42IB",
+   "holders_tried": 1,
+   "contract_dest": {
+    "control": {
+     "ok": false,
+     "error": "Error(Contract, #100)",
+     "event_data": null
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(Contract, #100)",
+     "event_data": null
+    }
+   },
+   "account_dest": {
+    "control": {
+     "ok": false,
+     "error": "Error(Contract, #100)",
+     "event_data": null
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(Contract, #100)",
+     "event_data": null
+    }
+   }
+  },
+  "verdict": {
+   "w": "accepts_static",
+   "m": "accepts_static"
+  },
+  "basis": {
+   "w": "spec",
+   "m": "spec"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N --holder CAOZCITWHWAXH5FRU4EULQ5EN2HMTCHICRNC4R5ZAOVD7XHCCQSJ42IB",
+  "notes": [
+   "W: No working control transfer: Error(Contract, #100)",
+   "M: No working control transfer: Error(Contract, #100)"
+  ]
+ }
+}

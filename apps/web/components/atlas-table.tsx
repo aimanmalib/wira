@@ -1,7 +1,8 @@
-import type { TokenRecord } from "@wira/core";
+import type { PassedOver as Contract, TokenRecord } from "@wira/core";
 import type { Verdict } from "@wira/core/classify";
 import { printable } from "@wira/core/printable";
 import { shortAddress } from "@/lib/address";
+import { explorerUrl } from "@/lib/site";
 import { t } from "@/lib/text";
 import { Evidence } from "./evidence";
 import { VerdictLabel } from "./verdict";
@@ -69,6 +70,27 @@ function Column({ name, stacked = false }: { name: string; stacked?: boolean }) 
 /** The contract of XLM calls itself "native". */
 function displaySymbol(symbol: string | null): string {
   return symbol === "native" ? "XLM" : printable(symbol ?? t("check.unnamed"));
+}
+
+/** What moved in the same ledgers and is not a row, with the declaration that is the reason. */
+export function PassedOver({ contracts }: { contracts: Contract[] }) {
+  if (contracts.length === 0) return null;
+  return (
+    <div className="mt-4 max-w-measure text-note text-muted" data-testid="passed-over">
+      <p>{t("atlas.passedOver", { count: contracts.length })}</p>
+      <ul className="mt-2 grid gap-2">
+        {contracts.map(({ contract, transfers, transfer_params: params }) => (
+          <li key={contract} className="wrap-anywhere">
+            <a href={explorerUrl("public", "contract", contract)} className="underline"><code>{shortAddress(contract)}</code></a>{" "}
+            {t("atlas.passedOverRow", {
+              params: params === null ? t("atlas.passedOverNone") : `transfer(${params.map(printable).join(", ")})`,
+              transfers,
+            })}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 const LEGEND: Verdict[] = ["tags_id", "drops_id", "rejects", "rejects_static"];

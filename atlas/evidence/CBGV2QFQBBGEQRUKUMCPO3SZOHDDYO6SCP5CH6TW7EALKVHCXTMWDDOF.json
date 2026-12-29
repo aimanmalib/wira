@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
-  "ledger": 66239538,
+  "ledger": 66247794,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -30,7 +30,7 @@
   "symbol": "EUTBL",
   "name": "Spiko EU T-Bills Money Market Fund",
   "decimals": 5,
-  "holder": "GDQKZHL743Q3WTESDXT5HDQIBEVTQIFZMWXPX4GCBLJV6L7VUOYU5GHR",
+  "holder": "GCTJGRNORIPKFKVZ65DV4VI6XB5BI7HGDVAMAI2BVVRYW3GTDYGUGHZU",
   "holders_tried": 4,
   "contract_dest": {
    "control": {
@@ -63,7 +63,7 @@
  },
  "record": {
   "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
-  "ledger": 66239538,
+  "ledger": 66247794,
   "kind": "custom",
   "symbol": "EUTBL",
   "name": "Spiko EU T-Bills Money Market Fund",
@@ -81,7 +81,7 @@
    "sep41_shape": true
   },
   "dynamic": {
-   "holder": "GDQKZHL743Q3WTESDXT5HDQIBEVTQIFZMWXPX4GCBLJV6L7VUOYU5GHR",
+   "holder": "GCTJGRNORIPKFKVZ65DV4VI6XB5BI7HGDVAMAI2BVVRYW3GTDYGUGHZU",
    "holders_tried": 4,
    "contract_dest": {
     "control": {
@@ -117,7 +117,7 @@
    "m": "spec"
   },
   "conflict": false,
-  "reproduce": "./wira check CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF --holder GDQKZHL743Q3WTESDXT5HDQIBEVTQIFZMWXPX4GCBLJV6L7VUOYU5GHR",
+  "reproduce": "./wira check CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF --holder GCTJGRNORIPKFKVZ65DV4VI6XB5BI7HGDVAMAI2BVVRYW3GTDYGUGHZU",
   "notes": [
    "W: No working control transfer: Error(WasmVm, InvalidAction)",
    "M: No working control transfer: Error(WasmVm, InvalidAction)"

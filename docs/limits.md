@@ -4,8 +4,12 @@ What Wira does not do, and what its results do not say.
 
 ## The atlas
 
-- **It is a small sample.** Ten custom tokens, chosen by number of transfer events. That says nothing about value held or
-  number of holders, and a token near the end of the list has few transfers.
+- **It covers the custom tokens that moved, not the ones that exist.** A token without a transfer in the last 100,000
+  ledgers before the scan is missing. The next scan can find other tokens.
+- **Most of the tokens are small.** The table shows the number of transfers for each. That number says nothing about value
+  held or number of holders. A count of tokens gives a test token the same weight as a large one.
+- **Contracts whose `transfer` is not the one of a fungible token are passed over.** They are listed in
+  [findings.md](findings.md) with what they declare.
 - **It is a snapshot.** Each row was measured at the ledger shown. A token team can upgrade its contract at any time.
   Nothing refreshes the atlas by itself.
 - **A "spec only" verdict is weaker.** It rests on the declared parameter type, because no address was found that could

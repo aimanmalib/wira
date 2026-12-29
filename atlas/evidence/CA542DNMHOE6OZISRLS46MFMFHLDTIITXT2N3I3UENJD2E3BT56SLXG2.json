@@ -1,0 +1,347 @@
+{
+ "evidence": {
+  "network": "mainnet",
+  "contract": "CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2",
+  "ledger": 66247804,
+  "probe": {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+   "id": "4815162342"
+  },
+  "kind": "custom",
+  "wasm_hash": "ce625cceae48a4f2867a6f7ba4d30bb3d904494847eb63e0b95f8df0c77d14bb",
+  "transfer_spec": {
+   "name": "transfer",
+   "inputs": [
+    {
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "name": "amount_rebased",
+     "type": "i128"
+    }
+   ]
+  },
+  "symbol": "yUSDT",
+  "name": "Tether USD with yield from AAVE",
+  "decimals": 6,
+  "holder": "CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34",
+  "holders_tried": 1,
+  "contract_dest": {
+   "control": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+    "response": {
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "3bcd0dac3b89e765128ae5cf30ac29d639a113bcf4dda37423523d13619f7d25"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34"
+            },
+            {
+             "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34"
+           },
+           {
+            "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34"
+           },
+           {
+            "address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "muxed": {
+    "to": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C",
+    "response": {
+     "error": "HostError: Error(WasmVm, InvalidAction)"
+    }
+   }
+  },
+  "account_dest": {
+   "control": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+    "response": {
+     "events": [
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": null,
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_call"
+           },
+           {
+            "bytes": "3bcd0dac3b89e765128ae5cf30ac29d639a113bcf4dda37423523d13619f7d25"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": {
+           "vec": [
+            {
+             "address": "CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34"
+            },
+            {
+             "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
+            },
+            {
+             "i128": "1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34"
+           },
+           {
+            "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2",
+        "type": "contract",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "transfer"
+           },
+           {
+            "address": "CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34"
+           },
+           {
+            "address": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7"
+           }
+          ],
+          "data": {
+           "i128": "1"
+          }
+         }
+        }
+       }
+      },
+      {
+       "in_successful_contract_call": true,
+       "event": {
+        "ext": "v0",
+        "contract_id": "CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2",
+        "type": "diagnostic",
+        "body": {
+         "v0": {
+          "topics": [
+           {
+            "symbol": "fn_return"
+           },
+           {
+            "symbol": "transfer"
+           }
+          ],
+          "data": "void"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "muxed": {
+    "to": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS",
+    "response": {
+     "error": "HostError: Error(WasmVm, InvalidAction)"
+    }
+   }
+  }
+ },
+ "record": {
+  "contract": "CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2",
+  "ledger": 66247804,
+  "kind": "custom",
+  "symbol": "yUSDT",
+  "name": "Tether USD with yield from AAVE",
+  "decimals": 6,
+  "wasm_hash": "ce625cceae48a4f2867a6f7ba4d30bb3d904494847eb63e0b95f8df0c77d14bb",
+  "label": null,
+  "activity": null,
+  "static": {
+   "transfer_params": [
+    "address",
+    "address",
+    "i128"
+   ],
+   "to_type": "address",
+   "sep41_shape": true
+  },
+  "dynamic": {
+   "holder": "CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34",
+   "holders_tried": 1,
+   "contract_dest": {
+    "control": {
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(WasmVm, InvalidAction)",
+     "event_data": null
+    }
+   },
+   "account_dest": {
+    "control": {
+     "ok": true,
+     "error": null,
+     "event_data": {
+      "i128": "1"
+     }
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(WasmVm, InvalidAction)",
+     "event_data": null
+    }
+   }
+  },
+  "verdict": {
+   "w": "rejects",
+   "m": "rejects"
+  },
+  "basis": {
+   "w": "simulation",
+   "m": "simulation"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CA542DNMHOE6OZISRLS46MFMFHLDTIITXT2N3I3UENJD2E3BT56SLXG2 --holder CBI5I254M2PENS4SEHP6CIXPFC7YNDTB2AZ6ZOSTSV6FNNYMBFTJZN34",
+  "notes": []
+ }
+}

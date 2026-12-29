@@ -13,12 +13,13 @@ const change = (edit: (copy: Atlas) => void): Atlas => {
 
 describe("headline", () => {
   it("states the totals of the atlas", () => {
-    const same = change(({ totals }) => {
+    const same = change(({ totals, window }) => {
+      Object.assign(window, { from_ledger: 1000, to_ledger: 101_000 });
       totals.custom_tokens = 12;
       Object.assign(totals.w, { cannot_be_paid: 9, confirmed_by_simulation: 5, confirmed_by_spec: 4 });
       totals.m = structuredClone(totals.w);
     });
-    expect(headline(same).title).toMatch(/^9 of the 12 most active custom tokens /);
+    expect(headline(same).title).toMatch(/^9 of the 12 custom tokens that moved on Stellar mainnet in the last 100,000 ledgers /);
     expect(headline(same).split).toMatch(/^5 confirmed by simulation, 4 by /);
   });
 
@@ -29,7 +30,7 @@ describe("headline", () => {
       Object.assign(totals.m, { cannot_be_paid: 8, confirmed_by_simulation: 6, confirmed_by_spec: 2 });
     });
     const { title, split } = headline(apart);
-    expect(title).toContain("12 most active");
+    expect(title).toContain("Of the 12 custom tokens that moved");
     expect(title).toContain("9 cannot be paid to a W address and 8 cannot be paid to an M address");
     expect(split).toMatch(/^W: 5 confirmed .* M: 6 confirmed /);
   });

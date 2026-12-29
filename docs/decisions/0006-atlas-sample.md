@@ -1,6 +1,6 @@
 # 0006. How the atlas chooses and counts tokens
 
-- Status: accepted
+- Status: accepted; the limit of 10 custom tokens is replaced by [0009](0009-token-census.md)
 - Date: 2026-12-28
 
 ## Context

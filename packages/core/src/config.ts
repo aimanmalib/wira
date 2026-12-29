@@ -44,10 +44,12 @@ export interface DiscoverConfig {
   sacWindowLedgers: number;
   /** Most events per call. A window that fills a page is split in two. */
   pageEvents: number;
-  /** How many of the most active custom tokens to measure. */
+  /** Most custom tokens to measure. Above the number that moved, the atlas covers each of them. */
   custom: number;
   /** How many of the most active Stellar Asset Contracts to measure. */
   sac: number;
+  /** A custom token with fewer transfers than this is counted as small. */
+  smallBelow: number;
 }
 
 export interface WiraConfig {
@@ -68,7 +70,7 @@ export function readConfig(json: unknown): WiraConfig {
   for (const [group, keys] of [
     ["rpc", ["timeoutMs", "concurrency", "retries", "backoffMs"]],
     ["holders", ["candidates", "budgetMs", "pageSize", "windowLedgers", "windowEvents"]],
-    ["discover", ["ledgers", "windowLedgers", "sacWindows", "sacWindowLedgers", "pageEvents", "custom", "sac"]],
+    ["discover", ["ledgers", "windowLedgers", "sacWindows", "sacWindowLedgers", "pageEvents", "custom", "sac", "smallBelow"]],
   ] as const) {
     const values = config?.[group] as unknown as Record<string, unknown> | undefined;
     for (const key of keys) {

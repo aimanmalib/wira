@@ -1,0 +1,126 @@
+{
+ "evidence": {
+  "network": "mainnet",
+  "contract": "CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR",
+  "ledger": 66247810,
+  "probe": {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+   "id": "4815162342"
+  },
+  "kind": "custom",
+  "wasm_hash": "f48f10d9c7d35fc7783b5e27578bf0e764e3a30ff26a3bd7d8e57758c17a9ea8",
+  "transfer_spec": {
+   "name": "transfer",
+   "inputs": [
+    {
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "name": "amount",
+     "type": "i128"
+    }
+   ]
+  },
+  "symbol": "UKTBL",
+  "name": "Spiko UK T-Bills Money Market Fund",
+  "decimals": 5,
+  "holder": "GA6BP6FJYZYPACK2PWP6HKI6KP5RIE2JWVH4JECEI4W5NVXQGA5YAVJY",
+  "holders_tried": 4,
+  "contract_dest": {
+   "control": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+    "response": {
+     "error": "HostError: Error(WasmVm, InvalidAction)"
+    }
+   },
+   "muxed": {
+    "to": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C",
+    "response": {
+     "error": "HostError: Error(WasmVm, InvalidAction)"
+    }
+   }
+  },
+  "account_dest": {
+   "control": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+    "response": {
+     "error": "HostError: Error(WasmVm, InvalidAction)"
+    }
+   },
+   "muxed": {
+    "to": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS",
+    "response": {
+     "error": "HostError: Error(WasmVm, InvalidAction)"
+    }
+   }
+  }
+ },
+ "record": {
+  "contract": "CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR",
+  "ledger": 66247810,
+  "kind": "custom",
+  "symbol": "UKTBL",
+  "name": "Spiko UK T-Bills Money Market Fund",
+  "decimals": 5,
+  "wasm_hash": "f48f10d9c7d35fc7783b5e27578bf0e764e3a30ff26a3bd7d8e57758c17a9ea8",
+  "label": null,
+  "activity": null,
+  "static": {
+   "transfer_params": [
+    "address",
+    "address",
+    "i128"
+   ],
+   "to_type": "address",
+   "sep41_shape": true
+  },
+  "dynamic": {
+   "holder": "GA6BP6FJYZYPACK2PWP6HKI6KP5RIE2JWVH4JECEI4W5NVXQGA5YAVJY",
+   "holders_tried": 4,
+   "contract_dest": {
+    "control": {
+     "ok": false,
+     "error": "Error(WasmVm, InvalidAction)",
+     "event_data": null
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(WasmVm, InvalidAction)",
+     "event_data": null
+    }
+   },
+   "account_dest": {
+    "control": {
+     "ok": false,
+     "error": "Error(WasmVm, InvalidAction)",
+     "event_data": null
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(WasmVm, InvalidAction)",
+     "event_data": null
+    }
+   }
+  },
+  "verdict": {
+   "w": "rejects_static",
+   "m": "rejects_static"
+  },
+  "basis": {
+   "w": "spec",
+   "m": "spec"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR --holder GA6BP6FJYZYPACK2PWP6HKI6KP5RIE2JWVH4JECEI4W5NVXQGA5YAVJY",
+  "notes": [
+   "W: No working control transfer: Error(WasmVm, InvalidAction)",
+   "M: No working control transfer: Error(WasmVm, InvalidAction)"
+  ]
+ }
+}

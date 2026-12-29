@@ -1,0 +1,102 @@
+{
+ "evidence": {
+  "network": "mainnet",
+  "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2",
+  "ledger": 66247832,
+  "probe": {
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+   "id": "4815162342"
+  },
+  "kind": "sac",
+  "wasm_hash": null,
+  "transfer_spec": null,
+  "symbol": "ACT",
+  "name": "ACT:GAHHULDPDVGB5WS5PH7BCGLJ7ZHECDBIIMKB62UPVDUOCHNFL7HX3FS7",
+  "decimals": 7,
+  "holder": "GDPBWPYHWASY6WI2ZIJ2IKBMI6ZRIFM7TMPSLJ7CBDT4ZHDDUD5MCTBU",
+  "holders_tried": 4,
+  "contract_dest": {
+   "control": {
+    "to": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+    "response": {
+     "error": "HostError: Error(Contract, #13)"
+    }
+   },
+   "muxed": {
+    "to": "WAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOAAAAAAR6AML43L2C",
+    "response": {
+     "error": "HostError: Error(Contract, #13)"
+    }
+   }
+  },
+  "account_dest": {
+   "control": {
+    "to": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+    "response": {
+     "error": "HostError: Error(Contract, #13)"
+    }
+   },
+   "muxed": {
+    "to": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAR6AML42QWS",
+    "response": {
+     "error": "HostError: Error(Contract, #13)"
+    }
+   }
+  }
+ },
+ "record": {
+  "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2",
+  "ledger": 66247832,
+  "kind": "sac",
+  "symbol": "ACT",
+  "name": "ACT:GAHHULDPDVGB5WS5PH7BCGLJ7ZHECDBIIMKB62UPVDUOCHNFL7HX3FS7",
+  "decimals": 7,
+  "wasm_hash": null,
+  "label": null,
+  "activity": null,
+  "static": null,
+  "dynamic": {
+   "holder": "GDPBWPYHWASY6WI2ZIJ2IKBMI6ZRIFM7TMPSLJ7CBDT4ZHDDUD5MCTBU",
+   "holders_tried": 4,
+   "contract_dest": {
+    "control": {
+     "ok": false,
+     "error": "Error(Contract, #13)",
+     "event_data": null
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(Contract, #13)",
+     "event_data": null
+    }
+   },
+   "account_dest": {
+    "control": {
+     "ok": false,
+     "error": "Error(Contract, #13)",
+     "event_data": null
+    },
+    "muxed": {
+     "ok": false,
+     "error": "Error(Contract, #13)",
+     "event_data": null
+    }
+   }
+  },
+  "verdict": {
+   "w": "tags_id",
+   "m": "tags_id"
+  },
+  "basis": {
+   "w": "sac",
+   "m": "sac"
+  },
+  "conflict": false,
+  "reproduce": "./wira check CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2 --holder GDPBWPYHWASY6WI2ZIJ2IKBMI6ZRIFM7TMPSLJ7CBDT4ZHDDUD5MCTBU",
+  "notes": [
+   "W: Not simulated to an account: the probe account has no trustline for this asset. The host implements every asset contract the same way.",
+   "M: Not simulated to an account: the probe account has no trustline for this asset. The host implements every asset contract the same way."
+  ]
+ }
+}

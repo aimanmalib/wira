@@ -14,7 +14,7 @@ import { repoPath } from "./files.js";
 export const ATLAS_FILE = "mainnet.json";
 export const EVIDENCE_DIRECTORY = "evidence";
 
-/** `atlas/seeds.json`: contracts to measure besides the most active ones, each with the reason. */
+/** `atlas/seeds.json`: contracts to measure besides the ones found, each with the reason. */
 export interface Seeds {
   add: { contract: string; reason: string }[];
 }
@@ -23,6 +23,11 @@ export function loadAtlas(directory = repoPath("atlas")): Atlas {
   const atlas = JSON.parse(readFileSync(`${directory}/${ATLAS_FILE}`, "utf8")) as Atlas;
   if (atlas.schema !== ATLAS_SCHEMA) throw new Error(`Atlas schema ${String(atlas.schema)} is not supported`);
   return atlas;
+}
+
+/** An earlier atlas, kept because a published text states its figures. It may have an older schema. */
+export function loadSnapshot(path: string): Atlas {
+  return JSON.parse(readFileSync(path, "utf8")) as Atlas;
 }
 
 export function loadAtlasEvidence(directory = repoPath("atlas")): SavedMeasurement[] {

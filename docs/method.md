@@ -47,7 +47,9 @@ The complete table of cases is in [decision 0002](decisions/0002-evidence-and-ve
 [`classify.ts`](../packages/core/src/classify.ts). How the live measurement copes with public endpoints is in
 [decision 0003](decisions/0003-live-measurement.md).
 
-## The sample
+## Which tokens are measured
 
-The atlas counts `transfer` events over about 100,000 ledgers, takes the ten custom tokens with the most, and adds the
-most active Stellar Asset Contracts for comparison. Rules and consequences are in [decision 0006](decisions/0006-atlas-sample.md).
+The atlas counts `transfer` events over 100,000 ledgers and measures each custom token that emitted one. Contracts whose
+`transfer` is not the one of a fungible token are listed apart. The most active Stellar Asset Contracts are added for
+comparison. Rules and consequences are in decisions [0006](decisions/0006-atlas-sample.md) and
+[0009](decisions/0009-token-census.md).

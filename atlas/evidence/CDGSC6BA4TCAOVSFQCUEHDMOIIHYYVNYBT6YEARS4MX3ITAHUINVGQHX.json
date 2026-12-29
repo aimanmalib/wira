@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
-  "ledger": 66239539,
+  "ledger": 66247796,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -63,7 +63,7 @@
  },
  "record": {
   "contract": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
-  "ledger": 66239539,
+  "ledger": 66247796,
   "kind": "custom",
   "symbol": "SAFO",
   "name": "Spiko Amundi Overnight Swap Fund",

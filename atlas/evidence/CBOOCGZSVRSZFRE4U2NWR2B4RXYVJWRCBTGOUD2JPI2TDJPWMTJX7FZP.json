@@ -2,7 +2,7 @@
  "evidence": {
   "network": "mainnet",
   "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
-  "ledger": 66239537,
+  "ledger": 66247793,
   "probe": {
    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "account": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
@@ -30,7 +30,7 @@
   "symbol": "eurSAFO",
   "name": "Spiko Amundi Overnight Swap Fund (EUR)",
   "decimals": 5,
-  "holder": "GDIT2MXU4S5OAWXYKTBLX54BSAAZYOT4DS4MRN6H45N2AC3436Q4ISSS",
+  "holder": "GB5D6MSSMPA4I7X5OBJBYECAHPZFJQ4UKLKXRQAJUU3O6B2DH5XEZCVW",
   "holders_tried": 4,
   "contract_dest": {
    "control": {
@@ -63,7 +63,7 @@
  },
  "record": {
   "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
-  "ledger": 66239537,
+  "ledger": 66247793,
   "kind": "custom",
   "symbol": "eurSAFO",
   "name": "Spiko Amundi Overnight Swap Fund (EUR)",
@@ -81,7 +81,7 @@
    "sep41_shape": true
   },
   "dynamic": {
-   "holder": "GDIT2MXU4S5OAWXYKTBLX54BSAAZYOT4DS4MRN6H45N2AC3436Q4ISSS",
+   "holder": "GB5D6MSSMPA4I7X5OBJBYECAHPZFJQ4UKLKXRQAJUU3O6B2DH5XEZCVW",
    "holders_tried": 4,
    "contract_dest": {
     "control": {
@@ -117,7 +117,7 @@
    "m": "spec"
   },
   "conflict": false,
-  "reproduce": "./wira check CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP --holder GDIT2MXU4S5OAWXYKTBLX54BSAAZYOT4DS4MRN6H45N2AC3436Q4ISSS",
+  "reproduce": "./wira check CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP --holder GB5D6MSSMPA4I7X5OBJBYECAHPZFJQ4UKLKXRQAJUU3O6B2DH5XEZCVW",
   "notes": [
    "W: No working control transfer: Error(WasmVm, InvalidAction)",
    "M: No working control transfer: Error(WasmVm, InvalidAction)"

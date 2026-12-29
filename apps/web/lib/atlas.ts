@@ -10,14 +10,15 @@ export interface Headline {
 }
 
 /** The main result. W and M get one sentence when their figures agree, and separate ones when they do not. */
-export function headline({ totals }: Atlas): Headline {
+export function headline({ totals, window }: Atlas): Headline {
   const { w, m } = totals;
   const total = totals.custom_tokens;
+  const span = window.to_ledger - window.from_ledger;
   if (JSON.stringify(w) === JSON.stringify(m)) {
-    return { title: t("headline.title", { refused: w.cannot_be_paid, total }), split: t("headline.split", counts(w)) };
+    return { title: t("headline.title", { refused: w.cannot_be_paid, total, span }), split: t("headline.split", counts(w)) };
   }
   return {
-    title: t("headline.titleApart", { refusedW: w.cannot_be_paid, refusedM: m.cannot_be_paid, total }),
+    title: t("headline.titleApart", { refusedW: w.cannot_be_paid, refusedM: m.cannot_be_paid, total, span }),
     split: `${t("headline.splitW", counts(w))} ${t("headline.splitM", counts(m))}`,
   };
 }
@@ -26,7 +27,7 @@ function counts({ confirmed_by_simulation, confirmed_by_spec }: DestinationTotal
   return { simulated: confirmed_by_simulation, spec: confirmed_by_spec };
 }
 
-/** The rows of one part of the sample, in its order. */
+/** The rows of one part of the atlas, in its order. */
 export function rows({ tokens }: Atlas, contracts: string[]): TokenRecord[] {
   return contracts.map((contract) => {
     const record = tokens.find((token) => token.contract === contract);

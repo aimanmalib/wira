@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- The atlas covers each custom token that moved in the last 100,000 ledgers, instead of the 10 most active, and eight
+  Stellar Asset Contracts instead of three.
+- Contracts that are passed over are listed with their transfers and what their `transfer` declares. The atlas file has
+  `schema` 2.
+- `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
+  they were written from.
+
 ## 1.0.1 (2026-12-29)
 
 - README: the comparison with soroindex now names its new filter by SEP-41 version.
