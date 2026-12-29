@@ -37,6 +37,7 @@ group("wira check", () => {
     expect(namedResults(record, readVerdicts("drops_id,rejects"))).toEqual(["W drops_id", "M rejects"]);
     expect(namedResults(record, readVerdicts("tags_id"))).toEqual([]);
     expect(namedResults(record, readVerdicts(undefined))).toEqual([]);
+    for (const list of ["toString", "rejects,", ""]) expect(() => readVerdicts(list)).toThrow("Unknown verdict");
     expect(readVerdicts(Object.keys(VERDICT_LABELS).join())).toEqual(Object.keys(VERDICT_LABELS));
   });
 
