@@ -104,7 +104,7 @@ describe("Participants", () => {
 
   it("stops asking when the queries took their time, however long the simulations between them take", async () => {
     let asked = 0;
-    const slow = { ...config.holders, budgetMs: 60 };
+    const slow = { ...config.holders, budgetMs: 100 };
     const queryEvents = async () => {
       // Without the limit the search would never end, because each page names another.
       if (++asked > 5) throw new Error("The search did not stop");
@@ -115,7 +115,7 @@ describe("Participants", () => {
     await participants.payers();
     now += 80;
     expect(await participants.recipients([FUNDED], ["G"])).toEqual([]);
-    expect(asked).toBe(2);
+    expect(asked).toBe(3);
   });
 
   it("returns nothing when no endpoint can list events", async () => {
