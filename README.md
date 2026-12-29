@@ -79,6 +79,7 @@ npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 | The verdicts follow from recorded RPC answers | `./wira verify --offline` | `same` on each line, then the atlas line |
 | The atlas still matches mainnet | `./wira verify --sample 5` | five random rows, `same` or `consistent` |
 | The figures in the texts come from the atlas | `npm run check:numbers` | the texts agree with the atlas |
+| Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
 | The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |
 | The router's rules hold | `cd contracts && cargo test` | passing tests; needs Rust |
 | The recorded testnet run took place | [docs/onchain.md](docs/onchain.md) | links to each transaction |
@@ -116,7 +117,12 @@ administrator or upgrade path. The recipient has to read events from a router it
 
 ## Who needs this
 
-The question comes up in public issues of other projects:
+XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM transfers
+(9.4%) and 522 of the last 5,000 USDC transfers (10.4%) carried a deposit tag (memo or muxed id). A tag is not always a
+customer deposit, because senders also write notes in memos. A custom token has no memo to use, so its tag has to be in
+the address. Method and limits: [docs/demand.md](docs/demand.md).
+
+The question also comes up in public issues of other projects:
 
 - x402: ["facilitator rejects every payment to a muxed (M...) payTo"](https://github.com/x402-foundation/x402/issues/4321)
 - StellaGate: ["Do exchanges credit smart-wallet deposits to muxed addresses?"](https://github.com/StellaGate/stellagate/issues/10)

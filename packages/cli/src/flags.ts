@@ -8,6 +8,7 @@ export const OPTIONS = {
   save: { type: "string" },
   offline: { type: "boolean" },
   sample: { type: "string" },
+  ledger: { type: "string" },
   markdown: { type: "boolean" },
   out: { type: "string" },
   help: { type: "boolean", short: "h" },

@@ -2,6 +2,7 @@ import settings from "../../../wira.config.json" with { type: "json" };
 import { Anatomy } from "@/components/anatomy";
 import { AtlasTable, Legend, PassedOver } from "@/components/atlas-table";
 import { CheckPanel } from "@/components/check-panel";
+import { DemandSection } from "@/components/demand-section";
 import { RouterSection } from "@/components/router-section";
 import { Wired } from "@/components/wired";
 import { atlas, examples, headline, rows, utc } from "@/lib/atlas";
@@ -59,6 +60,7 @@ export default function Home() {
         </p>
       </section>
 
+      <DemandSection />
       <RouterSection />
       <Wired date={atlas.generated_at.slice(0, 10)} />
     </main>

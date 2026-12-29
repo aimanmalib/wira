@@ -23,6 +23,7 @@ const config: WiraConfig = {
   rpc: { timeoutMs: 1000, concurrency: 2, retries: 0, backoffMs: 0 },
   holders: { candidates: 2, budgetMs: 1000, pageSize: 10, windowLedgers: 2000, windowEvents: 100 },
   discover: { ledgers: 100, windowLedgers: 10, sacWindows: 2, sacWindowLedgers: 5, pageEvents: 10, custom: 2, sac: 1, smallBelow: 10 },
+  demand: { events: 1, windowLedgers: 1, maxWindows: 1, pageEvents: 1, assets: [] },
   probe: { id: "4815162342" },
 };
 

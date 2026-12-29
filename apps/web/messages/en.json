@@ -90,6 +90,14 @@
     "download": "Atlas as JSON",
     "method": "How the tokens were found"
   },
+  "demand": {
+    "title": "How many transfers carry a deposit tag",
+    "lead": "A deposit tag tells the receiver whose payment it is. It is a memo, or the id inside a muxed address. XLM and USDC can carry both. A custom token moves only by contract call, which has no memo, so its tag has to be in the address.",
+    "row": "{tagged} of the last {transfers} {code} transfers",
+    "kinds": "Text memo: {string}. Number (muxed id or memo): {u64}. Hash memo: {bytes}.",
+    "measured": "Read back from ledger {ledger}, {date}. A tag is not always a customer deposit: senders also write notes in memos.",
+    "method": "How this was counted"
+  },
   "evidence": {
     "toW": "To a W address",
     "toM": "To an M address",

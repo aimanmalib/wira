@@ -52,11 +52,25 @@ export interface DiscoverConfig {
   smallBelow: number;
 }
 
+export interface DemandConfig {
+  /** How many of the latest transfers of each asset to read. */
+  events: number;
+  /** Ledgers per `getEvents` call, reading backwards. */
+  windowLedgers: number;
+  /** Most calls of that size for one asset. An asset that moves too rarely is an error, not a smaller count. */
+  maxWindows: number;
+  /** Most events per call. A window that fills a page is split in two. */
+  pageEvents: number;
+  /** Stellar Asset Contracts on mainnet. */
+  assets: { code: string; contract: string }[];
+}
+
 export interface WiraConfig {
   networks: Record<string, NetworkConfig>;
   rpc: RpcConfig;
   holders: HoldersConfig;
   discover: DiscoverConfig;
+  demand: DemandConfig;
   probe: { id: string };
 }
 
@@ -71,6 +85,7 @@ export function readConfig(json: unknown): WiraConfig {
     ["rpc", ["timeoutMs", "concurrency", "retries", "backoffMs"]],
     ["holders", ["candidates", "budgetMs", "pageSize", "windowLedgers", "windowEvents"]],
     ["discover", ["ledgers", "windowLedgers", "sacWindows", "sacWindowLedgers", "pageEvents", "custom", "sac", "smallBelow"]],
+    ["demand", ["events", "windowLedgers", "maxWindows", "pageEvents"]],
   ] as const) {
     const values = config?.[group] as unknown as Record<string, unknown> | undefined;
     for (const key of keys) {
@@ -80,6 +95,10 @@ export function readConfig(json: unknown): WiraConfig {
         throw new ConfigError(`${group}.${key} must be an integer of at least ${min}`);
       }
     }
+  }
+  if (!Array.isArray(config.demand.assets) || config.demand.assets.length === 0) throw new ConfigError("demand.assets is empty");
+  for (const { code, contract } of config.demand.assets) {
+    if (!code || parseAddress(contract).kind !== "C") throw new ConfigError("demand.assets needs a code and a C address for each asset");
   }
   parseMuxedId(String(config.probe?.id));
   if (Object.keys(config.networks ?? {}).length === 0) throw new ConfigError("networks is empty");

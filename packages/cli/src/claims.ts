@@ -1,13 +1,14 @@
 /** Finds figures in a text that the atlas does not support. */
-import { notReached, type Atlas } from "@wira/core";
+import { notReached, type Atlas, type Demand } from "@wira/core";
+import { demandFacts } from "./demand-text.js";
 import { facts } from "./stats.js";
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
   "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const NUMBER = `\\d[\\d,]*|${WORDS.join("|")}`;
 
-/** "5 of the 10 custom tokens", "five of ten", "3/10 tokens". */
-const PAIR = new RegExp(`\\b(${NUMBER})(?: (?:out )?of (?:the |these |those )?|/)(${NUMBER})\\b`, "gi");
+/** "5 of the 10 custom tokens", "five of ten", "7 of the last 5,000", "3/10 tokens". */
+const PAIR = new RegExp(`\\b(${NUMBER})(?: (?:out )?of (?:the |these |those )?(?:last |latest )?|/)(${NUMBER})\\b`, "gi");
 const SHARE = /(\d+(?:\.\d+)?)\s?(?:%|percent\b|per cent\b)/gi;
 const LEDGER = /\bledgers?\s+(\d[\d,]*)/gi;
 /** "3 confirmed by simulation", "four by their contract spec". The words between may not cross punctuation. */
@@ -29,9 +30,13 @@ export function coverageGaps(atlas: Atlas): string[] {
   return gaps;
 }
 
-/** One line for each statement the atlas does not support. */
-export function unsupportedClaims(text: string, atlas: Atlas): string[] {
+/** One line for each statement that neither the atlas nor the count of deposit tags supports. */
+export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand): string[] {
   const known = facts(atlas);
+  if (demand) {
+    const counted = demandFacts(demand);
+    for (const kind of ["pairs", "shares", "ledgers"] as const) for (const fact of counted[kind]) (known[kind] as Set<unknown>).add(fact);
+  }
   // A claim may run over a line break or be partly bold.
   const flat = text.replace(/\*+/g, "").replace(/\s+/g, " ");
   const problems: string[] = [];

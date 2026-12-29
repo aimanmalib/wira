@@ -1,4 +1,5 @@
 import { nativeToScVal } from "@stellar/stellar-sdk/base";
+import type { Server } from "@stellar/stellar-sdk/rpc";
 import type { DiscoverConfig } from "./config.js";
 import { RpcUnreachableError, type RpcPool } from "./rpc.js";
 
@@ -58,7 +59,8 @@ export async function countTransfers(
   await Promise.all(
     windows.map(async (window) => {
       try {
-        for (const contract of await transfersIn(pool, config.pageEvents, topics, window)) {
+        for (const { contractId } of await transfersIn(pool, config.pageEvents, topics, window)) {
+          const contract = String(contractId);
           counts.set(contract, (counts.get(contract) ?? 0) + 1);
         }
         ledgers += window.to - window.from;
@@ -83,27 +85,35 @@ export async function countTransfers(
   };
 }
 
-/** The emitting contract of every transfer in the window, one entry per event. */
-async function transfersIn(pool: RpcPool, limit: number, topics: TransferTopics, window: LedgerRange): Promise<string[]> {
+type TransferEvent = Awaited<ReturnType<Server["getEvents"]>>["events"][number];
+
+/** Every transfer event in the window, oldest first: of one contract, or of all. */
+export async function transfersIn(
+  pool: RpcPool,
+  limit: number,
+  topics: TransferTopics,
+  window: LedgerRange,
+  contract?: string,
+): Promise<TransferEvent[]> {
   const filter = [TRANSFER, ...Array<string>(topics - 1).fill("*")];
   const page = await pool.call("getEvents", async (server) => {
     const answer = await server.getEvents({
       startLedger: window.from,
       endLedger: window.to,
-      filters: [{ type: "contract", topics: [filter] }],
+      filters: [{ type: "contract", ...(contract !== undefined && { contractIds: [contract] }), topics: [filter] }],
       limit,
     });
     // An endpoint may stop early without an error. Its cursor tells how far it read.
     if (answer.events.length < limit && ledgerOf(answer.cursor) < window.to - 1) {
       throw new Error(`stopped at ledger ${ledgerOf(answer.cursor)} of ${window.to - 1}`);
     }
-    return answer.events.map(({ contractId }) => String(contractId));
+    return answer.events;
   });
   if (page.length < limit) return page;
   if (window.to - window.from === 1) throw new RpcUnreachableError(`Ledger ${window.from} has more than ${limit} transfers`);
   const middle = Math.floor((window.from + window.to) / 2);
   const halves = [{ from: window.from, to: middle }, { from: middle, to: window.to }];
-  return (await Promise.all(halves.map((half) => transfersIn(pool, limit, topics, half)))).flat();
+  return (await Promise.all(halves.map((half) => transfersIn(pool, limit, topics, half, contract)))).flat();
 }
 
 const TRANSFER = nativeToScVal("transfer", { type: "symbol" }).toXDR("base64");

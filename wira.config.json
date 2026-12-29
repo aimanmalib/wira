@@ -45,6 +45,16 @@
     "sac": 8,
     "smallBelow": 10
   },
+  "demand": {
+    "events": 5000,
+    "windowLedgers": 100,
+    "maxWindows": 50,
+    "pageEvents": 10000,
+    "assets": [
+      { "code": "XLM", "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA" },
+      { "code": "USDC", "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" }
+    ]
+  },
   "probe": {
     "id": "4815162342"
   },
@@ -76,6 +86,7 @@
       "README.md",
       "AGENTS.md",
       "docs/findings.md",
+      "docs/demand.md",
       "docs/method.md",
       "docs/limits.md",
       "docs/architecture.md",

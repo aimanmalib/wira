@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "network": "mainnet",
+ "generated_at": "2026-12-29T08:44:28.929Z",
+ "to_ledger": 66248472,
+ "rpc_hosts": [
+  "mainnet.sorobanrpc.com",
+  "rpc.lightsail.network",
+  "soroban-rpc.mainnet.stellar.gateway.fm",
+  "stellar.api.onfinality.io"
+ ],
+ "assets": [
+  {
+   "code": "XLM",
+   "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "from_ledger": 66248188,
+   "transfers": 5000,
+   "tagged": 470,
+   "kinds": {
+    "string": 378,
+    "u64": 72,
+    "bytes": 20
+   }
+  },
+  {
+   "code": "USDC",
+   "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "from_ledger": 66247987,
+   "transfers": 5000,
+   "tagged": 522,
+   "kinds": {
+    "string": 502,
+    "u64": 18,
+    "bytes": 2
+   }
+  }
+ ]
+}

@@ -5,9 +5,11 @@
  *   npm run check:numbers -- <file>    those and the named files
  */
 import { readFileSync } from "node:fs";
-import type { Atlas } from "@wira/core";
+import type { Atlas, Demand } from "@wira/core";
 import { loadAtlas, loadSnapshot } from "./atlas-files.js";
 import { repoPath } from "./files.js";
+import { loadDemand } from "./demand.js";
+import { demandHeadline, demandReport } from "./demand-text.js";
 import { findings } from "./stats.js";
 import { coverageGaps, unsupportedClaims } from "./claims.js";
 
@@ -15,6 +17,7 @@ const { claims } = JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")
   claims: { measuredSince: string; files: string[]; snapshots: { atlas: string; files: string[] }[] };
 };
 const atlas = loadAtlas();
+const demand = loadDemand();
 const problems: string[] = [];
 
 if (Date.parse(atlas.generated_at) < Date.parse(claims.measuredSince)) {
@@ -24,15 +27,22 @@ problems.push(...coverageGaps(atlas).map((gap) => `atlas: ${gap}, so it does not
 if (readFileSync(repoPath("docs/findings.md"), "utf8").trimEnd() !== findings(atlas).trimEnd()) {
   problems.push("docs/findings.md is not what the atlas gives. Run npm run findings");
 }
+if (readFileSync(repoPath("docs/demand.md"), "utf8").trimEnd() !== demandReport(demand).trimEnd()) {
+  problems.push("docs/demand.md is not what atlas/demand.json gives. Run npm run demand");
+}
+// The figures alone would also fit the wrong asset, so the README has to hold the sentence itself.
+if (!readFileSync(repoPath("README.md"), "utf8").replace(/\s+/g, " ").includes(demandHeadline(demand))) {
+  problems.push(`README.md does not hold the sentence that atlas/demand.json gives: "${demandHeadline(demand)}"`);
+}
 // A listed file that does not exist is an error: a check that skips silently checks nothing.
-const inRepo = (source: Atlas) => (file: string) => ({ name: file, path: repoPath(file), source });
+const inRepo = (source: Atlas, counted?: Demand) => (file: string) => ({ name: file, path: repoPath(file), source, counted });
 const texts = [
-  ...claims.files.map(inRepo(atlas)),
+  ...claims.files.map(inRepo(atlas, demand)),
   ...claims.snapshots.flatMap((snapshot) => snapshot.files.map(inRepo(loadSnapshot(repoPath(snapshot.atlas))))),
-  ...process.argv.slice(2).map((file) => ({ name: file, path: file, source: atlas })),
+  ...process.argv.slice(2).map((file) => ({ name: file, path: file, source: atlas, counted: demand })),
 ];
-for (const { name, path, source } of texts) {
-  problems.push(...unsupportedClaims(readFileSync(path, "utf8"), source).map((problem) => `${name}: ${problem}`));
+for (const { name, path, source, counted } of texts) {
+  problems.push(...unsupportedClaims(readFileSync(path, "utf8"), source, counted).map((problem) => `${name}: ${problem}`));
 }
 
 for (const problem of problems) console.error(problem);

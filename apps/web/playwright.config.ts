@@ -18,7 +18,8 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run start -- -p ${PORT} -H 127.0.0.1`,
-    url: baseURL,
+    // Answers 400 and loads the measurement engine, which takes seconds on a busy machine. The tests start after that.
+    url: `${baseURL}/api/check`,
     reuseExistingServer: false,
     timeout: 120_000,
   },

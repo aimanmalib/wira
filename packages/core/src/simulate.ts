@@ -59,13 +59,19 @@ export function transferEventData(token: string, events: unknown): Json {
  * mistaken for the id that was sent.
  */
 export function muxedIdOf(eventData: Json): string | null {
+  const value = tagOf(eventData);
+  if (value === null) return null;
+  const id = field(value, "u64");
+  return id === undefined ? JSON.stringify(value) : String(id);
+}
+
+/** The value of `to_muxed_id` with its type, such as `{ "u64": "36" }`; null when it is absent or empty. */
+export function tagOf(eventData: Json): Json {
   const entries = field(eventData, "map");
   if (!Array.isArray(entries)) return null;
   const entry = entries.find((e) => field(field(e, "key"), "symbol") === "to_muxed_id");
   const value = field(entry, "val");
-  if (value === undefined || value === null || value === "void") return null;
-  const id = field(value, "u64");
-  return id === undefined ? JSON.stringify(value) : String(id);
+  return value === undefined || value === "void" ? null : value;
 }
 
 /** Keeps `Error(Type, Code)` from a host error; the rest is a long diagnostic log. */

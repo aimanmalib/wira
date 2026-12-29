@@ -1,8 +1,11 @@
-import type { Atlas, DestinationTotals, TokenRecord } from "@wira/core";
+import type { Atlas, Demand, DestinationTotals, TokenRecord } from "@wira/core";
+import counted from "../../../atlas/demand.json" with { type: "json" };
 import saved from "../../../atlas/mainnet.json" with { type: "json" };
 import { t } from "./text";
 
 export const atlas = saved as unknown as Atlas;
+
+export const demand = counted as Demand;
 
 export interface Headline {
   title: string;

@@ -3,6 +3,7 @@ import { parseArgs } from "node:util";
 import { AddressError, ConfigError, ContractNotFoundError, RpcUnreachableError } from "@wira/core";
 import { runAddress } from "./address.js";
 import { runCheck } from "./check.js";
+import { runDemand } from "./demand.js";
 import { ExitCode, UsageError } from "./exit.js";
 import { OPTIONS, type Flags } from "./flags.js";
 import { runScan } from "./scan.js";
@@ -15,6 +16,8 @@ const USAGE = `Usage:
   wira verify [<token contract>... | --sample <n>] [--rpc <url>]
   wira stats [--markdown]
   wira scan [--out <directory>] [--rpc <url>]
+  wira demand [--ledger <n>] [--save <file>] [--rpc <url>]
+  wira demand --markdown
   wira address encode <G or C address> <id>
   wira address decode <address>
 
@@ -24,6 +27,7 @@ Exit codes: 0 done, 1 a measurement differs, 2 wrong input, 3 no RPC endpoint an
 const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], flags: Flags) => Promise<number> | number }> = {
   address: { flags: [], run: runAddress },
   check: { flags: ["network", "holder", "rpc", "json", "save"], run: runCheck },
+  demand: { flags: ["ledger", "save", "rpc", "markdown"], run: runDemand },
   scan: { flags: ["out", "rpc"], run: runScan },
   stats: { flags: ["markdown"], run: runStats },
   verify: { flags: ["offline", "sample", "rpc"], run: runVerify },

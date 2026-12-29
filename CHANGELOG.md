@@ -6,6 +6,8 @@
   Stellar Asset Contracts instead of three.
 - Contracts that are passed over are listed with their transfers and what their `transfer` declares. The atlas file has
   `schema` 2.
+- `wira demand` counts how many of the latest XLM and USDC transfers carry a deposit tag (memo or muxed id). The result is
+  in `docs/demand.md`, in the README and on the site.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 

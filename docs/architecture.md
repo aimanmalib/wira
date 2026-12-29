@@ -14,6 +14,8 @@ flowchart TD
   C --> API[site: /api/check]
   A --> SITE[site: table]
   A --> F[docs/findings.md]
+  RPC --> T[demand: count deposit tags]
+  T --> SITE
 ```
 
 | Part | Role |

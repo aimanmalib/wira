@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { atlas, en, expectLayout, recordWith, watch } from "./helpers";
+import { atlas, demand, en, expectLayout, recordWith, watch } from "./helpers";
 
 const NARROW = { width: 320, height: 640 };
 const { totals, sample } = atlas;
@@ -40,6 +40,18 @@ test("a row of the atlas opens to its evidence and the command that repeats it",
   await expect(row.getByText(record.dynamic.contract_dest!.muxed.error!).first()).toBeVisible();
   await expectLayout(page);
   log.expectClean();
+});
+
+test("the share of tagged transfers is drawn as wide as it is", async ({ page }) => {
+  await page.goto("/");
+  const rows = page.locator("#demand li");
+  await expect(rows).toHaveCount(demand.assets.length);
+  for (const [i, { code, tagged, transfers }] of demand.assets.entries()) {
+    const text = `${tagged.toLocaleString("en-US")} of the last ${transfers.toLocaleString("en-US")} ${code} transfers`;
+    await expect(rows.nth(i)).toContainText(text);
+    const drawn = await rows.nth(i).locator("[data-meter]").evaluate((bar) => bar.firstElementChild!.getBoundingClientRect().width / bar.clientWidth);
+    expect(drawn).toBeCloseTo(tagged / transfers, 2);
+  }
 });
 
 test("a check shows both verdicts, the ledger and the evidence", async ({ page }) => {
