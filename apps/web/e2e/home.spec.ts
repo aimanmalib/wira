@@ -1,8 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
-import { atlas, builds, demand, en, expectLayout, mentions, recordWith, watch } from "./helpers";
+import { atlas, builds, demand, en, expectLayout, followMenu, mentions, recordWith, watch } from "./helpers";
+import site from "../site.config.json" with { type: "json" };
 
 const NARROW = { width: 320, height: 640 };
 const { totals, sample } = atlas;
+const featured = atlas.tokens.find(({ contract }) => contract === site.featured)!;
 
 /** Answers the check from a recorded measurement, so these tests need no Stellar RPC. */
 async function answerWith(page: Page, status: number, body: object, headers: Record<string, string> = {}) {
@@ -14,17 +16,77 @@ async function check(page: Page, token: string) {
   await page.getByRole("button", { name: en.check.submit }).click();
 }
 
-test("the first screen states the measured result and offers the check", async ({ page }) => {
+test("the first screen shows the census and a payment that fails, before anything is pressed", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    `${totals.w.cannot_be_paid} of the ${totals.custom_tokens} custom tokens that moved`,
-  );
-  await expect(page.getByText(`${totals.w.confirmed_by_simulation} confirmed by simulation, ${totals.w.confirmed_by_spec} by`)).toBeInViewport();
+  const { verdicts, cannot_be_paid } = totals.w;
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toContainText(`${verdicts.tags_id} of the ${totals.custom_tokens} custom tokens`);
+  await expect(title).toBeInViewport({ ratio: 1 });
+  for (const [outcome, count] of [["tags", verdicts.tags_id], ["refuses", cannot_be_paid], ["drops", verdicts.drops_id]] as const) {
+    const row = page.locator(`[data-outcome=${outcome}]`);
+    await expect(row.locator("b")).toHaveText(String(count));
+    await expect(row.locator("svg")).toHaveCount(count);
+    await expect(row).toBeInViewport({ ratio: 1 });
+  }
+  const { ledger, dynamic } = featured;
+  const { control, muxed } = dynamic.contract_dest!;
+  expect([control.ok, muxed.ok]).toEqual([true, false]);
+  const panel = page.locator("[data-step=idle]");
+  await expect(panel.getByRole("heading", { level: 2 })).toContainText(featured.symbol!);
+  for (const text of [en.check.plain, en.check.succeeds, en.check.muxed, muxed.error!, `ledger ${ledger},`, en.check.promise]) {
+    await expect(panel.getByText(text).first()).toBeInViewport({ ratio: 1 });
+  }
+  await expect(panel.getByRole("button", { name: en.check.again })).toBeInViewport({ ratio: 1 });
   await expect(page.getByTestId("measured")).toContainText(String(atlas.ledger));
-  await expect(page.getByRole("heading", { name: en.check.title })).toBeInViewport();
   await expectLayout(page);
   log.expectClean();
+});
+
+test("Measure again now asks for the token on show, and a failure keeps the result", async ({ page }) => {
+  await answerWith(page, 502, { error: "unreachable" });
+  await page.goto("/");
+  const again = page.getByRole("button", { name: en.check.again });
+  await again.click();
+  await expect(page.getByText(en.failure.unreachable)).toBeVisible();
+  await expect(page.locator(`[data-step=failed][data-contract=${featured.contract}]`)).toBeVisible();
+  await page.unroute("**/api/check?*");
+
+  const measured = { ...featured, ledger: featured.ledger + 1, checked_at: "2026-12-28T20:00:00.000Z", cache: "miss" };
+  await answerWith(page, 200, measured);
+  const asked = page.waitForRequest("**/api/check?*");
+  await again.click();
+  expect(new URL((await asked).url()).searchParams.get("token")).toBe(featured.contract);
+  await expect(page.locator("[data-step=done]")).toContainText(en.check.fresh.replace("{ledger}", String(measured.ledger)));
+  await expect(page.getByLabel(en.check.label)).toHaveValue("");
+});
+
+test("the menu opens the atlas by build, and by token again", async ({ page }) => {
+  const log = watch(page);
+  await page.goto("/api");
+  await followMenu(page, en.nav.builds);
+  await expect(page.locator("[data-view=build]")).toBeVisible();
+  await expect(page.getByRole("radio", { name: en.builds.byBuild })).toBeChecked();
+  await followMenu(page, en.nav.atlas);
+  await expect(page.locator("[data-view=token]")).toBeVisible();
+  await page.locator("label").filter({ hasText: en.builds.byBuild }).click();
+  await followMenu(page, en.nav.atlas);
+  await expect(page.locator("[data-view=token]")).toBeVisible();
+  log.expectClean();
+});
+
+test("the phone menu fits at 320 px, opened after a scroll, and closes on Escape", async ({ page }) => {
+  await page.setViewportSize(NARROW);
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, 40));
+  const button = page.locator("header summary");
+  await button.click();
+  const links = page.locator("header details").getByRole("link");
+  await expect(links).toHaveText([en.nav.atlas, en.nav.builds, en.nav.who, en.nav.api, en.nav.limits, en.nav.source]);
+  await expectLayout(page);
+  await links.first().press("Escape");
+  await expect(links.first()).toBeHidden();
+  await expect(button).toBeFocused();
 });
 
 test("a row of the atlas opens to its evidence and the command that repeats it", async ({ page }) => {
@@ -50,7 +112,7 @@ test("the switch groups the same tokens by build, with the figures of the stats,
   const build = page.locator("[data-view=build]");
   await expect(token).toBeVisible();
   await expect(build).toBeHidden();
-  await page.getByText(en.builds.byBuild, { exact: true }).click();
+  await page.locator("label").filter({ hasText: en.builds.byBuild }).click();
   await expect(page.getByRole("radio", { name: en.builds.byBuild })).toBeChecked();
   await expect(token).toBeHidden();
   const rows = build.locator("li[data-build]");
@@ -74,7 +136,7 @@ test("the switch groups the same tokens by build, with the figures of the stats,
 test("the menu leads to who needs it, with a next step for each reader and the searches", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
-  await page.getByRole("link", { name: en.nav.who }).click();
+  await followMenu(page, en.nav.who);
   await expect(page.getByRole("heading", { name: en.who.title })).toBeInViewport();
   for (const reader of ["exchange", "wallet", "token", "vault"] as const) {
     const row = page.locator("#who li").filter({ has: page.getByRole("heading", { name: en.who[reader], exact: true }) });
@@ -107,7 +169,7 @@ test("a check shows both verdicts, the ledger and the evidence", async ({ page }
   await answerWith(page, 200, { ...record, checked_at: "2026-12-28T20:00:00.000Z", cache: "miss" });
   await page.goto("/");
   await check(page, record.contract);
-  const answer = page.locator(`[data-step=done] [data-contract=${record.contract}]`);
+  const answer = page.locator(`[data-step=done][data-contract=${record.contract}]`);
   await expect(answer.locator("[data-verdict-w]")).toHaveText(en.verdict.rejects);
   await expect(answer.locator("[data-verdict-m]")).toHaveText(en.verdict.rejects);
   await expect(answer.getByText(String(record.ledger)).first()).toBeVisible();
@@ -121,7 +183,7 @@ test("an example fills the field and the id that arrives is shown", async ({ pag
   const record = recordWith("tags_id");
   await answerWith(page, 200, { ...record, checked_at: "2026-12-28T20:00:00.000Z", cache: "hit" });
   await page.goto("/");
-  const example = page.locator("[data-step] button[type=button]").first();
+  const example = page.locator("[data-step] form button[type=button]").first();
   await example.click();
   await expect(page.getByLabel(en.check.label)).toHaveValue(/^C[A-Z2-7]{55}$/);
   await expect(page.locator("[data-verdict-w=tags_id]")).toHaveText(en.verdict.tags_id);

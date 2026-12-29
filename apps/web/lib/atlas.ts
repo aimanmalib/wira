@@ -1,4 +1,4 @@
-import type { Atlas, BuildSummary, Demand, DestinationTotals, Mentions, TokenRecord } from "@wira/core";
+import type { Atlas, BuildSummary, Demand, DestinationTotals, Mentions, TokenRecord, Verdict } from "@wira/core";
 import counted from "../../../atlas/demand.json" with { type: "json" };
 import searched from "../../../atlas/github-mentions.json" with { type: "json" };
 import saved from "../../../atlas/mainnet.json" with { type: "json" };
@@ -10,27 +10,67 @@ export const demand = counted as Demand;
 
 export const mentions = searched as Mentions;
 
+export type Outcome = "tags" | "refuses" | "drops";
+
 export interface Headline {
   title: string;
+  /** The other two results in one sentence, for the share card. */
+  card: string;
+  /** How the refusals are known. */
   split: string;
 }
 
 /** The main result. W and M get one sentence when their figures agree, and separate ones when they do not. */
-export function headline({ totals, window }: Atlas): Headline {
-  const { w, m } = totals;
-  const total = totals.custom_tokens;
-  const span = window.to_ledger - window.from_ledger;
-  if (JSON.stringify(w) === JSON.stringify(m)) {
-    return { title: t("headline.title", { refused: w.cannot_be_paid, total, span }), split: t("headline.split", counts(w)) };
+export function headline({ totals }: Atlas): Headline {
+  const { w, m, custom_tokens: total } = totals;
+  const split = ({ cannot_be_paid, confirmed_by_simulation, confirmed_by_spec }: DestinationTotals) =>
+    t("headline.split", { refused: cannot_be_paid, simulated: confirmed_by_simulation, spec: confirmed_by_spec });
+  if (agree(totals)) {
+    return {
+      title: t("headline.title", { tags: w.verdicts.tags_id, total }),
+      card: t("headline.card", { refused: w.cannot_be_paid, drops: w.verdicts.drops_id }),
+      split: split(w),
+    };
   }
   return {
-    title: t("headline.titleApart", { refusedW: w.cannot_be_paid, refusedM: m.cannot_be_paid, total, span }),
-    split: `${t("headline.splitW", counts(w))} ${t("headline.splitM", counts(m))}`,
+    title: t("headline.titleApart", { tagsW: w.verdicts.tags_id, tagsM: m.verdicts.tags_id, total }),
+    card: t("headline.cardApart", {
+      refusedW: w.cannot_be_paid,
+      dropsW: w.verdicts.drops_id,
+      refusedM: m.cannot_be_paid,
+      dropsM: m.verdicts.drops_id,
+    }),
+    split: `W: ${split(w)} M: ${split(m)}`,
   };
 }
 
-function counts({ confirmed_by_simulation, confirmed_by_spec }: DestinationTotals) {
-  return { simulated: confirmed_by_simulation, spec: confirmed_by_spec };
+function agree({ w, m }: Atlas["totals"]): boolean {
+  return JSON.stringify(w) === JSON.stringify(m);
+}
+
+const OUTCOMES: [Outcome, Verdict[]][] = [
+  ["tags", ["tags_id"]],
+  ["refuses", ["rejects", "rejects_static"]],
+  ["drops", ["drops_id"]],
+];
+
+/** Every custom token as one sign under its result, and in words what those signs leave out. */
+export function tally(source: Atlas): { groups: { outcome: Outcome; signs: Verdict[] }[]; notes: string[] } {
+  const { totals, sample } = source;
+  const verdicts = rows(source, sample.custom).map(({ verdict }) => verdict.w);
+  const groups = OUTCOMES.map(([outcome, members]) => ({
+    outcome,
+    signs: members.flatMap((member) => verdicts.filter((verdict) => verdict === member)),
+  }));
+  const counted = new Set(OUTCOMES.flatMap(([, members]) => members));
+  const others = [...new Set(verdicts)].filter((verdict) => !counted.has(verdict));
+  const notes = others.map((other) =>
+    t("headline.others", { count: verdicts.filter((verdict) => verdict === other).length, verdict: t(`verdict.${other}`) }),
+  );
+  if (!agree(totals)) {
+    notes.unshift(t("headline.apart", { refused: totals.m.cannot_be_paid, drops: totals.m.verdicts.drops_id }));
+  }
+  return { groups, notes };
 }
 
 /** What the busiest builds have in common, without their names: the rows give those. */

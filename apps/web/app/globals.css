@@ -39,6 +39,8 @@
   --font-mono: var(--face-mono);
 
   --text-*: initial;
+  --text-figure: var(--size-figure);
+  --text-figure--line-height: 1;
   --text-title: var(--size-title);
   --text-title--line-height: 1.16;
   --text-heading: var(--size-heading);

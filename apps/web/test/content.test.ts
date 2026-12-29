@@ -1,9 +1,9 @@
-import { SAC_LABEL, summarizeBuilds, VERDICT_LABELS, encodeMuxed, type Atlas } from "@wira/core";
+import { SAC_LABEL, summarizeBuilds, VERDICT_LABELS, encodeMuxed, type Atlas, type Verdict } from "@wira/core";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import settings from "../../../wira.config.json" with { type: "json" };
 import { splitMuxed } from "../lib/address";
-import { atlas, buildsFinding, examples, headline, rows } from "../lib/atlas";
+import { atlas, buildsFinding, examples, headline, rows, tally } from "../lib/atlas";
 import { site } from "../lib/site";
 import { createText, t } from "../lib/text";
 
@@ -14,27 +14,63 @@ const change = (edit: (copy: Atlas) => void): Atlas => {
 };
 
 describe("headline", () => {
+  const figures = (destination: Atlas["totals"]["w"], tags: number, simulated: number, spec: number, drops: number) => {
+    Object.assign(destination, { cannot_be_paid: simulated + spec, confirmed_by_simulation: simulated, confirmed_by_spec: spec });
+    Object.assign(destination.verdicts, { tags_id: tags, rejects: simulated, rejects_static: spec, drops_id: drops });
+  };
+
   it("states the totals of the atlas", () => {
-    const same = change(({ totals, window }) => {
-      Object.assign(window, { from_ledger: 1000, to_ledger: 101_000 });
+    const same = change(({ totals }) => {
       totals.custom_tokens = 12;
-      Object.assign(totals.w, { cannot_be_paid: 9, confirmed_by_simulation: 5, confirmed_by_spec: 4 });
+      figures(totals.w, 2, 5, 3, 1);
       totals.m = structuredClone(totals.w);
     });
-    expect(headline(same).title).toMatch(/^9 of the 12 custom tokens that moved on Stellar mainnet in the last 100,000 ledgers /);
-    expect(headline(same).split).toMatch(/^5 confirmed by simulation, 4 by /);
+    const { title, card, split } = headline(same);
+    expect(title).toMatch(/^2 of the 12 custom tokens active on Stellar mainnet can carry /);
+    expect(card).toMatch(/^8 refuse .* 1 take the payment and drop the id/);
+    expect(split).toMatch(/^Of the 8 that refuse, 5 are confirmed by simulation and 3 by /);
   });
 
   it("gives W and M separate figures when they differ", () => {
     const apart = change(({ totals }) => {
       totals.custom_tokens = 12;
-      Object.assign(totals.w, { cannot_be_paid: 9, confirmed_by_simulation: 5, confirmed_by_spec: 4 });
-      Object.assign(totals.m, { cannot_be_paid: 8, confirmed_by_simulation: 6, confirmed_by_spec: 2 });
+      figures(totals.w, 2, 5, 3, 1);
+      figures(totals.m, 3, 6, 1, 2);
     });
-    const { title, split } = headline(apart);
-    expect(title).toContain("Of the 12 custom tokens that moved");
-    expect(title).toContain("9 cannot be paid to a W address and 8 cannot be paid to an M address");
-    expect(split).toMatch(/^W: 5 confirmed .* M: 6 confirmed /);
+    const { title, card, split } = headline(apart);
+    expect(title).toMatch(/^Of the 12 .* 2 can carry a customer id in a W address and 3 in an M address/);
+    expect(card).toMatch(/^W: 8 refuse, 1 drop .* M: 7 refuse, 2 drop/);
+    expect(split).toMatch(/^W: Of the 8 .* M: Of the 7 /);
+    expect(tally(apart).notes[0]).toMatch(/For an M address, 7 refuse and 2 drop/);
+  });
+});
+
+describe("tally", () => {
+  it("has one sign for each custom token, and names the ones that are under no result", () => {
+    const [first, second, third, ...rest] = atlas.sample.custom;
+    const edited = change((copy) => {
+      for (const token of copy.tokens) token.verdict = { w: "drops_id", m: "drops_id" };
+      const set = (contract: string, w: Verdict) => (copy.tokens.find((token) => token.contract === contract)!.verdict = { w, m: w });
+      set(first!, "rejects_static");
+      set(second!, "rejects");
+      set(third!, "accepts_static");
+      copy.totals.m = structuredClone(copy.totals.w);
+    });
+    const { groups, notes } = tally(edited);
+    expect(groups).toEqual([
+      { outcome: "tags", signs: [] },
+      { outcome: "refuses", signs: ["rejects", "rejects_static"] },
+      { outcome: "drops", signs: rest.map(() => "drops_id") },
+    ]);
+    expect(notes).toEqual([`Not counted above: 1 (${t("verdict.accepts_static")}).`]);
+  });
+
+  it("agrees with the totals", () => {
+    const { groups, notes } = tally(atlas);
+    const { tags_id, drops_id } = atlas.totals.w.verdicts;
+    expect(groups.map(({ signs }) => signs.length)).toEqual([tags_id, atlas.totals.w.cannot_be_paid, drops_id]);
+    const left = atlas.totals.custom_tokens - groups.flatMap(({ signs }) => signs).length;
+    expect(notes.length > 0).toBe(left > 0);
   });
 });
 

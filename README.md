@@ -15,12 +15,12 @@ Protocol 30 lets one contract receive at any number of W addresses, one for each
 for it: "One contract, a million deposit addresses." Before a team builds that, it needs to know which tokens such a
 contract can receive. Wira measures it.
 
-![The Wira site: 16 of the 35 custom tokens that moved on Stellar mainnet cannot be paid to a muxed address, next to a form that checks a token](docs/images/site.png)
+![The first screen of the Wira site: 5 of the 35 custom tokens active on Stellar mainnet can carry a customer id, one sign for each token by result, and a payment in SolvBTC that succeeds to a plain address and fails with an id](docs/images/site.png)
 
 ## Check it in two minutes
 
-1. Open [wira.sasateguh.com](https://wira.sasateguh.com) and press SolvBTC. A live mainnet answer comes back in a few
-   seconds: paying a plain address works, and paying the same address with a customer id fails.
+1. Open [wira.sasateguh.com](https://wira.sasateguh.com). The SolvBTC result is on the first screen: paying a plain address
+   succeeds, and paying the same address with a customer id fails. Press "Measure again now" for a fresh mainnet answer.
 2. Run `npm ci && npm run judge` in a fresh clone. It needs Node 22.12 or later and nothing else. The last line starts
    with `PASS`.
 3. Contract ids and transaction hashes are in [docs/onchain.md](docs/onchain.md). What is mocked or unfinished is in

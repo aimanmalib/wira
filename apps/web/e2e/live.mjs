@@ -24,7 +24,7 @@ for (const [name, engine, options] of browsers) {
   const verdict = async (kind) => page.locator(`[data-verdict-${kind}]`).getAttribute(`data-verdict-${kind}`, { timeout: 1000 });
   console.log(`${name}: W ${await verdict("w")}, M ${await verdict("m")}, ${Date.now() - started} ms`);
   if (folder) {
-    await page.locator("[data-step] summary").click();
+    await page.locator("[data-step] summary").first().click();
     await page.locator("#atlas summary").first().click();
     await page.screenshot({ path: `${folder}/${name}-full.png`, fullPage: true });
   }

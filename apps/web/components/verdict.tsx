@@ -2,7 +2,7 @@ import type { Basis, Verdict } from "@wira/core/classify";
 import { t } from "@/lib/text";
 import { Sign } from "./sign";
 
-const TONE: Record<Verdict, string> = {
+export const TONE: Record<Verdict, string> = {
   tags_id: "text-yes",
   drops_id: "text-partial",
   accepts_static: "text-partial",

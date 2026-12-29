@@ -32,6 +32,13 @@ export function watch(page: Page) {
   return { expectClean: () => expect(problems).toEqual([]) };
 }
 
+/** Uses the menu as it is at this width: a row of links, or a button that opens them. */
+export async function followMenu(page: Page, name: string) {
+  const button = page.locator("header summary");
+  if (await button.isVisible()) await button.click();
+  await page.getByRole("banner").getByRole("link", { name, exact: true }).click();
+}
+
 const TOUCH = 44;
 
 /** Nothing is wider than the screen, and everything that can be tapped is large enough. */

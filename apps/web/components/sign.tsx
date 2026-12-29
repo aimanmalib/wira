@@ -2,20 +2,22 @@ import type { Verdict } from "@wira/core/classify";
 
 /**
  * Signs of the verdicts. The ring is the address that is paid and the yellow dot is the id.
- * A broken ring means the spec said so and no simulation confirmed it.
+ * "plain" is an address without an id. A broken ring means the spec said so and no simulation confirmed it.
  */
-export function Sign({ verdict }: { verdict: Verdict }) {
+export function Sign({ verdict, className = "size-6" }: { verdict: Verdict | "plain"; className?: string }) {
   const specOnly = verdict === "rejects_static" || verdict === "accepts_static" || verdict === "not_sep41";
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 shrink-0 fill-none stroke-current stroke-2">
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`${className} shrink-0 fill-none stroke-current stroke-2`}>
       <circle cx="12" cy="12" r="9.5" className="fill-panel" strokeDasharray={specOnly ? "3.6 2.37" : undefined} />
       <Inside verdict={verdict} />
     </svg>
   );
 }
 
-function Inside({ verdict }: { verdict: Verdict }) {
+function Inside({ verdict }: { verdict: Verdict | "plain" }) {
   switch (verdict) {
+    case "plain":
+      return null;
     case "tags_id":
       return <circle cx="12" cy="12" r="4" className="fill-id stroke-ink" />;
     case "drops_id":

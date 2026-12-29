@@ -24,6 +24,8 @@
   saved evidence, and shows how a verdict is reached in a diagram.
 - `stellar wira …` runs the tool as a plugin of the Stellar CLI, from a clone with `node_modules/.bin` on the `PATH`.
 - `docs/api.md` shows what the live site answered.
+- The first screen of the site shows the census, one sign for each token, and a payment in SolvBTC that is already open: it
+  succeeds to a plain address and fails with an id. "Measure again now" repeats it on mainnet. Phones get a full menu.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 

@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { atlas, en, expectLayout, watch } from "./helpers";
+import { atlas, en, expectLayout, followMenu, watch } from "./helpers";
 
 test("the menu leads to the API page, and from there back to the atlas, down to 320 px", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
-  await page.getByRole("navigation").getByRole("link", { name: en.nav.api, exact: true }).click();
+  await followMenu(page, en.nav.api);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.api.title);
   await expect(page.getByText(`/api/check?token=${atlas.sample.custom[0]}`)).toBeVisible();
   await expect(page.getByRole("region", { name: en.api.exampleLabel })).toContainText("export async function warningBeforeSend");
@@ -12,7 +12,7 @@ test("the menu leads to the API page, and from there back to the atlas, down to 
   await expectLayout(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await expectLayout(page);
-  await page.getByRole("navigation").getByRole("link", { name: en.nav.who }).click();
+  await followMenu(page, en.nav.who);
   await expect(page.getByRole("heading", { name: en.who.title })).toBeInViewport();
   log.expectClean();
 });
