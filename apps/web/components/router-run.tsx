@@ -122,7 +122,7 @@ function outcome(found: DemoStep): ReactNode {
       );
     case "routed":
       return (
-        <p className="-my-2.5">
+        <p className="-mb-2.5 sm:-mt-2.5">
           {t("run.routedNote")}{" "}
           <a href={explorerUrl("testnet", "tx", found.tx)} className="inline-flex min-h-touch flex-wrap items-center gap-x-2 text-ink underline">
             {t("run.transaction")} <code className="text-small">{shortAddress(found.tx)}</code>
