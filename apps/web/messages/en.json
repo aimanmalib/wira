@@ -8,6 +8,7 @@
     "home": "{name}, home",
     "sections": "Sections",
     "atlas": "Atlas",
+    "who": "Who needs it",
     "router": "Router",
     "limits": "What is wired",
     "source": "Source code"
@@ -89,6 +90,29 @@
     "legend": "Signs in the table",
     "download": "Atlas as JSON",
     "method": "How the tokens were found"
+  },
+  "who": {
+    "title": "Who needs it",
+    "exchange": "Exchanges and custodians",
+    "exchangeDo": "Look the token up before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is.",
+    "exchangeLink": "Find a token in the atlas",
+    "wallet": "Wallets",
+    "walletDo": "Check the token before the payer signs, and warn when the payment would fail or arrive without its id.",
+    "walletLink": "Check a token now",
+    "token": "Token teams",
+    "tokenDo": "Measure your own contract with one command. If you can upgrade it, the change is one type and one event field: the destination becomes a MuxedAddress, and the event names the id.",
+    "tokenCommand": "./wira check <your token contract>",
+    "tokenLink": "Read how a verdict is made",
+    "vault": "Teams building deposit vaults on W addresses",
+    "vaultDo": "A vault can only take in tokens that accept its address. Choose from those, or have the others paid through the router, which is on testnet.",
+    "vaultLink": "See how the router works",
+    "issues": "Asked in public issues",
+    "issuesNote": "These projects do not use Wira.",
+    "mentions": "Named in new repositories",
+    "mentionsLead": "GitHub searches on {date}, in public repositories created since {since}:",
+    "mentionsRow": "with “{term}” and “{with}” in the README",
+    "mentionsNote": "A README that names these addresses is not proof of a need. One repository can be in both counts.",
+    "quoteBy": "From the README of {project}"
   },
   "demand": {
     "title": "How many transfers carry a deposit tag",

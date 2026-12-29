@@ -8,6 +8,8 @@
   `schema` 2.
 - `wira demand` counts how many of the latest XLM and USDC transfers carry a deposit tag (memo or muxed id). The result is
   in `docs/demand.md`, in the README and on the site.
+- The README and the site say who needs this, with one thing to do for each reader. `npm run demand:github` counts the
+  public repositories created since 14 December whose README names a muxed or W address.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 

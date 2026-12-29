@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { atlas, demand, en, expectLayout, recordWith, watch } from "./helpers";
+import { atlas, demand, en, expectLayout, mentions, recordWith, watch } from "./helpers";
 
 const NARROW = { width: 320, height: 640 };
 const { totals, sample } = atlas;
@@ -38,6 +38,24 @@ test("a row of the atlas opens to its evidence and the command that repeats it",
   await row.locator("summary").click();
   await expect(row.getByText(record.reproduce)).toBeVisible();
   await expect(row.getByText(record.dynamic.contract_dest!.muxed.error!).first()).toBeVisible();
+  await expectLayout(page);
+  log.expectClean();
+});
+
+test("the menu leads to who needs it, with a next step for each reader and the searches", async ({ page }) => {
+  const log = watch(page);
+  await page.goto("/");
+  await page.getByRole("link", { name: en.nav.who }).click();
+  await expect(page.getByRole("heading", { name: en.who.title })).toBeInViewport();
+  for (const reader of ["exchange", "wallet", "token", "vault"] as const) {
+    const row = page.locator("#who li").filter({ has: page.getByRole("heading", { name: en.who[reader], exact: true }) });
+    const href = await row.getByRole("link", { name: en.who[`${reader}Link`] }).getAttribute("href");
+    if (href!.startsWith("#")) await expect(page.locator(href!)).toHaveCount(1);
+    else expect(href).toMatch(/^https:/);
+  }
+  for (const { url, total_count } of mentions.searches) {
+    await expect(page.getByTestId("mentions").locator(`a[href="${url}"]`).locator("b")).toHaveText(total_count.toLocaleString("en-US"));
+  }
   await expectLayout(page);
   log.expectClean();
 });

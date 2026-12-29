@@ -1,8 +1,10 @@
 import { SAC_LABEL, VERDICT_LABELS, encodeMuxed, type Atlas } from "@wira/core";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import settings from "../../../wira.config.json" with { type: "json" };
 import { splitMuxed } from "../lib/address";
 import { atlas, examples, headline, rows } from "../lib/atlas";
+import { site } from "../lib/site";
 import { createText, t } from "../lib/text";
 
 const change = (edit: (copy: Atlas) => void): Atlas => {
@@ -48,6 +50,16 @@ describe("atlas rows", () => {
     expect(picked.length).toBeGreaterThan(0);
     expect(new Set(picked.map(({ verdict }) => verdict.w)).size).toBe(picked.length);
     expect(picked.every(({ basis }) => basis.w === "simulation")).toBe(true);
+  });
+});
+
+describe("public sources", () => {
+  it("are quoted in the README as on the site", () => {
+    const readme = readFileSync(new URL("../../../README.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+    expect(site.issues.length).toBeGreaterThan(0);
+    for (const { project, title, url } of site.issues) expect(readme).toContain(`- ${project}: ["${title}"](${url})`);
+    expect(readme).toContain(`"${site.quote.text}"`);
+    expect(readme).toContain(`[${site.quote.project}](${site.quote.url})`);
   });
 });
 

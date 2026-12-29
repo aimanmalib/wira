@@ -6,6 +6,33 @@
   "guide": "https://developers.stellar.org/docs/build/guides/transactions/send-and-receive-c-accounts",
   "labels": "https://github.com/lumenloop/stellar-ecosystem-db",
   "labelsLicense": "https://creativecommons.org/licenses/by/4.0/",
+  "issues": [
+    {
+      "project": "x402",
+      "title": "facilitator rejects every payment to a muxed (M...) payTo",
+      "url": "https://github.com/x402-foundation/x402/issues/4321"
+    },
+    {
+      "project": "StellaGate",
+      "title": "Do exchanges credit smart-wallet deposits to muxed addresses?",
+      "url": "https://github.com/StellaGate/stellagate/issues/10"
+    },
+    {
+      "project": "OpenZeppelin adapters",
+      "title": "support W… muxed contract addresses (CAP-84)",
+      "url": "https://github.com/OpenZeppelin/openzeppelin-adapters/issues/109"
+    },
+    {
+      "project": "Wraith",
+      "title": "wraith drops a transfer it cannot decode, and W-addresses are about to be one",
+      "url": "https://github.com/gloam-labs/wraith/issues/351"
+    }
+  ],
+  "quote": {
+    "project": "Muxflow",
+    "text": "CAP-84 does not make every Soroban contract accept `W...` destinations.",
+    "url": "https://github.com/TS-mfon/muxflow/blob/b60bd7f1aabc5f64eb3e29e8060b367992f4deb9/README.md#L48"
+  },
   "locale": "en",
   "examples": 3
 }

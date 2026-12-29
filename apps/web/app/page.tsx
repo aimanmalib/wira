@@ -4,6 +4,7 @@ import { AtlasTable, Legend, PassedOver } from "@/components/atlas-table";
 import { CheckPanel } from "@/components/check-panel";
 import { DemandSection } from "@/components/demand-section";
 import { RouterSection } from "@/components/router-section";
+import { WhoSection } from "@/components/who-section";
 import { Wired } from "@/components/wired";
 import { atlas, examples, headline, rows, utc } from "@/lib/atlas";
 import { site } from "@/lib/site";
@@ -27,7 +28,7 @@ export default function Home() {
             {t("headline.why")} <a href={site.guide} className="underline">{t("headline.guide")}</a>
           </p>
         </div>
-        <div>
+        <div id="check" className="scroll-mt-4">
           <CheckPanel examples={examples(atlas, site.examples)} cacheMinutes={settings.web.cacheMs / MINUTE_MS} />
         </div>
       </div>
@@ -60,6 +61,7 @@ export default function Home() {
         </p>
       </section>
 
+      <WhoSection />
       <DemandSection />
       <RouterSection />
       <Wired date={atlas.generated_at.slice(0, 10)} />

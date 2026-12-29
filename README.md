@@ -5,7 +5,7 @@
 <p align="center"><a href="https://github.com/aimanmalib/wira/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/wira/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-13211f" alt="Licence: Apache-2.0"></a></p>
 
 <p align="center"><b>Which Stellar tokens can be paid to a muxed address (M or W), measured on mainnet.</b><br>
-<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/1LVo3ptTxFI">▶︎ video, 67 s</a> · <a href="#how-to-run">how to run</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
+<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/1LVo3ptTxFI">▶︎ video, 67 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 18 of the 38 custom tokens that moved in the last 100,000 ledgers could not be paid to one: 9 confirmed by simulation, 9 by
@@ -80,6 +80,7 @@ npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 | The atlas still matches mainnet | `./wira verify --sample 5` | five random rows, `same` or `consistent` |
 | The figures in the texts come from the atlas | `npm run check:numbers` | the texts agree with the atlas |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
+| New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |
 | The router's rules hold | `cd contracts && cargo test` | passing tests; needs Rust |
 | The recorded testnet run took place | [docs/onchain.md](docs/onchain.md) | links to each transaction |
@@ -117,12 +118,27 @@ administrator or upgrade path. The recipient has to read events from a router it
 
 ## Who needs this
 
-XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM transfers
-(9.4%) and 522 of the last 5,000 USDC transfers (10.4%) carried a deposit tag (memo or muxed id). A tag is not always a
-customer deposit, because senders also write notes in memos. A custom token has no memo to use, so its tag has to be in
-the address. Method and limits: [docs/demand.md](docs/demand.md).
+| Who | What to do |
+|---|---|
+| Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
+| Wallets | Run `./wira check <contract> --json`, or read [atlas/mainnet.json](atlas/mainnet.json), before the payer signs. Warn when the payment would fail or arrive without its id |
+| Token teams | Measure your own contract with `./wira check <contract>`. If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id |
+| Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#how-it-works), which is on testnet |
 
-The question also comes up in public issues of other projects:
+**Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM
+transfers (9.4%) and 522 of the last 5,000 USDC transfers (10.4%) carried a deposit tag (memo or muxed id). A tag is not
+always a customer deposit, because senders also write notes in memos. A custom token has no memo to use, so its tag has
+to be in the address. Method and limits: [docs/demand.md](docs/demand.md).
+
+**New projects.** On 2026-12-29, GitHub searches found 232 public repositories created since 2026-12-14 with "muxed" and
+"stellar" in the README, and 121 public repositories with "W address" and "stellar" in the README. A README that names
+these addresses is not proof of a need, and one repository can be in both counts. The searches are linked in
+[docs/demand.md](docs/demand.md), and `npm run demand:github` repeats them. The README of
+[Muxflow](https://github.com/TS-mfon/muxflow/blob/b60bd7f1aabc5f64eb3e29e8060b367992f4deb9/README.md#L48), which
+attributes payments by W address, puts the limit this way: "CAP-84 does not make every Soroban contract accept `W...`
+destinations."
+
+**Public issues.** The question also comes up in other projects:
 
 - x402: ["facilitator rejects every payment to a muxed (M...) payTo"](https://github.com/x402-foundation/x402/issues/4321)
 - StellaGate: ["Do exchanges credit smart-wallet deposits to muxed addresses?"](https://github.com/StellaGate/stellagate/issues/10)

@@ -11,14 +11,15 @@ export function Mark({ className = "size-7" }: { className?: string }) {
 
 export function Header() {
   return (
-    <header className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 px-4 pt-2 sm:px-8 sm:pt-3">
+    <header className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-4 px-4 pt-2 sm:px-8 sm:pt-3">
       <a href="/" aria-label={t("nav.home")} className="inline-flex min-h-touch items-center gap-2.5 text-lead font-bold">
         <Mark />
         {site.name}
       </a>
       <nav aria-label={t("nav.sections")} className="flex flex-wrap gap-x-5 text-note">
         <a href="#atlas" className={`${LINK} max-sm:hidden`}>{t("nav.atlas")}</a>
-        <a href="#router" className={LINK}>{t("nav.router")}</a>
+        <a href="#who" className={LINK}>{t("nav.who")}</a>
+        <a href="#router" className={`${LINK} max-sm:hidden`}>{t("nav.router")}</a>
         <a href="#limits" className={`${LINK} max-sm:hidden`}>{t("nav.limits")}</a>
         <a href={site.repo} className={LINK}>{t("nav.source")}</a>
       </nav>

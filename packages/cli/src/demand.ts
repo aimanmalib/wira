@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { measureDemand, toPlain, type Demand } from "@wira/core";
+import { measureDemand, toPlain, type Demand, type Mentions } from "@wira/core";
 import { demandHeadline, demandReport, demandTable } from "./demand-text.js";
 import { differences } from "./differences.js";
 import { ExitCode, UsageError } from "./exit.js";
@@ -9,8 +9,10 @@ import { openPool } from "./pool.js";
 
 const NETWORK = "mainnet";
 const SAVED = "atlas/demand.json";
+export const MENTIONS = "atlas/github-mentions.json";
 
 export const loadDemand = () => JSON.parse(readFileSync(repoPath(SAVED), "utf8")) as Demand;
+export const loadMentions = () => JSON.parse(readFileSync(repoPath(MENTIONS), "utf8")) as Mentions;
 
 /**
  * Counts deposit tags in the latest transfers. `--ledger` counts back from an earlier ledger, and the one of the
@@ -20,7 +22,7 @@ export async function runDemand(args: string[], flags: Flags): Promise<number> {
   if (args.length > 0) throw new UsageError(`Unexpected argument "${args[0]}"`);
   if (flags.markdown) {
     if (Object.keys(flags).length > 1) throw new UsageError("--markdown prints the saved count and takes no other option");
-    console.log(demandReport(loadDemand()));
+    console.log(demandReport(loadDemand(), loadMentions()));
     return ExitCode.ok;
   }
   if (flags.ledger !== undefined && !/^[1-9]\d{0,9}$/.test(flags.ledger)) throw new UsageError("--ledger needs a ledger number");

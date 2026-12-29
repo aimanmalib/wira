@@ -16,6 +16,7 @@ flowchart TD
   A --> F[docs/findings.md]
   RPC --> T[demand: count deposit tags]
   T --> SITE
+  G[GitHub search: new repositories that name these addresses] --> SITE
 ```
 
 | Part | Role |

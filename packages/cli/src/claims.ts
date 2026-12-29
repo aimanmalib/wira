@@ -1,5 +1,5 @@
 /** Finds figures in a text that the atlas does not support. */
-import { notReached, type Atlas, type Demand } from "@wira/core";
+import { notReached, type Atlas, type Demand, type Mentions } from "@wira/core";
 import { demandFacts } from "./demand-text.js";
 import { facts } from "./stats.js";
 
@@ -18,6 +18,8 @@ const SPLIT = new RegExp(
 );
 /** "simulation confirmed 3", "by the contract spec: 4". */
 const SPLIT_AFTER = new RegExp(`\\b(simulation|spec)(?:s|ification)?(?::| \\(| (?:confirms|confirmed|shows|showed|found|proves))? ?\\b(${NUMBER})\\b`, "gi");
+/** "233 public repositories", from the GitHub searches. */
+const REPOSITORIES = new RegExp(`\\b(${NUMBER})(?: (?:new|public|GitHub)){0,3} (?:repositories|repos)\\b`, "gi");
 /** "every token", "all custom tokens on mainnet", "each of the active tokens". */
 const COMPLETE = /\b(?:every|all)\b(?: [\w-]+){0,4} tokens?\b/gi;
 
@@ -31,10 +33,12 @@ export function coverageGaps(atlas: Atlas): string[] {
 }
 
 /** One line for each statement that neither the atlas nor the count of deposit tags supports. */
-export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand): string[] {
+export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand, mentions?: Mentions): string[] {
   const known = facts(atlas);
+  let repositories = new Set<number>();
   if (demand) {
-    const counted = demandFacts(demand);
+    const counted = demandFacts(demand, mentions);
+    repositories = counted.repositories;
     for (const kind of ["pairs", "shares", "ledgers"] as const) for (const fact of counted[kind]) (known[kind] as Set<unknown>).add(fact);
   }
   // A claim may run over a line break or be partly bold.
@@ -57,6 +61,9 @@ export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand): 
   }
   for (const [claim, ledger] of flat.matchAll(LEDGER)) {
     if (!known.ledgers.has(toNumber(ledger!))) problems.push(`"${claim}" is not a ledger in the atlas`);
+  }
+  for (const [claim, found] of flat.matchAll(REPOSITORIES)) {
+    if (!repositories.has(toNumber(found!))) problems.push(`"${claim}" is not a count of the GitHub searches`);
   }
   if (atlas.window.windows_failed > 0) {
     for (const [claim] of flat.matchAll(COMPLETE)) {

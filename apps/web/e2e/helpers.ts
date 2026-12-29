@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
-import type { Atlas, Demand, SavedMeasurement, TokenRecord, Verdict } from "@wira/core";
+import type { Atlas, Demand, Mentions, SavedMeasurement, TokenRecord, Verdict } from "@wira/core";
 
 const repository = join(import.meta.dirname, "..", "..", "..");
 const read = (file: string): unknown => JSON.parse(readFileSync(join(repository, file), "utf8"));
@@ -9,6 +9,7 @@ const read = (file: string): unknown => JSON.parse(readFileSync(join(repository,
 export const en = read("apps/web/messages/en.json") as typeof import("../messages/en.json");
 export const atlas = read("atlas/mainnet.json") as Atlas;
 export const demand = read("atlas/demand.json") as Demand;
+export const mentions = read("atlas/github-mentions.json") as Mentions;
 
 const recorded = readdirSync(join(repository, "fixtures"))
   .filter((name) => name.endsWith(".json"))

@@ -22,10 +22,23 @@ the address, so it works only in a token that accepts a muxed address and names 
 - A transfer counts when its event has `to_muxed_id`. The network fills that field from a muxed destination or, for a
   classic payment, from the memo ([CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md)).
 
+## New projects that name these addresses
+
+On 2026-12-29, GitHub searches found 232 public repositories created since 2026-12-14 with "muxed" and "stellar" in the README, and 121 public repositories with "W address" and "stellar" in the README.
+
+| Search | Repositories |
+|---|---|
+| [`"muxed" stellar in:readme created:>=2026-12-14`](https://github.com/search?q=%22muxed%22+stellar+in%3Areadme+created%3A%3E%3D2026-12-14&type=repositories) | 232 |
+| [`"W address" stellar in:readme created:>=2026-12-14`](https://github.com/search?q=%22W+address%22+stellar+in%3Areadme+created%3A%3E%3D2026-12-14&type=repositories) | 121 |
+
+The numbers are from [`atlas/github-mentions.json`](../atlas/github-mentions.json), which `npm run demand:github` writes.
+
 ## What it does not say
 
 - **A tag is not always a customer deposit.** Senders also write notes in text memos, such as the name of a reward.
 - **A tag is not always a muxed id.** Text and hashes are memos. A number can be either, and the event does not say which.
+- **A repository that names an address does not need Wira for that reason.** The searches show how often the subject comes
+  up in new work. One repository can be in both, so the two numbers must not be added.
 - **It is a short stretch of time.** The share changes with the hour and with who is sending.
 
 ## Repeat it
@@ -33,4 +46,5 @@ the address, so it works only in a token that accepts a muxed address and names 
 ```sh
 ./wira demand --ledger 66248472    # the same transfers, while the endpoints keep them (about seven days)
 ./wira demand                      # the latest transfers now
+npm run demand:github              # the GitHub searches now; the numbers change from day to day
 ```

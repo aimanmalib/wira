@@ -55,6 +55,17 @@
       { "code": "USDC", "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" }
     ]
   },
+  "mentions": {
+    "api": "https://api.github.com/search/repositories",
+    "web": "https://github.com/search",
+    "since": "2026-12-14",
+    "terms": ["muxed", "W address"],
+    "with": "stellar",
+    "attempts": 3,
+    "pauseMs": 7000,
+    "resetMs": 61000,
+    "timeoutMs": 15000
+  },
   "probe": {
     "id": "4815162342"
   },
