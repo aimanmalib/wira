@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-29)
+
+- README: the comparison with soroindex now names its new filter by SEP-41 version.
+- The site is built from this version. The page, the atlas and the contracts are the same as in 1.0.0.
+
 ## 1.0.0 (2026-12-29)
 
 - `wira check`, `verify`, `scan`, `stats` and `address`.

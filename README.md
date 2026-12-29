@@ -129,7 +129,7 @@ Checked on 29 December 2026. I found no published list of which mainnet tokens a
 | Project | What it does | What Wira adds |
 |---|---|---|
 | [w-address-tour](https://github.com/kalepail/w-address-tour), [hilbert-hollow](https://github.com/stellar-experimental/hilbert-hollow) | Teach how W addresses work | Data about real tokens |
-| [soroindex](https://github.com/Soroban-CII/soroindex) | Indexes contracts by the interfaces they match | Its current SEP-41 rule takes either address type for `transfer`. Wira tells them apart and simulates the payment |
+| [soroindex](https://github.com/Soroban-CII/soroindex) | Indexes contracts by the interfaces they match. Since 22 December a self-hosted index can list the tokens that declare `MuxedAddress` | A simulated payment beside the declared type, which shows the tokens that take the id and drop it, and published results for mainnet tokens |
 | [sepcheck41](https://github.com/mxrtins01/sepcheck41), [soroban-guard](https://github.com/sorobanguard-dev/soroban-guard) | Test a token against SEP-41 | A verdict on the id, for tokens already on mainnet |
 | [muxbook](https://github.com/muxbook/muxbook-contracts) | One contract holding funds for many customers, each with a W address | Its README notes that tokens with a plain `Address` reject W. Wira shows which, and routes around it |
 | `stellar contract info interface` | Prints the interface of a contract | A verdict, and evidence from simulation |
