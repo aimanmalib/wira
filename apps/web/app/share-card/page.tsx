@@ -13,8 +13,8 @@ export default function ShareCard() {
     <main className="grid gap-8 p-8">
       <div data-og="card" className="flex aspect-[1200/630] w-300 flex-col justify-between bg-page p-16">
         <p className="flex items-center gap-4 text-title font-bold"><Mark className="size-14" />{site.name}</p>
-        <div className="origin-bottom-left scale-125">
-          <p className="max-w-200 text-title font-bold">{title}</p>
+        <div className="origin-bottom-left scale-110">
+          <p className="max-w-240 text-title font-bold text-balance">{title}</p>
           <p className="mt-6 text-lead">{split}</p>
         </div>
         <p className="flex gap-10 border-t-2 border-ink pt-6 text-lead">
