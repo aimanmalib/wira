@@ -26,6 +26,7 @@ npm run build
 | `./wira demand` | mainnet RPC | share of the latest XLM and USDC transfers that carry a deposit tag, about 30 seconds |
 | `npm run demand:github` | GitHub search, no key | public repositories whose README names these addresses, under a minute |
 | `npm run demo:testnet` | testnet RPC, friendbot | router demo with a new test key, about 30 seconds |
+| `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | the live site, testnet | the same router payment, one JSON line for each step; a few runs an hour |
 | `cd contracts && cargo test` | crates.io | contract tests; needs Rust |
 
 `wira` exits with 0 when done, 1 when a measurement differs, 2 for wrong input and 3 when no RPC endpoint answered.

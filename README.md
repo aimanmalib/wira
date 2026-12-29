@@ -99,6 +99,7 @@ npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |
+| The site runs the router too | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | one line for each step: `refused`, then `routed` with a new transaction |
 | The router's rules hold | `cd contracts && cargo test` | passing tests; needs Rust |
 | The recorded testnet run took place | [docs/onchain.md](docs/onchain.md) | links to each transaction |
 
@@ -185,7 +186,8 @@ Checked on 29 December 2026. I found no published list of which mainnet tokens a
 | Router | Real contract on testnet. Not audited, not on mainnet |
 | Token in the router demo | Mock, written so that something refuses W. No value |
 | Demo recipient | Only an address to receive at. It cannot send tokens on |
-| Wallet connection on the site | Not done. Router payments run from the command line |
+| Button that runs the router on the site | Real testnet transactions, paid by a test key the server makes for each run |
+| Wallet connection on the site | Not done. You cannot pay from your own account there |
 
 More, including what a verdict does not tell you: [docs/limits.md](docs/limits.md).
 

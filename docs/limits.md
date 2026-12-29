@@ -38,12 +38,16 @@ What Wira does not do, and what its results do not say.
   tokens and the router it accepts, as `examples/receiver-indexer.ts` does.
 - **It cannot be changed.** A fix means a new contract with a new address.
 - The demo pays a mock token. No third-party token was paid through the router.
+- **The button on the site runs one fixed payment on testnet.** The server signs it with a test key that it makes for the
+  run and does not save. You cannot choose the token, the amount or the recipient.
+- The button has an hourly limit for each visitor and for the site, and one run at a time. When friendbot or testnet does
+  not answer, the page shows an earlier run, labelled "Recorded run" with its date.
 - Testnet is reset from time to time. After that the links stop working, and `deployments/testnet-evidence/` keeps the
   recorded answers.
 
 ## Not done
 
-- Wallet connection on the site.
+- Wallet connection on the site. You cannot pay from your own account there.
 - Automatic refresh of the atlas.
 - Packages on npm or crates.io. Use a clone.
 - Use by an exchange, a wallet or a token team.

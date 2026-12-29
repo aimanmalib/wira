@@ -243,7 +243,7 @@
     "sample": "Token in the router demo",
     "sampleNote": "Written for the demo so that something refuses a W address. It has no value.",
     "wallet": "Wallet connection",
-    "walletNote": "The site never asks for a signature. Payments through the router run from the command line."
+    "walletNote": "The site never asks for a signature. The button above pays from a test account that the server makes for each run."
   },
   "footer": {
     "disclaimer": "Not affiliated with the Stellar Development Foundation or with any token listed. Each verdict is a measurement at the ledger shown. Token teams can measure again with",
