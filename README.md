@@ -37,6 +37,11 @@ At ledger 66247835 (2026-12-29), 18 of the 38 custom tokens that moved on Stella
 not be paid to a muxed address (M or W): 9 confirmed by simulation, 9 by the contract spec alone. The tokens that refuse
 both emitted 99.1% of the custom-token transfers counted.
 
+The 38 custom tokens run on 21 builds of contract code. The 3 busiest builds emitted 98.9% of the custom-token transfers
+counted, and each of them refuses both M and W: SolvBTC and xSolvBTC (Solv Protocol); eurSAFO, SAFO, gbpSAFO and chfSAFO
+(Spiko); EUTBL, USTBL and UKTBL (Spiko). 10 of the 13 tokens that drop the id share one build. The names come from the
+public labels of tokens in each build; the same code does not prove the same publisher.
+
 Most of the tokens are small: 24 of the 38 had fewer than 10 transfers, and the table shows the number for each. Two other
 contracts moved and are listed apart, because their `transfer` is not the one of a fungible token.
 
@@ -79,6 +84,7 @@ npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 | The verdicts follow from recorded RPC answers | `./wira verify --offline` | `same` on each line, then the atlas line |
 | The atlas still matches mainnet | `./wira verify --sample 5` | five random rows, `same` or `consistent` |
 | The figures in the texts come from the atlas | `npm run check:numbers` | the texts agree with the atlas |
+| Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |

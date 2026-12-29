@@ -9,6 +9,7 @@ import {
 } from "@wira/core";
 import { describe, expect, it } from "vitest";
 import { auditAtlas, loadSnapshot } from "../src/atlas-files.js";
+import { buildsHeadline } from "../src/builds-text.js";
 import { coverageGaps, unsupportedClaims } from "../src/claims.js";
 import { findings, headline } from "../src/stats.js";
 import { compareRecords, pickRows, pickSample } from "../src/verify.js";
@@ -191,6 +192,53 @@ describe("findings", () => {
     expect(headline(atlas)).toContain("muxed address (M or W)");
     atlas.totals.m.cannot_be_paid += 1;
     expect(headline(atlas)).toContain("to a W address");
+  });
+});
+
+describe("builds", () => {
+  const CODE = "ab".repeat(32);
+  /** Two tokens that refuse and share their code, beside the others. */
+  function shared(): Atlas {
+    const atlas = build();
+    const refusing = atlas.tokens.filter(({ kind, verdict }) => kind === "custom" && verdict.w.startsWith("rejects"));
+    const [first] = refusing;
+    const twin = { ...structuredClone(first!), contract: "TWIN", symbol: "T|win", label: null };
+    Object.assign(first!, { wasm_hash: CODE, symbol: "One", label: { project: "Maker", url: "", source: "" } });
+    atlas.tokens.push({ ...twin, wasm_hash: CODE });
+    atlas.sample.custom.push("TWIN");
+    atlas.window.custom_transfers = 1000;
+    atlas.totals = computeTotals(atlas.tokens, atlas.sample, atlas.window);
+    return atlas;
+  }
+
+  it("names the tokens and the labelled project, and escapes a symbol only for the page", () => {
+    expect(buildsHeadline(shared())).toContain("One and T|win (Maker)");
+    expect(findings(shared())).toContain("| `abababab…` | 2: One, T\\|win | Maker, 1 unlabelled | 14 | 1.4 |");
+  });
+
+  it("says so when the same code gave different verdicts", () => {
+    const atlas = shared();
+    expect(buildsHeadline(atlas)).not.toContain("different verdicts");
+    atlas.tokens.at(-1)!.verdict = { w: "tags_id", m: "tags_id" };
+    expect(buildsHeadline(atlas)).toContain("The same code gave different verdicts for these tokens: One and T|win.");
+  });
+
+  it("supports its own figures and refuses others", () => {
+    const atlas = shared();
+    const text = buildsHeadline(atlas);
+    const count = Number(/on (\d+) builds/.exec(text)![1]);
+    expect(unsupportedClaims(text, atlas)).toEqual([]);
+    expect(unsupportedClaims(`${count + 1} builds`, atlas)).toHaveLength(1);
+    expect(unsupportedClaims("The nineteen busiest builds", atlas)).toHaveLength(1);
+    expect(unsupportedClaims(text.replace(/[\d.]+%/, "77.7%"), atlas)).toHaveLength(1);
+  });
+
+  it("are printed as data with every token once", () => {
+    const { status, stdout } = wira("stats", "--json");
+    const { builds, totals } = JSON.parse(stdout) as { builds: { tokens: unknown[] }[]; totals: { custom_tokens: number } };
+    expect(status).toBe(0);
+    expect(builds.flatMap(({ tokens }) => tokens)).toHaveLength(totals.custom_tokens);
+    expect(wira("stats", "--json", "--markdown").status).toBe(2);
   });
 });
 

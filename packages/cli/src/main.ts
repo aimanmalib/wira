@@ -14,7 +14,7 @@ const USAGE = `Usage:
   wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--rpc <url>] [--json] [--save <file>]
   wira verify --offline
   wira verify [<token contract>... | --sample <n>] [--rpc <url>]
-  wira stats [--markdown]
+  wira stats [--json | --markdown]
   wira scan [--out <directory>] [--rpc <url>]
   wira demand [--ledger <n>] [--save <file>] [--rpc <url>]
   wira demand --markdown
@@ -29,7 +29,7 @@ const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], f
   check: { flags: ["network", "holder", "rpc", "json", "save"], run: runCheck },
   demand: { flags: ["ledger", "save", "rpc", "markdown"], run: runDemand },
   scan: { flags: ["out", "rpc"], run: runScan },
-  stats: { flags: ["markdown"], run: runStats },
+  stats: { flags: ["json", "markdown"], run: runStats },
   verify: { flags: ["offline", "sample", "rpc"], run: runVerify },
 };
 

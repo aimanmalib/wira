@@ -65,12 +65,18 @@ export interface DemandConfig {
   assets: { code: string; contract: string }[];
 }
 
+export interface BuildsConfig {
+  /** How many builds the texts name, those with the most transfers first. */
+  busiest: number;
+}
+
 export interface WiraConfig {
   networks: Record<string, NetworkConfig>;
   rpc: RpcConfig;
   holders: HoldersConfig;
   discover: DiscoverConfig;
   demand: DemandConfig;
+  builds: BuildsConfig;
   probe: { id: string };
 }
 
@@ -86,6 +92,7 @@ export function readConfig(json: unknown): WiraConfig {
     ["holders", ["candidates", "budgetMs", "pageSize", "windowLedgers", "windowEvents"]],
     ["discover", ["ledgers", "windowLedgers", "sacWindows", "sacWindowLedgers", "pageEvents", "custom", "sac", "smallBelow"]],
     ["demand", ["events", "windowLedgers", "maxWindows", "pageEvents"]],
+    ["builds", ["busiest"]],
   ] as const) {
     const values = config?.[group] as unknown as Record<string, unknown> | undefined;
     for (const key of keys) {

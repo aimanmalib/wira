@@ -91,6 +91,26 @@
     "download": "Atlas as JSON",
     "method": "How the tokens were found"
   },
+  "builds": {
+    "finding": "The {total} tokens run on {builds} builds of contract code. The {busiest} busiest builds emitted {share}% of those transfers, and each of them refuses both kinds of address.",
+    "findingSome": "The {total} tokens run on {builds} builds of contract code. The {busiest} busiest builds emitted {share}% of those transfers, and {refusing} of them refuse both kinds of address.",
+    "view": "Show the atlas",
+    "byToken": "By token",
+    "byBuild": "By build",
+    "title": "Custom tokens by build",
+    "lead": "Tokens in one row run the same contract code: the network stores one hash for them. Of the {tokens} tokens that take a payment and drop its id, {same} share one build.",
+    "leadShort": "Tokens in one row run the same contract code: the network stores one hash for them.",
+    "projectNote": "Project names come from labelled tokens. The same code does not prove the same publisher.",
+    "tokens": "Tokens in the build",
+    "count": "Tokens: {count}",
+    "unlabelled": "unlabelled",
+    "someUnlabelled": "{count} unlabelled",
+    "share": "{share}% of transfers",
+    "shareSmall": "under {share}% of transfers",
+    "conflict": "The same code gave different results for different tokens. Compare the rows of these tokens.",
+    "hash": "Code hash",
+    "transfers": "Transfers: {transfers}"
+  },
   "who": {
     "title": "Who needs it",
     "exchange": "Exchanges and custodians",

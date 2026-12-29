@@ -1,4 +1,4 @@
-import type { Atlas, Demand, DestinationTotals, Mentions, TokenRecord } from "@wira/core";
+import type { Atlas, BuildSummary, Demand, DestinationTotals, Mentions, TokenRecord } from "@wira/core";
 import counted from "../../../atlas/demand.json" with { type: "json" };
 import searched from "../../../atlas/github-mentions.json" with { type: "json" };
 import saved from "../../../atlas/mainnet.json" with { type: "json" };
@@ -31,6 +31,13 @@ export function headline({ totals, window }: Atlas): Headline {
 
 function counts({ confirmed_by_simulation, confirmed_by_spec }: DestinationTotals) {
   return { simulated: confirmed_by_simulation, spec: confirmed_by_spec };
+}
+
+/** What the busiest builds have in common, without their names: the rows give those. */
+export function buildsFinding({ totals }: Atlas, summary: BuildSummary): string {
+  const { builds, busiest, busiest_share: share, busiest_refusing: refusing } = summary;
+  const values = { total: totals.custom_tokens, builds: builds.length, busiest: busiest.length, share, refusing };
+  return t(refusing === busiest.length ? "builds.finding" : "builds.findingSome", values);
 }
 
 /** The rows of one part of the atlas, in its order. */

@@ -19,6 +19,7 @@ npm run build
 | `npm test` | none | unit tests; run `npm run build` first |
 | `./wira verify --offline` | none | recorded verdicts derived again; exit code 0 |
 | `npm run check:numbers` | none | figures in the texts compared with the atlas |
+| `./wira stats --json` | none | totals, and the custom tokens grouped by the contract code they run |
 | `npm run gate` | npm registry | all offline checks and the site build; ends with `GATE PASSED` |
 | `npm run test:live` | mainnet RPC | three tokens, one for each kind of verdict |
 | `./wira check <contract>` | mainnet RPC | verdict for W and M, 2 to 20 seconds |

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { atlas, demand, en, expectLayout, mentions, recordWith, watch } from "./helpers";
+import { atlas, builds, demand, en, expectLayout, mentions, recordWith, watch } from "./helpers";
 
 const NARROW = { width: 320, height: 640 };
 const { totals, sample } = atlas;
@@ -39,6 +39,35 @@ test("a row of the atlas opens to its evidence and the command that repeats it",
   await expect(row.getByText(record.reproduce)).toBeVisible();
   await expect(row.getByText(record.dynamic.contract_dest!.muxed.error!).first()).toBeVisible();
   await expectLayout(page);
+  log.expectClean();
+});
+
+test("the switch groups the same tokens by build, with the figures of the stats, down to 320 px", async ({ page }) => {
+  const log = watch(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  const token = page.locator("[data-view=token]");
+  const build = page.locator("[data-view=build]");
+  await expect(token).toBeVisible();
+  await expect(build).toBeHidden();
+  await page.getByText(en.builds.byBuild, { exact: true }).click();
+  await expect(page.getByRole("radio", { name: en.builds.byBuild })).toBeChecked();
+  await expect(token).toBeHidden();
+  const rows = build.locator("li[data-build]");
+  await expect(rows).toHaveCount(builds.length);
+  await expect(build.locator("li[data-token]")).toHaveCount(sample.custom.length);
+  for (const [i, { wasm_hash, transfers, tokens }] of builds.entries()) {
+    await expect(rows.nth(i)).toHaveAttribute("data-build", wasm_hash!);
+    await expect(rows.nth(i).locator("summary")).toContainText(transfers.toLocaleString("en-US"));
+    await expect(rows.nth(i).locator("li[data-token]")).toHaveCount(tokens.length);
+  }
+  await rows.first().locator("summary").click();
+  await expect(rows.first().getByText(builds[0]!.wasm_hash!)).toBeVisible();
+  await page.evaluate(() => document.querySelectorAll("details").forEach((details) => (details.open = true)));
+  await expectLayout(page);
+  await page.getByRole("radio", { name: en.builds.byBuild }).press("ArrowLeft");
+  await expect(token).toBeVisible();
+  await expect(build).toBeHidden();
   log.expectClean();
 });
 

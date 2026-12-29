@@ -20,6 +20,8 @@ const SPLIT = new RegExp(
 const SPLIT_AFTER = new RegExp(`\\b(simulation|spec)(?:s|ification)?(?::| \\(| (?:confirms|confirmed|shows|showed|found|proves))? ?\\b(${NUMBER})\\b`, "gi");
 /** "233 public repositories", from the GitHub searches. */
 const REPOSITORIES = new RegExp(`\\b(${NUMBER})(?: (?:new|public|GitHub)){0,3} (?:repositories|repos)\\b`, "gi");
+/** "21 builds", "the three busiest builds". */
+const BUILDS = new RegExp(`\\b(${NUMBER})(?: (?:different|separate|busiest)){0,2} builds\\b`, "gi");
 /** "every token", "all custom tokens on mainnet", "each of the active tokens". */
 const COMPLETE = /\b(?:every|all)\b(?: [\w-]+){0,4} tokens?\b/gi;
 
@@ -64,6 +66,9 @@ export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand, m
   }
   for (const [claim, found] of flat.matchAll(REPOSITORIES)) {
     if (!repositories.has(toNumber(found!))) problems.push(`"${claim}" is not a count of the GitHub searches`);
+  }
+  for (const [claim, builds] of flat.matchAll(BUILDS)) {
+    if (!known.builds.has(toNumber(builds!))) problems.push(`"${claim}" is not a count of builds in the atlas`);
   }
   if (atlas.window.windows_failed > 0) {
     for (const [claim] of flat.matchAll(COMPLETE)) {

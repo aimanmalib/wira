@@ -64,6 +64,37 @@ A verdict marked [simulation] comes from a transfer that worked to the plain add
 one. A verdict that says "spec" comes from the declared parameter type alone, because no payer was found that could make
 the plain transfer.
 
+## By build
+
+The 38 custom tokens run on 21 builds of contract code. The 3 busiest builds emitted 98.9% of the custom-token transfers counted, and each of them refuses both M and W: SolvBTC and xSolvBTC (Solv Protocol); eurSAFO, SAFO, gbpSAFO and chfSAFO (Spiko); EUTBL, USTBL and UKTBL (Spiko). 10 of the 13 tokens that drop the id share one build.
+
+| Build | Tokens | Project | Transfers | Percent of transfers | W | M |
+|---|---|---|---|---|---|---|
+| `f1107839…` | 2: SolvBTC, xSolvBTC | Solv Protocol | 29607 | 80.7 | Rejects | Rejects |
+| `83bf0a7f…` | 4: eurSAFO, SAFO, gbpSAFO, chfSAFO | Spiko, 1 unlabelled | 6354 | 17.3 | Rejects (spec only) | Rejects (spec only) |
+| `f48f10d9…` | 3: EUTBL, USTBL, UKTBL | Spiko, 2 unlabelled | 344 | 0.9 | Rejects (spec only) | Rejects (spec only) |
+| `d735c339…` | 3: CPAL, CPAL, CPAL | BLNT Protocol, 2 unlabelled | 119 | 0.3 | Accepts but drops the id | Accepts but drops the id |
+| `2f91a70d…` | 1: XAUM | Matrixdock | 114 | 0.3 | Accepts and tags the id | Accepts and tags the id |
+| `781c261f…` | 10: CAT, QCAT, SAFFAS, ADAD, SMOKEEC3E8, TOKEN, BALLON, TEST, SMOKEUD8B9, KEYTEST | unlabelled | 42 | 0.1 | Accepts but drops the id | Accepts but drops the id |
+| `4098a4b7…` | 1: EURAUstg | unlabelled | 23 | 0.1 | Rejects | Rejects |
+| `6c58ff68…` | 1: agUSD | unlabelled | 18 | under 0.1 | Accepts and tags the id | Accepts and tags the id |
+| `ce625cce…` | 1: yUSDT | unlabelled | 8 | under 0.1 | Rejects | Rejects |
+| `d07941be…` | 1: deJAAA | unlabelled | 8 | under 0.1 | Rejects | Rejects |
+| `bdee9493…` | 1: LUMEN | unlabelled | 6 | under 0.1 | Accepts and tags the id | Accepts and tags the id |
+| `d695e966…` | 1: BnUSD | unlabelled | 6 | under 0.1 | Rejects | Rejects |
+| `af53185d…` | 1: HITZ | unlabelled | 4 | under 0.1 | Rejects | Rejects |
+| `5afd1577…` | 1: deJTRSY | unlabelled | 4 | under 0.1 | Rejects | Rejects |
+| `61ec4bfa…` | 1: FSNFT | unlabelled | 2 | under 0.1 | Rejects (spec only) | Rejects (spec only) |
+| `8abc2891…` | 1: CPAL | unlabelled | 2 | under 0.1 | Rejects | Rejects |
+| `172bba50…` | 1: USDT | unlabelled | 2 | under 0.1 | Accepts and tags the id | Accepts and tags the id |
+| `f55016ce…` | 1: XUST | unlabelled | 2 | under 0.1 | Rejects (spec only) | Rejects (spec only) |
+| `464026c2…` | 1: xvXLMUSDC | unlabelled | 1 | under 0.1 | Accepts by spec, id not confirmed | Accepts by spec, id not confirmed |
+| `e2ba4ea9…` | 1: XRP | unlabelled | 1 | under 0.1 | Accepts and tags the id | Accepts and tags the id |
+| `3eec53e4…` | 1: zw12 | unlabelled | 1 | under 0.1 | Accepts and tags the id | Accepts and tags the id |
+
+Tokens in one row run the same contract code: the network stores one hash for them. The project comes from the labels of
+those tokens. The same code does not prove the same publisher, so tokens without a label are counted as unlabelled.
+
 ## Stellar Asset Contracts
 
 The host implements these, so they share one behaviour. Their transfers were counted in fewer and shorter windows.

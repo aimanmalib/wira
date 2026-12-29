@@ -10,6 +10,8 @@
   in `docs/demand.md`, in the README and on the site.
 - The README and the site say who needs this, with one thing to do for each reader. `npm run demand:github` counts the
   public repositories created since 14 December whose README names a muxed or W address.
+- Tokens are also grouped by build, which is the contract code they run: `./wira stats --json`, `docs/findings.md`, and a
+  "By token / By build" switch on the site.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 

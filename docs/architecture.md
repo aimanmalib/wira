@@ -21,7 +21,7 @@ flowchart TD
 
 | Part | Role |
 |---|---|
-| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals |
+| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code |
 | `packages/cli` | The `wira` command, the figures check and `npm run judge` |
 | `apps/web` | One Next.js page. The table comes from files at build time, the check calls the same function as the command |
 | `contracts/router` | `pay` moves a token from payer to base address and publishes the id |

@@ -10,6 +10,7 @@ import { loadAtlas, loadSnapshot } from "./atlas-files.js";
 import { repoPath } from "./files.js";
 import { loadDemand, loadMentions } from "./demand.js";
 import { demandHeadline, demandReport, mentionsHeadline } from "./demand-text.js";
+import { buildsHeadline } from "./builds-text.js";
 import { findings } from "./stats.js";
 import { coverageGaps, unsupportedClaims } from "./claims.js";
 
@@ -33,8 +34,8 @@ if (readFileSync(repoPath("docs/demand.md"), "utf8").trimEnd() !== demandReport(
 }
 // The figures alone would also fit the wrong asset, so the README has to hold the sentences themselves.
 const readme = readFileSync(repoPath("README.md"), "utf8").replace(/\s+/g, " ");
-for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions)]) {
-  if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved counts give: "${sentence}"`);
+for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions), buildsHeadline(atlas)]) {
+  if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }
 // A listed file that does not exist is an error: a check that skips silently checks nothing.
 const inRepo = (source: Atlas, counted?: Demand) => (file: string) => ({ name: file, path: repoPath(file), source, counted });

@@ -1,12 +1,15 @@
+import { summarizeBuilds } from "@wira/core";
 import settings from "../../../wira.config.json" with { type: "json" };
 import { Anatomy } from "@/components/anatomy";
 import { AtlasTable, Legend, PassedOver } from "@/components/atlas-table";
+import { AtlasViews } from "@/components/atlas-views";
+import { BuildTable } from "@/components/build-table";
 import { CheckPanel } from "@/components/check-panel";
 import { DemandSection } from "@/components/demand-section";
 import { RouterSection } from "@/components/router-section";
 import { WhoSection } from "@/components/who-section";
 import { Wired } from "@/components/wired";
-import { atlas, examples, headline, rows, utc } from "@/lib/atlas";
+import { atlas, buildsFinding, examples, headline, rows, utc } from "@/lib/atlas";
 import { site } from "@/lib/site";
 import { t } from "@/lib/text";
 
@@ -15,6 +18,7 @@ const MINUTE_MS = 60_000;
 export default function Home() {
   const { title, split } = headline(atlas);
   const { window, totals, sample } = atlas;
+  const builds = summarizeBuilds(atlas, settings.builds.busiest);
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
       <div className="grid grid-cols-1 gap-x-14 gap-y-8 pt-6 pb-10 md:pt-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
@@ -46,7 +50,11 @@ export default function Home() {
             below: window.small_below,
           })}
         </p>
-        <div className="mt-6"><AtlasTable records={rows(atlas, sample.custom)} label={t("atlas.title")} /></div>
+        <p className="mt-3 max-w-measure font-bold" data-testid="builds-finding">{buildsFinding(atlas, builds)}</p>
+        <AtlasViews
+          byToken={<AtlasTable records={rows(atlas, sample.custom)} label={t("atlas.title")} />}
+          byBuild={<BuildTable summary={builds} />}
+        />
         <p className="mt-4 max-w-measure text-note text-muted">{t("atlas.note")}</p>
         <PassedOver contracts={sample.not_tokens} />
         <Legend />

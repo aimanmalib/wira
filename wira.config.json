@@ -55,6 +55,9 @@
       { "code": "USDC", "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" }
     ]
   },
+  "builds": {
+    "busiest": 3
+  },
   "mentions": {
     "api": "https://api.github.com/search/repositories",
     "web": "https://github.com/search",

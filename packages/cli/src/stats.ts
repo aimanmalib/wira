@@ -1,14 +1,24 @@
-import { VERDICT_LABELS, printable, type Atlas, type AtlasTotals, type PassedOver, type TokenRecord } from "@wira/core";
+import { VERDICT_LABELS, summarizeBuilds, type Atlas, type AtlasTotals, type PassedOver, type TokenRecord } from "@wira/core";
 import { loadAtlas } from "./atlas-files.js";
+import { buildFacts, buildsHeadline, buildsTable } from "./builds-text.js";
 import { label } from "./describe.js";
 import { ExitCode, UsageError } from "./exit.js";
+import { loadConfig } from "./files.js";
 import type { Flags } from "./flags.js";
+import { cell } from "./markdown.js";
 
-/** Prints the figures of the atlas. `--markdown` prints the content of `docs/findings.md`. */
+/** Prints the figures of the atlas. `--json` adds each build, `--markdown` prints the content of `docs/findings.md`. */
 export function runStats(args: string[], flags: Flags): number {
   if (args.length > 0) throw new UsageError(`Unexpected argument "${args[0]}"`);
+  if (flags.json && flags.markdown) throw new UsageError("--json and --markdown do not go together");
   const atlas = loadAtlas();
-  console.log(flags.markdown ? findings(atlas) : `${headline(atlas)}\n${coverage(atlas)}`);
+  if (flags.json) {
+    const { ledger, generated_at, window, totals } = atlas;
+    const { builds } = summarizeBuilds(atlas, loadConfig().builds.busiest);
+    console.log(JSON.stringify({ ledger, generated_at, window, totals, builds }, null, 2));
+  } else {
+    console.log(flags.markdown ? findings(atlas) : `${headline(atlas)}\n${coverage(atlas)}\n${buildsHeadline(atlas)}`);
+  }
   return ExitCode.ok;
 }
 
@@ -98,6 +108,15 @@ A verdict marked [simulation] comes from a transfer that worked to the plain add
 one. A verdict that says "spec" comes from the declared parameter type alone, because no payer was found that could make
 the plain transfer.
 
+## By build
+
+${buildsHeadline(atlas, cell)}
+
+${buildsTable(atlas)}
+
+Tokens in one row run the same contract code: the network stores one hash for them. The project comes from the labels of
+those tokens. The same code does not prove the same publisher, so tokens without a label are counted as unlabelled.
+
 ## Stellar Asset Contracts
 
 The host implements these, so they share one behaviour. Their transfers were counted in fewer and shorter windows.
@@ -136,11 +155,6 @@ function tableRow({ symbol, contract, activity, verdict, basis, ledger }: TokenR
   return `| ${cells.join(" | ")} |`;
 }
 
-/** A symbol is chosen by the contract. It must not be able to add markup to the page. */
-function cell(text: string): string {
-  return printable(text).replace(/[\\`*_[\]<>|&~#!]/g, "\\$&");
-}
-
 /** Every pair, split, percentage and ledger that a text about this atlas may state. */
 export function facts(atlas: Atlas) {
   const { totals, window, tokens } = atlas;
@@ -154,12 +168,14 @@ export function facts(atlas: Atlas) {
   // An atlas of schema 1 has no count of small tokens.
   if (totals.small_tokens !== undefined) parts.push(totals.small_tokens);
   const windows = window.windows_ok + window.windows_failed;
+  const builds = buildFacts(atlas);
   return {
-    pairs: new Set([...parts.map((n) => `${n} of ${total}`), `${window.windows_ok} of ${windows}`]),
+    pairs: new Set([...parts.map((n) => `${n} of ${total}`), `${window.windows_ok} of ${windows}`, ...builds.pairs]),
     splits: new Set(
       [totals.w, totals.m].flatMap((t) => [`${t.confirmed_by_simulation} by simulation`, `${t.confirmed_by_spec} by spec`]),
     ),
-    shares: new Set([totals.share_of_transfers_rejecting]),
+    shares: new Set([totals.share_of_transfers_rejecting, ...builds.shares]),
+    builds: builds.counts,
     ledgers: new Set([atlas.ledger, window.from_ledger, window.to_ledger, ...tokens.map(({ ledger }) => ledger)]),
   };
 }

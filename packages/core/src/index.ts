@@ -1,4 +1,5 @@
 export * from "./atlas.js";
+export * from "./builds.js";
 export * from "./classify.js";
 export * from "./config.js";
 export * from "./contract.js";

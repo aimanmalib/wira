@@ -1,9 +1,9 @@
-import { SAC_LABEL, VERDICT_LABELS, encodeMuxed, type Atlas } from "@wira/core";
+import { SAC_LABEL, summarizeBuilds, VERDICT_LABELS, encodeMuxed, type Atlas } from "@wira/core";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import settings from "../../../wira.config.json" with { type: "json" };
 import { splitMuxed } from "../lib/address";
-import { atlas, examples, headline, rows } from "../lib/atlas";
+import { atlas, buildsFinding, examples, headline, rows } from "../lib/atlas";
 import { site } from "../lib/site";
 import { createText, t } from "../lib/text";
 
@@ -35,6 +35,15 @@ describe("headline", () => {
     expect(title).toContain("Of the 12 custom tokens that moved");
     expect(title).toContain("9 cannot be paid to a W address and 8 cannot be paid to an M address");
     expect(split).toMatch(/^W: 5 confirmed .* M: 6 confirmed /);
+  });
+});
+
+describe("buildsFinding", () => {
+  it("states the summary of the builds, and counts the refusals when not every build refuses", () => {
+    const summary = { ...summarizeBuilds(atlas, 2), busiest_share: 41.5, busiest_refusing: 2 };
+    expect(buildsFinding(atlas, summary)).toContain(`on ${summary.builds.length} builds`);
+    expect(buildsFinding(atlas, summary)).toMatch(/The 2 busiest builds emitted 41\.5% .* each of them refuses/);
+    expect(buildsFinding(atlas, { ...summary, busiest_refusing: 1 })).toMatch(/ and 1 of them refuse both/);
   });
 });
 

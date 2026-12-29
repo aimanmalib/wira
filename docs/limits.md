@@ -18,6 +18,8 @@ What Wira does not do, and what its results do not say.
   trusts what that endpoint says.
 - **One payer stands for the token.** A contract could treat other payers, amounts or destinations differently.
 - **"Accepts but drops the id" is about the event of the token.** A token could record the id somewhere Wira does not look.
+- **A build is a code hash, not a publisher.** Two tokens with the same hash run the same code. They can have different
+  administrators, settings and owners, and each contract is upgraded on its own.
 - **A verdict is about compatibility only.** It is not a review of a token's safety or quality.
 
 ## The check
