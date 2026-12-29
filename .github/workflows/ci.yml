@@ -57,9 +57,12 @@ jobs:
       # Both are empty when no public RPC endpoint answered. The action leaves a notice then.
       - name: SolvBTC refuses W and M
         if: ${{ steps.solvbtc.outputs.w != '' }}
-        run: test "$RESULTS" = "rejects rejects"
+        # "rejects_static" counts too: without a payer to simulate, the spec alone gives the answer.
+        run: '[[ "$W" == rejects* && "$M" == rejects* ]]'
+        shell: bash
         env:
-          RESULTS: ${{ steps.solvbtc.outputs.w }} ${{ steps.solvbtc.outputs.m }}
+          W: ${{ steps.solvbtc.outputs.w }}
+          M: ${{ steps.solvbtc.outputs.m }}
   contracts:
     name: contract tests
     if: ${{ !github.event.repository.private }}
