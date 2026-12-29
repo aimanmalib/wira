@@ -27,8 +27,8 @@ complete the count is, and which part of the result rests on the contract spec a
 - **Every row keeps its evidence** in `atlas/evidence/`. `wira verify --offline` derives the rows and the totals again.
 - **A live comparison allows for a lost payer.** When a saved payer no longer works, another one is searched. If none is
   found, a simulated verdict and the matching spec verdict count as `consistent`, and the row is printed with both.
-- **Figures in texts are checked by pattern.** Counts such as "5 of 10", percentages and ledger numbers in the files
-  listed under `claims` in `wira.config.json` have to occur in the atlas. `docs/findings.md` is generated.
+- **Figures in texts are checked by pattern.** Counts such as "5 of 10", splits such as "3 confirmed by simulation",
+  percentages and ledger numbers in the files listed under `claims` in `wira.config.json` have to occur in the atlas. `docs/findings.md` is generated.
 
 ## Consequences
 
