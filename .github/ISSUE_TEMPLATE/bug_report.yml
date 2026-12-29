@@ -1,0 +1,25 @@
+name: Problem or wrong verdict
+description: A command, the site or a verdict is not right
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: token
+    attributes:
+      label: Token contract address, if it is about a token
+  - type: textarea
+    id: output
+    attributes:
+      label: "Command and output. For a verdict: wira check <contract> --json"
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit, and output of node --version

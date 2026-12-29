@@ -1,83 +1,170 @@
-# Wira
+<p align="center"><img src="https://raw.githubusercontent.com/aimanmalib/wira/main/brand/logo-512.png" width="112" height="112" alt="Wira logo"></p>
 
-Which Stellar tokens can be paid to a muxed address (M or W), measured on mainnet.
+<h1 align="center">Wira</h1>
 
-Built for Stellar Hacks: Full Orbit, 14 to 29 December 2026. Work in progress.
+<p align="center"><a href="https://github.com/aimanmalib/wira/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/wira/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-13211f" alt="Licence: Apache-2.0"></a></p>
 
-## Check a token
+<p align="center"><b>Which Stellar tokens can be paid to a muxed address (M or W), measured on mainnet.</b><br>
+<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="#how-to-run">how to run</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-Needs Node 22.12 or later. No key, account or funds: transfers are simulated, never submitted.
+In the first sample, 7 of the 10 most active custom tokens could not be paid to one: 3 confirmed by simulation, 4 by the
+contract spec alone.
 
-```sh
-npm ci && npm run build
-./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
-./wira verify --offline
-```
+![The Wira site: 7 of the 10 most active custom tokens on Stellar mainnet cannot be paid to a muxed address, next to a form that checks a token](docs/images/site.png)
 
-`check` measures one token on mainnet. `verify --offline` derives the records in `fixtures/` and `atlas/` again from
-their recorded RPC answers. How a verdict is reached: [docs/decisions](docs/decisions).
+Built for Stellar Hacks: Full Orbit, 14 to 29 December 2026.
 
-## Atlas
+An exchange or wallet often takes deposits from many customers at one address. The id inside a muxed address says whose
+money it is. A token payment is a contract call, and Stellar
+[does not allow a memo there](https://developers.stellar.org/docs/build/guides/transactions/send-and-receive-c-accounts),
+so the address has to carry the id.
+
+Whether that works is up to each token. The
+[Protocol 30 guide](https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide) says: "a function declared with a
+plain Address rejects a W address, and one declared with MuxedAddress accepts both." Some tokens accept the payment and
+leave the id out of the event. You cannot tell from the token's name or symbol.
+
+Wira does three things about it:
+
+- **Measures.** It reads the contract spec and simulates the same transfer with and without an id. Nothing is sent.
+- **Publishes.** The atlas holds the result for each sampled token, with the recorded answers it follows from.
+- **Works around it.** A small router contract, on testnet, pays an M or W address in a token that refuses one.
+
+## Findings
 
 At ledger 66239543 (2026-12-28), 7 of the 10 most active custom tokens on Stellar mainnet could not be paid to a muxed
 address (M or W): 3 confirmed by simulation, 4 by the contract spec alone. The sampled tokens that refuse both emitted
 98.8% of the custom-token transfers counted.
 
-The table is in [docs/findings.md](docs/findings.md), the data in [atlas/mainnet.json](atlas/mainnet.json), and how the
-tokens were chosen in [docs/decisions/0006-atlas-sample.md](docs/decisions/0006-atlas-sample.md).
+![The atlas: ten custom tokens and three Stellar Asset Contracts with a verdict for W and M addresses](docs/images/atlas.png)
+
+This is a compatibility note about a small sample. A token that takes only plain addresses works as designed, and
+accepting an id is a choice of each token team. Full table: [docs/findings.md](docs/findings.md). Data:
+[atlas/mainnet.json](atlas/mainnet.json).
+
+## How to run
+
+Needs Node 22.12 or later and nothing else: no key, account, funds, Docker or Rust. There are no environment variables.
 
 ```sh
-./wira verify --sample 5    # measure five random rows again
-./wira scan                 # count, choose and measure again; replaces atlas/, takes one to two minutes
-npm run findings            # write docs/findings.md from the atlas
-npm run check:numbers       # compare the figures in the texts with the atlas
+npm ci && npm run judge
 ```
 
-## Site
+`judge` builds the tools, runs the unit tests, derives the recorded verdicts again, compares the figures in these texts
+with the atlas, and measures three atlas tokens again on mainnet. The last line starts with `PASS`. If no public RPC
+endpoint answers, the mainnet step says `LIVE SKIPPED` and the offline steps still count. To name an endpoint, use
+`npm run judge -- --rpc <url>`. Times from clean clones: [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md).
 
-One page with the atlas, a live check and the testnet evidence. It needs no key or database.
+Then check any token:
 
 ```sh
-npm run build:web
-npm start --workspace @wira/web        # http://localhost:3000
-npm run e2e --workspace @wira/web      # iPhone 13 (WebKit) and 1440 px (Chromium); npx playwright install first
+./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
 ```
 
-`GET /api/check?token=C…` returns the same record as `./wira check --json`, plus `checked_at` and `cache`. The text is in
-`apps/web/messages/en.json`, the colours and sizes in `apps/web/design/tokens.json`, the limits of the check under `web`
-in `wira.config.json`. Design: [docs/decisions/0007-site.md](docs/decisions/0007-site.md).
-
-It runs at [wira.sasateguh.com](https://wira.sasateguh.com). To run the same image yourself:
+The mainnet endpoints are listed in [wira.config.json](wira.config.json). To run the site locally:
 
 ```sh
-docker build -t wira-web . && docker run --rm -p 3000:3000 wira-web
+npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 ```
 
-`deploy/` is how that address is updated: [docs/decisions/0008-hosting.md](docs/decisions/0008-hosting.md).
+## Verify every claim
 
-## Contracts
+| Claim | Command | What you should see |
+|---|---|---|
+| Three reference tokens refuse, tag and drop the id | `npm run judge` | SolvBTC `rejects`, XAUM `tags_id`, CPAL `drops_id` |
+| The verdicts follow from recorded RPC answers | `./wira verify --offline` | `same` on each line, then the atlas line |
+| The atlas still matches mainnet | `./wira verify --sample 5` | five random rows, `same` or `consistent` |
+| The figures in the texts come from the atlas | `npm run check:numbers` | the texts agree with the atlas |
+| The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |
+| The router's rules hold | `cd contracts && cargo test` | passing tests; needs Rust |
+| The recorded testnet run took place | [docs/onchain.md](docs/onchain.md) | links to each transaction |
 
-`contracts/router` pays an M or W address in a token that refuses one. The token goes from the payer straight to the
-base address, and a `routed` event carries the id and the amount that arrived. The router never holds the money.
-`sample-legacy-token` (a mock) and `omnibus-demo` exist for the testnet demo. All three run on testnet, not on mainnet.
-Addresses and transactions: [docs/onchain.md](docs/onchain.md). Design: [docs/decisions/0004-contracts.md](docs/decisions/0004-contracts.md).
+## Test results
 
-```sh
-npm run demo:testnet
-cd contracts && cargo test
-```
+The unit tests, the live run and the timing of clean clones on Node 22, 24 and 26 are recorded in
+[docs/TEST-RESULTS.md](docs/TEST-RESULTS.md), with the command for each.
 
-`demo:testnet` makes a new test account and pays one W address twice: the mock token through the router, after the
-direct transfer is refused, and XLM directly. Then `examples/receiver-indexer.ts` credits both payments to the same id.
+## On-chain references
+
+Everything I deployed is on testnet. The mainnet tokens belong to other teams and were only simulated.
+
+| Contract on testnet | Address |
+|---|---|
+| Router | [`CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G`](https://stellar.expert/explorer/testnet/contract/CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G) |
+| Sample token (mock) | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) |
+| Demo recipient | [`CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5`](https://stellar.expert/explorer/testnet/contract/CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5) |
+
+The payment through the router is
+[`efa8d7bd…3406a23`](https://stellar.expert/explorer/testnet/tx/efa8d7bd5829e6ab0bf5fa8315206f7b4ee0058dbda5ac8e607d6bdb53406a23).
+The other hashes, with the recorded RPC answer for each, are in [docs/onchain.md](docs/onchain.md).
+
+## How it works
+
+A verdict rests on two kinds of evidence. The contract spec says which address type `transfer` declares. A pair of
+simulations, equal except for the id, says what happens. The plain transfer is the control: if it fails too, the muxed
+failure proves nothing, and the verdict is marked "spec only". Method: [docs/method.md](docs/method.md). Parts and data
+flow: [docs/architecture.md](docs/architecture.md).
+
+**The router** has one function, `pay(token, from, to, amount)`. The token moves from the payer straight to the base
+address, and a `routed` event names the id and the amount that arrived. The router holds no money and has no storage,
+administrator or upgrade path. The recipient has to read events from a router it knows;
+[examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how.
+
+## Who needs this
+
+The question comes up in public issues of other projects:
+
+- x402: ["facilitator rejects every payment to a muxed (M...) payTo"](https://github.com/x402-foundation/x402/issues/4321)
+- StellaGate: ["Do exchanges credit smart-wallet deposits to muxed addresses?"](https://github.com/StellaGate/stellagate/issues/10)
+- OpenZeppelin adapters: ["support W… muxed contract addresses (CAP-84)"](https://github.com/OpenZeppelin/openzeppelin-adapters/issues/109)
+- Wraith: ["wraith drops a transfer it cannot decode, and W-addresses are about to be one"](https://github.com/gloam-labs/wraith/issues/351)
+
+These projects do not use Wira, and I have not contacted them.
+
+## What already exists
+
+Checked on 29 December 2026. I found no published list of which mainnet tokens accept a muxed payment.
+
+| Project | What it does | What Wira adds |
+|---|---|---|
+| [w-address-tour](https://github.com/kalepail/w-address-tour), [hilbert-hollow](https://github.com/stellar-experimental/hilbert-hollow) | Teach how W addresses work | Data about real tokens |
+| [soroindex](https://github.com/Soroban-CII/soroindex) | Indexes contracts by the interfaces they match | Its current SEP-41 rule takes either address type for `transfer`. Wira tells them apart and simulates the payment |
+| [sepcheck41](https://github.com/mxrtins01/sepcheck41), [soroban-guard](https://github.com/sorobanguard-dev/soroban-guard) | Test a token against SEP-41 | A verdict on the id, for tokens already on mainnet |
+| [muxbook](https://github.com/muxbook/muxbook-contracts) | One contract holding funds for many customers, each with a W address | Its README notes that tokens with a plain `Address` reject W. Wira shows which, and routes around it |
+| `stellar contract info interface` | Prints the interface of a contract | A verdict, and evidence from simulation |
+
+## Limits: what is wired, what is mocked, what is not done
+
+| Part | State |
+|---|---|
+| Atlas | Real mainnet measurements, taken once. It does not refresh by itself |
+| `wira check` and the form on the site | Real, on public mainnet RPC endpoints when you ask |
+| Router | Real contract on testnet. Not audited, not on mainnet |
+| Token in the router demo | Mock, written so that something refuses W. No value |
+| Demo recipient | Only an address to receive at. It cannot send tokens on |
+| Wallet connection on the site | Not done. Router payments run from the command line |
+
+More, including what a verdict does not tell you: [docs/limits.md](docs/limits.md).
 
 ## Built during the hackathon
 
-The idea and a few feasibility simulations came before 14 December and are not in this repository.
-Every line of code and every number here is produced during the event. Two things are not original
-event work: `apps/web`, `Dockerfile` and `deploy/` started from my own Next.js template, of which the build setup,
-`proxy.ts`, `scripts/og.mjs`, the deploy script and the idea of generated design tokens remain, and the community files (code of conduct, issue templates), once they land,
-are copied from another of my repositories.
+The idea and a few feasibility simulations came before 14 December and are not in this repository. The measurements
+and the contracts were made during the event. Two things are not original event work:
+
+- `apps/web`, `Dockerfile` and `deploy/` started from my own Next.js template. What remains of it: the build setup,
+  `proxy.ts`, `scripts/og.mjs`, the deploy script and the idea of generated design tokens.
+- `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md` and the files in `.github/` were adapted from another of my repositories.
+
+## Documentation
+
+[Method](docs/method.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) ·
+[Test results](docs/TEST-RESULTS.md) · [Findings](docs/findings.md) · [On-chain references](docs/onchain.md) ·
+[Decisions](docs/decisions) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+
+Not affiliated with the Stellar Development Foundation or with any token listed. Each verdict is a measurement at the
+ledger shown. Token teams can measure again with `./wira check <contract>`.
 
 ## License
 
-Apache-2.0. See LICENSE.
+Apache-2.0, see [LICENSE](LICENSE). Project labels and fonts have their own licences, listed in [NOTICE](NOTICE).
