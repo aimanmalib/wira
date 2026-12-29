@@ -13,7 +13,18 @@ the contract spec alone. 13 of the 38 took the payment and dropped the id.
 
 ![The Wira site: 18 of the 38 custom tokens that moved on Stellar mainnet cannot be paid to a muxed address, next to a form that checks a token](docs/images/site.png)
 
-Built for Stellar Hacks: Full Orbit, 14 to 29 December 2026.
+## Check it in two minutes
+
+1. Open [wira.sasateguh.com](https://wira.sasateguh.com) and press SolvBTC. A live mainnet answer comes back in a few
+   seconds: paying a plain address works, and paying the same address with a customer id fails.
+2. Run `npm ci && npm run judge` in a fresh clone. It needs Node 22.12 or later and nothing else. The last line starts
+   with `PASS`.
+3. Contract ids and transaction hashes are in [docs/onchain.md](docs/onchain.md). What is mocked or unfinished is in
+   [docs/limits.md](docs/limits.md).
+
+The video was made with the first, smaller atlas, so its figures differ from the ones on this page.
+
+Built for Stellar Hacks: Full Orbit, 14 December 2026 to 1 January 2027.
 
 An exchange or wallet often takes deposits from many customers at one address. The id inside a muxed address says whose
 money it is. A token payment is a contract call, and Stellar

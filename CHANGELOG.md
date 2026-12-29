@@ -12,6 +12,7 @@
   public repositories created since 14 December whose README names a muxed or W address.
 - Tokens are also grouped by build, which is the contract code they run: `./wira stats --json`, `docs/findings.md`, and a
   "By token / By build" switch on the site.
+- The README opens with a two-minute check, and gives the event dates up to the extended deadline, 1 January 2027.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
 
