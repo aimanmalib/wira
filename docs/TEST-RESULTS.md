@@ -27,7 +27,7 @@ With an endpoint that does not answer (`npm run judge -- --rpc https://127.0.0.1
 | Atlas against mainnet | `./wira verify --sample 5` | 5/5 agree |
 | All offline checks and the site build | `npm run gate` | `GATE PASSED` |
 | Router demo on testnet | `npm run demo:testnet` | direct payment refused, two payments credited to one id |
-| Contracts | `cd contracts && cargo test` | 14 passed: router 10, sample token 3, demo recipient 1. `contracts/` is unchanged since |
+| Contracts | `cd contracts && cargo test` | 18 passed at commit `2764778`: router 10, sample tokens 3 and 4, demo recipient 1. `contracts/` is unchanged since |
 | Site, WebKit iPhone 13 and Chromium 1440 px | `npm run e2e --workspace @wira/web` | 18 passed, at commit `cbf2bdc` |
 
 ## Do the tests notice a mistake?
