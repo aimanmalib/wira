@@ -1,0 +1,21 @@
+[package]
+name = "deposit-factory"
+description = "Gives each customer id a plain contract address that a token can pay when it refuses muxed addresses"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+deposit = { path = "../deposit" }
+sample-legacy-token = { path = "../sample-legacy-token" }
+serde_json = "1"

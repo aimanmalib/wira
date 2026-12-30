@@ -78,3 +78,8 @@ function readPair(e: TokenEvidence, pair: RecordedPair | null, kind: RecipientKi
     muxed: readSimulation(e.contract, pair.muxed.response),
   };
 }
+
+/** `fixtures/` holds saved measurements, and one file with addresses that the contract tests read. */
+export function isMeasurementFile(name: string): boolean {
+  return name.endsWith(".json") && name !== "deposit-addresses.json";
+}

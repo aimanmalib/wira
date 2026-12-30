@@ -1,0 +1,15 @@
+[package]
+name = "deposit"
+description = "The plain address of one customer. It can only send to the address it was made for"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }

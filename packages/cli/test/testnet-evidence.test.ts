@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Asset, Networks, TransactionBuilder, xdr } from "@stellar/stellar-sdk/base";
 import type { Api } from "@stellar/stellar-sdk/rpc";
-import { field, parseAddress, toPlain } from "@wira/core";
+import { field, isMeasurementFile, parseAddress, toPlain } from "@wira/core";
 import { describe, expect, it } from "vitest";
 import { readDeposit } from "../../../examples/receiver-indexer.js";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
@@ -104,7 +104,7 @@ it("every id and hash in docs/onchain.md is one of the recorded ones", () => {
 it("the mainnet table in docs/onchain.md repeats the fixtures", () => {
   const page = read("docs/onchain.md");
   const rows = page.slice(page.indexOf("## Observed on mainnet")).match(/^\| .*`C[A-Z2-7]{55}`.*$/gm);
-  const files = readdirSync(new URL("fixtures/", root)).filter((file) => file.endsWith(".json"));
+  const files = readdirSync(new URL("fixtures/", root)).filter(isMeasurementFile);
   const expected = files.map((file) => {
     const { evidence: seen, record } = JSON.parse(read(`fixtures/${file}`));
     return `| ${seen.symbol} | \`${seen.contract}\` | ${record.verdict.w} | ${record.verdict.m} | ${seen.ledger} |`;

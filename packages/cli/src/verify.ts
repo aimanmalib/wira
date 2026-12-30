@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import {
   compareVerdicts,
+  isMeasurementFile,
   measureToken,
   printable,
   recordFromEvidence,
@@ -31,7 +32,7 @@ export async function runVerify(args: string[], flags: Flags): Promise<number> {
 /** Derives every saved record again from its recorded RPC answers, without a network. */
 function verifyOffline(): number {
   const files = FIXTURES.flatMap((folder) =>
-    readdirSync(repoPath(folder)).filter((file) => file.endsWith(".json")).sort().map((file) => `${folder}/${file}`),
+    readdirSync(repoPath(folder)).filter(isMeasurementFile).sort().map((file) => `${folder}/${file}`),
   );
   let different = 0;
   for (const file of files) {

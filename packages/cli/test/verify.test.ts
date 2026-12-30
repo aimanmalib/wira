@@ -1,12 +1,12 @@
 import { readFileSync, readdirSync } from "node:fs";
-import type { SavedMeasurement } from "@wira/core";
+import { isMeasurementFile, type SavedMeasurement } from "@wira/core";
 import { describe, expect, it } from "vitest";
 import { differences } from "../src/differences.js";
 import { replay } from "../src/verify.js";
 import { wira } from "./wira.js";
 
 const directory = new URL("../../../fixtures/", import.meta.url);
-const jsonIn = (folder: string) => readdirSync(new URL(folder, directory)).filter((file) => file.endsWith(".json"));
+const jsonIn = (folder: string) => readdirSync(new URL(folder, directory)).filter(isMeasurementFile);
 const testnet = jsonIn("testnet/").map((file) => `testnet/${file}`);
 const files = [...jsonIn("."), ...testnet];
 const load = (file: string) => JSON.parse(readFileSync(new URL(file, directory), "utf8")) as SavedMeasurement;

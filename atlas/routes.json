@@ -1,0 +1,893 @@
+{
+  "ledger": 66266293,
+  "network": "mainnet",
+  "tokens": [
+    {
+      "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "SolvBTC"
+    },
+    {
+      "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "xSolvBTC"
+    },
+    {
+      "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Context, InvalidAction)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "router",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "eurSAFO"
+    },
+    {
+      "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Context, InvalidAction)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "router",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "EUTBL"
+    },
+    {
+      "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "direct",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "XAUM"
+    },
+    {
+      "contract": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Context, InvalidAction)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "router",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "SAFO"
+    },
+    {
+      "contract": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "CPAL"
+    },
+    {
+      "contract": "CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "CPAL"
+    },
+    {
+      "contract": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Context, InvalidAction)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "router",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "gbpSAFO"
+    },
+    {
+      "contract": "CDZHPQ5TLEXXLMQGW4ZHVT7IAQBEN5ZP3ACTS4X6JSK4PZP4IOGHAQ6K",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "EURAUstg"
+    },
+    {
+      "contract": "CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Context, InvalidAction)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "router",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "USTBL"
+    },
+    {
+      "contract": "CDUDT3X4AUZQY55XPKLLSISRMBCHPWWQFUA26CNR5OXLP4IILTLLZPDW",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "CAT"
+    },
+    {
+      "contract": "CD2AZ7QNAV77GANJMOO2PGNZORFOZZ7BUKBAXOXDGBO6TJTOI2K5ZLE4",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "direct",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "agUSD"
+    },
+    {
+      "contract": "CC64WBDGS6QQP22QTTIACYIXT3WF7BBQEYOQPLTP7GTKYY7PZ74QYGSL",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "deJAAA"
+    },
+    {
+      "contract": "CDGO3D7DM6WEIL52W37BB72UC4ACJNKA6DSLPZKV5SPNVYJWHUY4I7VH",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "QCAT"
+    },
+    {
+      "contract": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "CPAL"
+    },
+    {
+      "contract": "CCCWWXJ5XAINL5ONNAKO5ZV7Z346G7S76XHNGACML3PXMTPZ3XD7E2J5",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "direct",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "LUMEN"
+    },
+    {
+      "contract": "CCT4ZYIYZ3TUO2AWQFEOFGBZ6HQP3GW5TA37CK7CRZVFRDXYTHTYX7KP",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "BnUSD"
+    },
+    {
+      "contract": "CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Context, InvalidAction)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "router",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "UKTBL"
+    },
+    {
+      "contract": "CAJD2IBSP7VO2VYJQUYJSOGPJINTUYV7MQITINXVPTIH3CCLCUENNMW4",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Context, InvalidAction)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "router",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "chfSAFO"
+    },
+    {
+      "contract": "CBAPZAZNNB4X3VPXV2LYA5RMV7XHXIVREES2GG7R5GUXDZ4R4CKOY4EU",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "HITZ"
+    },
+    {
+      "contract": "CAQH5KW7DUTXGPDIIOQZJZL5CFSVN4RDK3VJR44KMNPKAZOPPRFKA224",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "SAFFAS"
+    },
+    {
+      "contract": "CA7XXH7AJLZD7SQDTCHZURQ2TPO5KAWTEFEA7O7QXELGPHOASKSFOSZP",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Contract, #202)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": false,
+        "error": "Error(Contract, #202)",
+        "named": false
+      },
+      "route": "none",
+      "router": {
+        "arrived": false,
+        "error": "Error(Contract, #202)",
+        "named": false
+      },
+      "symbol": "FSNFT"
+    },
+    {
+      "contract": "CAD7MSZFZ6EH5YRAOTSM5BY4LT27H2VMUSLY3YKAFUCIJ3KZQ4MY7NZ3",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "ADAD"
+    },
+    {
+      "contract": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "CPAL"
+    },
+    {
+      "contract": "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Context, InvalidAction)",
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "deJTRSY"
+    },
+    {
+      "contract": "CBVE45FAF5IETE7VBWCKKJ2V4PJLUAEG7N6DUZHN5C6ARBY4JH6CXLVI",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "SMOKEEC3E8"
+    },
+    {
+      "contract": "CCQEJWGQVNSLHVDUSQS6BNXGQMWEK7OVBGYNN7TJ4Y4O7U7EG5USBCVA",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "TOKEN"
+    },
+    {
+      "contract": "CCX5E3XIYHRUBF3D2OT32QGC56LWC6RFR6QVHHG642NFL6KJ66J7BMNF",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "BALLON"
+    },
+    {
+      "contract": "CDYHMTBFPYMNUWN5QXE2P4T3HLY6T4FVNPJCT63QW4DQSXIRAHT4EC2V",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "direct",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "zw12"
+    },
+    {
+      "contract": "CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N",
+      "deposit": {
+        "arrived": false,
+        "error": "payment: Error(Contract, #100)",
+        "named": false
+      },
+      "muxed": {
+        "arrived": false,
+        "error": "Error(Contract, #100)",
+        "named": false
+      },
+      "plain": {
+        "arrived": false,
+        "error": "Error(Contract, #100)",
+        "named": false
+      },
+      "route": "none",
+      "router": {
+        "arrived": false,
+        "error": "Error(Contract, #100)",
+        "named": false
+      },
+      "symbol": "xvXLMUSDC"
+    },
+    {
+      "contract": "CB7OOP3VSAWBZOOTOG2YEFANVU45GVWYUUM5HI32DKLHVKUDOFVQ37XP",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "direct",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "XRP"
+    },
+    {
+      "contract": "CCAHKGDMNKXTUTAUARAFCTW4I4INKI5RPADP7K46JFSAWR4O2TOW6UMR",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "TEST"
+    },
+    {
+      "contract": "CCUTZQNB23MDIJWPQF6B2JJYERENROUQT5F3YTHINWWXTBUGN5OQXYHN",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "SMOKEUD8B9"
+    },
+    {
+      "contract": "CD45PJD6F2TKAXBXBCC35NZ3LYJPTXLIFABYJBXCB7GKMEHUL5MN77TM",
+      "deposit": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "muxed": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "plain": {
+        "arrived": true,
+        "error": null,
+        "named": false
+      },
+      "route": "deposit",
+      "router": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "symbol": "KEYTEST"
+    }
+  ],
+  "totals": {
+    "deposit": 21,
+    "direct": 5,
+    "none": 2,
+    "router": 7,
+    "tokens": 35
+  },
+  "wasm": {
+    "deposit": "698336153acbc9499e2f362b5eaa73ed53f6d65cb593671ca4bef07de0011bd8",
+    "deposit_factory": "2c9102675a265ec0fdeec3a3a702e62ee4a5d7ed4227612f0f74d779b3d60efa",
+    "router": "f60c378a68f500c92ffad2c4f81a7c50107821415d89704866aa2c397db23659"
+  }
+}

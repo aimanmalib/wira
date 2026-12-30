@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
-import { summarizeBuilds, type Atlas, type Demand, type Mentions, type SavedMeasurement, type TokenRecord, type Verdict } from "@wira/core";
+import { isMeasurementFile, summarizeBuilds, type Atlas, type Demand, type Mentions, type SavedMeasurement, type TokenRecord, type Verdict } from "@wira/core";
 
 const repository = join(import.meta.dirname, "..", "..", "..");
 const read = (file: string): unknown => JSON.parse(readFileSync(join(repository, file), "utf8"));
@@ -13,7 +13,7 @@ export const demand = read("atlas/demand.json") as Demand;
 export const mentions = read("atlas/github-mentions.json") as Mentions;
 
 const recorded = readdirSync(join(repository, "fixtures"))
-  .filter((name) => name.endsWith(".json"))
+  .filter(isMeasurementFile)
   .map((name) => (read(`fixtures/${name}`) as SavedMeasurement).record);
 
 /** A recorded measurement with this verdict, to answer the page with. */

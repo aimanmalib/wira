@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import {
   computeTotals,
+  isMeasurementFile,
   recordFromEvidence,
   type Atlas,
   type AtlasSample,
@@ -18,7 +19,7 @@ import { wira } from "./wira.js";
 
 // An atlas made of the recorded measurements in fixtures/, so that a new scan does not change these tests.
 const directory = new URL("../../../fixtures/", import.meta.url);
-const measurements = readdirSync(directory).filter((file) => file.endsWith(".json"))
+const measurements = readdirSync(directory).filter(isMeasurementFile)
   .map((file) => JSON.parse(readFileSync(new URL(file, directory), "utf8")) as SavedMeasurement)
   .filter(({ record }) => record.verdict.w !== "not_sep41");
 

@@ -132,6 +132,7 @@
       "docs/api.md",
       "docs/fix.md",
       "docs/wallets.md",
+      "docs/routes.md",
       "apps/web/messages/en.json"
     ],
     "snapshots": [

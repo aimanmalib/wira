@@ -1,0 +1,18 @@
+[package]
+name = "fork"
+description = "Runs the contracts of this repository against the code and state of mainnet tokens, read from public RPC"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+path = "lib.rs"
+doctest = false
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+ureq = "2"
+serde_json = "1"
+base64 = "0.22"

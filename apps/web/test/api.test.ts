@@ -1,4 +1,4 @@
-import type { SavedMeasurement, TokenRecord } from "@wira/core";
+import { isMeasurementFile, type SavedMeasurement, type TokenRecord } from "@wira/core";
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import settings from "../../../wira.config.json" with { type: "json" };
@@ -12,7 +12,7 @@ import { problems } from "./schemas";
 const root = new URL("../../../", import.meta.url);
 const read = (file: string) => readFileSync(new URL(file, root), "utf8");
 const recorded = readdirSync(new URL("fixtures/", root))
-  .filter((name) => name.endsWith(".json"))
+  .filter(isMeasurementFile)
   .map((name) => (JSON.parse(read(`fixtures/${name}`)) as SavedMeasurement).record);
 const { contract } = settings.networks.mainnet.probe;
 

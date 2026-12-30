@@ -12,6 +12,7 @@ export * from "./json.js";
 export * from "./measure.js";
 export * from "./mentions.js";
 export * from "./printable.js";
+export * from "./routes.js";
 export * from "./rpc.js";
 export * from "./scan.js";
 export * from "./simulate.js";

@@ -60,6 +60,21 @@ What Wira does not do, and what its results do not say.
 - Testnet is reset from time to time. After that the links stop working, and `deployments/testnet-evidence/` keeps the
   recorded answers.
 
+## The deposit addresses
+
+- **Not deployed yet, and not audited.** The contracts are in `contracts/deposit` and `contracts/deposit-factory`. Do not use them with
+  real funds.
+- **They were tested on the mainnet tokens, not used there.** [routes.md](routes.md) is a test in a local host with the payer's signature
+  assumed. Nothing was sent.
+- **Not for each token.** The token has to let a contract send its own balance. A token that calls another contract in the
+  name of the sender, or pays approved holders only, can refuse. Money sent in such a token could stay at the address.
+- **One `sweep` moves one token.** Somebody has to call it and pay the network fee. I have not measured that fee.
+- **An address that nobody touches for 120 days is archived by the network.** `sweep` restores it in the same call
+  ([CAP-66](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md)), which costs more. A test covers a pause of a
+  year.
+- **A recipient has to know the factory.** Anyone can deploy a contract that publishes `credited` events. Trust those from the
+  factory id you know, for the tokens you accept.
+
 ## Not done
 
 - Wallet connection on the site. You cannot pay from your own account there.

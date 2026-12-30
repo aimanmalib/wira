@@ -34,6 +34,7 @@ npm run build
 | `npm run compare:testnet` | testnet RPC, friendbot | the sample token before and after the change, about a minute |
 | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | the live site, testnet | the same router payment, one JSON line for each step; a few runs an hour |
 | `cd contracts && cargo test` | crates.io | contract tests; needs Rust |
+| `npm run fork` | mainnet RPC, crates.io | the contracts on the code and balances of each custom token, in a local host; needs Rust, a few minutes. `WIRA_TOKEN=<contract>` runs one and saves nothing |
 
 `wira` exits with 0 when done, 1 when a measurement differs, has a verdict named in `--fail-on`, or a `--wasm` build refuses the address, 2 for wrong input and 3 when no RPC endpoint answered.
 
@@ -41,7 +42,7 @@ npm run build
 
 - `packages/core`: address codec, RPC pool, simulation, classification. `packages/cli`: the `wira` command.
 - `apps/web`: the site. Its text is in `messages/en.json`.
-- `contracts`: `router`, `sample-legacy-token` (a mock), `sample-muxed-token` (the same mock after the change) and `omnibus-demo` (the demo recipient).
+- `contracts`: `router`, `deposit` and `deposit-factory` (a plain address for each customer id), `fork` (tests on mainnet tokens), `sample-legacy-token` (a mock), `sample-muxed-token` (the same mock after the change) and `omnibus-demo` (the demo recipient).
 - `atlas`, `fixtures`: recorded measurements. `deployments`: testnet addresses and recorded transactions.
 - `.github/actions/wira-check`: the GitHub action. It runs `./wira check` from its own checkout.
 - `docs/schema`: JSON Schemas of the API answers and the atlas. A changed field needs a new `schema` number there and in the code.
@@ -55,6 +56,8 @@ npm run build
   `npm run demand:github`, which also write `atlas/demand.json` and `atlas/github-mentions.json`. Do not edit them. The
   README holds the generated sentences word for word.
 - `docs/wallets.md` and the README section "What a wallet does today" are written by `npm run compare:wallet -- --save`.
+- `atlas/routes.json` is written by `npm run fork`, and `docs/routes.md` from it by `npm run routes`. A text that gives the number
+  of tokens reached has to say in the same sentence that it is a test.
 - Files under `atlas/` are written by `./wira scan`, which replaces the published measurement. `atlas/snapshots/` keeps
   the ones that the demo films quote.
 - Figures in the files listed under `claims` in `wira.config.json` have to come from the atlas.

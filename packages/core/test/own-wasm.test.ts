@@ -31,7 +31,7 @@ describe("the built contracts in fixtures/own-wasm", () => {
     expect(listed.map(([, file]) => file).sort()).toEqual(
       readdirSync(dir).filter((file) => file.endsWith(".wasm")).sort(),
     );
-    expect(listed).toHaveLength(4);
+    expect(listed).toHaveLength(6);
     for (const [sum, file] of listed) {
       expect(createHash("sha256").update(read(file)).digest("hex"), file).toBe(sum);
     }
@@ -53,6 +53,18 @@ describe("the built contracts in fixtures/own-wasm", () => {
     const after = functions("sample_muxed_token.wasm");
     expect(after).toEqual({ ...before, transfer: { ...before["transfer"], to: "muxed_address" } });
     expect(before["transfer"]).toMatchObject({ to: "address" });
+  });
+
+  it("deposit factory: anyone can ask for an address and empty it, and nothing takes a destination for the money", () => {
+    expect(functions("deposit_factory.wasm")).toEqual({
+      __constructor: { deposit_wasm: { bytes_n: { n: 32 } } },
+      address_of: { to: "muxed_address" },
+      sweep: { token: "address", to: "muxed_address" },
+    });
+    expect(functions("deposit.wasm")).toEqual({
+      __constructor: { factory: "address", owner: "address" },
+      flush: { token: "address" },
+    });
   });
 
   it("demo recipient: nothing but a version", () => {

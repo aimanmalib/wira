@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
-members = ["router", "sample-legacy-token", "sample-muxed-token", "omnibus-demo"]
+members = ["router", "deposit", "deposit-factory", "sample-legacy-token", "sample-muxed-token", "omnibus-demo", "fork"]
+# `fork` reads mainnet, so a plain `cargo test` leaves it out. Run it with `npm run fork`.
+default-members = ["router", "deposit", "deposit-factory", "sample-legacy-token", "sample-muxed-token", "omnibus-demo"]
 
 [workspace.package]
 version = "0.1.0"

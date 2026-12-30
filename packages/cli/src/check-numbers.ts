@@ -17,6 +17,8 @@ import { findings } from "./stats.js";
 import { placeExamples, workedExamples } from "./worked-examples.js";
 import { loadWallet } from "./wallet-files.js";
 import { customTagsSentence, placeWalletNote, WALLET_GUIDE, walletFacts, walletNote } from "./wallet-text.js";
+import { loadRoutes } from "./routes-files.js";
+import { ROUTES_GUIDE, routeFacts, untestedClaims } from "./routes-text.js";
 import { coverageGaps, unsupportedClaims } from "./claims.js";
 
 const { claims } = JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")) as {
@@ -56,13 +58,19 @@ if (readFileSync(repoPath(WALLET_GUIDE), "utf8").trimEnd() !== report.trimEnd() 
 if (!readFileSync(repoPath("docs/limits.md"), "utf8").replace(/\s+/g, " ").includes(customTagsSentence(tags))) {
   problems.push(`docs/limits.md does not hold the sentence that atlas/custom-tags.json gives: "${customTagsSentence(tags)}"`);
 }
+const { routes, problems: routeProblems, report: routesReport } = loadRoutes(atlas);
+problems.push(...routeProblems.map((problem) => `atlas/routes.json: ${problem}. Run npm run fork`));
+if (readFileSync(repoPath(ROUTES_GUIDE), "utf8").trimEnd() !== routesReport.trimEnd()) {
+  problems.push(`${ROUTES_GUIDE} is not what atlas/routes.json gives. Run npm run routes`);
+}
 const readme = written.replace(/\s+/g, " ");
 for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions), buildsHeadline(atlas)]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }
 // A listed file that does not exist is an error: a check that skips silently checks nothing.
 const { before, after } = loadComparison();
-const testnetLedgers = [before.record.ledger, after.record.ledger];
+const otherLedgers = [before.record.ledger, after.record.ledger, routes.ledger];
+const otherPairs = [...walletFacts(compared), ...routeFacts(routes)];
 const inRepo = (source: Atlas, counted?: Demand) => (file: string) => ({ name: file, path: repoPath(file), source, counted });
 const texts = [
   ...claims.files.map(inRepo(atlas, demand)),
@@ -70,7 +78,9 @@ const texts = [
   ...process.argv.slice(2).map((file) => ({ name: file, path: file, source: atlas, counted: demand })),
 ];
 for (const { name, path, source, counted } of texts) {
-  problems.push(...unsupportedClaims(readFileSync(path, "utf8"), source, counted, counted && mentions, testnetLedgers, counted && walletFacts(compared)).map((problem) => `${name}: ${problem}`));
+  const text = readFileSync(path, "utf8");
+  const unsupported = unsupportedClaims(text, source, counted, counted && mentions, otherLedgers, counted && otherPairs);
+  problems.push(...[...unsupported, ...untestedClaims(text, routes)].map((problem) => `${name}: ${problem}`));
 }
 
 for (const problem of problems) console.error(problem);
