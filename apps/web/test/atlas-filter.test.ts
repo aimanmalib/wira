@@ -8,8 +8,8 @@ const record = (contract: string, edit: Partial<TokenRecord>) =>
 const moved = (transfers: number) => ({ transfers, window_ledgers: 100 });
 
 const entries = [
-  record("CAAA", { symbol: "beta", activity: moved(10), label: { project: "Solid Labs", url: "", source: "" } }),
-  record("CBBB", { symbol: "Alpha", activity: moved(500), verdict: { w: "tags_id", m: "tags_id" } }),
+  record("CAAA", { symbol: "Beta", activity: moved(10), label: { project: "Solid Labs", url: "", source: "" } }),
+  record("CBBB", { symbol: "alpha", activity: moved(500), verdict: { w: "tags_id", m: "tags_id" } }),
   record("CCCC", { symbol: "gamma", name: "Third Coin", activity: moved(9), verdict: { w: "drops_id", m: "rejects_static" } }),
   record("CDXYZDDD", { symbol: "delta", activity: moved(10), verdict: { w: "accepts_static", m: "accepts_static" } }),
 ].map(entryOf);
