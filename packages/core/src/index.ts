@@ -5,6 +5,7 @@ export * from "./config.js";
 export * from "./contract.js";
 export * from "./demand.js";
 export * from "./custom-tags.js";
+export * from "./deposit-address.js";
 export * from "./discover.js";
 export * from "./evidence.js";
 export * from "./holders.js";
