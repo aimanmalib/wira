@@ -22,6 +22,10 @@ What Wira does not do, and what its results do not say.
 - **"Accepts but drops the id" is about the event of the token.** A token could record the id somewhere Wira does not look.
 - **A build is a code hash, not a publisher.** Two tokens with the same hash run the same code. They can have different
   administrators, settings and owners, and each contract is upgraded on its own.
+- **It does not show that anyone lost money.** Of the 36,650 transfers of these 35 tokens from ledger 66155353 up to
+  ledger 66255353, none carried an id. A token that drops the id does not show it in the event, so for those the 150
+  signed transactions were read too. `npm run demand:custom` repeats this. The atlas says where an id would arrive if
+  someone used one.
 - **A verdict is about compatibility only.** It is not a review of a token's safety or quality.
 
 ## The check
@@ -32,6 +36,11 @@ What Wira does not do, and what its results do not say.
 - The site keeps an answer for ten minutes and limits how many checks a visitor can start.
 - `wira check --wasm` reads the declared type in a build and does not run the contract. It cannot tell a token that names
   the id from one that drops it.
+
+## The wallet
+
+- **The source was read, the app was not tested.** [wallets.md](wallets.md) compares two rules in one release of one wallet
+  with the atlas. The app may have other checks, and a later release may have other rules.
 
 ## The router
 

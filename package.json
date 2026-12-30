@@ -26,6 +26,8 @@
     "readme:examples": "npm run --silent build && node packages/cli/dist/readme-examples.js",
     "demand": "npm run --silent build && ./wira demand --save atlas/demand.json && ./wira demand --markdown > docs/demand.md",
     "demand:github": "npm run --silent build && node packages/cli/dist/demand-github.js",
+    "demand:custom": "npm run --silent build && node packages/cli/dist/demand-custom.js",
+    "compare:wallet": "npm run --silent build && node packages/cli/dist/compare-wallet.js",
     "check:numbers": "node packages/cli/dist/check-numbers.js",
     "gate": "bash scripts/gate.sh",
     "build:web": "npm run --silent build && npm run build --workspace @wira/web"

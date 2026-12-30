@@ -1,0 +1,82 @@
+import type { Verdict } from "@wira/core/classify";
+import { site, repositoryFile } from "@/lib/site";
+import { t } from "@/lib/text";
+import { wallet, walletComparison, walletRows } from "@/lib/wallet";
+import { Sign } from "./sign";
+import { TONE } from "./verdict";
+
+/** What one wallet decides from the name of a parameter, drawn with the measured result of each token. */
+export function WalletNote() {
+  const compared = walletComparison();
+  const { tokens, offered, offeredAndDropped, notOfferedButNamed, acceptsW, namesW } = compared;
+  const { name, formerly, version, released, parameter, sources } = wallet;
+  return (
+    <div id="wallets" className="mt-12 scroll-mt-4" data-testid="wallet">
+      <h3 className="text-lead">{t("wallet.title")}</h3>
+      <p className="mt-3 max-w-measure">{t("wallet.lead", { name, formerly, version, released })}</p>
+      <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-14">
+        <div>
+          <h4 className="font-bold">{t("wallet.nameTitle")}</h4>
+          <p className="mt-2">{t("wallet.name", { parameter, offered, tokens, dropped: offeredAndDropped, named: notOfferedButNamed })}</p>
+          <ul className="mt-4 border-b border-rule">
+            {walletRows(compared).map(({ rule, signs }) => (
+              <li key={rule} data-rule={rule} className="border-t border-rule py-3">
+                <p className="text-note">
+                  <b className="tabular">{signs.length}</b> {t(`wallet.${rule}`)}
+                </p>
+                <p className="mt-1.5 flex flex-wrap gap-1">
+                  {signs.map((verdict, i) => (
+                    <span key={i} className={TONE[verdict]}><Sign verdict={verdict} className="size-5" /></span>
+                  ))}
+                </p>
+                <p className="mt-1.5 text-note text-muted">{results(signs)}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-note">
+            <a href={repositoryFile("docs/wallets.md")} className="inline-flex min-h-touch items-center underline">{t("wallet.table")}</a>
+          </p>
+        </div>
+        <div>
+          <h4 className="font-bold">{t("wallet.contractTitle")}</h4>
+          <p className="mt-2">{t("wallet.contract", { accept: acceptsW, names: namesW, tokens })}</p>
+          <p className="mt-4 text-note">
+            {t("wallet.sources")} <a href={sources.contractRule} className="underline">{t("wallet.contractRule")}</a>,{" "}
+            <a href={sources.nameRule} className="underline">{t("wallet.nameRule")}</a>,{" "}
+            <a href={sources.change} className="underline">{t("wallet.change")}</a>.
+          </p>
+          <p className="mt-4">{t("wallet.point")}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** "2 accepts and tags the id, 10 …": the signs in words, for everyone who does not know them yet. */
+function results(signs: Verdict[]): string {
+  return [...new Set(signs)]
+    .map((verdict) => `${t(`verdict.${verdict}`)}: ${signs.filter((sign) => sign === verdict).length}`)
+    .join(". ") + ".";
+}
+
+/** Two projects that leave custom tokens out, in their own words. */
+export function LeftOut() {
+  return (
+    <div>
+      <h3 className="text-lead">{t("who.leftOut")}</h3>
+      <ul className="mt-3 grid gap-5">
+        {site.leftOut.map(({ project, text, url }) => (
+          <li key={url}>
+            <figure>
+              <blockquote cite={url}>“{text.replaceAll("`", "")}”</blockquote>
+              <figcaption className="mt-1 text-note">
+                <a href={url} className="underline">{t("who.quoteBy", { project })}</a>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-note text-muted">{t("who.leftOutNote")}</p>
+    </div>
+  );
+}

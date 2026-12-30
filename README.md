@@ -132,6 +132,7 @@ npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 | The figures in the texts come from the atlas | `npm run check:numbers` | the texts agree with the atlas |
 | Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
+| The name of a parameter does not say what a token does with the id | `npm run compare:wallet` | 35 tokens, each with the wallet's rule and the measurement; no network needed |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
 | The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](#how-to-run) | `wira` in the list |
@@ -298,14 +299,23 @@ these addresses is not proof of a need, and one repository can be in both counts
 attributes payments by W address, puts the limit this way: "CAP-84 does not make every Soroban contract accept `W...`
 destinations."
 
-**Public issues.** The question also comes up in other projects:
+**Left out.** Two public projects that take payments keep custom tokens away from such addresses, and their READMEs say why:
 
-- x402: ["facilitator rejects every payment to a muxed (M...) payTo"](https://github.com/x402-foundation/x402/issues/4321)
-- StellaGate: ["Do exchanges credit smart-wallet deposits to muxed addresses?"](https://github.com/StellaGate/stellagate/issues/10)
-- OpenZeppelin adapters: ["support W… muxed contract addresses (CAP-84)"](https://github.com/OpenZeppelin/openzeppelin-adapters/issues/109)
-- Wraith: ["wraith drops a transfer it cannot decode, and W-addresses are about to be one"](https://github.com/gloam-labs/wraith/issues/351)
+- [Sluice](https://github.com/Lideeyah/sluice/blob/53de604f2ce35c19866050df2a7cf7585ea3e3fb/README.md?plain=1#L102): "A custom token cannot go to an address with an id, because custom tokens cannot be relied on to deliver it."
+- [Kite](https://github.com/Kite-01/server/blob/e247c75872d5b630b7fc0c6cbc04a1d60f90e1ca/README.md?plain=1#L49): "`M…` addresses are only accepted for Stellar Asset Contract tokens, as a custom SEP-41 token may not support them."
 
 These projects do not use Wira, and I have not contacted them.
+
+### What a wallet does today
+
+Varial (formerly Freighter) is the wallet built by the Stellar Development Foundation. I read the source of
+[release 5.55.0](https://github.com/stellar/freighter/releases/tag/5.55.0), dated 22 December 2026, next to the measurements in this repository. I did not test the app itself.
+
+- **W addresses.** The send screen [blocks a W address for each custom token](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendAmount/index.tsx#L335-L344). [The change that added this](https://github.com/stellar/freighter/pull/3047) says "Only a SAC accepts `W`." In simulations, 18 of the 35 custom tokens accept one, and 5 of the 35 also keep the id.
+- **M addresses and memos.** The wallet [looks for a parameter named `to_muxed`](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/helpers/muxedAddress.ts#L51-L61). 12 of the 35 have one. 10 of the 12 leave the id out of the event, so the money arrives without a name. 3 tokens without that name do keep the id.
+
+A name in the interface cannot say what a contract does with the id. A simulation of the payment can.
+`npm run compare:wallet` prints both for each token. Table: [docs/wallets.md](docs/wallets.md).
 
 ## What already exists
 
@@ -345,7 +355,7 @@ and the contracts were made during the event. Two things are not original event 
 
 ## Documentation
 
-[Method](docs/method.md) · [API](docs/api.md) · [Fix your token](docs/fix.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) ·
+[Method](docs/method.md) · [API](docs/api.md) · [Fix your token](docs/fix.md) · [Wallets](docs/wallets.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) ·
 [Test results](docs/TEST-RESULTS.md) · [Findings](docs/findings.md) · [On-chain references](docs/onchain.md) ·
 [Decisions](docs/decisions) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 

@@ -7,26 +7,16 @@
   "upgradeGuide": "https://developers.stellar.org/docs/build/guides/conventions/upgrading-contracts",
   "labels": "https://github.com/lumenloop/stellar-ecosystem-db",
   "labelsLicense": "https://creativecommons.org/licenses/by/4.0/",
-  "issues": [
+  "leftOut": [
     {
-      "project": "x402",
-      "title": "facilitator rejects every payment to a muxed (M...) payTo",
-      "url": "https://github.com/x402-foundation/x402/issues/4321"
+      "project": "Sluice",
+      "text": "A custom token cannot go to an address with an id, because custom tokens cannot be relied on to deliver it.",
+      "url": "https://github.com/Lideeyah/sluice/blob/53de604f2ce35c19866050df2a7cf7585ea3e3fb/README.md?plain=1#L102"
     },
     {
-      "project": "StellaGate",
-      "title": "Do exchanges credit smart-wallet deposits to muxed addresses?",
-      "url": "https://github.com/StellaGate/stellagate/issues/10"
-    },
-    {
-      "project": "OpenZeppelin adapters",
-      "title": "support W… muxed contract addresses (CAP-84)",
-      "url": "https://github.com/OpenZeppelin/openzeppelin-adapters/issues/109"
-    },
-    {
-      "project": "Wraith",
-      "title": "wraith drops a transfer it cannot decode, and W-addresses are about to be one",
-      "url": "https://github.com/gloam-labs/wraith/issues/351"
+      "project": "Kite",
+      "text": "`M…` addresses are only accepted for Stellar Asset Contract tokens, as a custom SEP-41 token may not support them.",
+      "url": "https://github.com/Kite-01/server/blob/e247c75872d5b630b7fc0c6cbc04a1d60f90e1ca/README.md?plain=1#L49"
     }
   ],
   "quote": {

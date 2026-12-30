@@ -1,6 +1,7 @@
 import { mentions } from "@/lib/atlas";
 import { site } from "@/lib/site";
 import { t } from "@/lib/text";
+import { LeftOut, WalletNote } from "./wallet-note";
 
 const LINK = "inline-flex min-h-touch items-center underline";
 
@@ -30,28 +31,12 @@ export function WhoSection() {
           </li>
         ))}
       </ul>
-      <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
-        <Issues />
+      <WalletNote />
+      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
+        <LeftOut />
         <Mentions />
       </div>
     </section>
-  );
-}
-
-function Issues() {
-  return (
-    <div>
-      <h3 className="text-lead">{t("who.issues")}</h3>
-      <ul className="mt-3 grid gap-3">
-        {site.issues.map(({ project, title, url }) => (
-          <li key={url}>
-            <b className="block text-note">{project}</b>
-            <a href={url} className="underline">{title}</a>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-note text-muted">{t("who.issuesNote")}</p>
-    </div>
   );
 }
 

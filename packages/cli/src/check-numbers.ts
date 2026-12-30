@@ -15,6 +15,8 @@ import { demandHeadline, demandReport, mentionsHeadline } from "./demand-text.js
 import { buildsHeadline } from "./builds-text.js";
 import { findings } from "./stats.js";
 import { placeExamples, workedExamples } from "./worked-examples.js";
+import { loadWallet } from "./wallet-files.js";
+import { customTagsSentence, placeWalletNote, WALLET_GUIDE, walletFacts, walletNote } from "./wallet-text.js";
 import { coverageGaps, unsupportedClaims } from "./claims.js";
 
 const { claims } = JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")) as {
@@ -47,6 +49,13 @@ const guide = readFileSync(repoPath(FIX_GUIDE), "utf8");
 if (guide !== placeFix(guide)) {
   problems.push(`${FIX_GUIDE}: the change or a report is not what contracts/ and fixtures/testnet give. Run npm run readme:examples`);
 }
+const { wallet, compared, tags, report } = loadWallet(atlas);
+if (readFileSync(repoPath(WALLET_GUIDE), "utf8").trimEnd() !== report.trimEnd() || written !== placeWalletNote(written, walletNote(compared, wallet))) {
+  problems.push(`${WALLET_GUIDE} or its section in README.md is not what the atlas gives. Run npm run compare:wallet -- --save`);
+}
+if (!readFileSync(repoPath("docs/limits.md"), "utf8").replace(/\s+/g, " ").includes(customTagsSentence(tags))) {
+  problems.push(`docs/limits.md does not hold the sentence that atlas/custom-tags.json gives: "${customTagsSentence(tags)}"`);
+}
 const readme = written.replace(/\s+/g, " ");
 for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions), buildsHeadline(atlas)]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
@@ -61,7 +70,7 @@ const texts = [
   ...process.argv.slice(2).map((file) => ({ name: file, path: file, source: atlas, counted: demand })),
 ];
 for (const { name, path, source, counted } of texts) {
-  problems.push(...unsupportedClaims(readFileSync(path, "utf8"), source, counted, counted && mentions, testnetLedgers).map((problem) => `${name}: ${problem}`));
+  problems.push(...unsupportedClaims(readFileSync(path, "utf8"), source, counted, counted && mentions, testnetLedgers, counted && walletFacts(compared)).map((problem) => `${name}: ${problem}`));
 }
 
 for (const problem of problems) console.error(problem);

@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "network": "mainnet",
+ "generated_at": "2026-12-30T08:15:27.647Z",
+ "from_ledger": 66155353,
+ "to_ledger": 66255353,
+ "transfers": 36650,
+ "tagged": 0,
+ "calls_read": 150,
+ "tokens": [
+  {
+   "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+   "transfers": 16155,
+   "tagged": 0
+  },
+  {
+   "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+   "transfers": 13193,
+   "tagged": 0
+  },
+  {
+   "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
+   "transfers": 6308,
+   "tagged": 0
+  },
+  {
+   "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+   "transfers": 442,
+   "tagged": 0
+  },
+  {
+   "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+   "transfers": 144,
+   "tagged": 0
+  },
+  {
+   "contract": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
+   "transfers": 123,
+   "tagged": 0
+  },
+  {
+   "contract": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+   "transfers": 72,
+   "tagged": 0
+  },
+  {
+   "contract": "CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC",
+   "transfers": 36,
+   "tagged": 0
+  },
+  {
+   "contract": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
+   "transfers": 31,
+   "tagged": 0
+  },
+  {
+   "contract": "CDZHPQ5TLEXXLMQGW4ZHVT7IAQBEN5ZP3ACTS4X6JSK4PZP4IOGHAQ6K",
+   "transfers": 24,
+   "tagged": 0
+  },
+  {
+   "contract": "CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO",
+   "transfers": 23,
+   "tagged": 0
+  },
+  {
+   "contract": "CDUDT3X4AUZQY55XPKLLSISRMBCHPWWQFUA26CNR5OXLP4IILTLLZPDW",
+   "transfers": 15,
+   "tagged": 0
+  },
+  {
+   "contract": "CD2AZ7QNAV77GANJMOO2PGNZORFOZZ7BUKBAXOXDGBO6TJTOI2K5ZLE4",
+   "transfers": 13,
+   "tagged": 0
+  },
+  {
+   "contract": "CC64WBDGS6QQP22QTTIACYIXT3WF7BBQEYOQPLTP7GTKYY7PZ74QYGSL",
+   "transfers": 8,
+   "tagged": 0
+  },
+  {
+   "contract": "CDGO3D7DM6WEIL52W37BB72UC4ACJNKA6DSLPZKV5SPNVYJWHUY4I7VH",
+   "transfers": 7,
+   "tagged": 0
+  },
+  {
+   "contract": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+   "transfers": 7,
+   "tagged": 0
+  },
+  {
+   "contract": "CCCWWXJ5XAINL5ONNAKO5ZV7Z346G7S76XHNGACML3PXMTPZ3XD7E2J5",
+   "transfers": 6,
+   "tagged": 0
+  },
+  {
+   "contract": "CCT4ZYIYZ3TUO2AWQFEOFGBZ6HQP3GW5TA37CK7CRZVFRDXYTHTYX7KP",
+   "transfers": 6,
+   "tagged": 0
+  },
+  {
+   "contract": "CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR",
+   "transfers": 5,
+   "tagged": 0
+  },
+  {
+   "contract": "CAJD2IBSP7VO2VYJQUYJSOGPJINTUYV7MQITINXVPTIH3CCLCUENNMW4",
+   "transfers": 4,
+   "tagged": 0
+  },
+  {
+   "contract": "CBAPZAZNNB4X3VPXV2LYA5RMV7XHXIVREES2GG7R5GUXDZ4R4CKOY4EU",
+   "transfers": 4,
+   "tagged": 0
+  },
+  {
+   "contract": "CAQH5KW7DUTXGPDIIOQZJZL5CFSVN4RDK3VJR44KMNPKAZOPPRFKA224",
+   "transfers": 3,
+   "tagged": 0
+  },
+  {
+   "contract": "CA7XXH7AJLZD7SQDTCHZURQ2TPO5KAWTEFEA7O7QXELGPHOASKSFOSZP",
+   "transfers": 2,
+   "tagged": 0
+  },
+  {
+   "contract": "CAD7MSZFZ6EH5YRAOTSM5BY4LT27H2VMUSLY3YKAFUCIJ3KZQ4MY7NZ3",
+   "transfers": 2,
+   "tagged": 0
+  },
+  {
+   "contract": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+   "transfers": 2,
+   "tagged": 0
+  },
+  {
+   "contract": "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV",
+   "transfers": 2,
+   "tagged": 0
+  },
+  {
+   "contract": "CBVE45FAF5IETE7VBWCKKJ2V4PJLUAEG7N6DUZHN5C6ARBY4JH6CXLVI",
+   "transfers": 2,
+   "tagged": 0
+  },
+  {
+   "contract": "CCQEJWGQVNSLHVDUSQS6BNXGQMWEK7OVBGYNN7TJ4Y4O7U7EG5USBCVA",
+   "transfers": 2,
+   "tagged": 0
+  },
+  {
+   "contract": "CCX5E3XIYHRUBF3D2OT32QGC56LWC6RFR6QVHHG642NFL6KJ66J7BMNF",
+   "transfers": 2,
+   "tagged": 0
+  },
+  {
+   "contract": "CDYHMTBFPYMNUWN5QXE2P4T3HLY6T4FVNPJCT63QW4DQSXIRAHT4EC2V",
+   "transfers": 2,
+   "tagged": 0
+  },
+  {
+   "contract": "CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N",
+   "transfers": 1,
+   "tagged": 0
+  },
+  {
+   "contract": "CB7OOP3VSAWBZOOTOG2YEFANVU45GVWYUUM5HI32DKLHVKUDOFVQ37XP",
+   "transfers": 1,
+   "tagged": 0
+  },
+  {
+   "contract": "CCAHKGDMNKXTUTAUARAFCTW4I4INKI5RPADP7K46JFSAWR4O2TOW6UMR",
+   "transfers": 1,
+   "tagged": 0
+  },
+  {
+   "contract": "CCUTZQNB23MDIJWPQF6B2JJYERENROUQT5F3YTHINWWXTBUGN5OQXYHN",
+   "transfers": 1,
+   "tagged": 0
+  },
+  {
+   "contract": "CD45PJD6F2TKAXBXBCC35NZ3LYJPTXLIFABYJBXCB7GKMEHUL5MN77TM",
+   "transfers": 1,
+   "tagged": 0
+  }
+ ]
+}

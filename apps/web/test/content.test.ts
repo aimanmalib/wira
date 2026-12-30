@@ -1,11 +1,13 @@
 import { SAC_LABEL, summarizeBuilds, VERDICT_LABELS, encodeMuxed, type Atlas, type Verdict } from "@wira/core";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import settings from "../../../wira.config.json" with { type: "json" };
 import { splitMuxed } from "../lib/address";
 import { atlas, buildsFinding, examples, headline, rows, tally } from "../lib/atlas";
 import { site } from "../lib/site";
 import { createText, t } from "../lib/text";
+import { walletComparison, walletRows } from "../lib/wallet";
 
 const change = (edit: (copy: Atlas) => void): Atlas => {
   const copy = structuredClone(atlas);
@@ -101,10 +103,21 @@ describe("atlas rows", () => {
 describe("public sources", () => {
   it("are quoted in the README as on the site", () => {
     const readme = readFileSync(new URL("../../../README.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-    expect(site.issues.length).toBeGreaterThan(0);
-    for (const { project, title, url } of site.issues) expect(readme).toContain(`- ${project}: ["${title}"](${url})`);
+    expect(site.leftOut.length).toBeGreaterThan(0);
+    for (const { project, text, url } of site.leftOut) expect(readme).toContain(`- [${project}](${url}): "${text}"`);
     expect(readme).toContain(`"${site.quote.text}"`);
     expect(readme).toContain(`[${site.quote.project}](${site.quote.url})`);
+  });
+});
+
+describe("the wallet note", () => {
+  it("draws each custom token once, on the side of the rule it is on", () => {
+    const compared = walletComparison(fileURLToPath(new URL("../../..", import.meta.url)));
+    const [offered, blocked] = walletRows(compared);
+    expect([offered!.signs.length, blocked!.signs.length]).toEqual([compared.offered, compared.notOffered]);
+    expect(compared.offered + compared.notOffered).toBe(atlas.totals.custom_tokens);
+    expect(offered!.signs.filter((sign) => sign === "drops_id")).toHaveLength(compared.offeredAndDropped);
+    expect(blocked!.signs.slice(0, compared.notOfferedButNamed).every((sign) => sign === "tags_id")).toBe(true);
   });
 });
 
