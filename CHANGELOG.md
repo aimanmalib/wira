@@ -12,7 +12,8 @@
   public repositories created since 14 December whose README names a muxed or W address.
 - Tokens are also grouped by build, which is the contract code they run: `./wira stats --json`, `docs/findings.md`, and a
   "By token / By build" switch on the site.
-- The README opens with what happens to a payment today and in the test of the contracts, and one timed command for each claim. It gives the event dates up to the extended deadline, 1 January 2027.
+- The README opens with what happens to a payment today and in the test of the contracts, and one timed command for each
+  claim. It gives the event dates up to the extended deadline, 1 January 2027.
 - `POST /api/demo/router` and a button on the site run the router demo on testnet: a payment to a W address is refused,
   then arrives through the router. `npm run demo:testnet` runs the same code.
 - `GET /api/check` and `GET /api/atlas.json` can be called from a page on any site. Each answer has a `schema` number and a
