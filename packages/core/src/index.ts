@@ -14,6 +14,7 @@ export * from "./printable.js";
 export * from "./rpc.js";
 export * from "./scan.js";
 export * from "./simulate.js";
+export * from "./source-change.js";
 export * from "./spec.js";
 export * from "./stats.js";
 export * from "./strkey.js";

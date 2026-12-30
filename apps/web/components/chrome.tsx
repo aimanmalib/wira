@@ -15,6 +15,7 @@ export function Header() {
     { href: "/#atlas", text: t("nav.atlas") },
     { href: "/#by-build", text: t("nav.builds") },
     { href: "/#who", text: t("nav.who") },
+    { href: "/fix", text: t("nav.fix") },
     { href: "/api", text: t("nav.api") },
     { href: "/#limits", text: t("nav.limits") },
     { href: site.repo, text: t("nav.source") },

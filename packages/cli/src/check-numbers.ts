@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import type { Atlas, Demand } from "@wira/core";
 import { loadAtlas, loadComparison, loadExampleEvidence, loadSnapshot } from "./atlas-files.js";
 import { comparisonTable, placeComparison } from "./comparison.js";
+import { FIX_GUIDE, placeFix } from "./fix-guide.js";
 import { repoPath } from "./files.js";
 import { loadDemand, loadMentions } from "./demand.js";
 import { demandHeadline, demandReport, mentionsHeadline } from "./demand-text.js";
@@ -42,11 +43,17 @@ if (written !== placeExamples(written, workedExamples(loadExampleEvidence()))) {
 if (written !== placeComparison(written, comparisonTable(loadComparison()))) {
   problems.push("README.md: the table before and after the change is not what fixtures/testnet gives. Run npm run readme:examples");
 }
+const guide = readFileSync(repoPath(FIX_GUIDE), "utf8");
+if (guide !== placeFix(guide)) {
+  problems.push(`${FIX_GUIDE}: the change or a report is not what contracts/ and fixtures/testnet give. Run npm run readme:examples`);
+}
 const readme = written.replace(/\s+/g, " ");
 for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions), buildsHeadline(atlas)]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }
 // A listed file that does not exist is an error: a check that skips silently checks nothing.
+const { before, after } = loadComparison();
+const testnetLedgers = [before.record.ledger, after.record.ledger];
 const inRepo = (source: Atlas, counted?: Demand) => (file: string) => ({ name: file, path: repoPath(file), source, counted });
 const texts = [
   ...claims.files.map(inRepo(atlas, demand)),
@@ -54,7 +61,7 @@ const texts = [
   ...process.argv.slice(2).map((file) => ({ name: file, path: file, source: atlas, counted: demand })),
 ];
 for (const { name, path, source, counted } of texts) {
-  problems.push(...unsupportedClaims(readFileSync(path, "utf8"), source, counted, counted && mentions).map((problem) => `${name}: ${problem}`));
+  problems.push(...unsupportedClaims(readFileSync(path, "utf8"), source, counted, counted && mentions, testnetLedgers).map((problem) => `${name}: ${problem}`));
 }
 
 for (const problem of problems) console.error(problem);

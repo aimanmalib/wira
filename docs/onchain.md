@@ -49,11 +49,11 @@ The router payment carries the id in a `routed` event, the XLM payment in `to_mu
 
 ### The token after the change
 
-The second sample token takes a `MuxedAddress`. The payer `GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY`
+The second sample token takes a `MuxedAddress`. The payer `GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2`
 sent 25 WMOCKM straight to the W address
-`WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZWDC22U4KJJSFZCBK`, without the router:
-[`073455863f0a0bd706452647b8436e8200ca5ac8c3e714b687ea60283ed46588`](https://stellar.expert/explorer/testnet/tx/073455863f0a0bd706452647b8436e8200ca5ac8c3e714b687ea60283ed46588).
-Its `transfer` event names the id `15592260884555444782`.
+`WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSYVIOP4BQU3T6U3TUQ`, without the router:
+[`9b1813a87993ad93ef040d5e7212f914973185748895edabdcda2f663e86ea20`](https://stellar.expert/explorer/testnet/tx/9b1813a87993ad93ef040d5e7212f914973185748895edabdcda2f663e86ea20).
+Its `transfer` event names the id `6128975793934466726`.
 
 The measurements of both tokens are in [`fixtures/testnet`](../fixtures/testnet), and the
 [README](../README.md#before-and-after-the-change) puts them side by side.

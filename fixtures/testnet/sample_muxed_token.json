@@ -2,7 +2,7 @@
  "evidence": {
   "network": "testnet",
   "contract": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
-  "ledger": 6512550,
+  "ledger": 6513232,
   "probe": {
    "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
    "account": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
@@ -30,7 +30,7 @@
   "symbol": "WMOCKM",
   "name": "Wira sample token, changed (mock)",
   "decimals": 7,
-  "holder": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY",
+  "holder": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2",
   "holders_tried": 1,
   "contract_dest": {
    "control": {
@@ -59,7 +59,7 @@
           "data": {
            "vec": [
             {
-             "address": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY"
+             "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
             },
             {
              "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
@@ -86,7 +86,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY"
+            "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
            },
            {
             "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
@@ -149,7 +149,7 @@
           "data": {
            "vec": [
             {
-             "address": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY"
+             "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
             },
             {
              "address": "WDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCAAAAAAR6AML42BDO"
@@ -176,7 +176,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY"
+            "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
            },
            {
             "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
@@ -258,7 +258,7 @@
           "data": {
            "vec": [
             {
-             "address": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY"
+             "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
             },
             {
              "address": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H"
@@ -285,7 +285,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY"
+            "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
            },
            {
             "address": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H"
@@ -348,7 +348,7 @@
           "data": {
            "vec": [
             {
-             "address": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY"
+             "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
             },
             {
              "address": "MBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OAAAAAAR6AML43JZW"
@@ -375,7 +375,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY"
+            "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
            },
            {
             "address": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H"
@@ -433,7 +433,7 @@
  },
  "record": {
   "contract": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
-  "ledger": 6512550,
+  "ledger": 6513232,
   "kind": "custom",
   "symbol": "WMOCKM",
   "name": "Wira sample token, changed (mock)",
@@ -451,7 +451,7 @@
    "sep41_shape": true
   },
   "dynamic": {
-   "holder": "GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY",
+   "holder": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2",
    "holders_tried": 1,
    "contract_dest": {
     "to": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
@@ -531,7 +531,7 @@
    "m": "simulation"
   },
   "conflict": false,
-  "reproduce": "./wira check CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX --network testnet --holder GD2OAJ3ZOGBYGRGQT4CRVTPC5RXG53A5S2KHLX3TJUCU3LDDPUA4EWTY",
+  "reproduce": "./wira check CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX --network testnet --holder GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2",
   "notes": []
  }
 }

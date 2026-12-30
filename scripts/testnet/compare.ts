@@ -28,12 +28,14 @@ await run(async () => {
   const holder = payer.publicKey();
   const client = new TestnetClient(pool, passphrase, payer);
   const amount = nativeToScVal(DEMO_AMOUNT, { type: "i128" });
+  // The payment below may not empty the payer: the recorded command names it as the holder and has to keep working.
+  const minted = nativeToScVal(DEMO_AMOUNT * 2n, { type: "i128" });
   await client.fund();
   console.log(`Payer ${holder}`);
 
   for (const [part, expected] of EXPECTED) {
     const { contract } = deployment[part];
-    await client.call(contract, "mint", new Address(holder).toScVal(), amount);
+    await client.call(contract, "mint", new Address(holder).toScVal(), minted);
     const measurement = await measureToken(pool, config, contract, { network: "testnet", holder });
     const { symbol, verdict, basis, ledger } = measurement.record;
     console.log(`\n${symbol} ${contract}, ledger ${ledger}`);
@@ -55,6 +57,8 @@ await run(async () => {
   if (deposit?.id !== String(id) || deposit.amount !== DEMO_AMOUNT || deposit.via !== "transfer") {
     throw new Error("the transfer event should name the id and the amount");
   }
+  const again = await measureToken(pool, config, token, { network: "testnet", holder });
+  if (again.record.verdict.w !== "tags_id") throw new Error("the payer should still have a balance to measure with");
   console.log("\nA payment with an id, straight to the token");
   show("to", to);
   show("tx", paid.txHash);

@@ -9,6 +9,9 @@
 **/test-results
 **/playwright-report
 contracts
+# The page /fix shows these two files.
+!contracts/sample-legacy-token/src/lib.rs
+!contracts/sample-muxed-token/src/lib.rs
 deploy
 docs
 video

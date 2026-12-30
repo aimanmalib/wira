@@ -34,9 +34,13 @@ export function coverageGaps(atlas: Atlas): string[] {
   return gaps;
 }
 
-/** One line for each statement that neither the atlas nor the count of deposit tags supports. */
-export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand, mentions?: Mentions): string[] {
+/**
+ * One line for each statement that neither the atlas nor the count of deposit tags supports. `ledgers` are those of other
+ * saved measurements that a text may name.
+ */
+export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand, mentions?: Mentions, ledgers: number[] = []): string[] {
   const known = facts(atlas);
+  for (const ledger of ledgers) known.ledgers.add(ledger);
   let repositories = new Set<number>();
   if (demand) {
     const counted = demandFacts(demand, mentions);

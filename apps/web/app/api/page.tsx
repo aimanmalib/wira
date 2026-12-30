@@ -7,7 +7,7 @@ import { VerdictLabel } from "@/components/verdict";
 import { atlas } from "@/lib/atlas";
 import type { CheckFailure } from "@/lib/check-handler";
 import { pageMetadata } from "@/lib/page-metadata";
-import { site } from "@/lib/site";
+import { repositoryFile, site } from "@/lib/site";
 import { t } from "@/lib/text";
 
 export const dynamic = "force-static";
@@ -88,10 +88,6 @@ export default function ApiPage() {
       </Section>
     </main>
   );
-}
-
-function repositoryFile(path: string): string {
-  return `${site.repo}/blob/main/${path}`;
 }
 
 function Endpoint({ id, title, lead, path, schema }: { id: string; title: string; lead: string; path: string; schema: string }) {

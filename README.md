@@ -262,11 +262,12 @@ code behind `wira check`. `npm run readme:examples` writes this section from the
 | Pay an account | Works. Event data: `1` | Works. Event data: `1` |
 | The same account with an id | Fails: `Error(WasmVm, InvalidAction)` | Works. Event data: `amount: 1, to_muxed_id: 4815162342`, which names the id |
 | Verdict | W `rejects`, M `rejects` | W `tags_id`, M `tags_id` |
-| Ledger | 6512548 | 6512550 |
+| Ledger | 6513230 | 6513232 |
 | All answers | [sample_token.json](fixtures/testnet/sample_token.json) | [sample_muxed_token.json](fixtures/testnet/sample_muxed_token.json) |
 
 A payment without an id works as before, and the event it leaves is the same. `npm run compare:testnet` repeats both
-measurements with a new test key, then sends a payment with an id straight to the second token.
+measurements with a new test key, then sends a payment with an id straight to the second token. The change line by line,
+what it means for existing callers and how to test it: [docs/fix.md](docs/fix.md).
 
 ## Who needs this
 
@@ -274,7 +275,7 @@ measurements with a new test key, then sends a payment with an id straight to th
 |---|---|
 | Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
-| Token teams | Measure your own contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id. [Before and after, on testnet](#before-and-after-the-change) |
+| Token teams | Measure your own contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id. [Guide with the whole change](docs/fix.md) |
 | Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#the-router), which is on testnet |
 
 **Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM
@@ -337,7 +338,7 @@ and the contracts were made during the event. Two things are not original event 
 
 ## Documentation
 
-[Method](docs/method.md) · [API](docs/api.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) ·
+[Method](docs/method.md) · [API](docs/api.md) · [Fix your token](docs/fix.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) ·
 [Test results](docs/TEST-RESULTS.md) · [Findings](docs/findings.md) · [On-chain references](docs/onchain.md) ·
 [Decisions](docs/decisions) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 

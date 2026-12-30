@@ -115,6 +115,7 @@
       "docs/limits.md",
       "docs/architecture.md",
       "docs/api.md",
+      "docs/fix.md",
       "apps/web/messages/en.json"
     ],
     "snapshots": [

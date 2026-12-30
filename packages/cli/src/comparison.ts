@@ -10,7 +10,8 @@ second one, \`transfer\` takes a \`MuxedAddress\`, and its event names the id wh
 code behind \`wira check\`. \`npm run readme:examples\` writes this section from the saved answers.`;
 
 const AFTER = `A payment without an id works as before, and the event it leaves is the same. \`npm run compare:testnet\` repeats both
-measurements with a new test key, then sends a payment with an id straight to the second token.`;
+measurements with a new test key, then sends a payment with an id straight to the second token. The change line by line,
+what it means for existing callers and how to test it: [docs/fix.md](docs/fix.md).`;
 
 export interface Compared {
   before: SavedMeasurement;

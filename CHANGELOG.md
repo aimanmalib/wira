@@ -26,6 +26,8 @@
 - `docs/api.md` shows what the live site answered.
 - A second sample token on testnet shows the change for token teams: `transfer` takes a `MuxedAddress` and its event names
   the id. `npm run compare:testnet` measures the token before and after it. The README holds the result.
+- A guide for token teams, `docs/fix.md` and the page `/fix`: the change line by line, what it means for existing callers,
+  and how to test it before and after. The diff is taken from the source of the two sample tokens.
 - `npm run deploy:testnet -- --only <contract>` replaces one contract. `contracts/rust-toolchain.toml` pins the Rust version.
 - `GET /badge/<contract>.svg` is a badge with the result of the last scan, for the README of a token.
 - The GitHub action `wira-check` measures a token in a workflow and fails the job on the verdicts you name. `wira check`

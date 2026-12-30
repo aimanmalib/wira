@@ -25,6 +25,10 @@
     "./simulate": {
       "types": "./dist/simulate.d.ts",
       "default": "./dist/simulate.js"
+    },
+    "./source-change": {
+      "types": "./dist/source-change.d.ts",
+      "default": "./dist/source-change.js"
     }
   },
   "dependencies": {
