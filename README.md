@@ -41,13 +41,12 @@ clone. That took 85 seconds, and its last line starts with `PASS`.
 | The list still holds on mainnet, for five random tokens | `./wira verify --sample 5` | 3 s | Node, network |
 | A plain deposit address names the customer | `npm run demo:deposit` | 33 s | Node, network |
 | The router pays a token that refuses W, and names the customer | `npm run demo:testnet` | 19 s | Node, network |
-| 33 of the 35 reach the right customer, in the test | `npm run fork` | 4 min 20 s | Rust, network |
+| 33 of the 35 reach the right customer, in the test | `npm run fork` | 6 min 54 s | Rust, network |
 | A wallet's rule and the tokens differ for 13 of the 35 | `npm run compare:wallet` | 1 s | Node |
 | The figures in these texts come from the saved measurements | `npm run check:numbers` | 1 s | Node |
 
 Each time is one run on 30 December 2026, from a clean copy on a machine with 2 CPUs. `npm run fork` includes the Rust build. It
-reads mainnet as it is now, so its count can move: the timed run missed `EUTBL`, because the holder that the test pays from
-had spent its balance since. The saved run is [docs/routes.md](docs/routes.md).
+reads mainnet as it is now, so its count can move. The saved run is [docs/routes.md](docs/routes.md).
 
 [More checks](#more-checks) are below.
 Contract ids and transactions are in [docs/onchain.md](docs/onchain.md). What is mocked or unfinished is in

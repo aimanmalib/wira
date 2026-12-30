@@ -38,6 +38,9 @@
   a third account empty it. `examples/receiver-indexer.ts` also credits these deposits.
 - `npm run fork` tests the router and the deposit addresses on the code and balances of each custom token of the atlas. The result
   is `atlas/routes.json` and `docs/routes.md`.
+- Two contracts let a plain `transfer` keep the id: `twin` shows the balances of one token, moves the token straight from the
+  payer to the recipient and names the id, and `twin-factory` opens one for each token. `npm run fork` tests them on the mainnet
+  tokens too, and pays from another holder when the saved one has spent its balance. They are not deployed yet.
 - `npm run supply` asks each custom token of the atlas for its supply. The result is `atlas/supply.json` and `docs/supply.md`, and the
   site shows it for each token. Tokens with a public label come first in the table, and the others say that they have none.
 - `wira address --token … --to … --id …` and `GET /api/address` say which address one customer should pay, and why. They give an address only

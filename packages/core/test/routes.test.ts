@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { auditRoutes, countRoutes, routeOf, type RouteOutcome, type Routes } from "../src/routes.js";
+import { auditRoutes, countRoutes, routeOf, ROUTE_BUILDS, twinWorks, type RouteOutcome, type Routes } from "../src/routes.js";
 import type { Atlas } from "../src/stats.js";
 
 const read = (file: string) => readFileSync(new URL(`../../../${file}`, import.meta.url), "utf8");
@@ -26,6 +26,14 @@ describe("routeOf", () => {
     expect(routeOf({ muxed: no, deposit: no, router: no })).toBe("none");
   });
 
+  it("counts a twin only when both kinds of address name the customer", () => {
+    expect(twinWorks({ twin_w: yes, twin_m: yes })).toBe(true);
+    for (const bad of [unnamed, no]) {
+      expect(twinWorks({ twin_w: bad, twin_m: yes })).toBe(false);
+      expect(twinWorks({ twin_w: yes, twin_m: bad })).toBe(false);
+    }
+  });
+
   it("does not count money that arrives without the id", () => {
     expect(routeOf({ muxed: unnamed, deposit: yes, router: yes })).toBe("deposit");
     expect(routeOf({ muxed: unnamed, deposit: unnamed, router: unnamed })).toBe("none");
@@ -47,11 +55,18 @@ describe("atlas/routes.json", () => {
   });
 
   it("does not pass with another build", () => {
-    for (const build of ["router", "deposit", "deposit_factory"] as const) {
+    for (const build of ROUTE_BUILDS) {
       expect(after(({ wasm }) => { wasm[build] = "0".repeat(64); })).toContain(`another build of ${build}.wasm`);
     }
     const { wasm } = saved();
     expect(auditRoutes(saved(), atlas, sums.replace(wasm.deposit, wasm.router))).toHaveLength(1);
+  });
+
+  it("does not pass without the payments through the twin, or when they contradict the plain one", () => {
+    for (const way of ["twin_w", "twin_m"] as const) {
+      expect(after(({ tokens }) => { delete (tokens[0] as Partial<(typeof tokens)[0]>)[way]; })).toContain("not tested through its twin");
+    }
+    expect(after(({ tokens }) => { tokens.find(({ plain }) => !plain.arrived)!.twin_w.arrived = true; })).toContain("where a plain payment fails");
   });
 
   it("does not pass when a way, a payment or a total was edited", () => {

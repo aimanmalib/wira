@@ -4,7 +4,7 @@ import { loadAtlas } from "../src/atlas-files.js";
 import { unsupportedClaims } from "../src/claims.js";
 import { repoPath } from "../src/files.js";
 import { loadRoutes } from "../src/routes-files.js";
-import { outcomeTable, reached, ROUTES_GUIDE, routeFacts, untestedClaims, wrongGrowth } from "../src/routes-text.js";
+import { outcomeTable, reached, ROUTES_GUIDE, routeFacts, untestedClaims, worksFor, wrongGrowth } from "../src/routes-text.js";
 
 const atlas = loadAtlas();
 const { routes, problems, report } = loadRoutes(atlas);
@@ -27,6 +27,18 @@ describe("docs/routes.md", () => {
     expect(check(`a test found ${n} of the ${all}`)).toEqual([]);
     expect(check(`a test found ${n + 1} of the ${all}`)).toHaveLength(1);
     expect(unsupportedClaims(`${n} of the ${all}`, atlas)).toHaveLength(1);
+  });
+
+  it("gives a count for each contract, and a text that repeats one has to call it a test", () => {
+    const works = worksFor(routes);
+    for (const count of Object.values(works)) {
+      expect(routeFacts(routes)).toContain(`${count} of ${all}`);
+      expect(untestedClaims(`It works for ${count} of the ${all}.`, routes)).toHaveLength(1);
+      expect(untestedClaims(`It works for ${count} of the ${all} in the test.`, routes)).toEqual([]);
+    }
+    const one = structuredClone(routes);
+    one.tokens.find(({ twin_m }) => twin_m.named)!.twin_m.named = false;
+    expect(worksFor(one)).toEqual({ ...works, twin: works.twin - 1 });
   });
 
   it("holds no address that somebody could pay by mistake: only the tokens themselves", () => {

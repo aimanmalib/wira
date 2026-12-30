@@ -65,8 +65,8 @@ What Wira does not do, and what its results do not say.
 - **Testnet only, and not audited.** Do not use them with real funds. An address works only on the network of its factory, and a
   C address does not say which network that is. Money sent to a testnet deposit address on mainnet could not be moved.
 - **They were tested on the mainnet tokens, not used there.** [routes.md](routes.md) is a test in a local host with the payer's signature
-  assumed. Nothing was sent. It pays from the holder that the atlas names. When that holder has spent its balance, the payment fails
-  and a new run counts one token fewer. This happened with `EUTBL` later on 30 December 2026.
+  assumed. Nothing was sent. It pays from the holder that the atlas names, or from a recent one if that address is empty now. A new
+  run reads mainnet as it is then, so its counts can differ.
 - **Not for each token.** The token has to let a contract send its own balance. A token that calls another contract in the
   name of the sender, or pays approved holders only, can refuse. Money sent in such a token could stay at the address.
 - **`wira address` and `/api/address` do not look at the recipient.** The test paid one contract address. A token with approved holders can
@@ -80,6 +80,21 @@ What Wira does not do, and what its results do not say.
   year.
 - **A recipient has to know the factory.** Anyone can deploy a contract that publishes `credited` events. Trust those from the
   factory id you know, for the tokens you accept.
+
+## The twin of a token
+
+- **Not deployed yet, and not audited.** It was tested in a local host on the code and balances of the mainnet tokens
+  ([routes.md](routes.md)), with the payer's signature assumed. No wallet was tried with it.
+- **It is not a copy of the token and not a complete token.** It has no `approve`, `transfer_from` or `burn`, so an application that
+  needs an allowance has to use the token itself.
+- **It cannot pay where the token cannot.** A paused token, or a recipient that the token does not approve, stops the twin too.
+- **It refuses a payment to yourself.** The balance does not grow, so it reads as a payment that did not arrive.
+- **A wallet that lists the token and its twin shows the same balance twice.** There is one balance. The name of the twin ends in
+  ", with customer id".
+- **A recipient has to know the factory.** Credit only the events of the twin whose address that factory gives for a token you accept.
+- **A payer has to know it too.** Add a twin only at an address that Wira gave or that the factory computes. Another contract can look the
+  same and ask for a signature that moves the token somewhere else.
+- **It cannot be changed.** A fix means a new factory, with new addresses.
 
 ## The supply of a token
 

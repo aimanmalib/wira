@@ -1,5 +1,5 @@
 /** Texts and figures about the test of the contracts on mainnet tokens, so that none of them is typed by hand. */
-import { ROUTES, type Atlas, type Route, type RouteOutcome, type Routes, type TokenRoute } from "@wira/core";
+import { credited, ROUTES, twinWorks, type Atlas, type Route, type RouteOutcome, type Routes, type TokenRoute } from "@wira/core";
 import { cell } from "./markdown.js";
 
 export const ROUTES_GUIDE = "docs/routes.md";
@@ -13,6 +13,12 @@ const MEANING: Record<Route, string> = {
 
 /** How many tokens can be paid with an id by one of the three ways. */
 export const reached = ({ totals }: Routes) => totals.direct + totals.deposit + totals.router;
+
+/** How many tokens each contract of this repository works for, whether or not a simpler way exists. */
+export function worksFor({ tokens }: Routes) {
+  const count = (works: (token: TokenRoute) => boolean) => tokens.filter(works).length;
+  return { twin: count(twinWorks), deposit: count(({ deposit }) => credited(deposit)), router: count(({ router }) => credited(router)) };
+}
 
 /** The table that opens the README: what the atlas measured, next to what the test of the contracts reached. */
 export function outcomeTable({ totals: { w, custom_tokens } }: Atlas, routes: Routes): string {
@@ -32,14 +38,15 @@ function outcome({ arrived, named, error }: RouteOutcome): string {
 }
 
 function row(token: TokenRoute): string {
-  const { symbol, contract, route, plain, muxed, deposit, router } = token;
-  return `| ${[cell(symbol ?? "?"), `\`${contract}\``, `\`${route}\``, ...[plain, muxed, deposit, router].map(outcome)].join(" | ")} |`;
+  const { symbol, contract, route, plain, muxed, deposit, router, twin_w, twin_m } = token;
+  return `| ${[cell(symbol ?? "?"), `\`${contract}\``, `\`${route}\``, ...[plain, muxed, deposit, router, twin_w, twin_m].map(outcome)].join(" | ")} |`;
 }
 
 /** `docs/routes.md` */
 export function routesReport(routes: Routes): string {
   const { ledger, tokens, totals, wasm } = routes;
   const all = totals.tokens;
+  const works = worksFor(routes);
   const muxed = (matches: (outcome: RouteOutcome) => boolean) => tokens.filter((token) => matches(token.muxed)).length;
   return `# Ways to pay an id
 
@@ -49,8 +56,8 @@ In a test on the code and balances of mainnet at ledger ${ledger}, a payment arr
 custom tokens. An M or W address alone does that for ${totals.direct} of the ${all}.
 
 **This is a test, not a record of payments.** It runs the contracts of this repository in a local Soroban host, which reads the
-tokens from public RPC. The payer's signature is assumed. Nothing was signed or sent, and the deposit factory and the router are not
-on mainnet.
+tokens from public RPC. The payer's signature is assumed. Nothing was signed or sent, and none of these
+contracts is on mainnet.
 
 | Way | Tokens | What a recipient does |
 |---|---|---|
@@ -64,13 +71,28 @@ The first way that works is the one listed, in the order of the table.
 | Arrives without the id | ${muxed(({ arrived, named }) => arrived && !named)} | 0 |
 | Does not arrive | ${muxed(({ arrived }) => !arrived)} | ${totals.none} |
 
+## The twin of a token
+
+A twin is a second contract for one token. It shows the token's own balances, and its \`transfer\` moves the token from the payer
+straight to the recipient and names the id. The payer calls the same function as for any token. No wallet was tried with it yet.
+
+In the same test, the twin named the customer for ${works.twin} of the ${all} custom tokens, for a W and for an M address. The other contracts
+work for these many in the test, counted whether or not a simpler way exists:
+
+| Contract | Tokens where the id arrives, in the test |
+|---|---|
+| Twin | ${works.twin} |
+| Deposit address | ${works.deposit} |
+| Router | ${works.router} |
+
 ## For each token
 
-Each cell is one payment of the smallest unit, from an address that held the token to the same recipient. "Plain address" is the
+Each cell is one payment of the smallest unit, from an address that held the token to the same recipient. Only the
+M address in the last column stands for another one, an account. "Plain address" is the
 control. The errors are those of the host or the token.
 
-| Token | Contract | Way | Plain address | W address | Deposit address | Router |
-|---|---|---|---|---|---|---|
+| Token | Contract | Way | Plain address | W address | Deposit address | Router | Twin, W address | Twin, M address |
+|---|---|---|---|---|---|---|---|---|
 ${tokens.map(row).join("\n")}
 
 ## How the test works
@@ -80,6 +102,9 @@ ${tokens.map(row).join("\n")}
   \`npm run check:numbers\` compares them.
 - **The deposit address is paid before anything exists there.** Then every signature is taken away, and \`sweep\` has to move
   the money without one.
+- **The payer is the holder that the atlas used.** If that address has spent its balance since, it is one from the latest
+  transfers that still holds the token.
+- **The twin is opened by its factory, then paid.** Its balance of the recipient has to equal the token's.
 - **It has to agree with the atlas.** The test fails when a W address gives another result than the simulation on a real node did.
 
 | Build | SHA-256 |
@@ -88,11 +113,12 @@ ${Object.entries(wasm).sort().map(([name, hash]) => `| \`${name}.wasm\` | \`${ha
 
 ## What this does not say
 
-- **No mainnet deposit address is shown here.** Without a factory on mainnet, nobody could move money out of one.
+- **No mainnet deposit address or twin is shown here.** Without a factory on mainnet, nobody could move money out of a deposit
+  address, and there is no twin to call.
 - **One payer, one recipient and one unit stand for the token.** A fee, a limit or a list of approved holders can change the result.
 - **A token team can change its contract.** The result holds for the ledger above.
 - The limits of the contracts are in [limits.md](limits.md), and the reasons for them in
-  [decision 0026](decisions/0026-deposit-addresses.md).
+  [decision 0026](decisions/0026-deposit-addresses.md) and [decision 0031](decisions/0031-token-twin.md).
 
 ## Repeat it
 
@@ -106,12 +132,13 @@ npm run routes                     # writes this page again
 /** The pairs that a text may state besides those of the atlas. */
 export function routeFacts(routes: Routes): string[] {
   const { totals } = routes;
-  return [reached(routes), ...ROUTES.map((route) => totals[route])].map((n) => `${n} of ${totals.tokens}`);
+  return [reached(routes), ...Object.values(worksFor(routes)), ...ROUTES.map((route) => totals[route])].map((n) => `${n} of ${totals.tokens}`);
 }
 
-/** Sentences and table rows that give the number of tokens reached and do not say that it comes from a test. */
+/** Sentences and table rows that give the number of tokens that a contract of this repository reached and do not say that it comes from a test. */
 export function untestedClaims(text: string, routes: Routes): string[] {
-  const claim = new RegExp(`\\b${reached(routes)}(?: (?:out )?of (?:the |these |those )?|/)${routes.totals.tokens}\\b`);
+  const counts = [...new Set([reached(routes), ...Object.values(worksFor(routes))])].join("|");
+  const claim = new RegExp(`\\b(?:${counts})(?: (?:out )?of (?:the |these |those )?|/)${routes.totals.tokens}\\b`);
   return text
     .replace(/\*+/g, "")
     .split(/\n(?=\s*(?:$|[|#"-]))/m)

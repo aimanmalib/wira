@@ -1,5 +1,5 @@
 {
-  "ledger": 66266293,
+  "ledger": 66274153,
   "network": "mainnet",
   "tokens": [
     {
@@ -25,7 +25,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "SolvBTC"
+      "symbol": "SolvBTC",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
@@ -50,7 +60,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "xSolvBTC"
+      "symbol": "xSolvBTC",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
@@ -75,7 +95,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "eurSAFO"
+      "symbol": "eurSAFO",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
@@ -100,7 +130,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "EUTBL"
+      "symbol": "EUTBL",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
@@ -125,7 +165,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "XAUM"
+      "symbol": "XAUM",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
@@ -150,7 +200,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "SAFO"
+      "symbol": "SAFO",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
@@ -175,7 +235,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "CPAL"
+      "symbol": "CPAL",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC",
@@ -200,7 +270,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "CPAL"
+      "symbol": "CPAL",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
@@ -225,7 +305,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "gbpSAFO"
+      "symbol": "gbpSAFO",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CDZHPQ5TLEXXLMQGW4ZHVT7IAQBEN5ZP3ACTS4X6JSK4PZP4IOGHAQ6K",
@@ -250,7 +340,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "EURAUstg"
+      "symbol": "EURAUstg",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO",
@@ -275,7 +375,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "USTBL"
+      "symbol": "USTBL",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CDUDT3X4AUZQY55XPKLLSISRMBCHPWWQFUA26CNR5OXLP4IILTLLZPDW",
@@ -300,7 +410,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "CAT"
+      "symbol": "CAT",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CD2AZ7QNAV77GANJMOO2PGNZORFOZZ7BUKBAXOXDGBO6TJTOI2K5ZLE4",
@@ -325,7 +445,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "agUSD"
+      "symbol": "agUSD",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CC64WBDGS6QQP22QTTIACYIXT3WF7BBQEYOQPLTP7GTKYY7PZ74QYGSL",
@@ -350,7 +480,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "deJAAA"
+      "symbol": "deJAAA",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CDGO3D7DM6WEIL52W37BB72UC4ACJNKA6DSLPZKV5SPNVYJWHUY4I7VH",
@@ -375,7 +515,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "QCAT"
+      "symbol": "QCAT",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
@@ -400,7 +550,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "CPAL"
+      "symbol": "CPAL",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CCCWWXJ5XAINL5ONNAKO5ZV7Z346G7S76XHNGACML3PXMTPZ3XD7E2J5",
@@ -425,7 +585,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "LUMEN"
+      "symbol": "LUMEN",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CCT4ZYIYZ3TUO2AWQFEOFGBZ6HQP3GW5TA37CK7CRZVFRDXYTHTYX7KP",
@@ -450,7 +620,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "BnUSD"
+      "symbol": "BnUSD",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR",
@@ -475,7 +655,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "UKTBL"
+      "symbol": "UKTBL",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CAJD2IBSP7VO2VYJQUYJSOGPJINTUYV7MQITINXVPTIH3CCLCUENNMW4",
@@ -500,7 +690,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "chfSAFO"
+      "symbol": "chfSAFO",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CBAPZAZNNB4X3VPXV2LYA5RMV7XHXIVREES2GG7R5GUXDZ4R4CKOY4EU",
@@ -525,7 +725,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "HITZ"
+      "symbol": "HITZ",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CAQH5KW7DUTXGPDIIOQZJZL5CFSVN4RDK3VJR44KMNPKAZOPPRFKA224",
@@ -550,7 +760,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "SAFFAS"
+      "symbol": "SAFFAS",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CA7XXH7AJLZD7SQDTCHZURQ2TPO5KAWTEFEA7O7QXELGPHOASKSFOSZP",
@@ -575,7 +795,17 @@
         "error": "Error(Contract, #202)",
         "named": false
       },
-      "symbol": "FSNFT"
+      "symbol": "FSNFT",
+      "twin_m": {
+        "arrived": false,
+        "error": "open: Error(Context, InvalidAction)",
+        "named": false
+      },
+      "twin_w": {
+        "arrived": false,
+        "error": "open: Error(Context, InvalidAction)",
+        "named": false
+      }
     },
     {
       "contract": "CAD7MSZFZ6EH5YRAOTSM5BY4LT27H2VMUSLY3YKAFUCIJ3KZQ4MY7NZ3",
@@ -600,7 +830,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "ADAD"
+      "symbol": "ADAD",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
@@ -625,7 +865,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "CPAL"
+      "symbol": "CPAL",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV",
@@ -650,7 +900,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "deJTRSY"
+      "symbol": "deJTRSY",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CBVE45FAF5IETE7VBWCKKJ2V4PJLUAEG7N6DUZHN5C6ARBY4JH6CXLVI",
@@ -675,7 +935,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "SMOKEEC3E8"
+      "symbol": "SMOKEEC3E8",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CCQEJWGQVNSLHVDUSQS6BNXGQMWEK7OVBGYNN7TJ4Y4O7U7EG5USBCVA",
@@ -700,7 +970,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "TOKEN"
+      "symbol": "TOKEN",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CCX5E3XIYHRUBF3D2OT32QGC56LWC6RFR6QVHHG642NFL6KJ66J7BMNF",
@@ -725,7 +1005,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "BALLON"
+      "symbol": "BALLON",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CDYHMTBFPYMNUWN5QXE2P4T3HLY6T4FVNPJCT63QW4DQSXIRAHT4EC2V",
@@ -750,7 +1040,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "zw12"
+      "symbol": "zw12",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N",
@@ -775,7 +1075,17 @@
         "error": "Error(Contract, #100)",
         "named": false
       },
-      "symbol": "xvXLMUSDC"
+      "symbol": "xvXLMUSDC",
+      "twin_m": {
+        "arrived": false,
+        "error": "Error(Contract, #100)",
+        "named": false
+      },
+      "twin_w": {
+        "arrived": false,
+        "error": "Error(Contract, #100)",
+        "named": false
+      }
     },
     {
       "contract": "CB7OOP3VSAWBZOOTOG2YEFANVU45GVWYUUM5HI32DKLHVKUDOFVQ37XP",
@@ -800,7 +1110,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "XRP"
+      "symbol": "XRP",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CCAHKGDMNKXTUTAUARAFCTW4I4INKI5RPADP7K46JFSAWR4O2TOW6UMR",
@@ -825,7 +1145,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "TEST"
+      "symbol": "TEST",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CCUTZQNB23MDIJWPQF6B2JJYERENROUQT5F3YTHINWWXTBUGN5OQXYHN",
@@ -850,7 +1180,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "SMOKEUD8B9"
+      "symbol": "SMOKEUD8B9",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     },
     {
       "contract": "CD45PJD6F2TKAXBXBCC35NZ3LYJPTXLIFABYJBXCB7GKMEHUL5MN77TM",
@@ -875,7 +1215,17 @@
         "error": null,
         "named": true
       },
-      "symbol": "KEYTEST"
+      "symbol": "KEYTEST",
+      "twin_m": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      },
+      "twin_w": {
+        "arrived": true,
+        "error": null,
+        "named": true
+      }
     }
   ],
   "totals": {
@@ -888,6 +1238,8 @@
   "wasm": {
     "deposit": "698336153acbc9499e2f362b5eaa73ed53f6d65cb593671ca4bef07de0011bd8",
     "deposit_factory": "2c9102675a265ec0fdeec3a3a702e62ee4a5d7ed4227612f0f74d779b3d60efa",
-    "router": "f60c378a68f500c92ffad2c4f81a7c50107821415d89704866aa2c397db23659"
+    "router": "f60c378a68f500c92ffad2c4f81a7c50107821415d89704866aa2c397db23659",
+    "twin": "9a323dc29aa0e57941987841c1c39ef120db041aacab417207ae51462cbfe974",
+    "twin_factory": "060044d8dcdf62ea90bfc45129b9756bcfa68a0e2f8aeaa2e297f2e72105cc84"
   }
 }

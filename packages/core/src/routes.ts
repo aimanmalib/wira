@@ -12,7 +12,7 @@ export type Route = "direct" | "deposit" | "router" | "none";
 export const ROUTES: Route[] = ["direct", "deposit", "router", "none"];
 
 /** The builds of this repository that the test ran. */
-export const ROUTE_BUILDS = ["router", "deposit", "deposit_factory"] as const;
+export const ROUTE_BUILDS = ["router", "deposit", "deposit_factory", "twin", "twin_factory"] as const;
 
 /** One payment of one unit in the test. */
 export interface RouteOutcome {
@@ -33,6 +33,10 @@ export interface TokenRoute {
   muxed: RouteOutcome;
   deposit: RouteOutcome;
   router: RouteOutcome;
+  /** `transfer` of the token's twin, to the same W address. */
+  twin_w: RouteOutcome;
+  /** `transfer` of the token's twin, to an M address. */
+  twin_m: RouteOutcome;
 }
 
 /** `atlas/routes.json`, written by `npm run fork`. A test on the code and state of mainnet, not a record of payments. */
@@ -45,8 +49,13 @@ export interface Routes {
   tokens: TokenRoute[];
 }
 
+/** The payment arrived and its event names the customer. */
+export const credited = ({ arrived, named }: RouteOutcome) => arrived && named;
+
+/** The twin of this token names the customer for both kinds of muxed address. */
+export const twinWorks = ({ twin_w, twin_m }: Pick<TokenRoute, "twin_w" | "twin_m">) => credited(twin_w) && credited(twin_m);
+
 export function routeOf({ muxed, deposit, router }: Pick<TokenRoute, "muxed" | "deposit" | "router">): Route {
-  const credited = ({ arrived, named }: RouteOutcome) => arrived && named;
   if (credited(muxed)) return "direct";
   if (credited(deposit)) return "deposit";
   return credited(router) ? "router" : "none";
@@ -79,6 +88,9 @@ export function auditRoutes(routes: Routes, atlas: Atlas, sums: string): string[
     }
     if (token.symbol !== record.symbol) problems.push(`${contract}: symbol ${token.symbol}, atlas ${record.symbol}`);
     if (token.route !== routeOf(token)) problems.push(`${contract}: route ${token.route} does not follow from its payments`);
+    if (!token.twin_w || !token.twin_m) problems.push(`${contract} was not tested through its twin`);
+    // The twin calls the token's own transfer to the same address, so it cannot do better than a plain payment.
+    else if (token.twin_w.arrived && !token.plain.arrived) problems.push(`${contract}: the twin paid where a plain payment fails`);
     if (record.basis.w !== "simulation") continue;
     const { arrived, named } = token.muxed;
     const verdict = record.verdict.w;

@@ -33,8 +33,9 @@ With an endpoint that does not answer (`npm run judge -- --rpc https://127.0.0.1
 | Site, WebKit iPhone 13 and Chromium 1440 px | `npm run e2e --workspace @wira/web` | 52 passed in each |
 | GitHub action, on SolvBTC | [`wira-check`](../.github/actions/wira-check/action.yml), its script in a clean copy | `rejects` for W and M; exit code 0 with `fail-on: none`, 1 with the default |
 
-The saved run of `npm run fork` ([routes.md](routes.md), ledger 66266293) has 33 of the 35 in the same test. The one that is
-missing now is `EUTBL`: the holder that the test pays from has spent its balance ([limits.md](limits.md)).
+The saved run of `npm run fork` ([routes.md](routes.md), ledger 66274153) is a later one and has 33 of the 35 in the same test. It pays
+from another holder when the saved one has spent its balance, which is why `EUTBL` was missing at ledger 66271049. It also has the twin
+contracts, which are newer than the suites above. With their 12 tests, `cargo test --locked` has 43 passed besides the mainnet test.
 
 The jobs of [ci.yml](../.github/workflows/ci.yml) were run by hand in Linux containers. The macOS job has not run yet.
 
