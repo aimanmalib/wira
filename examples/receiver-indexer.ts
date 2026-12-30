@@ -1,17 +1,19 @@
 /**
  * What a recipient runs: credits deposits on one address to the ids behind it.
  *
- * An id arrives in one of three events, and this reads them all:
+ * An id arrives in one of four events, and this reads them all:
  *   - `transfer` of a token that accepts a muxed destination, with `to_muxed_id` in its data;
- *   - `routed` of the router, for a token that does not;
+ *   - `transfer` of the twin of a token, with the same data, when the customer paid in a wallet that added the twin;
+ *   - `routed` of the router, for a payer that calls contracts itself;
  *   - `credited` of the deposit factory, when the customer paid a deposit address.
  *
- * In the last two the token also emits a `transfer`, but without an id, so nothing is counted twice.
+ * In the last three the token also emits a `transfer`, but without an id, so nothing is counted twice.
  *
  * Any contract can emit an event that looks like one of these. Only tokens listed in `tokens`, only the router named in
- * `router` and only the factory named in `factory` are believed.
+ * `router`, only the factory named in `factory` and only the twins that the factory in `twins` opens for those tokens are
+ * believed.
  */
-import { field, muxedIdOf, parseAddress, toPlain, type Json, type RpcPool } from "@wira/core";
+import { field, muxedIdOf, parseAddress, toPlain, twinAddress, type Json, type RpcPool } from "@wira/core";
 import { Address, nativeToScVal } from "@stellar/stellar-sdk/base";
 
 export interface Receiver {
@@ -22,6 +24,8 @@ export interface Receiver {
   router: string;
   /** Leave it out when you give out no deposit addresses. */
   factory?: string;
+  /** The factory that opens the twins, and the passphrase of its network. Leave it out when you accept no twins. */
+  twins?: { factory: string; passphrase: string };
 }
 
 /** A contract event as plain JSON: values in XDR-JSON form, such as `{ "i128": "5" }`. */
@@ -35,29 +39,34 @@ export interface ContractEvent {
 export interface Deposit {
   /** Decimal string: an unsigned 64-bit id does not fit in a JavaScript number. */
   id: string;
+  /** The token that moved, also when its twin was paid. */
   token: string;
   /** Smallest unit of the token. */
   amount: bigint;
-  via: "transfer" | "routed" | "credited";
+  via: "transfer" | "twin" | "routed" | "credited";
   tx: string;
 }
 
 /** Reads one event, or returns null when it does not credit an id of this recipient. */
 export function readDeposit(event: ContractEvent, receiver: Receiver): Deposit | null {
   const topics = Array.isArray(event.topics) ? event.topics : [];
-  const via = field(topics[0], "symbol");
+  const name = field(topics[0], "symbol");
   const second = field(topics[1], "address");
   const third = field(topics[2], "address");
 
   let token: string;
+  let via: Deposit["via"];
   let amount: Json | undefined;
-  if (via === "transfer" && third === receiver.address) {
-    token = event.contract;
+  if (name === "transfer" && third === receiver.address) {
+    const original = twinsOf(receiver).get(event.contract);
+    token = original ?? event.contract;
+    via = original === undefined ? "transfer" : "twin";
   } else if (
-    ((via === "routed" && event.contract === receiver.router) || (via === "credited" && event.contract === receiver.factory)) &&
+    ((name === "routed" && event.contract === receiver.router) || (name === "credited" && event.contract === receiver.factory)) &&
     second === receiver.address
   ) {
     token = String(third);
+    via = name;
   } else {
     return null;
   }
@@ -73,6 +82,12 @@ export function readDeposit(event: ContractEvent, receiver: Receiver): Deposit |
   // A `to_muxed_id` can also be text or bytes. Those are not ids.
   if (id === null || !/^[0-9]+$/.test(id)) return null;
   return { id, token, amount: BigInt(amount), via, tx: event.tx };
+}
+
+/** The twin of each accepted token, computed from the factory, with the token it stands for. */
+function twinsOf({ tokens, twins }: Receiver): Map<string, string> {
+  if (!twins) return new Map();
+  return new Map(tokens.map((token) => [twinAddress(twins.passphrase, twins.factory, token), token]));
 }
 
 /** Totals per id, then per token. */
@@ -98,6 +113,8 @@ export async function findDeposits(pool: RpcPool, receiver: Receiver, startLedge
       ? []
       : [{ type: "contract" as const, contractIds: [receiver.factory], topics: [[symbol("credited"), to, "*"]] }]),
   ];
+  const twins = [...twinsOf(receiver).keys()];
+  if (twins.length > 0) filters.push({ type: "contract", contractIds: twins, topics: [[symbol("transfer"), "*", to]] });
   const deposits: Deposit[] = [];
   let page = await pool.call("getEvents", (server) => server.getEvents({ startLedger, filters, limit: PAGE_SIZE }));
   for (;;) {

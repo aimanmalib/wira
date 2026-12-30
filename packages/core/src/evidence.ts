@@ -79,7 +79,10 @@ function readPair(e: TokenEvidence, pair: RecordedPair | null, kind: RecipientKi
   };
 }
 
-/** `fixtures/` holds saved measurements, and one file with addresses that the contract tests read. */
+/** Addresses that the factories gave. The tests compute them again. */
+const ADDRESS_FILES = ["deposit-addresses.json", "twin-addresses.json"];
+
+/** `fixtures/` holds saved measurements, and the two files above. */
 export function isMeasurementFile(name: string): boolean {
-  return name.endsWith(".json") && name !== "deposit-addresses.json";
+  return name.endsWith(".json") && !ADDRESS_FILES.includes(name);
 }

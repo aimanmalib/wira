@@ -15,6 +15,11 @@ export interface DeployedFactory extends Deployed {
   deposit_upload_tx: string;
 }
 
+export interface DeployedTwinFactory extends Deployed {
+  twin_wasm_hash: string;
+  twin_upload_tx: string;
+}
+
 /** The contracts in `deployments/testnet.json`, with their build in `fixtures/own-wasm`. */
 export const BUILDS = {
   router: "router.wasm",
@@ -22,15 +27,19 @@ export const BUILDS = {
   receiver: "omnibus_demo.wasm",
   sample_muxed_token: "sample_muxed_token.wasm",
   deposit_factory: "deposit_factory.wasm",
+  twin_factory: "twin_factory.wasm",
 };
 export const DEPOSIT_BUILD = "deposit.wasm";
+export const TWIN_BUILD = "twin.wasm";
 export type Part = keyof typeof BUILDS;
 
-/** The recorded runs, with the contracts each one used. */
+/** The recorded runs and the opened twin, with the contracts each one used. */
 const RUNS = {
   demo: ["router", "sample_token", "receiver"],
   comparison: ["router", "sample_token", "receiver", "sample_muxed_token"],
   deposit_demo: ["deposit_factory", "sample_token", "receiver"],
+  sample_twin: ["twin_factory", "sample_token"],
+  twin_demo: ["twin_factory", "sample_token"],
 } satisfies Record<string, Part[]>;
 
 /** `deployments/testnet.json` */
@@ -38,9 +47,19 @@ export interface Deployment extends Record<Part, Deployed> {
   network: "testnet";
   deployer: string;
   deposit_factory: DeployedFactory;
+  twin_factory: DeployedTwinFactory;
+  /** The twin of `sample_token`. */
+  sample_twin?: SampleTwin;
   demo?: Demo;
   comparison?: Comparison;
   deposit_demo?: DepositDemo;
+  twin_demo?: TwinDemo;
+}
+
+export interface SampleTwin {
+  contract: string;
+  token: string;
+  open_tx: string;
 }
 
 /** The recorded run of `npm run demo:testnet`. */
@@ -86,6 +105,32 @@ export interface DepositDemo {
   payments: { amount: string; pay_tx: string; pay_ledger: number; sweep_tx: string; sweep_ledger: number; sweep_fee: string }[];
 }
 
+/** The recorded run of `npm run demo:twin`: a plain `transfer` of the twin of the sample token to an M address. */
+export interface TwinDemo {
+  /** When the payment closed, ISO 8601. */
+  recorded_at: string;
+  payer: string;
+  /** M address: the deployer's account plus `id`. */
+  to: string;
+  id: string;
+  /** Smallest unit of the token. */
+  amount: string;
+  mint_tx: string;
+  pay_tx: string;
+  pay_ledger: number;
+  /** In stroops. */
+  pay_fee: string;
+}
+
+/** What the twin factory answered for a few contracts. The unit tests compute the same without a node. */
+export interface TwinAddresses {
+  network_passphrase: string;
+  factory: string;
+  addresses: { contract: string; twin: string }[];
+}
+
+export const saveTwinAddresses = (saved: TwinAddresses) => writeJson("fixtures/twin-addresses.json", saved);
+
 /**
  * The deployment with one contract replaced. A recorded run that used the old one is dropped.
  *
@@ -130,6 +175,8 @@ export function readOwnWasm(file: string): { code: Uint8Array; hash: string } {
   return { code: readFileSync(repoPath(`fixtures/own-wasm/${file}`)), hash: line.slice(0, 64) };
 }
 
+/** The address of a token stands on its own line, because secret scanners take a value right after the word "token" for a key. */
 function writeJson(relative: string, value: unknown): void {
-  writeFileSync(repoPath(relative), `${JSON.stringify(value, null, 2)}\n`);
+  const text = JSON.stringify(value, null, 2).replace(/^( *"token":) (?="C[A-Z2-7]{55}")/gm, "$1\n        ");
+  writeFileSync(repoPath(relative), `${text}\n`);
 }

@@ -82,12 +82,12 @@ interface Refusal {
   token: string;
   from: string;
   receiver: string;
-  /** W address of `receiver`. */
+  /** M or W address of `receiver`. */
   to: string;
   signal: AbortSignal | undefined;
 }
 
-/** Simulates one unit to the plain address and to the W address. Throws unless the token takes the first and refuses the second. */
+/** Simulates one unit to the plain address and to the one with an id. Throws unless the token takes the first and refuses the second. */
 export async function simulateRefusal({ pool, passphrase, token, from, receiver, to, signal }: Refusal) {
   const simulate = (destination: string) =>
     pool.call("simulateTransaction", (server) => simulateTransfer(server, passphrase, token, from, destination), signal);
@@ -95,7 +95,7 @@ export async function simulateRefusal({ pool, passphrase, token, from, receiver,
   const { transfer, ledger } = await simulate(to);
   const muxed = readSimulation(token, transfer.response);
   if (!plain.ok || muxed.error === null) {
-    throw new DemoError("The token should take the C address and refuse the W address");
+    throw new DemoError("The token should take the plain address and refuse the one with an id");
   }
   return { error: muxed.error, ledger, plain, muxed };
 }

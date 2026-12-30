@@ -21,6 +21,7 @@
     "judge": "npm run --silent build && node packages/cli/dist/judge.js",
     "demo:testnet": "npm run --silent build && node dist/scripts/testnet/demo.js",
     "demo:deposit": "npm run --silent build && node dist/scripts/testnet/deposit.js",
+    "demo:twin": "npm run --silent build && node dist/scripts/testnet/twin.js",
     "compare:testnet": "npm run --silent build && node dist/scripts/testnet/compare.js",
     "deploy:testnet": "npm run --silent build && node dist/scripts/testnet/deploy.js",
     "findings": "npm run --silent build && ./wira stats --markdown > docs/findings.md",

@@ -24,5 +24,6 @@ export * from "./stats.js";
 export * from "./strkey.js";
 export * from "./supply.js";
 export * from "./transfer.js";
+export * from "./twin-address.js";
 export * from "./wallet.js";
 export * from "./wasm.js";

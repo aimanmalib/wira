@@ -1,4 +1,5 @@
-import { Address, StrKey, hash, xdr } from "@stellar/stellar-sdk/base";
+import { Address, StrKey, hash } from "@stellar/stellar-sdk/base";
+import { deployedAddress } from "./deployed-address.js";
 import { AddressError, parseAddress, parseMuxedId } from "./strkey.js";
 
 /**
@@ -17,13 +18,5 @@ export function depositAddress(passphrase: string, factory: string, base: string
   const tail = new Uint8Array(8);
   new DataView(tail.buffer).setBigUint64(0, customer);
   const salt = hash(Buffer.concat([new Address(base).toScVal().toXDR(), tail]));
-  const preimage = xdr.HashIdPreimage.envelopeTypeContractId(
-    new xdr.HashIdPreimageContractId({
-      networkId: hash(Buffer.from(passphrase)),
-      contractIdPreimage: xdr.ContractIdPreimage.contractIdPreimageFromAddress(
-        new xdr.ContractIdPreimageFromAddress({ address: new Address(factory).toScAddress(), salt }),
-      ),
-    }),
-  );
-  return StrKey.encodeContract(hash(preimage.toXDR()));
+  return deployedAddress(passphrase, factory, salt);
 }

@@ -10,6 +10,8 @@ Deployer: `GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ`
 | Sample token (mock, `WMOCK`) | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) |
 | Sample token after the change (mock, `WMOCKM`) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
 | Deposit factory | [`CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL`](https://stellar.expert/explorer/testnet/contract/CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL) |
+| Twin factory | [`CBMBKTEL4G4CDGBWEZ7HK2TPGTZAQSMDBZKIOJKG3S2DSW6JG77SYOMT`](https://stellar.expert/explorer/testnet/contract/CBMBKTEL4G4CDGBWEZ7HK2TPGTZAQSMDBZKIOJKG3S2DSW6JG77SYOMT) |
+| Twin of the sample token | [`CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH`](https://stellar.expert/explorer/testnet/contract/CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH) |
 | Demo recipient | [`CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5`](https://stellar.expert/explorer/testnet/contract/CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5) |
 
 The sample tokens are fixtures written for this demo. They have no value and anyone can mint them.
@@ -21,6 +23,8 @@ The sample tokens are fixtures written for this demo. They have no value and any
 | `sample_muxed_token.wasm` | `06a2a5b67cefd4f68d9d9c95a801f46b8acecb5601c0a7d76979d2fe68d13e0e` |
 | `deposit_factory.wasm` | `2c9102675a265ec0fdeec3a3a702e62ee4a5d7ed4227612f0f74d779b3d60efa` |
 | `deposit.wasm`, which the factory deploys at each deposit address | `698336153acbc9499e2f362b5eaa73ed53f6d65cb593671ca4bef07de0011bd8` |
+| `twin_factory.wasm` | `060044d8dcdf62ea90bfc45129b9756bcfa68a0e2f8aeaa2e297f2e72105cc84` |
+| `twin.wasm`, which the factory deploys once for each token | `9a323dc29aa0e57941987841c1c39ef120db041aacab417207ae51462cbfe974` |
 | `omnibus_demo.wasm` | `8a6821937b8386dda877169c2fc89c838a39c4ae7d8e25210373c61cab44627b` |
 
 | Transaction | Hash |
@@ -34,6 +38,10 @@ The sample tokens are fixtures written for this demo. They have no value and any
 | Deposit address: upload code | [`6fe0529ea83dd5390c3a0890111dbdaf429bd37698752908e7a5c9cb72d65e2f`](https://stellar.expert/explorer/testnet/tx/6fe0529ea83dd5390c3a0890111dbdaf429bd37698752908e7a5c9cb72d65e2f) |
 | Deposit factory: upload code | [`fe3f108ec85ca832e361aecbf5cd4f1e0ccc4d721d4bbafcf36e571fcc55868a`](https://stellar.expert/explorer/testnet/tx/fe3f108ec85ca832e361aecbf5cd4f1e0ccc4d721d4bbafcf36e571fcc55868a) |
 | Deposit factory: create contract | [`a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84`](https://stellar.expert/explorer/testnet/tx/a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84) |
+| Twin: upload code | [`7334b12f62a22175753a547077e7f64b227b76d35d8caa04e988b3a11451e603`](https://stellar.expert/explorer/testnet/tx/7334b12f62a22175753a547077e7f64b227b76d35d8caa04e988b3a11451e603) |
+| Twin factory: upload code | [`2f5f6b099f10d84d9ce95b987b773bedb400a5973a863faadbee508fe3c67f4f`](https://stellar.expert/explorer/testnet/tx/2f5f6b099f10d84d9ce95b987b773bedb400a5973a863faadbee508fe3c67f4f) |
+| Twin factory: create contract | [`c6b3685de53193a0db85050933798706386a235a55b79942c84522fa198d90a3`](https://stellar.expert/explorer/testnet/tx/c6b3685de53193a0db85050933798706386a235a55b79942c84522fa198d90a3) |
+| Twin of the sample token: `open` of the factory | [`939b308a0d0574318f9986bd06b3bbdbdad329a615b9dcaa3364fd9bd7f0e995`](https://stellar.expert/explorer/testnet/tx/939b308a0d0574318f9986bd06b3bbdbdad329a615b9dcaa3364fd9bd7f0e995) |
 | Demo recipient: upload code | [`2248ed0a701ca526bcc2e8e9c96a51ccea0a5186ca5eaf5b82bc5210171d2fa1`](https://stellar.expert/explorer/testnet/tx/2248ed0a701ca526bcc2e8e9c96a51ccea0a5186ca5eaf5b82bc5210171d2fa1) |
 | Demo recipient: create contract | [`61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d`](https://stellar.expert/explorer/testnet/tx/61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d) |
 
@@ -83,11 +91,27 @@ Each `sweep` leaves a `credited` event of the factory with the id and the amount
 0.0050719 XLM for the first `sweep`, which deploys, and 0.0006994 XLM for the second. These are two measured
 testnet fees, not a price list.
 
+### The twin of the sample token
+
+A customer pays the deployer's account under the id `10999763887797823610`, in the token that refuses the M address
+`MBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICVGFHAL5ASW7IPJINI`.
+The customer calls `transfer` of the twin instead, with that M address. The address of the twin was computed without a node, and the
+factory opened it there.
+
+| Step | Result |
+|---|---|
+| Mint 25 WMOCK to the customer `GDM2H66K2ONYSLA4D3TOVGSKPZSGO5EJQ6UQM57WV2XDAOPK65TTKHF7` | [`45943c2d7dda00bf9e93f017c96a177b40aa020c20d17254744ec1f913a8681c`](https://stellar.expert/explorer/testnet/tx/45943c2d7dda00bf9e93f017c96a177b40aa020c20d17254744ec1f913a8681c) |
+| 25 WMOCK, a plain `transfer` of the twin | [`ed8af280283065c49f64948c1080a1a3b3340258798bf0c76061dea28d57be63`](https://stellar.expert/explorer/testnet/tx/ed8af280283065c49f64948c1080a1a3b3340258798bf0c76061dea28d57be63), ledger 6528502 |
+
+The token moved from the customer to the recipient, and the twin holds nothing. Its `transfer` event names the id. The network fee was
+0.0131526 XLM, one measured testnet fee and not a price list. No wallet was used: a script signed with a test key.
+
 ### Check it yourself
 
 `npm run demo:testnet` repeats the run with a new payer key and a new id, funded by friendbot. The key stays in memory:
 it is neither printed nor saved.
-`npm run compare:testnet` does the same for the two sample tokens, and `npm run demo:deposit` for the deposit address.
+`npm run compare:testnet` does the same for the two sample tokens, `npm run demo:deposit` for the deposit address,
+and `npm run demo:twin` for the twin.
 
 [`deployments/testnet-evidence`](../deployments/testnet-evidence) keeps the full `getTransaction` answer for every hash
 above, because an RPC endpoint forgets a transaction after about a week and testnet is reset from time to time. The unit

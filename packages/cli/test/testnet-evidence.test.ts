@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Asset, Networks, TransactionBuilder, xdr, type Transaction } from "@stellar/stellar-sdk/base";
 import type { Api } from "@stellar/stellar-sdk/rpc";
-import { depositAddress, field, isMeasurementFile, parseAddress, toPlain } from "@wira/core";
+import { depositAddress, field, isMeasurementFile, parseAddress, toPlain, twinAddress } from "@wira/core";
 import { describe, expect, it } from "vitest";
 import { readDeposit } from "../../../examples/receiver-indexer.js";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
@@ -12,13 +12,14 @@ const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 const evidence = (hash: string) =>
   JSON.parse(read(`deployments/testnet-evidence/${hash}.json`)) as Api.RawGetTransactionResponse;
 
-const { router, sample_token, receiver, sample_muxed_token, deposit_factory, demo, comparison, deposit_demo } = deployment;
+const { router, sample_token, receiver, sample_muxed_token, deposit_factory, twin_factory, sample_twin, demo, comparison, deposit_demo, twin_demo } = deployment;
 const contracts = {
   "router.wasm": router,
   "sample_legacy_token.wasm": sample_token,
   "omnibus_demo.wasm": receiver,
   "sample_muxed_token.wasm": sample_muxed_token,
   "deposit_factory.wasm": deposit_factory,
+  "twin_factory.wasm": twin_factory,
 };
 const transactions = [
   ...Object.values(contracts).flatMap(({ upload_tx, deploy_tx }) => [upload_tx, deploy_tx]),
@@ -29,6 +30,10 @@ const transactions = [
   deposit_factory.deposit_upload_tx,
   deposit_demo.mint_tx,
   ...deposit_demo.payments.flatMap(({ pay_tx, sweep_tx }) => [pay_tx, sweep_tx]),
+  twin_factory.twin_upload_tx,
+  sample_twin.open_tx,
+  twin_demo.mint_tx,
+  twin_demo.pay_tx,
 ];
 
 const envelopeOf = (hash: string) =>
@@ -48,9 +53,10 @@ function createsContract(hash: string, contract: string): boolean {
   });
 }
 
-function depositsOf(hash: string) {
+function depositsOf(hash: string, address = receiver.contract) {
   const xlm = Asset.native().contractId(Networks.TESTNET);
-  const accepted = { address: receiver.contract, tokens: [sample_token.contract, sample_muxed_token.contract, xlm], router: router.contract, factory: deposit_factory.contract };
+  const twins = { factory: twin_factory.contract, passphrase: Networks.TESTNET };
+  const accepted = { address, twins, tokens: [sample_token.contract, sample_muxed_token.contract, xlm], router: router.contract, factory: deposit_factory.contract };
   return evidence(hash).events!.contractEventsXdr!.flat().flatMap((text) => {
     const event = toPlain(xdr.ContractEvent.fromXDR(text, "base64"));
     const body = field(field(event, "body"), "v0");
@@ -136,6 +142,27 @@ describe("deployments/testnet.json", () => {
     expect(Date.parse(deposit_demo.recorded_at)).toBe(Number(evidence(payments[0]!.sweep_tx).createdAt) * 1000);
   });
 
+  it("the twin was opened by its factory, with the listed build, at the computed address", () => {
+    expect(read("fixtures/own-wasm/SHA256SUMS")).toContain(`${twin_factory.twin_wasm_hash}  twin.wasm`);
+    expect(envelopeOf(twin_factory.deploy_tx)).toContain(twin_factory.twin_wasm_hash);
+    expect(sample_twin.token).toBe(sample_token.contract);
+    expect(twinAddress(Networks.TESTNET, twin_factory.contract, sample_token.contract)).toBe(sample_twin.contract);
+    expect(envelopeOf(sample_twin.open_tx)).toContain(twin_factory.contract);
+    expect(createsContract(sample_twin.open_tx, sample_twin.contract)).toBe(true);
+  });
+
+  it("the customer called transfer of the twin with an M address, and the token's own balance was credited to the id", () => {
+    const { payer, to, id, amount, pay_tx, pay_ledger, pay_fee, recorded_at } = twin_demo;
+    expect(parseAddress(to)).toMatchObject({ kind: "M", base: deployment.deployer, id: BigInt(id) });
+    expect(sourceOf(pay_tx)).toBe(payer);
+    expect(envelopeOf(pay_tx)).toContain(`"contract_address":"${sample_twin.contract}","function_name":"transfer"`);
+    expect(envelopeOf(pay_tx)).toContain(to);
+    expect(depositsOf(pay_tx, deployment.deployer)).toMatchObject([{ id, amount: BigInt(amount), token: sample_token.contract, via: "twin" }]);
+    expect(evidence(pay_tx).ledger).toBe(pay_ledger);
+    expect(String(xdr.TransactionResult.fromXDR(evidence(pay_tx).resultXdr!, "base64").feeCharged)).toBe(pay_fee);
+    expect(Date.parse(recorded_at)).toBe(Number(evidence(pay_tx).createdAt) * 1000);
+  });
+
   it("the time and the amount are those of the router payment", () => {
     expect(depositsOf(demo.router_pay_tx)).toMatchObject([{ amount: BigInt(demo.routed_amount) }]);
     expect(Date.parse(demo.recorded_at)).toBe(Number(evidence(demo.router_pay_tx).createdAt) * 1000);
@@ -153,12 +180,14 @@ it("every id and hash in docs/onchain.md is one of the recorded ones", () => {
   const own = page.slice(0, page.indexOf("## Observed on mainnet"));
   const hashes = new Set(own.match(/\b[0-9a-f]{64}\b/g));
   const sums = Object.values(contracts).map(({ wasm_hash }) => wasm_hash);
-  expect([...hashes].sort()).toEqual([...transactions, ...sums, deposit_factory.deposit_wasm_hash].sort());
-  const ids = new Set(own.match(/\b[GCW][A-Z2-7]{55,}\b/g));
+  expect([...hashes].sort()).toEqual([...transactions, ...sums, deposit_factory.deposit_wasm_hash, twin_factory.twin_wasm_hash].sort());
+  const ids = new Set(own.match(/\b[GCMW][A-Z2-7]{55,}\b/g));
   const listed = Object.values(contracts).map(({ contract }) => contract);
   const runs = [demo.payer, demo.to, comparison.payer, comparison.to];
   const deposits = [deposit_demo.payer, deposit_demo.sweeper, deposit_demo.to, deposit_demo.deposit];
-  expect([...ids].sort()).toEqual([...listed, deployment.deployer, ...runs, ...deposits].sort());
+  const twins = [sample_twin.contract, twin_demo.payer, twin_demo.to];
+  expect([...ids].sort()).toEqual([...listed, deployment.deployer, ...runs, ...deposits, ...twins].sort());
+  expect(own).toContain(`${Number(twin_demo.pay_fee) / 1e7} XLM`);
   for (const { sweep_fee } of deposit_demo.payments) expect(own).toContain(`${Number(sweep_fee) / 1e7} XLM`);
 });
 

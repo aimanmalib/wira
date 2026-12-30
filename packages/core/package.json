@@ -37,6 +37,10 @@
     "./source-change": {
       "types": "./dist/source-change.d.ts",
       "default": "./dist/source-change.js"
+    },
+    "./twin-demo": {
+      "types": "./dist/twin-demo.d.ts",
+      "default": "./dist/twin-demo.js"
     }
   },
   "dependencies": {

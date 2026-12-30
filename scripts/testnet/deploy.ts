@@ -8,9 +8,9 @@
  * is enough: no contract gives its deployer any rights.
  */
 import { parseArgs } from "node:util";
-import { RpcPool } from "@wira/core";
+import { RpcPool, twinAddress } from "@wira/core";
 import { TestnetClient } from "@wira/core/router-demo";
-import { Address, Keypair, nativeToScVal, Operation } from "@stellar/stellar-sdk/base";
+import { Address, Asset, Keypair, nativeToScVal, Operation } from "@stellar/stellar-sdk/base";
 import {
   BUILDS,
   DEPOSIT_BUILD,
@@ -19,10 +19,14 @@ import {
   readOwnWasm,
   saveDeployment,
   saveEvidence,
+  saveTwinAddresses,
+  TWIN_BUILD,
   withContract,
   type Deployed,
   type DeployedFactory,
+  type DeployedTwinFactory,
   type Part,
+  type SampleTwin,
 } from "./files.js";
 import { run } from "./run.js";
 
@@ -77,20 +81,64 @@ await run(async () => {
     return { ...factory, deposit_wasm_hash: deposit.hash, deposit_upload_tx: deposit.tx };
   }
 
+  async function deployTwinFactory(): Promise<DeployedTwinFactory> {
+    const twin = await upload(TWIN_BUILD);
+    await client.extendLife([], [twin.bytes], LIFE_IN_LEDGERS);
+    const factory = await deploy("twin_factory", [nativeToScVal(twin.bytes)]);
+    return { ...factory, twin_wasm_hash: twin.hash, twin_upload_tx: twin.tx };
+  }
+
+  /** Opens the twin of the sample token, and saves what the factory answers for three tokens. */
+  async function openTwin({ contract: factory }: Deployed, { contract: token }: Deployed, others: string[]): Promise<SampleTwin> {
+    const opened = await client.call(factory, "open", new Address(token).toScVal());
+    await record(opened.txHash);
+    const contract = Address.fromScVal(opened.returnValue!).toString();
+    if (contract !== twinAddress(passphrase, factory, token)) throw new Error(`the factory opened ${contract}, which is not the computed address`);
+    await client.extendLife([contract], [], LIFE_IN_LEDGERS);
+    console.log(`${"twin of the sample token".padEnd(26)} ${contract}`);
+
+    const addresses = [];
+    for (const other of [token, ...others, Asset.native().contractId(passphrase)]) {
+      const twin = Address.fromScVal(await client.read(factory, "twin_of", new Address(other).toScVal())).toString();
+      addresses.push({ contract: other, twin });
+    }
+    saveTwinAddresses({ network_passphrase: passphrase, factory, addresses });
+    return { contract, token, open_tx: opened.txHash };
+  }
+
+  const deployers: Partial<Record<Part, () => Promise<Deployed>>> = { deposit_factory: deployFactory, twin_factory: deployTwinFactory };
+
   if (only !== undefined) {
     const part = only as Part;
     const before = loadDeployment();
     // Checked before anything is deployed, too: a refusal afterwards would leave a contract that no file names.
     if (before.deployer !== deployer.publicKey()) throw new Error(`--only needs the key of ${before.deployer}`);
-    saveDeployment(withContract(before, deployer.publicKey(), part, await (part === "deposit_factory" ? deployFactory() : deploy(part))));
+    const next = withContract(before, deployer.publicKey(), part, await (deployers[part] ?? (() => deploy(part)))());
+    // Saved first: the contract is there even when opening the twin fails.
+    saveDeployment(next);
+    if (!next.sample_twin && next.twin_factory) {
+      saveDeployment({ ...next, sample_twin: await openTwin(next.twin_factory, next.sample_token, [next.sample_muxed_token.contract]) });
+    }
   } else {
     const router = await deploy("router");
     const sample_token = await deploy("sample_token");
     const receiver = await deploy("receiver");
     const sample_muxed_token = await deploy("sample_muxed_token");
     const deposit_factory = await deployFactory();
+    const twin_factory = await deployTwinFactory();
+    const sample_twin = await openTwin(twin_factory, sample_token, [sample_muxed_token.contract]);
     // Older recorded runs belong to older contracts, so they are not carried over.
-    saveDeployment({ network: "testnet", deployer: deployer.publicKey(), router, sample_token, receiver, sample_muxed_token, deposit_factory });
+    saveDeployment({
+      network: "testnet",
+      deployer: deployer.publicKey(),
+      router,
+      sample_token,
+      receiver,
+      sample_muxed_token,
+      deposit_factory,
+      twin_factory,
+      sample_twin,
+    });
   }
-  console.log("Wrote deployments/testnet.json. Next, with -- --record: npm run demo:testnet, compare:testnet and demo:deposit");
+  console.log("Wrote deployments/testnet.json. Next, with -- --record: npm run demo:testnet, compare:testnet, demo:deposit and demo:twin");
 });

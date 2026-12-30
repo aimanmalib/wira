@@ -1,5 +1,5 @@
-import { RpcPool, encodeMuxed, type Json } from "@wira/core";
-import { Contract, nativeToScVal } from "@stellar/stellar-sdk/base";
+import { RpcPool, encodeMuxed, twinAddress, type Json } from "@wira/core";
+import { Contract, Networks, nativeToScVal } from "@stellar/stellar-sdk/base";
 import type { Server } from "@stellar/stellar-sdk/rpc";
 import { describe, expect, it } from "vitest";
 import {
@@ -20,6 +20,9 @@ const PAYER = deployment.demo.payer;
 const ID = "18446744073709551615";
 const FACTORY = deployment.deposit_factory.contract;
 const receiver = { address: RECEIVER, tokens: [LEGACY, XLM], router: ROUTER, factory: FACTORY };
+const TWINS = { factory: deployment.twin_factory.contract, passphrase: Networks.TESTNET };
+const TWIN = deployment.sample_twin.contract;
+const withTwins = { ...receiver, twins: TWINS };
 
 const addr = (address: string) => ({ address });
 const data = (amount: string, id: Json) => ({
@@ -45,6 +48,37 @@ const routed = (change: Partial<ContractEvent> = {}): ContractEvent => ({
 /** Money that the deposit factory moved on. The event has the fields of `routed`, and names the deposit address too. */
 const credited = (change: Partial<ContractEvent> = {}): ContractEvent =>
   routed({ contract: FACTORY, topics: [{ symbol: "credited" }, addr(RECEIVER), addr(LEGACY)], tx: "t4", ...change });
+
+/** The event of a twin: `transfer` like that of a token, with the fields of `routed`. */
+const twinPaid = (change: Partial<ContractEvent> = {}): ContractEvent =>
+  transfer({ contract: TWIN, topics: [{ symbol: "transfer" }, addr(PAYER), addr(RECEIVER)], tx: "t5", ...change });
+
+describe("a payment through a twin", () => {
+  it("is credited to the token that moved", () => {
+    expect(readDeposit(twinPaid(), withTwins)).toEqual({ id: ID, token: LEGACY, amount: 5n, via: "twin", tx: "t5" });
+  });
+
+  it("still leaves the other events as they were", () => {
+    expect(readDeposit(transfer(), withTwins)).toMatchObject({ token: XLM, via: "transfer" });
+    expect(readDeposit(routed(), withTwins)).toMatchObject({ token: LEGACY, via: "routed" });
+    expect(readDeposit(transfer({ contract: LEGACY, data: { i128: "5" } }), withTwins)).toBeNull();
+  });
+
+  it.each<[string, string, typeof withTwins]>([
+    ["of another factory", twinAddress(Networks.TESTNET, FACTORY, LEGACY), withTwins],
+    ["of another network", twinAddress(Networks.PUBLIC, TWINS.factory, LEGACY), withTwins],
+    ["of a token that is not accepted", twinAddress(Networks.TESTNET, TWINS.factory, STRANGER), withTwins],
+    ["that only looks like one", STRANGER, withTwins],
+    ["of an accepted token, when the recipient takes another factory", TWIN, { ...receiver, twins: { ...TWINS, factory: FACTORY } }],
+  ])("is not believed from a twin %s", (_name, contract, accepted) => {
+    expect(readDeposit(twinPaid({ contract }), accepted)).toBeNull();
+  });
+
+  it("is not believed when the recipient takes no twins, or is not the recipient", () => {
+    expect(readDeposit(twinPaid(), receiver)).toBeNull();
+    expect(readDeposit(twinPaid({ topics: [{ symbol: "transfer" }, addr(RECEIVER), addr(PAYER)] }), withTwins)).toBeNull();
+  });
+});
 
 describe("readDeposit", () => {
   it("credits a transfer that carries an id, without losing digits", () => {
@@ -132,6 +166,13 @@ describe("findDeposits", () => {
     await findDeposits(pool, without, 100);
     const contracts = asked.map(({ filters }) => (filters as { contractIds: string[] }[]).map(({ contractIds }) => contractIds));
     expect(contracts).toEqual([[[LEGACY, XLM], [ROUTER], [FACTORY]], [[LEGACY, XLM], [ROUTER]]]);
+  });
+
+  it("asks for the events of the twins of the accepted tokens, and of no other twin", async () => {
+    const { pool, asked } = poolOf([{ events: [], cursor: cursor(200), latestLedger: 200 }]);
+    await findDeposits(pool, withTwins, 100);
+    const filters = asked[0]!["filters"] as { contractIds: string[] }[];
+    expect(filters.at(-1)!.contractIds).toEqual([TWIN, twinAddress(Networks.TESTNET, TWINS.factory, XLM)]);
   });
 
   it("reads on after a full page, even at the latest ledger", async () => {
