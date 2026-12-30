@@ -336,7 +336,7 @@
   "who": {
     "title": "Who needs it",
     "exchange": "Exchanges and custodians",
-    "exchangeDo": "Look the token up before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is.",
+    "exchangeDo": "Look the token up before you offer deposits in it. The atlas says whether an M or W address names the customer, and which other way worked in a test. The contracts for those ways are on testnet and not audited.",
     "exchangeLink": "Find a token in the atlas",
     "wallet": "Wallets",
     "walletDo": "Check the token before the payer signs, and warn when the payment would fail or arrive without its id.",
@@ -365,7 +365,7 @@
     "blocked": "tokens it does not offer an id for",
     "table": "See each token next to the rule",
     "contractTitle": "W addresses",
-    "contract": "The send screen blocks a W address for each custom token. In simulations, {accept} of the {tokens} accept one, and {names} of the {tokens} also keep the id.",
+    "contract": "The send screen blocks a W address for each custom token. In simulations, {accept} of the {tokens} accept one, and {names} of the {tokens} also keep the id. It takes a plain contract address, and a Wira deposit address is one.",
     "sources": "Read it in the source:",
     "contractRule": "the W address rule",
     "nameRule": "the name rule",

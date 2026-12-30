@@ -4,45 +4,82 @@
 
 <p align="center"><a href="https://github.com/aimanmalib/wira/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/wira/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-13211f" alt="Licence: Apache-2.0"></a></p>
 
-<p align="center"><b>Which Stellar tokens can be paid to a muxed address (M or W), measured on mainnet.</b><br>
+<p align="center"><b>Which address should your customer pay on Stellar?</b><br>
+Wira measures how each token treats a customer id, and tells you which kind of address works for it.<br>
 <a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/75iHJkT5HsI">▶︎ video, 78 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-5 of the 35 custom tokens that moved in the last 100,000 ledgers keep a customer id. The other tokens refuse the payment, drop
-the id, or could not be confirmed.
-
-Protocol 30 lets one contract receive at any number of W addresses, one for each customer. The Ideas tab of this event asks
-for it: "One contract, a million deposit addresses." Before a team builds that, it needs to know which tokens such a
-contract can receive. Wira measures it.
+On Stellar mainnet, 5 of the 35 custom tokens that moved lately name the customer when you pay a deposit address with an id
+inside. With Wira 33 of the 35 do, in a test on the real token code.
 
 ![The first screen of the Wira site: which address should your customer pay? XAUM is chosen, and the answer is an M address with the customer id marked. Two rows of signs show 5 of the 35 custom tokens today, and 33 of the 35 with Wira, tested, not sent](docs/images/site.png)
 
-## Check it in two minutes
+| A payment with a customer id, 35 custom tokens | To an M or W address, today | With Wira, tested |
+|---|---|---|
+| It arrives and the event names the customer | **5** | **33** |
+| It arrives and the id is gone | 13 | 0 |
+| The payment fails | 16 | 2 |
+| Not confirmed | 1 | 0 |
 
-1. Open [wira.sasateguh.com](https://wira.sasateguh.com). The first screen says which address to give a customer for
-   each token. "Run it on testnet" pays a deposit address there. "Measure again now" asks mainnet for a fresh answer.
-2. Run `npm ci && npm run judge` in a fresh clone. It needs Node 22.12 or later and nothing else. The last line starts
-   with `PASS`.
-3. Contract ids and transaction hashes are in [docs/onchain.md](docs/onchain.md). What is mocked or unfinished is in
-   [docs/limits.md](docs/limits.md).
+An exchange or wallet often takes deposits from many customers at one address. A muxed address (M or W) holds that address and
+the id of one customer, and the token decides whether the id arrives.
+
+The tokens are the custom ones that moved on mainnet in the last 100,000 ledgers. The first column was measured on mainnet. The
+second is a test: the contracts in this repository ran against the real code and balances of each token, with the payer's
+signature assumed, and nothing was sent. For the 2 that fail, a plain payment failed too. The contracts are on testnet only and
+are not audited.
+
+## Check each claim
+
+The quickest check needs no install: [wira.sasateguh.com](https://wira.sasateguh.com) gives the answer for each token, and
+"Run it on testnet" pays a deposit address there without a wallet. For the commands, run `npm ci && npm run judge` once in a
+clone. That took 85 seconds, and its last line starts with `PASS`.
+
+| Claim | Command | Took | Needs |
+|---|---|---|---|
+| 5 of the 35 tokens keep the id | `./wira verify --offline` | 1 s | Node 22.12 |
+| The list still holds on mainnet, for five random tokens | `./wira verify --sample 5` | 3 s | Node, network |
+| A plain deposit address names the customer | `npm run demo:deposit` | 33 s | Node, network |
+| The router pays a token that refuses W, and names the customer | `npm run demo:testnet` | 19 s | Node, network |
+| 33 of the 35 reach the right customer, in the test | `npm run fork` | 4 min 20 s | Rust, network |
+| A wallet's rule and the tokens differ for 13 of the 35 | `npm run compare:wallet` | 1 s | Node |
+| The figures in these texts come from the saved measurements | `npm run check:numbers` | 1 s | Node |
+
+Each time is one run on 30 December 2026, from a clean copy on a machine with 2 CPUs. `npm run fork` includes the Rust build. It
+reads mainnet as it is now, so its count can move: the timed run missed `EUTBL`, because the holder that the test pays from
+had spent its balance since. The saved run is [docs/routes.md](docs/routes.md).
+
+[More checks](#more-checks) are below.
+Contract ids and transactions are in [docs/onchain.md](docs/onchain.md). What is mocked or unfinished is in
+[docs/limits.md](docs/limits.md).
 
 Built for Stellar Hacks: Full Orbit, 14 December 2026 to 1 January 2027.
 
-An exchange or wallet often takes deposits from many customers at one address. The id inside a muxed address says whose
-money it is. A token payment is a contract call, and Stellar
-[does not allow a memo there](https://developers.stellar.org/docs/build/guides/transactions/send-and-receive-c-accounts),
-so the address has to carry the id.
+## How it picks an address
 
-Whether that works is up to each token. The
-[Protocol 30 guide](https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide) says: "a function declared with a
-plain Address rejects a W address, and one declared with MuxedAddress accepts both." Some tokens accept the payment and
-leave the id out of the event. You cannot tell from the token's name or symbol.
+Protocol 30 lets one contract receive at any number of W addresses, one for each customer. The Ideas tab of this event asks
+for it: "One contract, a million deposit addresses." The [Protocol 30
+guide](https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide) also gives the limit: "a function declared with a
+plain Address rejects a W address, and one declared with MuxedAddress accepts both." Some tokens accept the payment and leave
+the id out of the event. A token payment is a contract call, and Stellar
+[does not allow a memo there](https://developers.stellar.org/docs/build/guides/transactions/send-and-receive-c-accounts), so
+the address has to say who paid. You cannot tell from the name or symbol of a token which way works, so Wira tests each one:
 
-Wira does three things about it:
+1. **The token keeps the id (5 tokens).** Give out the W or M address. Nothing else is needed.
+2. **The token refuses the id or drops it (21 tokens).** Give each customer [a plain contract address](#the-deposit-address)
+   made from your address and the id. It is the same for each later deposit, and it can be paid before anything exists there.
+   One call then moves the money to you and names the id in an event.
+3. **The token accepts approved addresses only (7 tokens).** A new address would be refused, so the payer calls
+   [the router](#the-router). The money goes straight to your approved address, and an event names the id.
 
-- **Measures.** It reads the contract spec and simulates the same transfer with and without an id. Nothing is sent.
-- **Publishes.** The atlas holds the result for each custom token that moved, with the recorded answers it follows from.
-- **Works around it.** A small router contract, on testnet, pays an M or W address in a token that refuses one.
+For the other 2 tokens no payment worked. Each token with its way: [docs/routes.md](docs/routes.md). To ask for one customer:
+
+```sh
+./wira address --token CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --to CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5 --id 42
+```
+
+This one answers `deposit` without an address, because the factory is not on mainnet. The same question is open to any
+site at [`/api/address`](docs/api.md).
 
 ## Findings
 
@@ -122,21 +159,18 @@ The mainnet endpoints are listed in [wira.config.json](wira.config.json). To run
 npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 ```
 
-## Verify every claim
+## More checks
+
+Besides those [at the top](#check-each-claim):
 
 | Claim | Command | What you should see |
 |---|---|---|
 | Three reference tokens refuse, tag and drop the id | `npm run judge` | SolvBTC `rejects`, XAUM `tags_id`, CPAL `drops_id` |
-| The verdicts follow from recorded RPC answers | `./wira verify --offline` | `same` on each line, then the atlas line |
-| The atlas still matches mainnet | `./wira verify --sample 5` | five random rows, `same` or `consistent` |
-| The figures in the texts come from the atlas | `npm run check:numbers` | the texts agree with the atlas |
 | Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
-| The name of a parameter does not say what a token does with the id | `npm run compare:wallet` | 35 tokens, each with the wallet's rule and the measurement; no network needed |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
 | The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](#how-to-run) | `wira` in the list |
-| The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |
 | The change makes a token accept and name the id | `npm run compare:testnet` | the first sample token `rejects`, the second `tags_id`, then a payment credited to its id |
 | The site pays a deposit address on testnet | `curl -N -X POST https://wira.sasateguh.com/api/demo/deposit` | one line for each step: `refused`, `address`, then `paid` and `credited` twice, with new transactions |
 | The site runs the router too | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | one line for each step: `refused`, then `routed` with a new transaction |
@@ -154,12 +188,16 @@ Everything I deployed is on testnet. The mainnet tokens belong to other teams an
 
 | Contract on testnet | Address |
 |---|---|
+| Deposit factory | [`CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL`](https://stellar.expert/explorer/testnet/contract/CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL) |
 | Router | [`CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G`](https://stellar.expert/explorer/testnet/contract/CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G) |
 | Sample token (mock) | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) |
 | Sample token after the change (mock) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
 | Demo recipient | [`CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5`](https://stellar.expert/explorer/testnet/contract/CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5) |
 
-The payment through the router is
+A customer paid a deposit address in
+[`d1dc3f47…b4ce137`](https://stellar.expert/explorer/testnet/tx/d1dc3f47fc2cbc1ee1a8a367c5ad4a7dca500cf7efcd3f7cc2f920697b4ce137), and
+[`1745ae07…0cbeea`](https://stellar.expert/explorer/testnet/tx/1745ae07c24a5609d22b19e18642f33c69d05682b6e460adfd8cfb6bc30cbeea) moved the money to the recipient
+and named the id. The payment through the router is
 [`efa8d7bd…3406a23`](https://stellar.expert/explorer/testnet/tx/efa8d7bd5829e6ab0bf5fa8315206f7b4ee0058dbda5ac8e607d6bdb53406a23).
 The other hashes, with the recorded RPC answer for each, are in [docs/onchain.md](docs/onchain.md).
 
@@ -237,9 +275,23 @@ All answers: [the evidence file](atlas/evidence/CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQC
 | Where | What runs there | Sends a transaction |
 |---|---|---|
 | Stellar mainnet | Reads of contract specs and events, and simulated transfers: `wira check`, `wira scan`, `wira verify` and the form on the site | Never |
-| Stellar testnet | [The router, two sample tokens and the demo recipient](docs/onchain.md), all deployed. `npm run demo:testnet` and the button on the site pay through the router, `npm run compare:testnet` pays the changed token directly | Yes, with test keys and test funds |
+| Stellar testnet | [The deposit factory, the router, two sample tokens and the demo recipient](docs/onchain.md), all deployed. `npm run demo:deposit` and `npm run demo:testnet` pay through the first two, and so do the two buttons on the site. `npm run compare:testnet` pays the changed token directly | Yes, with test keys and test funds |
 | Your computer, no network | `./wira verify --offline` derives each verdict again from [atlas/evidence](atlas/evidence), with the same code as a live check | No |
-| [wira.sasateguh.com](https://wira.sasateguh.com) | The atlas as measured at the ledger shown, a live check when you ask, and the testnet button | On testnet only |
+| [wira.sasateguh.com](https://wira.sasateguh.com) | The atlas as measured at the ledger shown, a live check when you ask, and the testnet buttons | On testnet only |
+
+### The deposit address
+
+The factory has two functions. `address_of(to)` gives the plain address for an M or W address, and `sweep(token, to)` moves
+what that address holds:
+
+1. The address follows from the factory, the base address and the id. A server can compute it without a node.
+2. The customer pays it with a normal transfer, from any wallet that sends to contract addresses.
+3. Anyone may call `sweep`. The first call deploys a small contract there. The money can only go to the base address.
+4. The factory emits a `credited` event with the id and the amount that arrived.
+
+On testnet the first `sweep` cost 0.0050719 XLM in fees and the next one 0.0006994 XLM. There is no administrator and no upgrade
+path. Code: [contracts/deposit-factory/src/lib.rs](contracts/deposit-factory/src/lib.rs). Reasons and earlier work:
+[decision 0026](docs/decisions/0026-deposit-addresses.md).
 
 ### The router
 
@@ -282,10 +334,10 @@ what it means for existing callers and how to test it: [docs/fix.md](docs/fix.md
 
 | Who | What to do |
 |---|---|
-| Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
+| Exchanges and custodians | Ask `./wira address` or the [API](docs/api.md) which kind of address to give a customer before you offer deposits in a token. If an M or W address does not work, the answer names [the way that did in the test](docs/routes.md) |
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
 | Token teams | Before you deploy, read the build with `./wira check --wasm <file>`. Measure a deployed contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id. [Guide with the whole change](docs/fix.md) |
-| Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#the-router), which is on testnet |
+| Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or give each depositor [a plain address](#the-deposit-address), which is on testnet |
 
 **Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM
 transfers (9.4%) and 522 of the last 5,000 USDC transfers (10.4%) carried a deposit tag (memo or muxed id). A tag is not
@@ -314,6 +366,7 @@ Varial (formerly Freighter) is the wallet built by the Stellar Development Found
 
 - **W addresses.** The send screen [blocks a W address for each custom token](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendAmount/index.tsx#L335-L344). [The change that added this](https://github.com/stellar/freighter/pull/3047) says "Only a SAC accepts `W`." In simulations, 18 of the 35 custom tokens accept one, and 5 of the 35 also keep the id.
 - **M addresses and memos.** The wallet [looks for a parameter named `to_muxed`](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/helpers/muxedAddress.ts#L51-L61). 12 of the 35 have one. 10 of the 12 leave the id out of the event, so the money arrives without a name. 3 tokens without that name do keep the id.
+- **Plain contract addresses.** The wallet [accepts them as a destination](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendTo/index.tsx#L195-L203), and a Wira deposit address is one. Those exist on testnet only.
 
 A name in the interface cannot say what a contract does with the id. A simulation of the payment can.
 `npm run compare:wallet` prints both for each token. Table: [docs/wallets.md](docs/wallets.md).
@@ -336,11 +389,12 @@ Checked on 29 December 2026. I found no published list of which mainnet tokens a
 |---|---|
 | Atlas | Real mainnet measurements, taken once. It does not refresh by itself |
 | `wira check` and the form on the site | Real, on public mainnet RPC endpoints when you ask |
-| Router | Real contract on testnet. Not audited, not on mainnet |
-| Token in the router demo | Mock, written so that something refuses W. No value |
+| Deposit factory and router | Real contracts on testnet. Not audited, not on mainnet |
+| 33 of the 35 with Wira | A test on the real code and balances of each token. The signature of the payer is assumed. Not a payment |
+| Token in the testnet demos | Mock, written so that something refuses W. No value |
 | Token after the change | Mock on testnet, not audited. It shows the change, and is not a complete token to copy |
 | Demo recipient | Only an address to receive at. It cannot send tokens on |
-| Button that runs the router on the site | Real testnet transactions, paid by a test key the server makes for each run |
+| The two buttons on the site that pay on testnet | Real testnet transactions, paid by test keys the server makes for each run |
 | Wallet connection on the site | Not done. You cannot pay from your own account there |
 
 More, including what a verdict does not tell you: [docs/limits.md](docs/limits.md).

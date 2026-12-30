@@ -18,7 +18,7 @@ import { placeExamples, workedExamples } from "./worked-examples.js";
 import { loadWallet } from "./wallet-files.js";
 import { customTagsSentence, placeWalletNote, WALLET_GUIDE, walletFacts, walletNote } from "./wallet-text.js";
 import { loadRoutes } from "./routes-files.js";
-import { ROUTES_GUIDE, routeFacts, untestedClaims } from "./routes-text.js";
+import { outcomeTable, ROUTES_GUIDE, routeFacts, untestedClaims } from "./routes-text.js";
 import { coverageGaps, unsupportedClaims } from "./claims.js";
 
 const { claims } = JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")) as {
@@ -62,6 +62,9 @@ const { routes, problems: routeProblems, report: routesReport } = loadRoutes(atl
 problems.push(...routeProblems.map((problem) => `atlas/routes.json: ${problem}. Run npm run fork`));
 if (readFileSync(repoPath(ROUTES_GUIDE), "utf8").trimEnd() !== routesReport.trimEnd()) {
   problems.push(`${ROUTES_GUIDE} is not what atlas/routes.json gives. Run npm run routes`);
+}
+if (!written.includes(`\n${outcomeTable(atlas, routes)}\n`)) {
+  problems.push(`README.md does not open with the table that the atlas and atlas/routes.json give:\n${outcomeTable(atlas, routes)}`);
 }
 const readme = written.replace(/\s+/g, " ");
 for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions), buildsHeadline(atlas)]) {

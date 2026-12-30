@@ -8,6 +8,7 @@ Varial (formerly Freighter) is the wallet built by the Stellar Development Found
 
 - **W addresses.** The send screen [blocks a W address for each custom token](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendAmount/index.tsx#L335-L344). [The change that added this](https://github.com/stellar/freighter/pull/3047) says "Only a SAC accepts `W`." In simulations, 18 of the 35 custom tokens accept one, and 5 of the 35 also keep the id.
 - **M addresses and memos.** The wallet [looks for a parameter named `to_muxed`](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/helpers/muxedAddress.ts#L51-L61). 12 of the 35 have one. 10 of the 12 leave the id out of the event, so the money arrives without a name. 3 tokens without that name do keep the id.
+- **Plain contract addresses.** The wallet [accepts them as a destination](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendTo/index.tsx#L195-L203), and a Wira deposit address is one. Those exist on testnet only.
 
 A name in the interface cannot say what a contract does with the id. A simulation of the payment can.
 `npm run compare:wallet` prints both for each token.

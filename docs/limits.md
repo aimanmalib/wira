@@ -65,7 +65,8 @@ What Wira does not do, and what its results do not say.
 - **Testnet only, and not audited.** Do not use them with real funds. An address works only on the network of its factory, and a
   C address does not say which network that is. Money sent to a testnet deposit address on mainnet could not be moved.
 - **They were tested on the mainnet tokens, not used there.** [routes.md](routes.md) is a test in a local host with the payer's signature
-  assumed. Nothing was sent.
+  assumed. Nothing was sent. It pays from the holder that the atlas names. When that holder has spent its balance, the payment fails
+  and a new run counts one token fewer. This happened with `EUTBL` later on 30 December 2026.
 - **Not for each token.** The token has to let a contract send its own balance. A token that calls another contract in the
   name of the sender, or pays approved holders only, can refuse. Money sent in such a token could stay at the address.
 - **`wira address` and `/api/address` do not look at the recipient.** The test paid one contract address. A token with approved holders can

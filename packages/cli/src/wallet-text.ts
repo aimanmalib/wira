@@ -17,6 +17,7 @@ export function walletNote(compared: WalletComparison, wallet: WalletConfig): st
 
 - **W addresses.** The send screen [blocks a W address for each custom token](${sources.contractRule}). [The change that added this](${sources.change}) says "Only a SAC accepts \`W\`." In simulations, ${acceptsW} of the ${tokens} custom tokens accept one, and ${namesW} of the ${tokens} also keep the id.
 - **M addresses and memos.** The wallet [looks for a parameter named \`${parameter}\`](${sources.nameRule}). ${offered} of the ${tokens} have one. ${offeredAndDropped} of the ${offered} leave the id out of the event, so the money arrives without a name. ${notOfferedButNamed} tokens without that name do keep the id.
+- **Plain contract addresses.** The wallet [accepts them as a destination](${sources.plainRule}), and a Wira deposit address is one. Those exist on testnet only.
 
 A name in the interface cannot say what a contract does with the id. A simulation of the payment can.
 \`npm run compare:wallet\` prints both for each token.`;

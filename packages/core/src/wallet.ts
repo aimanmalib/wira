@@ -12,7 +12,7 @@ export interface WalletConfig {
   released: string;
   /** The wallet offers an id when the `transfer` of a custom token has a parameter with this name. */
   parameter: string;
-  sources: Record<"release" | "contractRule" | "nameRule" | "change" | "example" | "standard", string>;
+  sources: Record<"release" | "contractRule" | "nameRule" | "plainRule" | "change" | "example" | "standard", string>;
 }
 
 /** One custom token: what the rule of the wallet says, next to what the token was measured to do. */
@@ -49,7 +49,7 @@ export function readWalletConfig(json: unknown): WalletConfig {
   for (const key of ["name", "formerly", "version", "released", "parameter"] as const) {
     if (!wallet?.[key]) throw new ConfigError(`wallet.${key} is missing`);
   }
-  for (const key of ["release", "contractRule", "nameRule", "change", "example", "standard"] as const) {
+  for (const key of ["release", "contractRule", "nameRule", "plainRule", "change", "example", "standard"] as const) {
     if (!URL.canParse(wallet!.sources?.[key])) throw new ConfigError(`wallet.sources.${key} needs a URL`);
   }
   return wallet!;

@@ -4,7 +4,7 @@ import { loadAtlas } from "../src/atlas-files.js";
 import { unsupportedClaims } from "../src/claims.js";
 import { repoPath } from "../src/files.js";
 import { loadRoutes } from "../src/routes-files.js";
-import { reached, ROUTES_GUIDE, routeFacts, untestedClaims } from "../src/routes-text.js";
+import { outcomeTable, reached, ROUTES_GUIDE, routeFacts, untestedClaims } from "../src/routes-text.js";
 
 const atlas = loadAtlas();
 const { routes, problems, report } = loadRoutes(atlas);
@@ -32,6 +32,20 @@ describe("docs/routes.md", () => {
   it("holds no address that somebody could pay by mistake: only the tokens themselves", () => {
     const tokens = new Set(routes.tokens.map(({ contract }) => contract));
     for (const [address] of page.matchAll(/\b[CWGM][A-Z2-7]{55,}\b/g)) expect(tokens).toContain(address);
+  });
+});
+
+describe("the table that opens the README", () => {
+  it("is what the atlas and the test give", () => {
+    const table = outcomeTable(atlas, routes);
+    expect(readFileSync(repoPath("README.md"), "utf8")).toContain(`\n${table}\n`);
+    expect(untestedClaims(table, routes)).toEqual([]);
+  });
+
+  it("counts each token once in both columns", () => {
+    const cells = outcomeTable(atlas, routes).split("\n").slice(2).map((row) => row.replaceAll("*", "").split("|").slice(2, 4).map(Number));
+    for (const column of [0, 1]) expect(cells.reduce((sum, row) => sum + row[column]!, 0)).toBe(all);
+    expect(cells[0]).toEqual([atlas.totals.w.verdicts.tags_id, n]);
   });
 });
 

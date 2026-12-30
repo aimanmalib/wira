@@ -48,8 +48,12 @@ describe("readWalletConfig", () => {
     const nameless = load();
     delete nameless.wallet.parameter;
     expect(() => readWalletConfig(nameless)).toThrow("wallet.parameter is missing");
-    const unlinked = load();
-    unlinked.wallet.sources.change = "pull/1";
-    expect(() => readWalletConfig(unlinked)).toThrow("wallet.sources.change needs a URL");
+    const keys = Object.keys(load().wallet.sources);
+    expect(keys).toContain("plainRule");
+    for (const key of keys) {
+      const unlinked = load();
+      unlinked.wallet.sources[key] = "pull/1";
+      expect(() => readWalletConfig(unlinked)).toThrow(`wallet.sources.${key} needs a URL`);
+    }
   });
 });

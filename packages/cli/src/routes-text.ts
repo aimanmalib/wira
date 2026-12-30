@@ -1,5 +1,5 @@
 /** Texts and figures about the test of the contracts on mainnet tokens, so that none of them is typed by hand. */
-import { ROUTES, type Route, type RouteOutcome, type Routes, type TokenRoute } from "@wira/core";
+import { ROUTES, type Atlas, type Route, type RouteOutcome, type Routes, type TokenRoute } from "@wira/core";
 import { cell } from "./markdown.js";
 
 export const ROUTES_GUIDE = "docs/routes.md";
@@ -13,6 +13,18 @@ const MEANING: Record<Route, string> = {
 
 /** How many tokens can be paid with an id by one of the three ways. */
 export const reached = ({ totals }: Routes) => totals.direct + totals.deposit + totals.router;
+
+/** The table that opens the README: what the atlas measured, next to what the test of the contracts reached. */
+export function outcomeTable({ totals: { w, custom_tokens } }: Atlas, routes: Routes): string {
+  const { tags_id, drops_id, rejects, rejects_static } = w.verdicts;
+  const refused = rejects + rejects_static;
+  return `| A payment with a customer id, ${custom_tokens} custom tokens | To an M or W address, today | With Wira, tested |
+|---|---|---|
+| It arrives and the event names the customer | **${tags_id}** | **${reached(routes)}** |
+| It arrives and the id is gone | ${drops_id} | 0 |
+| The payment fails | ${refused} | ${routes.totals.none} |
+| Not confirmed | ${custom_tokens - tags_id - drops_id - refused} | 0 |`;
+}
 
 function outcome({ arrived, named, error }: RouteOutcome): string {
   if (arrived) return named ? "arrives, id named" : "arrives, no id";

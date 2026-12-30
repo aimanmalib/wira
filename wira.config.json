@@ -66,6 +66,7 @@
       "release": "https://github.com/stellar/freighter/releases/tag/5.55.0",
       "contractRule": "https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendAmount/index.tsx#L335-L344",
       "nameRule": "https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/helpers/muxedAddress.ts#L51-L61",
+      "plainRule": "https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendTo/index.tsx#L195-L203",
       "change": "https://github.com/stellar/freighter/pull/3047",
       "example": "https://github.com/stellar/soroban-examples/blob/2c482d3eafba836731fcde04569bf07aeac0aeaa/token/src/contract.rs#L120",
       "standard": "https://github.com/stellar/stellar-protocol/blob/4db3e802b2929c865a27bd43f2544c979150137d/ecosystem/sep-0041.md?plain=1#L123"
