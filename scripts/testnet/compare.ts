@@ -12,11 +12,9 @@ import { DEMO_AMOUNT, TestnetClient } from "@wira/core/router-demo";
 import { Address, Keypair, nativeToScVal } from "@stellar/stellar-sdk/base";
 import { findDeposits } from "../../examples/receiver-indexer.js";
 import { loadConfig, loadDeployment, saveDeployment, saveEvidence, saveMeasurement, type Part } from "./files.js";
-import { run } from "./run.js";
+import { run, show } from "./run.js";
 
 const EXPECTED: [Part, Verdict][] = [["sample_token", "rejects"], ["sample_muxed_token", "tags_id"]];
-
-const show = (label: string, value: string) => console.log(`  ${label.padEnd(12)} ${value}`);
 
 await run(async () => {
   const { values } = parseArgs({ options: { record: { type: "boolean" } } });

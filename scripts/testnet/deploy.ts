@@ -10,9 +10,10 @@
 import { parseArgs } from "node:util";
 import { RpcPool } from "@wira/core";
 import { TestnetClient } from "@wira/core/router-demo";
-import { Address, Keypair, Operation } from "@stellar/stellar-sdk/base";
+import { Address, Keypair, nativeToScVal, Operation } from "@stellar/stellar-sdk/base";
 import {
   BUILDS,
+  DEPOSIT_BUILD,
   loadConfig,
   loadDeployment,
   readOwnWasm,
@@ -20,12 +21,15 @@ import {
   saveEvidence,
   withContract,
   type Deployed,
+  type DeployedFactory,
   type Part,
 } from "./files.js";
 import { run } from "./run.js";
 
 /** 120 days, at about five seconds per ledger. */
 const LIFE_IN_LEDGERS = 120 * 17_280;
+
+type ConstructorArgs = ReturnType<typeof nativeToScVal>[];
 
 await run(async () => {
   const { only } = parseArgs({ options: { only: { type: "string" } } }).values;
@@ -41,35 +45,52 @@ await run(async () => {
   await client.fund();
   console.log(`Deployer ${deployer.publicKey()}`);
 
-  async function deploy(part: Part): Promise<Deployed> {
-    const file = BUILDS[part];
+  async function record(txHash: string): Promise<void> {
+    saveEvidence(txHash, await pool.call("getTransaction", (server) => server._getTransaction(txHash)));
+  }
+
+  async function upload(file: string) {
     const { code, hash } = readOwnWasm(file);
-    const wasmHash = Buffer.from(hash, "hex");
-    const upload = await client.submit(Operation.uploadContractWasm({ wasm: code }));
+    const { txHash } = await client.submit(Operation.uploadContractWasm({ wasm: code }));
+    await record(txHash);
+    return { hash, bytes: Buffer.from(hash, "hex"), tx: txHash };
+  }
+
+  async function deploy(part: Part, constructorArgs: ConstructorArgs = []): Promise<Deployed> {
+    const file = BUILDS[part];
+    const build = await upload(file);
     const create = await client.submit(
-      Operation.createCustomContract({ address: new Address(deployer.publicKey()), wasmHash }),
+      Operation.createCustomContract({ address: new Address(deployer.publicKey()), wasmHash: build.bytes, constructorArgs }),
     );
-    for (const { txHash } of [upload, create]) {
-      saveEvidence(txHash, await pool.call("getTransaction", (server) => server._getTransaction(txHash)));
-    }
+    await record(create.txHash);
     const contract = Address.fromScVal(create.returnValue!).toString();
-    await client.extendLife(contract, wasmHash, LIFE_IN_LEDGERS);
+    await client.extendLife([contract], [build.bytes], LIFE_IN_LEDGERS);
     console.log(`${file.padEnd(26)} ${contract}`);
-    return { contract, wasm_hash: hash, upload_tx: upload.txHash, deploy_tx: create.txHash };
+    return { contract, wasm_hash: build.hash, upload_tx: build.tx, deploy_tx: create.txHash };
+  }
+
+  /** The factory takes the hash of the build that it deploys at each deposit address. */
+  async function deployFactory(): Promise<DeployedFactory> {
+    const deposit = await upload(DEPOSIT_BUILD);
+    await client.extendLife([], [deposit.bytes], LIFE_IN_LEDGERS);
+    const factory = await deploy("deposit_factory", [nativeToScVal(deposit.bytes)]);
+    return { ...factory, deposit_wasm_hash: deposit.hash, deposit_upload_tx: deposit.tx };
   }
 
   if (only !== undefined) {
+    const part = only as Part;
     const before = loadDeployment();
     // Checked before anything is deployed, too: a refusal afterwards would leave a contract that no file names.
     if (before.deployer !== deployer.publicKey()) throw new Error(`--only needs the key of ${before.deployer}`);
-    saveDeployment(withContract(before, deployer.publicKey(), only as Part, await deploy(only as Part)));
+    saveDeployment(withContract(before, deployer.publicKey(), part, await (part === "deposit_factory" ? deployFactory() : deploy(part))));
   } else {
     const router = await deploy("router");
     const sample_token = await deploy("sample_token");
     const receiver = await deploy("receiver");
     const sample_muxed_token = await deploy("sample_muxed_token");
+    const deposit_factory = await deployFactory();
     // Older recorded runs belong to older contracts, so they are not carried over.
-    saveDeployment({ network: "testnet", deployer: deployer.publicKey(), router, sample_token, receiver, sample_muxed_token });
+    saveDeployment({ network: "testnet", deployer: deployer.publicKey(), router, sample_token, receiver, sample_muxed_token, deposit_factory });
   }
-  console.log("Wrote deployments/testnet.json. Next: npm run demo:testnet -- --record and npm run compare:testnet -- --record");
+  console.log("Wrote deployments/testnet.json. Next, with -- --record: npm run demo:testnet, compare:testnet and demo:deposit");
 });

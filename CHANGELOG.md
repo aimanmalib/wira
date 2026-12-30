@@ -32,7 +32,9 @@
   name of a parameter. The result is `docs/wallets.md`, and a section of the README and the site.
 - `npm run demand:custom` reads the real transfers of the custom tokens again and counts the ids in them.
 - Two contracts give each customer id a plain address of its own, for tokens that refuse the id or drop it: `deposit-factory`
-  computes the address and empties it, and `deposit` can only send to the base address. They are not deployed yet.
+  computes the address and empties it, and `deposit` can only send to the base address. The factory is on testnet.
+- `depositAddress` in `@wira/core` computes that address without a node. `npm run demo:deposit` pays one twice on testnet and has
+  a third account empty it. `examples/receiver-indexer.ts` also credits these deposits.
 - `npm run fork` tests the router and the deposit addresses on the code and balances of each custom token of the atlas. The result
   is `atlas/routes.json` and `docs/routes.md`.
 - `wira check --wasm <file>` reads a contract build that is not deployed yet and says whether its `transfer` takes M and W

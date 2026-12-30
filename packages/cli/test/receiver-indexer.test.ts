@@ -18,7 +18,8 @@ const XLM = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const STRANGER = "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA";
 const PAYER = deployment.demo.payer;
 const ID = "18446744073709551615";
-const receiver = { address: RECEIVER, tokens: [LEGACY, XLM], router: ROUTER };
+const FACTORY = deployment.deposit_factory.contract;
+const receiver = { address: RECEIVER, tokens: [LEGACY, XLM], router: ROUTER, factory: FACTORY };
 
 const addr = (address: string) => ({ address });
 const data = (amount: string, id: Json) => ({
@@ -41,6 +42,9 @@ const routed = (change: Partial<ContractEvent> = {}): ContractEvent => ({
   tx: "t2",
   ...change,
 });
+/** Money that the deposit factory moved on. The event has the fields of `routed`, and names the deposit address too. */
+const credited = (change: Partial<ContractEvent> = {}): ContractEvent =>
+  routed({ contract: FACTORY, topics: [{ symbol: "credited" }, addr(RECEIVER), addr(LEGACY)], tx: "t4", ...change });
 
 describe("readDeposit", () => {
   it("credits a transfer that carries an id, without losing digits", () => {
@@ -51,7 +55,21 @@ describe("readDeposit", () => {
     expect(readDeposit(routed(), receiver)).toEqual({ id: ID, token: LEGACY, amount: 7n, via: "routed", tx: "t2" });
   });
 
+  it("credits money from a deposit address to the token named in the event", () => {
+    expect(readDeposit(credited(), receiver)).toEqual({ id: ID, token: LEGACY, amount: 7n, via: "credited", tx: "t4" });
+  });
+
+  it("believes no factory when none is named", () => {
+    const { factory: _, ...without } = receiver;
+    expect(readDeposit(credited(), without)).toBeNull();
+  });
+
   it.each([
+    ["a credited event from another factory", credited({ contract: STRANGER })],
+    ["a credited event from the router", credited({ contract: ROUTER })],
+    ["a routed event from the factory", routed({ contract: FACTORY })],
+    ["a deposit in a token that is not accepted", credited({ topics: [{ symbol: "credited" }, addr(RECEIVER), addr(STRANGER)] })],
+    ["a deposit to someone else", credited({ topics: [{ symbol: "credited" }, addr(STRANGER), addr(LEGACY)] })],
     ["the plain transfer below a routed payment", transfer({ contract: LEGACY, data: { i128: "7" } })],
     ["a transfer of a token that is not accepted", transfer({ contract: STRANGER })],
     ["a transfer to someone else", transfer({ topics: [{ symbol: "transfer" }, addr(RECEIVER), addr(PAYER)] })],
@@ -104,6 +122,16 @@ describe("findDeposits", () => {
     const deposits = await findDeposits(pool, receiver, 100);
     expect(deposits).toEqual([{ id: "9", token: XLM, amount: 5n, via: "transfer", tx: "t3" }]);
     expect(asked.map((request) => request["startLedger"] ?? request["cursor"])).toEqual([100, cursor(10_100)]);
+  });
+
+  it("asks for the factory's events only when a factory is named", async () => {
+    const end = { events: [], cursor: cursor(200), latestLedger: 200 };
+    const { pool, asked } = poolOf([end, end]);
+    const { factory: _, ...without } = receiver;
+    await findDeposits(pool, receiver, 100);
+    await findDeposits(pool, without, 100);
+    const contracts = asked.map(({ filters }) => (filters as { contractIds: string[] }[]).map(({ contractIds }) => contractIds));
+    expect(contracts).toEqual([[[LEGACY, XLM], [ROUTER], [FACTORY]], [[LEGACY, XLM], [ROUTER]]]);
   });
 
   it("reads on after a full page, even at the latest ledger", async () => {

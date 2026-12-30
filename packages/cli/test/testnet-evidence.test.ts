@@ -1,8 +1,8 @@
 /** Checks the recorded testnet run against itself. Nothing here asks the network. */
 import { readdirSync, readFileSync } from "node:fs";
-import { Asset, Networks, TransactionBuilder, xdr } from "@stellar/stellar-sdk/base";
+import { Asset, Networks, TransactionBuilder, xdr, type Transaction } from "@stellar/stellar-sdk/base";
 import type { Api } from "@stellar/stellar-sdk/rpc";
-import { field, isMeasurementFile, parseAddress, toPlain } from "@wira/core";
+import { depositAddress, field, isMeasurementFile, parseAddress, toPlain } from "@wira/core";
 import { describe, expect, it } from "vitest";
 import { readDeposit } from "../../../examples/receiver-indexer.js";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
@@ -12,12 +12,13 @@ const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 const evidence = (hash: string) =>
   JSON.parse(read(`deployments/testnet-evidence/${hash}.json`)) as Api.RawGetTransactionResponse;
 
-const { router, sample_token, receiver, sample_muxed_token, demo, comparison } = deployment;
+const { router, sample_token, receiver, sample_muxed_token, deposit_factory, demo, comparison, deposit_demo } = deployment;
 const contracts = {
   "router.wasm": router,
   "sample_legacy_token.wasm": sample_token,
   "omnibus_demo.wasm": receiver,
   "sample_muxed_token.wasm": sample_muxed_token,
+  "deposit_factory.wasm": deposit_factory,
 };
 const transactions = [
   ...Object.values(contracts).flatMap(({ upload_tx, deploy_tx }) => [upload_tx, deploy_tx]),
@@ -25,14 +26,31 @@ const transactions = [
   demo.router_pay_tx,
   demo.sac_pay_tx,
   comparison.pay_tx,
+  deposit_factory.deposit_upload_tx,
+  deposit_demo.mint_tx,
+  ...deposit_demo.payments.flatMap(({ pay_tx, sweep_tx }) => [pay_tx, sweep_tx]),
 ];
 
 const envelopeOf = (hash: string) =>
   JSON.stringify(toPlain(xdr.TransactionEnvelope.fromXDR(evidence(hash).envelopeXdr!, "base64")));
 
+const sourceOf = (hash: string) =>
+  (TransactionBuilder.fromXDR(evidence(hash).envelopeXdr!, Networks.TESTNET) as Transaction).source;
+
+/** Whether the ledger entry of `contract` itself was created in this transaction. */
+function createsContract(hash: string, contract: string): boolean {
+  const meta = toPlain(xdr.TransactionMeta.fromXDR(evidence(hash).resultMetaXdr!, "base64"));
+  const operations = field(field(meta, "v4"), "operations");
+  const changes = Array.isArray(operations) ? operations.flatMap((operation) => field(operation, "changes") ?? []) : [];
+  return changes.some((change) => {
+    const data = field(field(field(change, "created"), "data"), "contract_data");
+    return field(data, "contract") === contract && field(data, "key") === "ledger_key_contract_instance";
+  });
+}
+
 function depositsOf(hash: string) {
   const xlm = Asset.native().contractId(Networks.TESTNET);
-  const accepted = { address: receiver.contract, tokens: [sample_token.contract, sample_muxed_token.contract, xlm], router: router.contract };
+  const accepted = { address: receiver.contract, tokens: [sample_token.contract, sample_muxed_token.contract, xlm], router: router.contract, factory: deposit_factory.contract };
   return evidence(hash).events!.contractEventsXdr!.flat().flatMap((text) => {
     const event = toPlain(xdr.ContractEvent.fromXDR(text, "base64"));
     const body = field(field(event, "body"), "v0");
@@ -78,6 +96,46 @@ describe("deployments/testnet.json", () => {
     expect(Date.parse(recorded_at)).toBe(Number(evidence(pay_tx).createdAt) * 1000);
   });
 
+  it("the factory deploys the listed build at each deposit address", () => {
+    expect(read("fixtures/own-wasm/SHA256SUMS")).toContain(`${deposit_factory.deposit_wasm_hash}  deposit.wasm`);
+    expect(envelopeOf(deposit_factory.deploy_tx)).toContain(deposit_factory.deposit_wasm_hash);
+  });
+
+  it("the deposit address is the one computed for this factory, recipient and id", () => {
+    const { to, id, deposit } = deposit_demo;
+    expect(parseAddress(to)).toMatchObject({ kind: "W", base: receiver.contract, id: BigInt(id) });
+    expect(depositAddress(Networks.TESTNET, deposit_factory.contract, receiver.contract, id)).toBe(deposit);
+  });
+
+  it("the customer paid the plain deposit address, and the first time nothing had been deployed there", () => {
+    const { payer, to, deposit, payments } = deposit_demo;
+    expect(payments).toHaveLength(2);
+    for (const { pay_tx } of payments) {
+      expect(sourceOf(pay_tx)).toBe(payer);
+      expect(envelopeOf(pay_tx)).toContain(deposit);
+      expect(envelopeOf(pay_tx)).not.toContain(to);
+      expect(depositsOf(pay_tx)).toEqual([]);
+    }
+    const deployed = payments.map(({ sweep_tx }) => createsContract(sweep_tx, deposit));
+    expect(deployed).toEqual([true, false]);
+    const order = payments.flatMap(({ pay_ledger, sweep_ledger }) => [pay_ledger, sweep_ledger]);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(new Set(order).size).toBe(order.length);
+  });
+
+  it("a third account called sweep without any authorization, and the id was credited", () => {
+    const { payer, sweeper, id, payments } = deposit_demo;
+    expect([payer, receiver.contract, deployment.deployer]).not.toContain(sweeper);
+    for (const { amount, pay_tx, pay_ledger, sweep_tx, sweep_ledger, sweep_fee } of payments) {
+      expect(sourceOf(sweep_tx)).toBe(sweeper);
+      expect(envelopeOf(sweep_tx)).toContain('"auth":[]');
+      expect(depositsOf(sweep_tx)).toMatchObject([{ id, amount: BigInt(amount), token: sample_token.contract, via: "credited" }]);
+      expect([evidence(pay_tx).ledger, evidence(sweep_tx).ledger]).toEqual([pay_ledger, sweep_ledger]);
+      expect(String(xdr.TransactionResult.fromXDR(evidence(sweep_tx).resultXdr!, "base64").feeCharged)).toBe(sweep_fee);
+    }
+    expect(Date.parse(deposit_demo.recorded_at)).toBe(Number(evidence(payments[0]!.sweep_tx).createdAt) * 1000);
+  });
+
   it("the time and the amount are those of the router payment", () => {
     expect(depositsOf(demo.router_pay_tx)).toMatchObject([{ amount: BigInt(demo.routed_amount) }]);
     expect(Date.parse(demo.recorded_at)).toBe(Number(evidence(demo.router_pay_tx).createdAt) * 1000);
@@ -95,10 +153,13 @@ it("every id and hash in docs/onchain.md is one of the recorded ones", () => {
   const own = page.slice(0, page.indexOf("## Observed on mainnet"));
   const hashes = new Set(own.match(/\b[0-9a-f]{64}\b/g));
   const sums = Object.values(contracts).map(({ wasm_hash }) => wasm_hash);
-  expect([...hashes].sort()).toEqual([...transactions, ...sums].sort());
+  expect([...hashes].sort()).toEqual([...transactions, ...sums, deposit_factory.deposit_wasm_hash].sort());
   const ids = new Set(own.match(/\b[GCW][A-Z2-7]{55,}\b/g));
   const listed = Object.values(contracts).map(({ contract }) => contract);
-  expect([...ids].sort()).toEqual([...listed, deployment.deployer, demo.payer, demo.to, comparison.payer, comparison.to].sort());
+  const runs = [demo.payer, demo.to, comparison.payer, comparison.to];
+  const deposits = [deposit_demo.payer, deposit_demo.sweeper, deposit_demo.to, deposit_demo.deposit];
+  expect([...ids].sort()).toEqual([...listed, deployment.deployer, ...runs, ...deposits].sort());
+  for (const { sweep_fee } of deposit_demo.payments) expect(own).toContain(`${Number(sweep_fee) / 1e7} XLM`);
 });
 
 it("the mainnet table in docs/onchain.md repeats the fixtures", () => {

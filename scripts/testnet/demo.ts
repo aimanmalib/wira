@@ -5,20 +5,17 @@
  * the run in `deployments/`. The first steps are the ones the site runs, from `@wira/core/router-demo`.
  */
 import { parseArgs } from "node:util";
-import { ContractNotFoundError, readContract, RpcPool } from "@wira/core";
+import { RpcPool } from "@wira/core";
 import { DEMO_AMOUNT, DEMO_UNIT, runRouterDemo, TestnetClient, type DemoStep } from "@wira/core/router-demo";
 import { Address, Asset, Keypair, nativeToScVal } from "@stellar/stellar-sdk/base";
 import { creditDeposits, findDeposits } from "../../examples/receiver-indexer.js";
 import { loadConfig, loadDeployment, saveDeployment, saveEvidence } from "./files.js";
-import { run } from "./run.js";
+import { expectBuild, run, show, step, units } from "./run.js";
 
 const XLM_AMOUNT = 2n * DEMO_UNIT;
 
 type Found<Name extends DemoStep["step"]> = Extract<DemoStep, { step: Name }>;
 
-const step = (text: string) => console.log(`\n${text}`);
-const show = (label: string, value: string) => console.log(`  ${label.padEnd(12)} ${value}`);
-const units = (amount: bigint) => `${amount / DEMO_UNIT}.${String(amount % DEMO_UNIT).padStart(7, "0")}`;
 
 await run(async () => {
   const { values } = parseArgs({ options: { record: { type: "boolean" } } });
@@ -34,16 +31,8 @@ await run(async () => {
 
   step("0. The contracts on testnet are the builds in fixtures/own-wasm");
   for (const part of ["router", "sample_token", "receiver"] as const) {
-    const { contract, wasm_hash } = deployment[part];
-    let published;
-    try {
-      published = await readContract(pool, contract);
-    } catch (error) {
-      if (!(error instanceof ContractNotFoundError)) throw error;
-      throw new Error("the contracts are gone, so testnet was reset. Run: npm run deploy:testnet");
-    }
-    if (published.wasm_hash !== wasm_hash) throw new Error(`${contract} runs other code than ${wasm_hash}`);
-    show(part, contract);
+    await expectBuild(pool, deployment[part]);
+    show(part, deployment[part].contract);
   }
 
   const payer = Keypair.random();

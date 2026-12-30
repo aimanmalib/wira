@@ -68,11 +68,18 @@ describe("replacing one deployed contract", () => {
     expect(withContract(current, current.deployer, "sample_muxed_token", fresh)).toEqual({ ...rest, sample_muxed_token: fresh });
   });
 
+  it("a new factory drops only the run through deposit addresses", () => {
+    const { deposit_demo: _, ...rest } = current;
+    const factory = { ...current.deposit_factory, contract: "new" };
+    expect(withContract(current, current.deployer, "deposit_factory", factory)).toEqual({ ...rest, deposit_factory: factory });
+  });
+
   it("drops a recorded run that used the old contract", () => {
     const next = withContract(current, current.deployer, "receiver", fresh);
     expect(next).toMatchObject({ receiver: fresh, router: current.router });
     expect(next).not.toHaveProperty("demo");
     expect(next).not.toHaveProperty("comparison");
+    expect(next).not.toHaveProperty("deposit_demo");
   });
 
   it("is refused for another deployer, because the file names only one", () => {

@@ -64,15 +64,7 @@ export async function* runRouterDemo(options: DemoOptions): AsyncGenerator<DemoS
   const mint = await client.call(token, "mint", address(from), amount);
   yield { step: "funded", payer: from, to, id: String(id), amount: String(DEMO_AMOUNT), tx: mint.txHash, ledger: mint.ledger };
 
-  const simulate = (destination: string) =>
-    pool.call("simulateTransaction", (server) => simulateTransfer(server, passphrase, token, from, destination), signal);
-  const plain = readSimulation(token, (await simulate(receiver)).transfer.response);
-  const { transfer, ledger } = await simulate(to);
-  const muxed = readSimulation(token, transfer.response);
-  if (!plain.ok || muxed.error === null) {
-    throw new DemoError("The token should take the C address and refuse the W address");
-  }
-  yield { step: "refused", error: muxed.error, ledger, plain, muxed };
+  yield { step: "refused", ...(await simulateRefusal({ pool, passphrase, token, from, receiver, to, signal })) };
 
   const paid = await client.call(router, "pay", address(token), address(from), address(to), amount);
   yield { step: "routed", tx: paid.txHash };
@@ -84,17 +76,46 @@ export async function* runRouterDemo(options: DemoOptions): AsyncGenerator<DemoS
   yield { step: "event", ...routed, tx: paid.txHash };
 }
 
+interface Refusal {
+  pool: RpcPool;
+  passphrase: string;
+  token: string;
+  from: string;
+  receiver: string;
+  /** W address of `receiver`. */
+  to: string;
+  signal: AbortSignal | undefined;
+}
+
+/** Simulates one unit to the plain address and to the W address. Throws unless the token takes the first and refuses the second. */
+export async function simulateRefusal({ pool, passphrase, token, from, receiver, to, signal }: Refusal) {
+  const simulate = (destination: string) =>
+    pool.call("simulateTransaction", (server) => simulateTransfer(server, passphrase, token, from, destination), signal);
+  const plain = readSimulation(token, (await simulate(receiver)).transfer.response);
+  const { transfer, ledger } = await simulate(to);
+  const muxed = readSimulation(token, transfer.response);
+  if (!plain.ok || muxed.error === null) {
+    throw new DemoError("The token should take the C address and refuse the W address");
+  }
+  return { error: muxed.error, ledger, plain, muxed };
+}
+
 /** Id and amount in the `routed` event that `router` itself emitted, or null when there is none. */
-export function routedEvent(
+export const routedEvent = (transaction: Pick<Api.GetSuccessfulTransactionResponse, "events">, router: string) =>
+  idEvent(transaction, router, "routed");
+
+/** Id and amount in the first event called `event` that `contract` itself emitted, or null when there is none. */
+export function idEvent(
   transaction: Pick<Api.GetSuccessfulTransactionResponse, "events">,
-  router: string,
+  contract: string,
+  event: string,
 ): { id: string; amount: string } | null {
-  for (const event of transaction.events.contractEventsXdr.flat()) {
-    const plain = toPlain(event);
+  for (const emitted of transaction.events.contractEventsXdr.flat()) {
+    const plain = toPlain(emitted);
     const body = field(field(plain, "body"), "v0");
     const topics = field(body, "topics");
     const name = Array.isArray(topics) ? field(topics[0], "symbol") : undefined;
-    if (field(plain, "contract_id") !== router || name !== "routed") continue;
+    if (field(plain, "contract_id") !== contract || name !== event) continue;
     const data = field(body, "data") ?? null;
     const id = muxedIdOf(data);
     const entries = field(data, "map");

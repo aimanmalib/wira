@@ -1,14 +1,15 @@
 /**
  * What a recipient runs: credits deposits on one address to the ids behind it.
  *
- * An id arrives in one of two events, and this reads both:
+ * An id arrives in one of three events, and this reads them all:
  *   - `transfer` of a token that accepts a muxed destination, with `to_muxed_id` in its data;
- *   - `routed` of the router, for a token that does not.
+ *   - `routed` of the router, for a token that does not;
+ *   - `credited` of the deposit factory, when the customer paid a deposit address.
  *
- * A routed payment also makes the token emit a `transfer`, but without an id, so nothing is counted twice.
+ * In the last two the token also emits a `transfer`, but without an id, so nothing is counted twice.
  *
- * Any contract can emit an event that looks like either one. Only tokens listed in `tokens` and only the router named
- * in `router` are believed.
+ * Any contract can emit an event that looks like one of these. Only tokens listed in `tokens`, only the router named in
+ * `router` and only the factory named in `factory` are believed.
  */
 import { field, muxedIdOf, parseAddress, toPlain, type Json, type RpcPool } from "@wira/core";
 import { Address, nativeToScVal } from "@stellar/stellar-sdk/base";
@@ -19,6 +20,8 @@ export interface Receiver {
   /** Token contracts whose balances the recipient trusts. */
   tokens: string[];
   router: string;
+  /** Leave it out when you give out no deposit addresses. */
+  factory?: string;
 }
 
 /** A contract event as plain JSON: values in XDR-JSON form, such as `{ "i128": "5" }`. */
@@ -35,7 +38,7 @@ export interface Deposit {
   token: string;
   /** Smallest unit of the token. */
   amount: bigint;
-  via: "transfer" | "routed";
+  via: "transfer" | "routed" | "credited";
   tx: string;
 }
 
@@ -50,7 +53,10 @@ export function readDeposit(event: ContractEvent, receiver: Receiver): Deposit |
   let amount: Json | undefined;
   if (via === "transfer" && third === receiver.address) {
     token = event.contract;
-  } else if (via === "routed" && event.contract === receiver.router && second === receiver.address) {
+  } else if (
+    ((via === "routed" && event.contract === receiver.router) || (via === "credited" && event.contract === receiver.factory)) &&
+    second === receiver.address
+  ) {
     token = String(third);
   } else {
     return null;
@@ -88,6 +94,9 @@ export async function findDeposits(pool: RpcPool, receiver: Receiver, startLedge
   const filters = [
     { type: "contract" as const, contractIds: receiver.tokens, topics: [[symbol("transfer"), "*", to, "**"]] },
     { type: "contract" as const, contractIds: [receiver.router], topics: [[symbol("routed"), to, "*"]] },
+    ...(receiver.factory === undefined
+      ? []
+      : [{ type: "contract" as const, contractIds: [receiver.factory], topics: [[symbol("credited"), to, "*"]] }]),
   ];
   const deposits: Deposit[] = [];
   let page = await pool.call("getEvents", (server) => server.getEvents({ startLedger, filters, limit: PAGE_SIZE }));

@@ -14,6 +14,10 @@
       "types": "./dist/classify.d.ts",
       "default": "./dist/classify.js"
     },
+    "./deposit-demo": {
+      "types": "./dist/deposit-demo.d.ts",
+      "default": "./dist/deposit-demo.js"
+    },
     "./printable": {
       "types": "./dist/printable.d.ts",
       "default": "./dist/printable.js"

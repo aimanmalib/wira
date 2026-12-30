@@ -32,6 +32,7 @@ npm run build
 | `npm run demand:custom` | mainnet RPC | ids in the real transfers of the custom tokens, over the ledgers of the atlas, about a minute |
 | `npm run demo:testnet` | testnet RPC, friendbot | router demo with a new test key, about 30 seconds |
 | `npm run compare:testnet` | testnet RPC, friendbot | the sample token before and after the change, about a minute |
+| `npm run demo:deposit` | testnet RPC, friendbot | a deposit address, computed, paid twice and emptied twice by a third account, about a minute |
 | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | the live site, testnet | the same router payment, one JSON line for each step; a few runs an hour |
 | `cd contracts && cargo test` | crates.io | contract tests; needs Rust |
 | `npm run fork` | mainnet RPC, crates.io | the contracts on the code and balances of each custom token, in a local host; needs Rust, a few minutes. `WIRA_TOKEN=<contract>` runs one and saves nothing |

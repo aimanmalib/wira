@@ -62,13 +62,15 @@ What Wira does not do, and what its results do not say.
 
 ## The deposit addresses
 
-- **Not deployed yet, and not audited.** The contracts are in `contracts/deposit` and `contracts/deposit-factory`. Do not use them with
-  real funds.
+- **Testnet only, and not audited.** Do not use them with real funds. An address works only on the network of its factory, and a
+  C address does not say which network that is. Money sent to a testnet deposit address on mainnet could not be moved.
 - **They were tested on the mainnet tokens, not used there.** [routes.md](routes.md) is a test in a local host with the payer's signature
   assumed. Nothing was sent.
 - **Not for each token.** The token has to let a contract send its own balance. A token that calls another contract in the
   name of the sender, or pays approved holders only, can refuse. Money sent in such a token could stay at the address.
-- **One `sweep` moves one token.** Somebody has to call it and pay the network fee. I have not measured that fee.
+- **One `sweep` moves one token.** Somebody has to call it and pay the network fee. In the recorded testnet run that was 0.0050719 XLM
+  for the first `sweep` of an address and 0.0006994 XLM for the next one ([onchain.md](onchain.md#the-deposit-address)). With a real
+  token or on mainnet it can differ.
 - **An address that nobody touches for 120 days is archived by the network.** `sweep` restores it in the same call
   ([CAP-66](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0066.md)), which costs more. A test covers a pause of a
   year.

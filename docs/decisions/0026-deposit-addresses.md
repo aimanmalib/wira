@@ -39,4 +39,9 @@ customer, and a test of which tokens can be moved out of one.
 - A deposit address may only be shown for a network that has the factory, and for a token with the way `deposit` in
   `atlas/routes.json`. Money sent to any other one could stay there.
 - Some tokens pay only addresses they know. They refuse a new address, and the router stays the way for them.
+- `depositAddress` in `@wira/core` repeats the computation in TypeScript. It takes the network and the factory as arguments and has
+  no default for either, so no caller gets an address for a network by accident.
+- `npm run demo:deposit` runs on testnet with a customer, a recipient and a third account that calls `sweep`, and stops when the
+  factory gives another address or something exists there before the first payment. The code is in
+  `packages/core/src/deposit-demo.ts`, the way [0013](0013-router-button.md) did it, so the site can run the same steps.
 - A change to `contracts/` changes the hashes, so `npm run fork` and `npm run routes` have to run again.

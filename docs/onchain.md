@@ -9,6 +9,7 @@ Deployer: `GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ`
 | Router | [`CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G`](https://stellar.expert/explorer/testnet/contract/CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G) |
 | Sample token (mock, `WMOCK`) | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) |
 | Sample token after the change (mock, `WMOCKM`) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
+| Deposit factory | [`CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL`](https://stellar.expert/explorer/testnet/contract/CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL) |
 | Demo recipient | [`CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5`](https://stellar.expert/explorer/testnet/contract/CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5) |
 
 The sample tokens are fixtures written for this demo. They have no value and anyone can mint them.
@@ -18,6 +19,8 @@ The sample tokens are fixtures written for this demo. They have no value and any
 | `router.wasm` | `f60c378a68f500c92ffad2c4f81a7c50107821415d89704866aa2c397db23659` |
 | `sample_legacy_token.wasm` | `e9960d73efd1002fccfaae4aa5429a0f2004875170cc063fd553bae4d90e69c3` |
 | `sample_muxed_token.wasm` | `06a2a5b67cefd4f68d9d9c95a801f46b8acecb5601c0a7d76979d2fe68d13e0e` |
+| `deposit_factory.wasm` | `2c9102675a265ec0fdeec3a3a702e62ee4a5d7ed4227612f0f74d779b3d60efa` |
+| `deposit.wasm`, which the factory deploys at each deposit address | `698336153acbc9499e2f362b5eaa73ed53f6d65cb593671ca4bef07de0011bd8` |
 | `omnibus_demo.wasm` | `8a6821937b8386dda877169c2fc89c838a39c4ae7d8e25210373c61cab44627b` |
 
 | Transaction | Hash |
@@ -28,6 +31,9 @@ The sample tokens are fixtures written for this demo. They have no value and any
 | Sample token: create contract | [`67ff9f58b60f1934d095496986a5eef435f6d88c0bded0c9739a3b8921c1fca8`](https://stellar.expert/explorer/testnet/tx/67ff9f58b60f1934d095496986a5eef435f6d88c0bded0c9739a3b8921c1fca8) |
 | Sample token after the change: upload code | [`2485c55032ab3384204f574fc3d0f5e99f88bb824736e9297c70e514856cd693`](https://stellar.expert/explorer/testnet/tx/2485c55032ab3384204f574fc3d0f5e99f88bb824736e9297c70e514856cd693) |
 | Sample token after the change: create contract | [`a804fbc78aa6839a8bf4fd821eb346a39b4b366be9190e71bb4a723cf691cf07`](https://stellar.expert/explorer/testnet/tx/a804fbc78aa6839a8bf4fd821eb346a39b4b366be9190e71bb4a723cf691cf07) |
+| Deposit address: upload code | [`6fe0529ea83dd5390c3a0890111dbdaf429bd37698752908e7a5c9cb72d65e2f`](https://stellar.expert/explorer/testnet/tx/6fe0529ea83dd5390c3a0890111dbdaf429bd37698752908e7a5c9cb72d65e2f) |
+| Deposit factory: upload code | [`fe3f108ec85ca832e361aecbf5cd4f1e0ccc4d721d4bbafcf36e571fcc55868a`](https://stellar.expert/explorer/testnet/tx/fe3f108ec85ca832e361aecbf5cd4f1e0ccc4d721d4bbafcf36e571fcc55868a) |
+| Deposit factory: create contract | [`a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84`](https://stellar.expert/explorer/testnet/tx/a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84) |
 | Demo recipient: upload code | [`2248ed0a701ca526bcc2e8e9c96a51ccea0a5186ca5eaf5b82bc5210171d2fa1`](https://stellar.expert/explorer/testnet/tx/2248ed0a701ca526bcc2e8e9c96a51ccea0a5186ca5eaf5b82bc5210171d2fa1) |
 | Demo recipient: create contract | [`61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d`](https://stellar.expert/explorer/testnet/tx/61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d) |
 
@@ -58,11 +64,30 @@ Its `transfer` event names the id `6128975793934466726`.
 The measurements of both tokens are in [`fixtures/testnet`](../fixtures/testnet), and the
 [README](../README.md#before-and-after-the-change) puts them side by side.
 
+### The deposit address
+
+A customer pays the demo recipient under the id `17975793608560197000`, in the token that refuses the W address
+`WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6LW3EGBD555RD7KI`.
+The deposit address of that id is [`CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF`](https://stellar.expert/explorer/testnet/contract/CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF).
+It was computed without a node, and the factory gives the same one.
+
+| Step | Who | Result |
+|---|---|---|
+| Mint 50 WMOCK | customer `GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K` | [`f00c3a65900231f53a7e0af34afad12725ada4930cbccb3aae5df2871b2e74f4`](https://stellar.expert/explorer/testnet/tx/f00c3a65900231f53a7e0af34afad12725ada4930cbccb3aae5df2871b2e74f4) |
+| 25 WMOCK, a plain `transfer` to the deposit address, where nothing exists yet | customer | [`d1dc3f47fc2cbc1ee1a8a367c5ad4a7dca500cf7efcd3f7cc2f920697b4ce137`](https://stellar.expert/explorer/testnet/tx/d1dc3f47fc2cbc1ee1a8a367c5ad4a7dca500cf7efcd3f7cc2f920697b4ce137), ledger 6520874 |
+| `sweep`: deploys the small contract there and moves the money to the recipient | third account `GBBO7P6KAWGNFSMV7QQL7POVBFYIJZ7RHHYNCTKEP27UPNB44QCEGUCD` | [`1745ae07c24a5609d22b19e18642f33c69d05682b6e460adfd8cfb6bc30cbeea`](https://stellar.expert/explorer/testnet/tx/1745ae07c24a5609d22b19e18642f33c69d05682b6e460adfd8cfb6bc30cbeea), ledger 6520876 |
+| 25 WMOCK to the same address | customer | [`333aea7fcd8de32d1853f942090844bf11a244af161a6c3dfc25f868170a35f9`](https://stellar.expert/explorer/testnet/tx/333aea7fcd8de32d1853f942090844bf11a244af161a6c3dfc25f868170a35f9), ledger 6520877 |
+| `sweep` again | third account | [`7e900fe7ad9bd11fb7765cea6241569fc84f674e495bea28b16324188acbc0aa`](https://stellar.expert/explorer/testnet/tx/7e900fe7ad9bd11fb7765cea6241569fc84f674e495bea28b16324188acbc0aa), ledger 6520878 |
+
+Each `sweep` leaves a `credited` event of the factory with the id and the amount. The third account paid the network fees:
+0.0050719 XLM for the first `sweep`, which deploys, and 0.0006994 XLM for the second. These are two measured
+testnet fees, not a price list.
+
 ### Check it yourself
 
 `npm run demo:testnet` repeats the run with a new payer key and a new id, funded by friendbot. The key stays in memory:
 it is neither printed nor saved.
-`npm run compare:testnet` does the same for the two sample tokens.
+`npm run compare:testnet` does the same for the two sample tokens, and `npm run demo:deposit` for the deposit address.
 
 [`deployments/testnet-evidence`](../deployments/testnet-evidence) keeps the full `getTransaction` answer for every hash
 above, because an RPC endpoint forgets a transaction after about a week and testnet is reset from time to time. The unit

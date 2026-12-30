@@ -59,5 +59,40 @@
     "id": "6128975793934466726",
     "amount": "250000000",
     "pay_tx": "9b1813a87993ad93ef040d5e7212f914973185748895edabdcda2f663e86ea20"
+  },
+  "deposit_factory": {
+    "contract": "CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL",
+    "wasm_hash": "2c9102675a265ec0fdeec3a3a702e62ee4a5d7ed4227612f0f74d779b3d60efa",
+    "upload_tx": "fe3f108ec85ca832e361aecbf5cd4f1e0ccc4d721d4bbafcf36e571fcc55868a",
+    "deploy_tx": "a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84",
+    "deposit_wasm_hash": "698336153acbc9499e2f362b5eaa73ed53f6d65cb593671ca4bef07de0011bd8",
+    "deposit_upload_tx": "6fe0529ea83dd5390c3a0890111dbdaf429bd37698752908e7a5c9cb72d65e2f"
+  },
+  "deposit_demo": {
+    "recorded_at": "2026-12-30T10:54:02.000Z",
+    "payer": "GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K",
+    "sweeper": "GBBO7P6KAWGNFSMV7QQL7POVBFYIJZ7RHHYNCTKEP27UPNB44QCEGUCD",
+    "to": "WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6LW3EGBD555RD7KI",
+    "id": "17975793608560197000",
+    "deposit": "CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF",
+    "mint_tx": "f00c3a65900231f53a7e0af34afad12725ada4930cbccb3aae5df2871b2e74f4",
+    "payments": [
+      {
+        "amount": "250000000",
+        "pay_tx": "d1dc3f47fc2cbc1ee1a8a367c5ad4a7dca500cf7efcd3f7cc2f920697b4ce137",
+        "pay_ledger": 6520874,
+        "sweep_tx": "1745ae07c24a5609d22b19e18642f33c69d05682b6e460adfd8cfb6bc30cbeea",
+        "sweep_ledger": 6520876,
+        "sweep_fee": "50719"
+      },
+      {
+        "amount": "250000000",
+        "pay_tx": "333aea7fcd8de32d1853f942090844bf11a244af161a6c3dfc25f868170a35f9",
+        "pay_ledger": 6520877,
+        "sweep_tx": "7e900fe7ad9bd11fb7765cea6241569fc84f674e495bea28b16324188acbc0aa",
+        "sweep_ledger": 6520878,
+        "sweep_fee": "6994"
+      }
+    ]
   }
 }

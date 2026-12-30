@@ -13,6 +13,7 @@ import { shortError } from "./simulate.js";
 
 type SorobanData = ReturnType<SorobanDataBuilder["build"]>;
 type ScVal = ReturnType<typeof nativeToScVal>;
+type OperationXdr = ReturnType<typeof Operation.extendFootprintTtl>;
 
 /** The contract or the host refused the call, so nothing was sent. */
 export class CallRefusedError extends Error {
@@ -53,18 +54,24 @@ export class TestnetClient {
     return this.submit(new Contract(contract).call(method, ...args));
   }
 
-  /** Keeps a contract and its code readable for `ledgers` more ledgers. A new one is archived after about a week. */
-  extendLife(contract: string, wasmHash: Uint8Array, ledgers: number) {
-    const footprint = new Contract(contract).getFootprint();
-    const code = xdr.LedgerKey.contractCode(new xdr.LedgerKeyContractCode({ hash: wasmHash }));
-    const data = new SorobanDataBuilder().setReadOnly([footprint, code]).build();
+  /** What a function returns. Simulated only: nothing is signed or sent. */
+  async read(contract: string, method: string, ...args: ScVal[]): Promise<ScVal> {
+    const { simulation } = await this.simulate(new Contract(contract).call(method, ...args));
+    if (!simulation.result) throw new Error(`${method} returned nothing`);
+    return simulation.result.retval;
+  }
+
+  /** Keeps contracts and builds readable for `ledgers` more ledgers. A new one is archived after about a week. */
+  extendLife(contracts: string[], wasmHashes: Uint8Array[], ledgers: number) {
+    const keys = [
+      ...contracts.map((contract) => new Contract(contract).getFootprint()),
+      ...wasmHashes.map((hash) => xdr.LedgerKey.contractCode(new xdr.LedgerKeyContractCode({ hash }))),
+    ];
+    const data = new SorobanDataBuilder().setReadOnly(keys).build();
     return this.submit(Operation.extendFootprintTtl({ extendTo: ledgers }), data);
   }
 
-  async submit(
-    operation: ReturnType<typeof Operation.extendFootprintTtl>,
-    footprint?: SorobanData,
-  ): Promise<Api.GetSuccessfulTransactionResponse> {
+  private async simulate(operation: OperationXdr, footprint?: SorobanData) {
     const account = await this.ask("getLedgerEntries", (server) => server.getAccount(this.signer.publicKey()));
     const builder = new TransactionBuilder(account, { fee: FEE, networkPassphrase: this.passphrase })
       .addOperation(operation)
@@ -73,6 +80,11 @@ export class TestnetClient {
     const draft = builder.build();
     const simulation = await this.ask("simulateTransaction", (server) => server.simulateTransaction(draft));
     if (Api.isSimulationError(simulation)) throw new CallRefusedError(shortError(simulation.error));
+    return { draft, simulation };
+  }
+
+  async submit(operation: OperationXdr, footprint?: SorobanData): Promise<Api.GetSuccessfulTransactionResponse> {
+    const { draft, simulation } = await this.simulate(operation, footprint);
     const transaction = assembleTransaction(draft, simulation).build();
     transaction.sign(this.signer);
 
