@@ -15,6 +15,7 @@
   --measure: 41.25rem;
   --touch: 2.75rem;
   --corner: 0.3125rem;
+  color-scheme: light;
   --page: #eef2f1;
   --panel: #ffffff;
   --ink: #13211f;
@@ -22,7 +23,42 @@
   --rule: #c9d3d0;
   --field: #7b8a86;
   --id: #ffd02e;
+  --on-id: #13211f;
+  --id-edge: #13211f;
   --yes: #0a6645;
   --partial: #874a00;
   --no: #a5231c;
+}
+/* Dark follows the device, unless the visitor chose with the button in the header (data-theme). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --page: #0f1a19;
+    --panel: #182625;
+    --ink: #e6eeec;
+    --muted: #a5b5b1;
+    --rule: #33443f;
+    --field: #788a85;
+    --id: #ffd02e;
+    --on-id: #13211f;
+    --id-edge: #ffd02e;
+    --yes: #5fd0a0;
+    --partial: #f0a95a;
+    --no: #ff9188;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --page: #0f1a19;
+  --panel: #182625;
+  --ink: #e6eeec;
+  --muted: #a5b5b1;
+  --rule: #33443f;
+  --field: #788a85;
+  --id: #ffd02e;
+  --on-id: #13211f;
+  --id-edge: #ffd02e;
+  --yes: #5fd0a0;
+  --partial: #f0a95a;
+  --no: #ff9188;
 }

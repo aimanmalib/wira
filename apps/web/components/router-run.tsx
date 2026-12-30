@@ -108,7 +108,7 @@ function outcome(found: DemoStep): ReactNode {
         <>
           <p>{t("run.fundedNote", { amount: whole(found.amount) })}</p>
           <p className="mt-1 font-mono text-small break-all text-ink">
-            {before}<mark className="bg-id text-ink">{id}</mark>{after}
+            {before}<mark className="bg-id text-on-id">{id}</mark>{after}
           </p>
         </>
       );

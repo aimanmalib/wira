@@ -34,6 +34,12 @@
     "text": "CAP-84 does not make every Soroban contract accept `W...` destinations.",
     "url": "https://github.com/TS-mfon/muxflow/blob/b60bd7f1aabc5f64eb3e29e8060b367992f4deb9/README.md#L48"
   },
+  "film": {
+    "id": "1LVo3ptTxFI",
+    "seconds": 67,
+    "watch": "https://youtu.be/",
+    "player": "https://www.youtube-nocookie.com/embed/"
+  },
   "locale": "en",
   "featured": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
   "examples": 3

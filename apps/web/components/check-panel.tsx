@@ -6,6 +6,7 @@ import { printable } from "@wira/core/printable";
 import { askCheck, measuredAt, type Failure } from "@/lib/ask-check";
 import type { CheckAnswer } from "@/lib/check-service";
 import { t } from "@/lib/text";
+import { CheckFailed, CheckRunning } from "./check-progress";
 import { Evidence } from "./evidence";
 import { Payments } from "./payments";
 import { VerdictLabel } from "./verdict";
@@ -33,9 +34,11 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
   const input = useRef<HTMLInputElement>(null);
   const result = useRef<HTMLDivElement>(null);
   const latest = useRef(0);
+  const asked = useRef("");
 
   const check = async (address: string, again = false) => {
     if (input.current && !again) input.current.value = address;
+    asked.current = address;
     const turn = ++latest.current;
     setStep({ step: "working", again });
     const next = await askCheck(address);
@@ -67,6 +70,11 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
 
   const working = step.step === "working";
   const again = "again" in step && step.again;
+  const progress = (kept?: string) => {
+    if (working) return <CheckRunning />;
+    if (step.step !== "failed") return null;
+    return <CheckFailed {...step} kept={kept} onRetry={() => void check(asked.current, again)} />;
+  };
   const wrongInput = step.step === "failed" && !again && WRONG_INPUT.has(step.failure);
   return (
     <section aria-labelledby={`${field}-title`} className="border-2 border-ink bg-panel p-4 sm:p-6" data-step={step.step} data-contract={shown.contract}>
@@ -84,7 +92,7 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
         </button>
         <p className="text-note">{t("check.promise")}</p>
       </div>
-      <div aria-live="polite">{again && <Progress step={step} />}</div>
+      <div aria-live="polite">{again && progress()}</div>
       <Verdicts record={shown} />
 
       <form onSubmit={submit} noValidate className="mt-3 border-t border-ink pt-4">
@@ -126,15 +134,9 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
           ))}
         </div>
       </form>
-      <div id={`${field}-status`} aria-live="polite">{!again && <Progress step={step} />}</div>
+      <div id={`${field}-status`} aria-live="polite">{!again && progress(t("check.kept", { symbol: printable(shown.symbol ?? t("check.unnamed")) }))}</div>
     </section>
   );
-}
-
-function Progress({ step }: { step: Step }) {
-  if (step.step === "working") return <p className="mt-3 text-note">{t("check.workingNote")}</p>;
-  if (step.step !== "failed") return null;
-  return <p className="mt-3 text-note font-bold text-no">{t(`failure.${step.failure}`, { seconds: step.seconds })}</p>;
 }
 
 function Result({ id, record, probeId, cacheMinutes }: { id: string; record: TokenRecord | CheckAnswer; probeId: string; cacheMinutes: number }) {

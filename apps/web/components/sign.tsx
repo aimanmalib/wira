@@ -19,7 +19,7 @@ function Inside({ verdict }: { verdict: Verdict | "plain" }) {
     case "plain":
       return null;
     case "tags_id":
-      return <circle cx="12" cy="12" r="4" className="fill-id stroke-ink" />;
+      return <circle cx="12" cy="12" r="4" className="fill-id stroke-id-edge" />;
     case "drops_id":
     case "accepts_static":
       return <circle cx="12" cy="12" r="4" />;

@@ -251,3 +251,51 @@ test("the atlas is served as the file in the repository", async ({ request }) =>
   const response = await request.get("/api/atlas.json");
   expect(await response.json()).toEqual(atlas);
 });
+
+test("a running check counts the seconds, and a failed one keeps the result and can be tried once more", async ({ page }) => {
+  const answers: (() => void)[] = [];
+  const record = recordWith("tags_id");
+  let calls = 0;
+  await page.route("**/api/check?*", async (route) => {
+    calls += 1;
+    if (calls > 1) return route.fulfill({ status: 200, json: { ...record, checked_at: "2026-12-28T20:00:00.000Z", cache: "miss" } });
+    await new Promise<void>((done) => answers.push(done));
+    return route.fulfill({ status: 502, json: { error: "timeout" } });
+  });
+  await page.goto("/");
+  await check(page, record.contract);
+  await expect(page.getByText(en.check.workingNote)).toBeVisible();
+  await expect(page.getByTestId("elapsed")).toHaveText(en.check.elapsed.replace("{seconds}", "1"));
+  answers.forEach((answer) => answer());
+  await expect(page.getByText(en.failure.timeout)).toBeVisible();
+  await expect(page.getByText(en.check.kept.replace("{symbol}", featured.symbol!))).toBeVisible();
+  await expect(page.locator(`[data-contract=${featured.contract}][data-step=failed]`)).toBeVisible();
+  await expectLayout(page);
+  await page.getByRole("button", { name: en.check.retry }).click();
+  await expect(page.locator(`[data-step=done][data-contract=${record.contract}]`)).toBeVisible();
+});
+
+test("a check that is limited can be tried again after the wait, and a wrong address cannot", async ({ page }) => {
+  await answerWith(page, 429, { error: "rate_limited" }, { "Retry-After": "2" });
+  await page.goto("/");
+  await check(page, atlas.probe.contract);
+  const retry = page.getByRole("button", { name: en.check.retry });
+  await expect(retry).toBeDisabled();
+  await expect(retry).toBeEnabled();
+  await page.unroute("**/api/check?*");
+  await answerWith(page, 400, { error: "invalid_address" });
+  await check(page, "SolvBTC");
+  await expect(page.getByText(en.failure.invalid_address)).toBeVisible();
+  await expect(retry).toHaveCount(0);
+});
+
+test("a result without a payment says so", async ({ page }) => {
+  const record = recordWith("rejects");
+  const dynamic = { ...record.dynamic, holder: null, contract_dest: null, account_dest: null };
+  await answerWith(page, 200, { ...record, dynamic, checked_at: "2026-12-28T20:00:00.000Z", cache: "miss" });
+  await page.goto("/");
+  await check(page, record.contract);
+  const panel = page.locator("[data-step=done]");
+  await expect(panel.getByText(en.check.none)).toBeVisible();
+  await expect(panel.getByText(en.evidence.notSimulated).first()).toBeVisible();
+});

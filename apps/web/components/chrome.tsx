@@ -2,6 +2,7 @@ import icon from "@/app/icon.svg";
 import { site } from "@/lib/site";
 import { t } from "@/lib/text";
 import { PhoneMenu } from "./phone-menu";
+import { ThemeButton } from "./theme-button";
 
 const LINK = "inline-flex min-h-touch min-w-touch items-center justify-center underline-offset-4 hover:underline";
 
@@ -26,12 +27,15 @@ export function Header() {
         <Mark />
         {site.name}
       </a>
-      <nav aria-label={t("nav.sections")} className="text-note">
-        <div className="hidden gap-x-6 md:flex">
-          {links.map(({ href, text }) => <a key={href} href={href} className={LINK}>{text}</a>)}
-        </div>
-        <PhoneMenu label={t("nav.menu")} links={links} />
-      </nav>
+      <div className="flex items-center gap-x-3 text-note">
+        <nav aria-label={t("nav.sections")}>
+          <div className="hidden gap-x-4 md:flex lg:gap-x-6">
+            {links.map(({ href, text }) => <a key={href} href={href} className={LINK}>{text}</a>)}
+          </div>
+          <PhoneMenu label={t("nav.menu")} links={links} />
+        </nav>
+        <ThemeButton />
+      </div>
     </header>
   );
 }

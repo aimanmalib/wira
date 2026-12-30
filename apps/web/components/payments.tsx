@@ -5,6 +5,7 @@ import { printable } from "@wira/core/printable";
 import { muxedIdOf, type SimulationOutcome } from "@wira/core/simulate";
 import { shortAddress } from "@/lib/address";
 import { t } from "@/lib/text";
+import { NoPayment } from "./check-progress";
 import { Id } from "./id";
 import { Sign } from "./sign";
 
@@ -15,7 +16,7 @@ export function Payments({ record, id }: { record: TokenRecord; id: string }) {
 }
 
 export function PaymentPair({ pair, id }: { pair: PaidPair | null; id: string }) {
-  if (!pair) return <p className="mt-3 text-note text-muted">{t("evidence.notSimulated")}</p>;
+  if (!pair) return <NoPayment />;
   return (
     <dl className="mt-3 border-b border-rule text-note">
       <Payment name={t("check.plain")} outcome={pair.control} sign={pair.control.ok ? "plain" : "rejects"}>

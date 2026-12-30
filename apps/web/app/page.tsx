@@ -7,6 +7,7 @@ import { AtlasViews } from "@/components/atlas-views";
 import { BuildTable } from "@/components/build-table";
 import { CheckPanel } from "@/components/check-panel";
 import { DemandSection } from "@/components/demand-section";
+import { FilmSection } from "@/components/film-section";
 import { RouterRun } from "@/components/router-run";
 import { RouterSection } from "@/components/router-section";
 import { Tally } from "@/components/tally";
@@ -45,12 +46,16 @@ export default function Home() {
           <p>
             {t("headline.why")} <a href={site.guide} className="underline">{t("headline.guide")}</a>
           </p>
-          <p className="mt-4 text-note text-muted" data-testid="measured">
+          <p className="mt-1">
+            <a href="#film" className="inline-flex min-h-touch items-center font-bold underline">{t("film.link", { seconds: site.film.seconds })}</a>
+          </p>
+          <p className="mt-1 text-note text-muted" data-testid="measured">
             {[t("headline.measured", { span, ledger: String(atlas.ledger), date: utc(atlas.generated_at) }), split, ...notes].join(" ")}
           </p>
         </div>
       </div>
       <Anatomy probe={atlas.probe} />
+      <FilmSection />
 
       <section id="atlas" aria-labelledby="atlas-title" className="mt-12 scroll-mt-4">
         <h2 id="atlas-title" className="text-heading">{t("atlas.title")}</h2>

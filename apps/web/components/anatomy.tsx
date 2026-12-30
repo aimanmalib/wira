@@ -22,7 +22,7 @@ export function Anatomy({ probe }: { probe: Atlas["probe"] }) {
         <div className="md:col-span-2">
           <dt className="text-small text-muted">{t("anatomy.result")}</dt>
           <dd className="mt-1 font-mono text-body break-all lg:text-lead">
-            {before}<mark className="bg-id text-ink">{id}</mark>{after}
+            {before}<mark className="bg-id text-on-id">{id}</mark>{after}
           </dd>
         </div>
       </dl>

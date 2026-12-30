@@ -4,6 +4,7 @@ import "./globals.css";
 import { Footer, Header } from "@/components/chrome";
 import { pageMetadata } from "@/lib/page-metadata";
 import { site, siteUrl } from "@/lib/site";
+import { APPLY_CHOICE } from "@/lib/theme";
 import { t } from "@/lib/text";
 
 export const metadata: Metadata = {
@@ -16,8 +17,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={site.locale}>
+    <html lang={site.locale} suppressHydrationWarning>
       <head>
+        {/* Before the first paint, so that a chosen theme does not flash. It sets data-theme, which React must not question. */}
+        <script dangerouslySetInnerHTML={{ __html: APPLY_CHOICE }} />
         <link rel="preload" href="/fonts/b612-latin-700.woff2" as="font" type="font/woff2" crossOrigin="" />
         <link rel="preload" href="/fonts/b612-latin-400.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>

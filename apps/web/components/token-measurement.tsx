@@ -6,6 +6,7 @@ import type { Basis, Verdict } from "@wira/core/classify";
 import { askCheck, measuredAt, type Failure } from "@/lib/ask-check";
 import type { CheckAnswer } from "@/lib/check-service";
 import { t } from "@/lib/text";
+import { CheckFailed, CheckRunning } from "./check-progress";
 import { PaymentPair } from "./payments";
 import { VerdictLabel } from "./verdict";
 
@@ -39,9 +40,9 @@ export function TokenMeasurement({ saved, probeId, cacheMinutes }: { saved: Toke
       </div>
       <div aria-live="polite" className="mt-3 max-w-measure text-note">
         <p className="text-muted">{measuredAt(shown, cacheMinutes)}</p>
-        {working && <p className="mt-1">{t("check.workingNote")}</p>}
+        {working && <CheckRunning />}
         {step.step === "done" && <p className="mt-1 font-bold">{t(same ? "token.same" : "token.changed", { ledger: String(saved.ledger) })}</p>}
-        {step.step === "failed" && <p className="mt-1 font-bold text-no">{t(`failure.${step.failure}`, { seconds: step.seconds })}</p>}
+        {step.step === "failed" && <CheckFailed {...step} onRetry={() => void measure()} />}
       </div>
       <div className="mt-8 grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-2">
         <Destination to="w" title={t("evidence.toW")} verdict={verdict.w} basis={basis.w} pair={dynamic.contract_dest} probeId={probeId} />

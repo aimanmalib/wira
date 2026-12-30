@@ -31,6 +31,8 @@
   --color-rule: var(--rule);
   --color-field: var(--field);
   --color-id: var(--id);
+  --color-on-id: var(--on-id);
+  --color-id-edge: var(--id-edge);
   --color-yes: var(--yes);
   --color-partial: var(--partial);
   --color-no: var(--no);
@@ -66,7 +68,6 @@
 
 @layer base {
   html {
-    color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }

@@ -14,7 +14,8 @@
     "fix": "Fix your token",
     "api": "API",
     "limits": "Limits",
-    "source": "GitHub"
+    "source": "GitHub",
+    "dark": "Dark colours"
   },
   "headline": {
     "title": "{tags} of the {total} custom tokens active on Stellar mainnet can carry a customer id.",
@@ -30,6 +31,16 @@
     "measured": "Active means moved in the last {span} ledgers. Measured at ledger {ledger}, {date}.",
     "why": "Exchanges and wallets take deposits from many people at one address. The id inside a muxed address says whose money it is. A contract call has no memo to fall back on.",
     "guide": "Read the Stellar guide"
+  },
+  "film": {
+    "link": "Watch the film ({seconds} seconds)",
+    "title": "The film",
+    "lead": "One token that refuses the customer id, how the check finds out, and the router that gets the payment through.",
+    "note": "It was made with the first, smaller atlas, so its figures differ from the ones on this page.",
+    "play": "Play the film with sound, {seconds} seconds",
+    "source": "The player loads from YouTube when you press play.",
+    "watch": "Open it on YouTube",
+    "frame": "The {name} film"
   },
   "anatomy": {
     "title": "What a muxed address holds",
@@ -87,6 +98,10 @@
     "submit": "Check token",
     "working": "Checking",
     "workingNote": "Simulating transfers on public RPC endpoints. This takes 2 to 30 seconds.",
+    "elapsed": "{seconds} s",
+    "kept": "The result above is still the one of {symbol}.",
+    "retry": "Try once more",
+    "none": "No payment to show",
     "examples": "From the atlas:",
     "unnamed": "unnamed token",
     "evidence": "Show the evidence"
