@@ -18,11 +18,16 @@ describe("the guide for token teams", () => {
 
   it.each([
     ["a line of the change", "+        match id {", "+        match other {"],
+    ["the answer for a build", "W address  Accepts by spec", "W address  Accepts"],
     ["a ledger in a report", `ledger     ${after.record.ledger}`, "ledger     7"],
   ])("is corrected when %s was edited by hand", (_, from, to) => {
     const edited = guide.replace(from, to);
     expect(edited).not.toBe(guide);
     expect(placeFix(edited)).toBe(guide);
+  });
+
+  it("reports on the builds that were deployed", () => {
+    for (const { evidence } of [before, after]) expect(guide).toContain(`wasm hash  ${evidence.wasm_hash}\n`);
   });
 
   it("links the deployed contracts, the payment and both saved measurements", () => {

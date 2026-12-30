@@ -95,6 +95,15 @@ stellar wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
 
 I tried it with Stellar CLI 30.1.0. It is not published on npm, so it runs from a clone only.
 
+A contract that is not deployed yet can be read from its build, without a network. This one is the sample token before the
+change, so the command says that it refuses the address and exits with 1. The sample after the change gives 0:
+
+```sh
+./wira check --wasm fixtures/own-wasm/sample_legacy_token.wasm
+```
+
+It reads the declared type only. Whether the token keeps the id shows once it runs, for example on testnet.
+
 To measure a token of your own on each push, add the action to a GitHub workflow. It fails the job when the token refuses
 the address or drops the id:
 
@@ -275,7 +284,7 @@ what it means for existing callers and how to test it: [docs/fix.md](docs/fix.md
 |---|---|
 | Exchanges and custodians | Look the token up in [the atlas](docs/findings.md) before you offer deposits to M or W addresses. If it refuses them, the deposit fails. If it drops the id, the deposit arrives and nothing says whose it is |
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
-| Token teams | Measure your own contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id. [Guide with the whole change](docs/fix.md) |
+| Token teams | Before you deploy, read the build with `./wira check --wasm <file>`. Measure a deployed contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id. [Guide with the whole change](docs/fix.md) |
 | Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or have the others paid through [the router](#the-router), which is on testnet |
 
 **Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM

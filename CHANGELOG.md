@@ -28,6 +28,8 @@
   the id. `npm run compare:testnet` measures the token before and after it. The README holds the result.
 - A guide for token teams, `docs/fix.md` and the page `/fix`: the change line by line, what it means for existing callers,
   and how to test it before and after. The diff is taken from the source of the two sample tokens.
+- `wira check --wasm <file>` reads a contract build that is not deployed yet and says whether its `transfer` takes M and W
+  addresses, by its spec alone. It needs no network, and exits with 0 for yes, 1 for no and 2 for a file it cannot judge.
 - `npm run deploy:testnet -- --only <contract>` replaces one contract. `contracts/rust-toolchain.toml` pins the Rust version.
 - `GET /badge/<contract>.svg` is a badge with the result of the last scan, for the README of a token.
 - The GitHub action `wira-check` measures a token in a workflow and fails the job on the verdicts you name. `wira check`

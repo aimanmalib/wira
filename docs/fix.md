@@ -74,8 +74,8 @@ A token that takes only plain addresses works as designed. Whether to change it 
 4. The function splits the destination. The balance goes to the base address, and the event names the id if there is one.
 
 The two files also differ in the comment at the top, the name of the struct, the token's name and symbol, and the unit
-tests. `npm run readme:examples` writes the diff and the two reports on this page, and `npm run check:numbers` fails when
-they no longer match the sources and the saved measurements.
+tests. `npm run readme:examples` writes the diff and the reports on this page, and `npm run check:numbers` fails when
+they no longer match the sources, the builds and the saved measurements.
 
 **If your token already takes a `MuxedAddress` and drops the id,** steps 1 and 3 are done. What is missing is the event.
 
@@ -141,7 +141,38 @@ test test::the_payer_authorizes_the_id ... ok
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
-**3. Deploy the new build to testnet, mint a few tokens to an address, and measure that contract.** This is the second
+**3. Read the build before you deploy it.** `--wasm` takes the file that `stellar contract build` made, and needs no
+network, address or key. These are the builds of the two samples:
+
+```text
+$ ./wira check --wasm fixtures/own-wasm/sample_legacy_token.wasm
+file       fixtures/own-wasm/sample_legacy_token.wasm
+wasm hash  e9960d73efd1002fccfaae4aa5429a0f2004875170cc063fd553bae4d90e69c3
+
+W address  Rejects (spec only)
+M address  Rejects (spec only)
+
+spec       transfer(address, address, i128)
+note       Read from the spec in the file. The contract was not run.
+note       A payment to an M or W address will fail, because transfer takes a plain address.
+
+$ ./wira check --wasm fixtures/own-wasm/sample_muxed_token.wasm
+file       fixtures/own-wasm/sample_muxed_token.wasm
+wasm hash  06a2a5b67cefd4f68d9d9c95a801f46b8acecb5601c0a7d76979d2fe68d13e0e
+
+W address  Accepts by spec, id not confirmed
+M address  Accepts by spec, id not confirmed
+
+spec       transfer(address, muxed_address, i128)
+note       Read from the spec in the file. The contract was not run.
+note       Whether the event names the id, the spec cannot say. Deploy to testnet and run wira check there.
+```
+
+The exit code is 1 for the first and 0 for the second, so it can stop a release. It is 2 when the file is not a contract
+build, or has no standard `transfer`. This check reads only the declared type. A token that takes the payment and drops
+the id gets 0 too, which is why the next step runs the contract.
+
+**4. Deploy the new build to testnet, mint a few tokens to an address, and measure that contract.** This is the second
 sample token:
 
 ```text
@@ -168,7 +199,7 @@ Reproduce: ./wira check CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX
 To stop a release on the wrong answer, add `--fail-on rejects,rejects_static,drops_id`. The exit code is then 1 for the
 first token and 0 for the second. [The action](api.md#a-check-in-your-workflow) does the same in a GitHub workflow.
 
-**4. After you upgrade on mainnet, measure once more** with `./wira check <contract>`. The [badge](api.md#a-badge-for-your-token)
+**5. After you upgrade on mainnet, measure once more** with `./wira check <contract>`. The [badge](api.md#a-badge-for-your-token)
 changes with the next scan of the atlas, not at the upgrade.
 
 To see the whole comparison with a new test key, and a payment with an id sent straight to the second token, run

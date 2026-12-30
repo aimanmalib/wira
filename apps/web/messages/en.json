@@ -325,6 +325,8 @@
     "measureDo": "For the first sample the exit code is 1, because it refuses both kinds of address. The holder is an address with a balance to pay from. No signature is needed.",
     "unit": "Test the changed contract",
     "unitDo": "Start from the tests of the sample. They hold both events, the balances and the authorization. This needs Rust.",
+    "build": "Read the build before you deploy it",
+    "buildDo": "This needs no network. The exit code is 0 when transfer takes M and W addresses, and 1 when it refuses them. It reads the declared type only, so the next step shows whether the id is kept.",
     "testnet": "Deploy to testnet and measure that",
     "testnetDo": "Mint a few tokens to an address first. For the second sample the exit code is 0, because it accepts the payment and names the id.",
     "mainnet": "Measure once more after the upgrade",

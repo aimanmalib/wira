@@ -1,21 +1,30 @@
-/** The parts of `docs/fix.md` that are not prose: the change itself, and what `wira check` says before and after it. */
+/** The parts of `docs/fix.md` that are not prose: the change itself, and what `wira check` says before and after it, for the build and for the token. */
 import { readFileSync } from "node:fs";
-import { sampleChange, unifiedDiff, type SavedMeasurement } from "@wira/core";
+import { readWasm, sampleChange, unifiedDiff, type SavedMeasurement } from "@wira/core";
 import { loadComparison } from "./atlas-files.js";
+import { describeWasm, wasmHash } from "./check-wasm.js";
 import { describe } from "./describe.js";
 import { repoPath } from "./files.js";
 
 export const FIX_GUIDE = "docs/fix.md";
 
-/** The guide with its diff and its two reports as the sources and the saved measurements give them. */
+/** The builds of the two sample tokens, as they were deployed. */
+const BUILDS = ["fixtures/own-wasm/sample_legacy_token.wasm", "fixtures/own-wasm/sample_muxed_token.wasm"];
+
+/** The guide with its diff and its reports as the sources, the builds and the saved measurements give them. */
 export function placeFix(guide: string): string {
   const { before, after } = loadComparison();
   const change = unifiedDiff(sampleChange((path) => readFileSync(repoPath(path), "utf8")));
-  return placeBlocks(placeBlocks(guide, "diff", [change]), "text", [report(before), report(after)]);
+  return placeBlocks(placeBlocks(guide, "diff", [change]), "text", [report(before), BUILDS.map(buildReport).join("\n\n"), report(after)]);
 }
 
 function report({ record }: SavedMeasurement): string {
   return `$ ${record.reproduce}\n${describe(record)}`;
+}
+
+function buildReport(file: string): string {
+  const code = readFileSync(repoPath(file));
+  return `$ ./wira check --wasm ${file}\n${describeWasm(file, wasmHash(code), readWasm(code))}`;
 }
 
 /** Fills the fenced blocks of one language in the order they come. */

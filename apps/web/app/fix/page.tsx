@@ -14,6 +14,7 @@ export const metadata = pageMetadata("/fix", t("fix.metaTitle"), t("fix.metaDesc
 const LINK = "inline-flex min-h-touch items-center underline";
 const CALLERS = ["plain", "muxed", "indexer", "payer", "balances", "clients"];
 const LIMITS = ["audit", "decision", "fixed", "indexers", "reset"];
+const AFTER_BUILD = "fixtures/own-wasm/sample_muxed_token.wasm";
 const FAIL_ON = "--fail-on rejects,rejects_static,drops_id";
 
 export default function FixPage() {
@@ -59,6 +60,7 @@ export default function FixPage() {
         <ol className="mt-6 grid gap-8 border-t border-rule pt-6">
           <Step title={t("fix.measure")} text={t("fix.measureDo")} command={`${before.saved.record.reproduce} ${FAIL_ON}`} />
           <Step title={t("fix.unit")} text={t("fix.unitDo")} command="cd contracts && cargo test --locked -p sample-muxed-token" />
+          <Step title={t("fix.build")} text={t("fix.buildDo")} command={`./wira check --wasm ${AFTER_BUILD}`} />
           <Step title={t("fix.testnet")} text={t("fix.testnetDo")} command={`${after.saved.record.reproduce} ${FAIL_ON}`} />
           <Step title={t("fix.mainnet")} text={t("fix.mainnetDo")} command={t("who.tokenCommand")} />
         </ol>

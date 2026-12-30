@@ -25,6 +25,13 @@ describe("the page for token teams", () => {
     expect(after).toMatchObject({ contract: deployment.sample_muxed_token.contract, verdict: { w: "tags_id", m: "tags_id" } });
   });
 
+  it("names a build that is in the repository", () => {
+    const page = read("apps/web/app/fix/page.tsx");
+    const [, file] = /AFTER_BUILD = "([^"]+)"/.exec(page) ?? [];
+    expect(read("fixtures/own-wasm/SHA256SUMS")).toContain(`${deployment.sample_muxed_token.wasm_hash}  ${file!.split("/").at(-1)}`);
+    expect(() => read(file!)).not.toThrow();
+  });
+
   it("reads files that the container build is given", () => {
     const rules = read(".dockerignore").split("\n");
     for (const path of [SAMPLES.before, SAMPLES.after]) {

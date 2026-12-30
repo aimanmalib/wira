@@ -5,6 +5,7 @@ export const OPTIONS = {
   holder: { type: "string" },
   recipient: { type: "string", multiple: true },
   "fail-on": { type: "string" },
+  wasm: { type: "string" },
   rpc: { type: "string" },
   json: { type: "boolean" },
   save: { type: "string" },

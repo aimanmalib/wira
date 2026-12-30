@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
-import { AddressError, ConfigError, ContractNotFoundError, RpcUnreachableError } from "@wira/core";
+import { AddressError, ConfigError, ContractNotFoundError, RpcUnreachableError, WasmError } from "@wira/core";
 import { runAddress } from "./address.js";
 import { runCheck } from "./check.js";
 import { runDemand } from "./demand.js";
@@ -13,6 +13,7 @@ import { runVerify } from "./verify.js";
 const USAGE = `Usage:
   wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--recipient <address>]...
              [--fail-on <verdict>,...] [--rpc <url>] [--json] [--save <file>]
+  wira check --wasm <contract build> [--json]
   wira verify --offline
   wira verify [<token contract>... | --sample <n>] [--rpc <url>]
   wira stats [--json | --markdown]
@@ -22,12 +23,12 @@ const USAGE = `Usage:
   wira address encode <G or C address> <id>
   wira address decode <address>
 
-Exit codes: 0 done, 1 a measurement differs or has a verdict named in --fail-on, 2 wrong input, 3 no RPC endpoint answered.`;
+Exit codes: 0 done, 1 a measurement differs, has a verdict named in --fail-on, or a --wasm build refuses the address, 2 wrong input, 3 no RPC endpoint answered.`;
 
 /** Options each command accepts; an option it would ignore is refused. */
 const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], flags: Flags) => Promise<number> | number }> = {
   address: { flags: [], run: runAddress },
-  check: { flags: ["network", "holder", "recipient", "fail-on", "rpc", "json", "save"], run: runCheck },
+  check: { flags: ["network", "holder", "recipient", "fail-on", "wasm", "rpc", "json", "save"], run: runCheck },
   demand: { flags: ["ledger", "save", "rpc", "markdown"], run: runDemand },
   scan: { flags: ["out", "rpc"], run: runScan },
   stats: { flags: ["json", "markdown"], run: runStats },
@@ -62,7 +63,7 @@ try {
   if (error instanceof UsageError) {
     console.error(`${error.message}\n\n${USAGE}`);
     process.exitCode = ExitCode.input;
-  } else if (error instanceof AddressError || error instanceof ConfigError || error instanceof ContractNotFoundError) {
+  } else if (error instanceof AddressError || error instanceof ConfigError || error instanceof ContractNotFoundError || error instanceof WasmError) {
     console.error(error.message);
     process.exitCode = ExitCode.input;
   } else if (error instanceof RpcUnreachableError) {

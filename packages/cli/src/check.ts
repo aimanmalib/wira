@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { AddressError, VERDICT_LABELS, measureToken, parseAddress, type TokenRecord, type Verdict } from "@wira/core";
+import { runCheckWasm } from "./check-wasm.js";
 import { ExitCode, UsageError } from "./exit.js";
 import { loadConfig } from "./files.js";
 import type { Flags } from "./flags.js";
@@ -7,6 +8,7 @@ import { describe } from "./describe.js";
 import { openPool } from "./pool.js";
 
 export async function runCheck(args: string[], flags: Flags): Promise<number> {
+  if (flags.wasm !== undefined) return runCheckWasm(flags.wasm, args, flags);
   const [contract] = args;
   if (contract === undefined || args.length !== 1) throw new UsageError("Expected one token contract");
   if (parseAddress(contract).kind !== "C") throw new AddressError(`A token contract starts with C, got "${contract}"`);

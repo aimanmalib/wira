@@ -19,3 +19,4 @@ export * from "./spec.js";
 export * from "./stats.js";
 export * from "./strkey.js";
 export * from "./transfer.js";
+export * from "./wasm.js";
