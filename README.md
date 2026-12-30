@@ -6,7 +6,7 @@
 
 <p align="center"><b>Which address should your customer pay on Stellar?</b><br>
 Wira measures how each token treats a customer id, and tells you which kind of address works for it.<br>
-<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/75iHJkT5HsI">▶︎ video, 78 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
+<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/vS6GdV209A0">▶︎ video, 78 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 On Stellar mainnet, 5 of the 35 custom tokens that moved lately name the customer when you pay a deposit address with an id
