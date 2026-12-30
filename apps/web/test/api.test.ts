@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import settings from "../../../wira.config.json" with { type: "json" };
 import { GET as getAtlas } from "../app/api/atlas.json/route";
 import { GET as getCheck } from "../app/api/check/route";
+import { GET as health } from "../app/api/healthz/route";
 import { atlas } from "../lib/atlas";
 import { checkHandler } from "../lib/check-handler";
 import { CheckService } from "../lib/check-service";
@@ -35,6 +36,14 @@ describe("calls from another site", () => {
     const response = await api(async () => recorded[0]!)(request(contract));
     expect(response.status).toBe(200);
     open(response);
+  });
+
+  it("may read that the site is up, and which scan it shows", async () => {
+    const response = health();
+    expect(response.headers.get("Content-Type")).toBe("application/json");
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("*");
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(await response.json()).toEqual({ status: "ok", ledger: atlas.ledger });
   });
 
   it("may read why there is no verdict: 400, 429, 500 and 502", async () => {

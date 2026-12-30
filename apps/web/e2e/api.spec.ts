@@ -27,6 +27,8 @@ test("a page on another origin can read the atlas and an error", async ({ page, 
     return { schema: (await atlas.json()).schema, status: failure.status, failure: await failure.json() };
   }, baseURL!);
   expect(read).toEqual({ schema: atlas.schema, status: 400, failure: { schema: 2, error: "invalid_address" } });
+  const health = await page.request.get("/api/healthz");
+  expect([health.status(), health.headers()["content-type"], await health.json()]).toEqual([200, "application/json", { status: "ok", ledger: atlas.ledger }]);
   // The site finds the files behind this answer when it starts.
   const address = await page.evaluate(async (url) => (await fetch(url)).json(), `${baseURL}/api/address?token=${atlas.sample.custom[0]}&to=${atlas.sample.custom[1]}&id=7`);
   expect(address).toMatchObject({ schema: 1, route: "deposit", address: null, network: "mainnet" });

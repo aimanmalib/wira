@@ -22,6 +22,12 @@ describe("the answers on the first screen", () => {
     expect(text).not.toContain(deployment.deposit_demo.deposit);
   });
 
+  it("offer the twin for each token that needs a contract of Wira, because the panel and the table name it", () => {
+    const needed = answers.filter(({ answer }) => ["deposit", "router"].includes(answer.route));
+    expect(needed.length).toBe(routes.totals.deposit + routes.totals.router);
+    for (const { answer } of needed) expect(answer.twin).toMatchObject({ contract: null, address: null, memo: null });
+  });
+
   it("start with a token that has an address, then show the other two ways", () => {
     expect(site.picks.map(routeOf)).toEqual(["direct", "deposit", "router"]);
     expect(answers.find(({ contract }) => contract === site.picks[0])!.answer.address).toMatch(/^M/);

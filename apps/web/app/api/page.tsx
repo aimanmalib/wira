@@ -57,6 +57,7 @@ export default function ApiPage() {
               </div>
             ))}
           </dl>
+          <p className="mt-3 text-note">{t("api.twin")}</p>
         </section>
         <Endpoint id="check" schema="check" title={t("api.check")} lead={t("api.checkLead")} path={`/api/check?token=${atlas.sample.custom[0]}`} />
         <Endpoint id="atlas" schema="atlas" title={t("api.atlas")} lead={t("api.atlasLead")} path="/api/atlas.json" />

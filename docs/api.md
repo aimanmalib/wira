@@ -314,6 +314,8 @@ From `/api/check`, every other status has the same `schema` and a code in `error
 - A check takes 2 to 30 seconds, and stops after 30. Let the payer continue when no answer comes.
 - `schema` goes up when a field is added, removed or changes its meaning.
 - The atlas does not refresh by itself. Compare its `ledger` with the current one.
+- `GET /api/healthz` answers `{"status":"ok","ledger":…}` while the site is up. The ledger is that of the atlas it serves. It says
+  nothing about the public RPC endpoints.
 - One person runs this service, on one server and without a promise of uptime. To depend on nobody, run
   `./wira check <contract> --json` or the site from a clone.
 

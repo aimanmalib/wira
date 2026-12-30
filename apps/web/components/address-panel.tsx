@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
-import type { AddressAnswer } from "@wira/core";
+import type { AddressAnswer, AddressTwin } from "@wira/core";
 import type { Verdict } from "@wira/core/classify";
 import { shortAddress } from "@/lib/address";
 import type { ExampleAnswer } from "@/lib/answers";
@@ -29,12 +29,14 @@ interface Props {
   /** Contracts with a button of their own. The first is chosen at the start. */
   picks: string[];
   example: Customer;
+  /** A recorded payment through a twin, on testnet. */
+  twinShown: string;
 }
 
 const FIELD = "h-12 w-full min-w-0 rounded-control border border-field bg-panel px-3 text-body text-ink";
 
 /** Pick a token, and the way to pay one customer in it is there at once. */
-export function AddressPanel({ tokens, picks, example }: Props) {
+export function AddressPanel({ tokens, picks, example, twinShown }: Props) {
   const find = (contract: string) => tokens.find((token) => token.contract === contract)!;
   const [chosen, setChosen] = useState(picks[0]!);
   const [state, setState] = useState<State>({ step: "example", answer: find(chosen).answer });
@@ -107,8 +109,8 @@ export function AddressPanel({ tokens, picks, example }: Props) {
             {t(`answer.failure.${failure}`)}
           </p>
         )}
-        {state.step === "example" && <Answer answer={state.answer} customer={example} own={false} />}
-        {state.step === "own" && <Answer answer={state.answer} customer={state.customer} own />}
+        {state.step === "example" && <Answer answer={state.answer} customer={example} own={false} twinShown={twinShown} />}
+        {state.step === "own" && <Answer answer={state.answer} customer={state.customer} own twinShown={twinShown} />}
       </div>
 
       <Fold title={t("answer.ownTitle")} as="h2" wideTitle className="mt-4 md:border-t md:border-rule md:pt-3">
@@ -167,48 +169,111 @@ const SIGNS: Record<AddressAnswer["route"], Verdict | "plain"> = {
   not_measured: "unknown",
 };
 
-/** Where the button is that shows this way on testnet. */
-const SHOWN_AT: Partial<Record<AddressAnswer["route"], string>> = { deposit: "#run", router: "#run-router" };
+/** Where the page shows a way at work on testnet. */
+const PLAIN_SHOWN = "#run";
+const ROUTER_SHOWN = "#run-router";
 
-function Answer({ answer, customer: { to, id }, own }: { answer: AddressAnswer; customer: Customer; own: boolean }) {
-  const { route, address, reason, evidence, call } = answer;
+const LINK = "inline-flex min-h-touch items-center font-bold underline";
+
+interface Shown {
+  customer: Customer;
+  /** The visitor typed this customer. Otherwise it is the example. */
+  own: boolean;
+}
+
+function Answer({ answer, customer, own, twinShown }: Shown & { answer: AddressAnswer; twinShown: string }) {
+  const { route, address, reason, evidence, twin } = answer;
   const sign = SIGNS[route];
-  // A way without an address and without a contract to call: it was tested, and the contract is not on this network.
-  const missing = SHOWN_AT[route] !== undefined && address === null && call === null;
+  const plain = route === "deposit";
+  // The event of these tokens loses the id, so the way is a contract of Wira. The others need none of them.
+  const ways = plain || route === "router";
   return (
     <div data-route={route} data-own={own}>
       <p className={`flex items-start gap-2.5 text-lead leading-snug font-bold ${sign === "plain" ? "text-partial" : TONE[sign]}`}>
         <Sign verdict={sign} />
         {t(`answer.${route}`, { kind: address?.[0] ?? "" })}
       </p>
-      {address !== null && (
-        <div className="mt-2">
-          {own ? <CopyCommand command={address} label={t("answer.copy")} /> : (
-            <p className="font-mono text-note break-all" data-testid="address">
-              {route === "direct" ? <MuxedAddress>{address}</MuxedAddress> : address}
+      {ways ? (
+        <>
+          <ul className="mt-2 border-b border-rule">
+            {twin && <TwinWay twin={twin} customer={customer} own={own} shown={twinShown} />}
+            {plain && <PlainWay answer={answer} customer={customer} own={own} />}
+          </ul>
+          {route === "router" && (
+            <p className="mt-2 text-note">
+              {t("answer.refusesPlain")} {t("answer.software")}{" "}
+              <a href={ROUTER_SHOWN} className="underline">{t("answer.testnet")}</a>
             </p>
           )}
-          <p className="mt-1 text-note text-muted">
-            {!own && <b className="text-ink">{t("answer.example")} </b>}
-            {t("answer.for", { to: shortAddress(to) })} <Id>{id}</Id>
-          </p>
+        </>
+      ) : (
+        <>
+          {address !== null && <Payable address={address} muxed customer={customer} own={own} />}
+          <p className="mt-2 text-note">{reason}</p>
+        </>
+      )}
+      {evidence && evidence.ledger !== null && (
+        <p className="mt-1 text-small text-muted">{t(`answer.evidence.${evidence.kind}`, { ledger: String(evidence.ledger) })}</p>
+      )}
+    </div>
+  );
+}
+
+function TwinWay({ twin: { contract, address, memo }, customer, own, shown }: Shown & { twin: AddressTwin; shown: string }) {
+  return (
+    <li data-way="twin" className="border-t border-rule py-2.5">
+      <h3 className="text-note font-bold">{t("answer.twin.title")}</h3>
+      <p className="mt-0.5 text-note">{t("answer.twin.lead", { kind: customer.to.startsWith("G") ? "M" : "W" })}</p>
+      {contract === null || address === null ? <NotYet href={shown} label={t("answer.twin.shown")} /> : (
+        <div className="mt-2 grid gap-2 text-note">
+          <p className="font-bold">{t("answer.twin.contract")}</p>
+          <CopyCommand command={contract} label={t("answer.twin.copyContract")} />
+          <div>
+            <p className="font-bold">{t("answer.twin.address")}</p>
+            <Payable address={address} muxed customer={customer} own={own} />
+          </div>
+          {memo && <p>{t("answer.twin.memo", { to: shortAddress(memo.address) })} <Id>{memo.memo}</Id></p>}
+          <p>{t("answer.twin.never")}</p>
         </div>
       )}
-      {missing && (
-        <p className="mt-1 text-note">
-          <b>{t("answer.notYet")}</b>{" "}
-          <a href={SHOWN_AT[route]} className="inline-flex min-h-touch items-center font-bold underline">{t("answer.testnet")}</a>
-        </p>
-      )}
-      <p className={`text-note ${missing ? "" : "mt-2"}`}>{reason}</p>
+    </li>
+  );
+}
+
+function PlainWay({ answer: { address, call }, customer, own }: Shown & { answer: AddressAnswer }) {
+  return (
+    <li data-way="plain" className="border-t border-rule py-2.5">
+      <h3 className="text-note font-bold">{t("answer.plain.title")}</h3>
+      <p className="mt-0.5 text-note">{t("answer.plain.lead")}</p>
+      {address === null ? <NotYet href={PLAIN_SHOWN} label={t("answer.testnet")} /> : <Payable address={address} customer={customer} own={own} />}
       {call && (
         <p className="mt-2 text-note">
           {t("answer.call", { function: call.function })} <code className="text-small break-all">{call.contract}</code>
         </p>
       )}
-      {evidence && evidence.ledger !== null && (
-        <p className="mt-1 text-small text-muted">{t(`answer.evidence.${evidence.kind}`, { ledger: String(evidence.ledger) })}</p>
+    </li>
+  );
+}
+
+function NotYet({ href, label }: { href: string; label: string }) {
+  return (
+    <p className="flex flex-wrap items-center gap-x-2 text-note">
+      <span>{t("answer.notYet")}</span> <a href={href} className={LINK}>{label}</a>
+    </p>
+  );
+}
+
+/** An address that can be paid, with the customer it stands for. The one of the example has no button to copy it. */
+function Payable({ address, muxed = false, customer: { to, id }, own }: Shown & { address: string; muxed?: boolean }) {
+  return (
+    <div className="mt-2">
+      {own ? <CopyCommand command={address} label={t("answer.copy")} /> : (
+        <p className="font-mono text-note break-all" data-testid="address">{muxed ? <MuxedAddress>{address}</MuxedAddress> : address}</p>
       )}
+      <p className="mt-1 text-note text-muted">
+        {!own && <b className="text-ink">{t("answer.example")} </b>}
+        {t("answer.for", { to: shortAddress(to) })} <Id>{id}</Id>
+      </p>
     </div>
   );
 }

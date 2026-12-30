@@ -1,4 +1,5 @@
 import { summarizeBuilds } from "@wira/core";
+import deployments from "../../../deployments/testnet.json" with { type: "json" };
 import settings from "../../../wira.config.json" with { type: "json" };
 import { AddressPanel } from "@/components/address-panel";
 import { Anatomy } from "@/components/anatomy";
@@ -22,7 +23,7 @@ import { example, exampleAnswers, reach, routes, wayOf } from "@/lib/answers";
 import { atlas, buildsFinding, examples, headline, rows, tally, utc } from "@/lib/atlas";
 import { entryOf } from "@/lib/atlas-filter";
 import { recordedDeposit, recordedRun } from "@/lib/recorded-run";
-import { repositoryFile, site } from "@/lib/site";
+import { explorerUrl, repositoryFile, site } from "@/lib/site";
 import { t } from "@/lib/text";
 
 const MINUTE_MS = 60_000;
@@ -43,7 +44,7 @@ export default function Home() {
           </p>
         </div>
         <div className="lg:row-span-2">
-          <AddressPanel tokens={exampleAnswers()} picks={site.picks} example={example} />
+          <AddressPanel tokens={exampleAnswers()} picks={site.picks} example={example} twinShown={explorerUrl("testnet", "tx", deployments.twin_demo.pay_tx)} />
         </div>
         <div className="max-lg:mt-4">
           <Reach />

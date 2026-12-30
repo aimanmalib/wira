@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name}: which address should your customer pay on Stellar?",
-    "description": "Pick a Stellar token and see which kind of address names your customer: an M or W address, a plain address for each customer, or a router. Measured on mainnet."
+    "description": "Pick a Stellar token and see which kind of address names your customer: an M or W address, a plain address for each customer, or the twin of the token. Measured on mainnet."
   },
   "nav": {
     "skip": "Skip to the content",
@@ -34,14 +34,30 @@
     "token": "Token",
     "picks": "Three examples",
     "direct": "Give this customer this {kind} address",
-    "deposit": "Give each customer a plain address of their own",
-    "router": "Let the payer call the router",
+    "deposit": "Two ways name this customer",
+    "router": "One way names this customer",
     "none": "No way to pay this customer worked",
     "not_measured": "Not measured",
     "example": "Example, not to be paid.",
     "for": "For {to} and customer",
     "notYet": "Not on mainnet yet.",
     "testnet": "See it work on testnet",
+    "twin": {
+      "title": "From a wallet: the twin of the token",
+      "lead": "The payer adds the twin as a token and sends it to an {kind} address with the customer number. The token itself moves straight to you. No wallet was tried yet.",
+      "contract": "Add this token to the wallet",
+      "address": "Then send it to this address",
+      "never": "Do not pay this address with the token itself. The number can get lost.",
+      "memo": "If the wallet has a memo field, it may take {to} with this memo instead:",
+      "copyContract": "Copy token",
+      "shown": "See it paid on testnet"
+    },
+    "plain": {
+      "title": "From anywhere: a plain address for each customer",
+      "lead": "The customer pays a normal transfer to an address of their own. Anyone can then move the money on to you, and that event names the customer."
+    },
+    "refusesPlain": "This token refuses a new plain address.",
+    "software": "Software that calls contracts can use the router.",
     "call": "Contract that has {function}:",
     "evidence": {
       "test": "Tested on the code and balances of this token at ledger {ledger}. Nothing was sent.",
@@ -68,8 +84,8 @@
   "way": {
     "column": "Way to pay an id, tested",
     "direct": "M or W address",
-    "deposit": "Plain address for each customer",
-    "router": "Call to the router",
+    "deposit": "Twin or plain address",
+    "router": "Twin of the token",
     "none": "None worked",
     "note": "The last column is a test of the contracts of this site on the code and balances of each token. Nothing was sent, and those contracts are not on mainnet yet.",
     "all": "Each payment of the test"
@@ -557,10 +573,11 @@
     "way": {
       "direct": "An M or W address in address. Show it to the customer.",
       "deposit": "A plain address for this customer, once the contract is on the network. On mainnet address is null for now.",
-      "router": "The payer calls pay of the router. There is no address to show.",
+      "router": "No plain address works. Use twin. Software can call pay of the router instead.",
       "none": "No way to pay an id worked in the test.",
       "not_measured": "The token was not tested, so there is no address. The reason has the command that measures it."
     },
+    "twin": "The field twin is the way from a wallet: a contract to add as a token, and the address to send it to. On mainnet both are null for now. When twin is null, no twin was shown to work for this token.",
     "check": "One token, measured now",
     "checkLead": "Simulates transfers of the token on mainnet, as the form on the home page does. Nothing is sent. Add network=testnet to ask about a testnet token.",
     "atlas": "The atlas",

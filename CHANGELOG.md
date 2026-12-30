@@ -45,6 +45,8 @@
   `examples/receiver-indexer.ts` credits the payment, only for a twin of a factory that the recipient named.
 - `wira address` and `GET /api/address` have a field `twin`: the contract, the M or W address and, for an account, the G address with a
   memo. On mainnet it says that the twin is not there yet, and gives no address.
+- The first screen shows both ways for a token that loses the id: the twin, to pay from a wallet, and a plain address for each customer.
+  For a token that refuses a new plain address it shows the twin alone. `GET /api/healthz` answers in JSON.
 - `npm run supply` asks each custom token of the atlas for its supply. The result is `atlas/supply.json` and `docs/supply.md`, and the
   site shows it for each token. Tokens with a public label come first in the table, and the others say that they have none.
 - `wira address --token … --to … --id …` and `GET /api/address` say which address one customer should pay, and why. They give an address only
