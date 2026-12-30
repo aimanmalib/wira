@@ -54,6 +54,11 @@ test("a search finds each token that is folded away", async ({ page }) => {
     await expect(visibleRows(page)).toHaveCount(1);
     await expect(visibleRows(page)).toHaveAttribute("data-contract", contract);
   }
+  // More matches than the list starts with, and most of them without a label.
+  const many = choose(custom, { ...EVERYTHING, query: "a" });
+  expect(many.length).toBeGreaterThan(first.size + site.busiestOnPhone);
+  await search.fill("a");
+  await expect(visibleRows(page)).toHaveCount(many.length);
   await search.fill("");
   await expect(visibleRows(page)).toHaveCount(first.size);
   await unfold(page, "[data-view=token] select");
