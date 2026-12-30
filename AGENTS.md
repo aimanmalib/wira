@@ -25,13 +25,14 @@ npm run build
 | `./wira check <contract>` | mainnet RPC | verdict for W and M, 2 to 20 seconds |
 | `./wira check <contract> --fail-on rejects,drops_id` | mainnet RPC | the same, with exit code 1 when a verdict is one of these |
 | `./wira check --wasm <file>` | none | what a contract build declares, before it is deployed; exit code 0 when `transfer` takes M and W addresses, 1 when it refuses them |
-| `./wira address --token <contract> --to <G or C address> --id <id> --json` | none | which address this customer should pay, or `null` with the reason; add `--network testnet` for the sample tokens |
+| `./wira address --token <contract> --to <G or C address> --id <id> --json` | none | which address this customer should pay, or `null` with the reason; add `--network testnet` for the sample tokens. `twin` in the answer is the way through the twin of the token |
 | `stellar wira check <contract>` | mainnet RPC | the same command as a Stellar CLI plugin; needs `node_modules/.bin` on the `PATH` |
 | `./wira demand` | mainnet RPC | share of the latest XLM and USDC transfers that carry a deposit tag, about 30 seconds |
 | `npm run demand:github` | GitHub search, no key | public repositories whose README names these addresses, under a minute |
 | `npm run compare:wallet` | none | the rule of a wallet next to the measurement of each custom token |
 | `npm run demand:custom` | mainnet RPC | ids in the real transfers of the custom tokens, over the ledgers of the atlas, about a minute |
 | `npm run supply` | mainnet RPC | the supply that each custom token reports, under a minute; writes `atlas/supply.json` and `docs/supply.md` |
+| `npm run demo:twin` | testnet RPC, friendbot | a token refuses an M address, then a plain `transfer` of its twin names the id, under a minute |
 | `npm run demo:testnet` | testnet RPC, friendbot | router demo with a new test key, about 30 seconds |
 | `npm run compare:testnet` | testnet RPC, friendbot | the sample token before and after the change, about a minute |
 | `npm run demo:deposit` | testnet RPC, friendbot | a deposit address, computed, paid twice and emptied twice by a third account, about a minute |
@@ -46,7 +47,7 @@ npm run build
 
 - `packages/core`: address codec, RPC pool, simulation, classification. `packages/cli`: the `wira` command.
 - `apps/web`: the site. Its text is in `messages/en.json`.
-- `contracts`: `router`, `deposit` and `deposit-factory` (a plain address for each customer id), `fork` (tests on mainnet tokens), `sample-legacy-token` (a mock), `sample-muxed-token` (the same mock after the change) and `omnibus-demo` (the demo recipient).
+- `contracts`: `router`, `deposit` and `deposit-factory` (a plain address for each customer id), `twin` and `twin-factory` (a second contract for a token, whose `transfer` keeps the id), `fork` (tests on mainnet tokens), `sample-legacy-token` (a mock), `sample-muxed-token` (the same mock after the change) and `omnibus-demo` (the demo recipient).
 - `atlas`, `fixtures`: recorded measurements. `deployments`: testnet addresses and recorded transactions.
 - `.github/actions/wira-check`: the GitHub action. It runs `./wira check` from its own checkout.
 - `docs/schema`: JSON Schemas of the API answers and the atlas. A changed field needs a new `schema` number there and in the code.

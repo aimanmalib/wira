@@ -40,7 +40,7 @@ clone. That took 85 seconds, and its last line starts with `PASS`.
 | 5 of the 35 tokens keep the id | `./wira verify --offline` | 1 s | Node 22.12 |
 | The list still holds on mainnet, for five random tokens | `./wira verify --sample 5` | 3 s | Node, network |
 | A plain deposit address names the customer | `npm run demo:deposit` | 33 s | Node, network |
-| The router pays a token that refuses W, and names the customer | `npm run demo:testnet` | 19 s | Node, network |
+| A plain transfer of a token's twin names the customer | `npm run demo:twin` | 26 s | Node, network |
 | 33 of the 35 reach the right customer, in the test | `npm run fork` | 6 min 54 s | Rust, network |
 | A wallet's rule and the tokens differ for 13 of the 35 | `npm run compare:wallet` | 1 s | Node |
 | The figures in these texts come from the saved measurements | `npm run check:numbers` | 1 s | Node |
@@ -68,8 +68,11 @@ the address has to say who paid. You cannot tell from the name or symbol of a to
 2. **The token refuses the id or drops it (21 tokens).** Give each customer [a plain contract address](#the-deposit-address)
    made from your address and the id. It is the same for each later deposit, and it can be paid before anything exists there.
    One call then moves the money to you and names the id in an event.
-3. **The token accepts approved addresses only (7 tokens).** A new address would be refused, so the payer calls
-   [the router](#the-router). The money goes straight to your approved address, and an event names the id.
+3. **The token accepts approved addresses only (7 tokens).** A new address would be refused, so the customer pays with
+   [the twin](#the-twin-of-a-token) of the token. The money goes straight to your approved address, and an event names the id.
+
+In the test the twin works for each of these 33 tokens. For software that calls contracts itself there is also a router,
+and `wira address` lists the third group as `router`.
 
 For the other 2 tokens no payment worked. Each token with its way: [docs/routes.md](docs/routes.md). To ask for one customer:
 
@@ -77,8 +80,8 @@ For the other 2 tokens no payment worked. Each token with its way: [docs/routes.
 ./wira address --token CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN --to CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5 --id 42
 ```
 
-This one answers `deposit` without an address, because the factory is not on mainnet. The same question is open to any
-site at [`/api/address`](docs/api.md).
+This one answers `deposit` and offers a twin, both without an address, because the factories are not on mainnet. The same
+question is open to any site at [`/api/address`](docs/api.md).
 
 ## Findings
 
@@ -173,6 +176,7 @@ Besides those [at the top](#check-each-claim):
 | The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](#how-to-run) | `wira` in the list |
 | The change makes a token accept and name the id | `npm run compare:testnet` | the first sample token `rejects`, the second `tags_id`, then a payment credited to its id |
 | The site pays a deposit address on testnet | `curl -N -X POST https://wira.sasateguh.com/api/demo/deposit` | one line for each step: `refused`, `address`, then `paid` and `credited` twice, with new transactions |
+| The router pays a token that refuses W, and names the customer | `npm run demo:testnet` | the direct payment refused, then two payments credited to one id |
 | The site runs the router too | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | one line for each step: `refused`, then `routed` with a new transaction |
 | The rules of the router and the sample tokens hold | `cd contracts && cargo test` | passing tests; needs Rust |
 | The recorded testnet run took place | [docs/onchain.md](docs/onchain.md) | links to each transaction |
@@ -189,6 +193,8 @@ Everything I deployed is on testnet. The mainnet tokens belong to other teams an
 | Contract on testnet | Address |
 |---|---|
 | Deposit factory | [`CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL`](https://stellar.expert/explorer/testnet/contract/CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL) |
+| Twin factory | [`CBMBKTEL4G4CDGBWEZ7HK2TPGTZAQSMDBZKIOJKG3S2DSW6JG77SYOMT`](https://stellar.expert/explorer/testnet/contract/CBMBKTEL4G4CDGBWEZ7HK2TPGTZAQSMDBZKIOJKG3S2DSW6JG77SYOMT) |
+| Twin of the sample token | [`CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH`](https://stellar.expert/explorer/testnet/contract/CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH) |
 | Router | [`CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G`](https://stellar.expert/explorer/testnet/contract/CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G) |
 | Sample token (mock) | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) |
 | Sample token after the change (mock) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
@@ -197,7 +203,9 @@ Everything I deployed is on testnet. The mainnet tokens belong to other teams an
 A customer paid a deposit address in
 [`d1dc3f47…b4ce137`](https://stellar.expert/explorer/testnet/tx/d1dc3f47fc2cbc1ee1a8a367c5ad4a7dca500cf7efcd3f7cc2f920697b4ce137), and
 [`1745ae07…0cbeea`](https://stellar.expert/explorer/testnet/tx/1745ae07c24a5609d22b19e18642f33c69d05682b6e460adfd8cfb6bc30cbeea) moved the money to the recipient
-and named the id. The payment through the router is
+and named the id. Another paid through the twin in
+[`ed8af280…d57be63`](https://stellar.expert/explorer/testnet/tx/ed8af280283065c49f64948c1080a1a3b3340258798bf0c76061dea28d57be63).
+The payment through the router is
 [`efa8d7bd…3406a23`](https://stellar.expert/explorer/testnet/tx/efa8d7bd5829e6ab0bf5fa8315206f7b4ee0058dbda5ac8e607d6bdb53406a23).
 The other hashes, with the recorded RPC answer for each, are in [docs/onchain.md](docs/onchain.md).
 
@@ -275,7 +283,7 @@ All answers: [the evidence file](atlas/evidence/CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQC
 | Where | What runs there | Sends a transaction |
 |---|---|---|
 | Stellar mainnet | Reads of contract specs and events, and simulated transfers: `wira check`, `wira scan`, `wira verify` and the form on the site | Never |
-| Stellar testnet | [The deposit factory, the router, two sample tokens and the demo recipient](docs/onchain.md), all deployed. `npm run demo:deposit` and `npm run demo:testnet` pay through the first two, and so do the two buttons on the site. `npm run compare:testnet` pays the changed token directly | Yes, with test keys and test funds |
+| Stellar testnet | [The deposit factory, the twin factory with one twin, the router, two sample tokens and the demo recipient](docs/onchain.md), all deployed. `npm run demo:deposit`, `npm run demo:twin` and `npm run demo:testnet` pay through the first three. The two buttons on the site pay a deposit address and the router. `npm run compare:testnet` pays the changed token directly | Yes, with test keys and test funds |
 | Your computer, no network | `./wira verify --offline` derives each verdict again from [atlas/evidence](atlas/evidence), with the same code as a live check | No |
 | [wira.sasateguh.com](https://wira.sasateguh.com) | The atlas as measured at the ledger shown, a live check when you ask, and the testnet buttons | On testnet only |
 
@@ -293,18 +301,21 @@ On testnet the first `sweep` cost 0.0050719 XLM in fees and the next one 0.00069
 path. Code: [contracts/deposit-factory/src/lib.rs](contracts/deposit-factory/src/lib.rs). Reasons and earlier work:
 [decision 0026](docs/decisions/0026-deposit-addresses.md).
 
-### The router
+### The twin of a token
 
-The router has one function, `pay(token, from, to, amount)`:
+A twin is a second contract for one token. It holds nothing: its balances, symbol and decimals are those of the token.
 
-1. The payer authorizes all four arguments, so nobody else can change the id.
-2. The router splits `to` into its base address and its id. An address without an id is refused.
-3. It reads the balance of the base address and calls the token's own `transfer`, from the payer straight to that address.
-4. It reads the balance again. The difference is the amount that arrived, which is smaller if the token takes a fee.
-5. It emits a `routed` event with the base address, the token, the payer, that amount and the id.
+1. Its address follows from the factory and the token, so anyone can compute it. Anyone can open it, once for each token.
+2. The customer calls `transfer` of the twin, as for any token, with an M or W address as the recipient.
+3. The twin calls the token's own `transfer`, from the customer straight to the base address.
+4. It emits the standard `transfer` event with the id and the amount that arrived.
 
-The router holds no money and has no storage, administrator or upgrade path. The recipient has to read events from a
-router it knows; [examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how. Code:
+The recipient credits events only from a twin whose address its factory gives;
+[examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how. There is no administrator, no allowance and no
+upgrade path. No wallet was tried with it yet. Code: [contracts/twin/src/lib.rs](contracts/twin/src/lib.rs). Reasons:
+[decision 0031](docs/decisions/0031-token-twin.md).
+
+**The router** does the same for software that calls contracts itself, with one function, `pay(token, from, to, amount)`:
 [contracts/router/src/lib.rs](contracts/router/src/lib.rs).
 
 ### Before and after the change
@@ -396,7 +407,7 @@ Checked on 29 December 2026. I found no published list of which mainnet tokens a
 |---|---|
 | Atlas | Real mainnet measurements, taken once. It does not refresh by itself |
 | `wira check` and the form on the site | Real, on public mainnet RPC endpoints when you ask |
-| Deposit factory and router | Real contracts on testnet. Not audited, not on mainnet |
+| Deposit factory, twin factory and router | Real contracts on testnet. Not audited, not on mainnet |
 | 33 of the 35 with Wira | A test on the real code and balances of each token. The signature of the payer is assumed. Not a payment |
 | Token in the testnet demos | Mock, written so that something refuses W. No value |
 | Token after the change | Mock on testnet, not audited. It shows the change, and is not a complete token to copy |

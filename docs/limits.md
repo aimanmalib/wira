@@ -83,8 +83,11 @@ What Wira does not do, and what its results do not say.
 
 ## The twin of a token
 
-- **Not deployed yet, and not audited.** It was tested in a local host on the code and balances of the mainnet tokens
-  ([routes.md](routes.md)), with the payer's signature assumed. No wallet was tried with it.
+- **Testnet only, and not audited.** Do not use it with real funds. One twin is open there, for the sample token
+  ([onchain.md](onchain.md#the-twin-of-the-sample-token)). For the mainnet tokens it was tested in a local host on their code and
+  balances ([routes.md](routes.md)), with the payer's signature assumed. No wallet was tried with it.
+- **A memo alone does not reach it.** The id has to be in the address. A G address with a memo works only in a wallet that turns the
+  two into an M address before it calls the contract.
 - **It is not a copy of the token and not a complete token.** It has no `approve`, `transfer_from` or `burn`, so an application that
   needs an allowance has to use the token itself.
 - **It cannot pay where the token cannot.** A paused token, or a recipient that the token does not approve, stops the twin too.
@@ -92,7 +95,7 @@ What Wira does not do, and what its results do not say.
 - **A wallet that lists the token and its twin shows the same balance twice.** There is one balance. The name of the twin ends in
   ", with customer id".
 - **A recipient has to know the factory.** Credit only the events of the twin whose address that factory gives for a token you accept.
-- **A payer has to know it too.** Add a twin only at an address that Wira gave or that the factory computes. Another contract can look the
+- **A payer has to know it too.** Add a twin only at an address that Wira gave or that `twin_of` of the factory gives. Another contract can look the
   same and ask for a signature that moves the token somewhere else.
 - **It cannot be changed.** A fix means a new factory, with new addresses.
 
