@@ -1,11 +1,12 @@
 # API for wallets
 
-Two addresses answer in JSON, so a wallet can ask before the payer signs. You need no key, and a page on any site can call
-them from the browser. Both only read: nothing is sent to the network.
+Three addresses answer in JSON, so a wallet can ask before the payer signs, and a service can ask which address to show. You need no
+key, and a page on any site can call them from the browser. They only read: nothing is sent to the network.
 
 | Address | Answer | Schema |
 |---|---|---|
 | `GET /api/check?token=<contract>` | One token, simulated on mainnet when you ask. Add `network=testnet` for a testnet token | [check.schema.json](schema/check.schema.json) |
+| `GET /api/address?token=<contract>&to=<address>&id=<id>` | Which address this customer should pay. Add `network=testnet` for a sample token | [address.schema.json](schema/address.schema.json) |
 | `GET /api/atlas.json` | Every token of the last scan. The same file as [atlas/mainnet.json](../atlas/mainnet.json) | [atlas.schema.json](schema/atlas.schema.json) |
 
 ## Two calls
@@ -151,6 +152,78 @@ export async function warningBeforeSend(token: string, to: string): Promise<stri
 }
 ```
 
+## Which address should a customer pay?
+
+`GET /api/address` takes the token, the address that should hold the money, and the id of the customer. This asks for XAUM.
+The recipient is an example, so put your own there before you show the answer to anyone:
+
+```sh
+CONTRACT=CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO
+TREASURY=GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7
+curl "https://wira.sasateguh.com/api/address?token=$CONTRACT&to=$TREASURY&id=7"
+```
+
+The whole answer, with line breaks added:
+
+```json
+{
+  "schema": 1,
+  "route": "direct",
+  "address": "MAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCAAAAAAAAAAAA7SBC",
+  "network": "mainnet",
+  "reason": "The token names the id of this M address in its event. The customer pays it with a normal transfer.",
+  "evidence": {
+    "kind": "simulation",
+    "file": "atlas/mainnet.json",
+    "ledger": 66255357,
+    "tx": []
+  },
+  "call": null
+}
+```
+
+| `route` | `address` | What to do |
+|---|---|---|
+| `direct` | The W or M address | The customer pays it with a normal transfer, and the event of the token names the id |
+| `deposit` | A plain address of this customer alone | The customer pays it with a normal transfer. Then anyone calls `sweep` with the values in `call`, which moves the money on and names the id |
+| `router` | `null` | The payer calls `pay` with the values in `call`, `from` and `amount`. The contract in `call` is not an address to send tokens to |
+| `none` | `null` | No way to pay an id worked in the test |
+| `not_measured` | `null` | The token was not tested. `reason` has the command that measures what it does with an id |
+
+- **An address is given only for a proven way.** On mainnet the ways come from [a test](routes.md) on the code and balances of the
+  tokens. Nothing was sent in it.
+- **The deposit factory and the router are not on mainnet.** For a mainnet token with `deposit` or `router`, `address` and `call` are
+  `null`, and `reason` says so.
+- **An address belongs to one network.** A C address does not say which, so check `network`. With `network=testnet` the API answers for the
+  two sample tokens in [onchain.md](onchain.md).
+- Status 400 comes with `invalid_token`, `invalid_to`, `invalid_id` or `unknown_network` in `error`. The recipient has to be a G or C
+  address, and the id a whole number below 2^64. Send it as text: a JavaScript number is not exact above 2^53.
+- The answer comes from files, so it does not count against the limit of the checks.
+
+`./wira address --token <contract> --to <address> --id <id> --json` gives the same answer from a clone, without a network. The example
+is in [examples/address-for-customer.ts](../examples/address-for-customer.ts), for the page of a service that takes deposits:
+
+```ts
+const WIRA = "https://wira.sasateguh.com";
+
+/** The address a deposit page shows to one customer, or null when this token has none yet. */
+export async function addressForCustomer(token: string, treasury: string, customer: bigint): Promise<string | null> {
+  const question = new URLSearchParams({ token, to: treasury, id: String(customer), network: "mainnet" });
+  const response = await fetch(`${WIRA}/api/address?${question}`);
+  if (!response.ok) throw new Error(`Wira answered with status ${response.status}`);
+  const answer = (await response.json()) as { schema: number; route: string; address: string | null; network: string };
+  if (answer.schema !== 1 || answer.network !== "mainnet") throw new Error("This answer is not one this page knows");
+
+  switch (answer.route) {
+    case "direct": // An M or W address. The transfer names the customer.
+    case "deposit": // An address of this customer alone. Call sweep after a payment, then credit the id it names.
+      return answer.address;
+    default: // The payer would have to call the router, or nothing is known to work.
+      return null;
+  }
+}
+```
+
 ## A badge for your token
 
 `https://wira.sasateguh.com/badge/<contract>.svg` is an image with the result of the last scan. In the README of a token:
@@ -199,7 +272,7 @@ public RPC endpoint answers, the action leaves a notice, the job goes on and bot
 
 ## Errors
 
-Every other status has the same `schema` and a code in `error`, for example `{"schema":2,"error":"not_found"}`.
+From `/api/check`, every other status has the same `schema` and a code in `error`, for example `{"schema":2,"error":"not_found"}`.
 
 | Status | `error` | Meaning |
 |---|---|---|

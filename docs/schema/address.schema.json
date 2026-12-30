@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aimanmalib/wira/main/docs/schema/address.schema.json",
+  "title": "Answer of GET /api/address and of wira address --json",
+  "oneOf": [{ "$ref": "#/$defs/answer" }, { "$ref": "#/$defs/failure" }],
+  "$defs": {
+    "answer": {
+      "description": "Status 200.",
+      "type": "object",
+      "required": ["schema", "route", "address", "network", "reason", "evidence", "call"],
+      "properties": {
+        "schema": { "const": 1 },
+        "route": {
+          "enum": ["direct", "deposit", "router", "none", "not_measured"],
+          "description": "The simplest way that was shown to work for this token."
+        },
+        "address": {
+          "type": ["string", "null"],
+          "pattern": "^([CG][A-Z2-7]{55}|[MW][A-Z2-7]{68})$",
+          "description": "What the customer can pay with a normal transfer, on `network` only. Null when there is no such address."
+        },
+        "network": { "type": "string" },
+        "reason": { "type": "string", "description": "For a person to read. The wording can change without a new `schema`." },
+        "evidence": { "oneOf": [{ "$ref": "#/$defs/evidence" }, { "type": "null" }] },
+        "call": { "oneOf": [{ "$ref": "#/$defs/call" }, { "type": "null" }] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "route": { "enum": ["router", "none", "not_measured"] } } },
+          "then": { "properties": { "address": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "route": { "enum": ["direct", "none", "not_measured"] } } },
+          "then": { "properties": { "call": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "route": { "const": "not_measured" } } },
+          "then": { "properties": { "evidence": { "type": "null" } } },
+          "else": { "properties": { "evidence": { "type": "object" } } }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["kind", "file", "ledger", "tx"],
+      "properties": {
+        "kind": {
+          "enum": ["test", "simulation", "payment"],
+          "description": "`test`: the contracts ran on the code and balances of mainnet, and nothing was sent. `simulation`: a transfer was simulated. `payment`: transactions on this network."
+        },
+        "file": { "type": "string", "description": "File in the repository." },
+        "ledger": { "type": ["integer", "null"], "minimum": 1 },
+        "tx": { "type": "array", "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+      },
+      "additionalProperties": false
+    },
+    "call": {
+      "description": "A contract call that is part of the way.",
+      "type": "object",
+      "required": ["contract", "function", "args"],
+      "properties": {
+        "contract": { "type": "string", "pattern": "^C[A-Z2-7]{55}$", "description": "The contract to call. Not an address to pay." },
+        "function": { "enum": ["pay", "sweep"], "description": "The payer calls `pay` instead of a transfer. Anyone calls `sweep` after one." },
+        "args": {
+          "type": "object",
+          "required": ["token", "to"],
+          "properties": {
+            "token": { "type": "string", "pattern": "^C[A-Z2-7]{55}$" },
+            "to": { "type": "string", "pattern": "^[MW][A-Z2-7]{68}$" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "failure": {
+      "description": "Status 400.",
+      "type": "object",
+      "required": ["schema", "error"],
+      "properties": {
+        "schema": { "const": 1 },
+        "error": { "enum": ["invalid_token", "invalid_to", "invalid_id", "unknown_network"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

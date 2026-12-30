@@ -68,6 +68,9 @@ What Wira does not do, and what its results do not say.
   assumed. Nothing was sent.
 - **Not for each token.** The token has to let a contract send its own balance. A token that calls another contract in the
   name of the sender, or pays approved holders only, can refuse. Money sent in such a token could stay at the address.
+- **`wira address` and `/api/address` do not look at the recipient.** The test paid one contract address. A token with approved holders can
+  still refuse yours, and nothing checks that the address exists or that you can spend from it. The answer rests on the ledger of the
+  test, so send a small amount first.
 - **One `sweep` moves one token.** Somebody has to call it and pay the network fee. In the recorded testnet run that was 0.0050719 XLM
   for the first `sweep` of an address and 0.0006994 XLM for the next one ([onchain.md](onchain.md#the-deposit-address)). With a real
   token or on mainnet it can differ.

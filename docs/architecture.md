@@ -12,6 +12,7 @@ flowchart TD
   C --> A[atlas/mainnet.json]
   C --> CLI[wira check]
   C --> API[site: /api/check]
+  R[atlas/routes.json and deployments] --> ANS[wira address, site: /api/address]
   A --> SITE[site: table]
   A --> F[docs/findings.md]
   RPC --> T[demand: count deposit tags]
@@ -24,7 +25,7 @@ flowchart TD
 
 | Part | Role |
 |---|---|
-| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code, `router-demo.ts` runs the router on testnet, `deposit-address.ts` computes a deposit address without a node, `deposit-demo.ts` runs one on testnet |
+| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code, `router-demo.ts` runs the router on testnet, `deposit-address.ts` computes a deposit address without a node, `deposit-demo.ts` runs one on testnet, `address-answer.ts` says which address a customer should pay |
 | `packages/cli` | The `wira` command, the figures check and `npm run judge` |
 | `apps/web` | A Next.js site: the atlas, a page and a badge for each token, and a page about the [API](api.md). The table comes from files at build time, the check and the testnet run call the same functions as the commands |
 | `contracts/router` | `pay` moves a token from payer to base address and publishes the id |
@@ -39,6 +40,6 @@ Two rules hold it together:
 - **Evidence first.** A live check saves parsed RPC answers and derives the record from them. The same function derives it
   again offline, so a reader can repeat the reasoning without a network.
 - **One record for a token.** `wira check --json`, the atlas and `/api/check` return the same fields, described
-  in [schema](schema).
+  in [schema](schema). `wira address --json` and `/api/address` call one function too.
 
 The router and the measurement do not depend on each other. Reasons are in [decisions](decisions).

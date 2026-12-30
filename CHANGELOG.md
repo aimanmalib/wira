@@ -37,6 +37,8 @@
   a third account empty it. `examples/receiver-indexer.ts` also credits these deposits.
 - `npm run fork` tests the router and the deposit addresses on the code and balances of each custom token of the atlas. The result
   is `atlas/routes.json` and `docs/routes.md`.
+- `wira address --token … --to … --id …` and `GET /api/address` say which address one customer should pay, and why. They give an address only
+  for a way that was tested with this token, on a network that has the contract. `examples/address-for-customer.ts` uses the API.
 - `wira check --wasm <file>` reads a contract build that is not deployed yet and says whether its `transfer` takes M and W
   addresses, by its spec alone. It needs no network, and exits with 0 for yes, 1 for no and 2 for a file it cannot judge.
 - `npm run deploy:testnet -- --only <contract>` replaces one contract. `contracts/rust-toolchain.toml` pins the Rust version.

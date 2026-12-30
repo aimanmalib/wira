@@ -25,6 +25,7 @@ npm run build
 | `./wira check <contract>` | mainnet RPC | verdict for W and M, 2 to 20 seconds |
 | `./wira check <contract> --fail-on rejects,drops_id` | mainnet RPC | the same, with exit code 1 when a verdict is one of these |
 | `./wira check --wasm <file>` | none | what a contract build declares, before it is deployed; exit code 0 when `transfer` takes M and W addresses, 1 when it refuses them |
+| `./wira address --token <contract> --to <G or C address> --id <id> --json` | none | which address this customer should pay, or `null` with the reason; add `--network testnet` for the sample tokens |
 | `stellar wira check <contract>` | mainnet RPC | the same command as a Stellar CLI plugin; needs `node_modules/.bin` on the `PATH` |
 | `./wira demand` | mainnet RPC | share of the latest XLM and USDC transfers that carry a deposit tag, about 30 seconds |
 | `npm run demand:github` | GitHub search, no key | public repositories whose README names these addresses, under a minute |
