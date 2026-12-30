@@ -7,6 +7,7 @@ test("the menu leads to the API page, and from there back to the atlas, down to 
   await followMenu(page, en.nav.api);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.api.title);
   await expect(page.getByText(`/api/check?token=${atlas.sample.custom[0]}`)).toBeVisible();
+  await expect(page.locator("#address")).toContainText("/api/address?token=");
   await expect(page.getByRole("region", { name: en.api.exampleLabel })).toContainText("export async function warningBeforeSend");
   await expect(page.locator("#verdicts dt")).toHaveCount(Object.keys(atlas.totals.w.verdicts).length);
   await expectLayout(page);
@@ -29,6 +30,8 @@ test("a page on another origin can read the atlas and an error", async ({ page, 
   // The site finds the files behind this answer when it starts.
   const address = await page.evaluate(async (url) => (await fetch(url)).json(), `${baseURL}/api/address?token=${atlas.sample.custom[0]}&to=${atlas.sample.custom[1]}&id=7`);
   expect(address).toMatchObject({ schema: 1, route: "deposit", address: null, network: "mainnet" });
-  const closed = await page.evaluate((api) => fetch(`${api}/api/demo/router`, { method: "POST", body: "x" }).then(() => "read", () => "refused"), baseURL!);
-  expect(closed).toBe("refused");
+  for (const demo of ["router", "deposit"]) {
+    const closed = await page.evaluate((url) => fetch(url, { method: "POST", body: "x" }).then(() => "read", () => "refused"), `${baseURL}/api/demo/${demo}`);
+    expect(closed).toBe("refused");
+  }
 });

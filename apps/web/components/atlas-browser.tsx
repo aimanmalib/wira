@@ -61,7 +61,7 @@ export function AtlasBrowser({ rows, label, smallBelow }: { rows: (Entry & { row
         {t("filter.shown", { count: shown.length, total })}
       </p>
       {shown.length > 0 ? (
-        <TableFrame first={t("atlas.token")} label={label}>{shown.map(({ row }) => row)}</TableFrame>
+        <TableFrame first={t("atlas.token")} label={label} way>{shown.map(({ row }) => row)}</TableFrame>
       ) : (
         <div className="border border-ink bg-panel px-4 py-8 md:px-5" data-testid="no-match">
           <p className="text-lead font-bold">{t("filter.none")}</p>

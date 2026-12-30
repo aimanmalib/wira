@@ -47,7 +47,12 @@
 - `GET /badge/<contract>.svg` is a badge with the result of the last scan, for the README of a token.
 - The GitHub action `wira-check` measures a token in a workflow and fails the job on the verdicts you name. `wira check`
   takes `--fail-on` for any other CI.
-- The first screen of the site shows the census, one sign for each token, and a payment in SolvBTC that is already open: it
+- The site opens with an answer: pick a token, and the address to give a customer is there with its reason. Two rows of signs
+  compare the tokens that name the customer today with those that do in the test of the contracts. The table of the atlas shows
+  the way for each token.
+- `POST /api/demo/deposit` and a second button pay a deposit address on testnet twice and have a third account empty it. Both
+  buttons share one queue and one limit.
+- Below that, the site shows the census, one sign for each token, and a payment in SolvBTC that is already open: it
   succeeds to a plain address and fails with an id. "Measure again now" repeats it on mainnet. Phones get a full menu.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.

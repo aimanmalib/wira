@@ -1,3 +1,4 @@
+import { routes } from "@/lib/answers";
 import { t } from "@/lib/text";
 
 type State = "works" | "testnet" | "mock" | "missing";
@@ -5,6 +6,7 @@ type State = "works" | "testnet" | "mock" | "missing";
 const PARTS: [part: string, state: State][] = [
   ["atlas", "works"],
   ["check", "works"],
+  ["deposit", "testnet"],
   ["router", "testnet"],
   ["sample", "mock"],
   ["wallet", "missing"],
@@ -21,7 +23,7 @@ export function Wired({ date }: { date: string }) {
           <div key={part} className="grid gap-x-6 gap-y-1 border-t border-rule py-3.5 md:grid-cols-[14rem_9rem_minmax(0,1fr)]">
             <dt className="font-bold">{t(`wired.${part}`)}</dt>
             <dd className={`font-bold ${TONE[state]}`}>{t(`wired.${state}`)}</dd>
-            <dd className="text-muted">{t(`wired.${part}Note`, { date })}</dd>
+            <dd className="text-muted">{t(`wired.${part}Note`, { date, total: routes.totals.tokens })}</dd>
           </div>
         ))}
       </dl>

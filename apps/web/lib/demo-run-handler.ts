@@ -1,27 +1,28 @@
 import type { FindClient } from "./client-ip";
-import { RunRefusedError, type RouterDemoService, type RunLine, type RunRefusal } from "./router-demo-service";
+import { RunRefusedError, type Demo, type DemoRunService, type RunRefusal } from "./demo-run-service";
 
 export type RunRejection = RunRefusal | "unexpected_input" | "disabled";
 
-interface Options {
-  service: Pick<RouterDemoService, "start">;
+interface Options<Step> {
+  demo: Demo<Step>;
+  service: DemoRunService;
   enabled: boolean;
   findClient: FindClient;
 }
 
 /**
- * POST /api/demo/router
+ * POST /api/demo/router and POST /api/demo/deposit
  *
  * Takes no input: the scenario is fixed. Answers one JSON object a line, each sent as soon as its step is done.
  */
-export function routerDemoHandler({ service, enabled, findClient }: Options) {
+export function demoRunHandler<Step>({ demo, service, enabled, findClient }: Options<Step>) {
   return async (request: Request): Promise<Response> => {
     if (!enabled) return rejection(404, "disabled");
     if (new URL(request.url).search !== "" || (await hasBody(request))) return rejection(400, "unexpected_input");
     const visit = new AbortController();
     const leave = () => visit.abort();
     try {
-      const lines = service.start(findClient(request.headers), visit.signal);
+      const lines = service.start(demo, findClient(request.headers), visit.signal);
       request.signal.addEventListener("abort", leave, { once: true });
       if (request.signal.aborted) leave();
       return new Response(stream(lines, leave), {
@@ -53,7 +54,7 @@ async function hasBody({ body }: Request): Promise<boolean> {
   }
 }
 
-function stream(lines: AsyncGenerator<RunLine, void, undefined>, leave: () => void): ReadableStream<Uint8Array> {
+function stream(lines: AsyncGenerator<unknown, void, undefined>, leave: () => void): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
   let gone = false;
   return new ReadableStream({

@@ -7,6 +7,7 @@ import { Sign } from "@/components/sign";
 import { TokenMeasurement } from "@/components/token-measurement";
 import { TONE } from "@/components/verdict";
 import { shortAddress } from "@/lib/address";
+import { wayOf } from "@/lib/answers";
 import { atlas } from "@/lib/atlas";
 import { pageMetadata } from "@/lib/page-metadata";
 import { t } from "@/lib/text";
@@ -40,6 +41,7 @@ export default async function TokenPage({ params }: Props) {
   const record = await recordOf(params);
   const { contract, activity, wasm_hash, verdict } = record;
   const twins = sameBuild(atlas, record);
+  const way = wayOf(contract);
   const outcomes = [verdict.w, verdict.m].map(outcomeOf);
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
@@ -92,7 +94,8 @@ export default async function TokenPage({ params }: Props) {
         {outcomes.some((outcome) => outcome === "refuses" || outcome === "drops") && (
           <p className="mt-4 flex flex-wrap gap-x-6 text-note">
             <a href="/fix" className={LINK}>{t("token.fix")}</a>
-            {outcomes.includes("refuses") && <a href="/#router" className={LINK}>{t("token.router")}</a>}
+            {way === "deposit" && <a href="/#run" className={LINK}>{t("token.deposit")}</a>}
+            {way === "router" && <a href="/#router" className={LINK}>{t("token.router")}</a>}
           </p>
         )}
       </section>

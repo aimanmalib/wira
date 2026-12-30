@@ -6,9 +6,10 @@ import { t } from "@/lib/text";
 import { Id } from "./id";
 import { Sign } from "./sign";
 
-const { demo, router, sample_token, receiver } = deployments;
+const { demo, router, deposit_factory, sample_token, receiver } = deployments;
 const CONTRACTS = [
   { name: "router.routerId", ...router },
+  { name: "router.factoryId", ...deposit_factory },
   { name: "router.sampleId", ...sample_token },
   { name: "router.receiverId", ...receiver },
 ];

@@ -8,19 +8,19 @@
 <a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/75iHJkT5HsI">▶︎ video, 78 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-16 of the 35 custom tokens that moved in the last 100,000 ledgers could not be paid to one: 15 confirmed by simulation, 1
-by the contract spec alone. 13 of the 35 took the payment and dropped the id.
+5 of the 35 custom tokens that moved in the last 100,000 ledgers keep a customer id. The other tokens refuse the payment, drop
+the id, or could not be confirmed.
 
 Protocol 30 lets one contract receive at any number of W addresses, one for each customer. The Ideas tab of this event asks
 for it: "One contract, a million deposit addresses." Before a team builds that, it needs to know which tokens such a
 contract can receive. Wira measures it.
 
-![The first screen of the Wira site: 5 of the 35 custom tokens active on Stellar mainnet can carry a customer id, one sign for each token by result, and a payment in SolvBTC that succeeds to a plain address and fails with an id](docs/images/site.png)
+![The first screen of the Wira site: which address should your customer pay? XAUM is chosen, and the answer is an M address with the customer id marked. Two rows of signs show 5 of the 35 custom tokens today, and 33 of the 35 with Wira, tested, not sent](docs/images/site.png)
 
 ## Check it in two minutes
 
-1. Open [wira.sasateguh.com](https://wira.sasateguh.com). The SolvBTC result is on the first screen: paying a plain address
-   succeeds, and paying the same address with a customer id fails. Press "Measure again now" for a fresh mainnet answer.
+1. Open [wira.sasateguh.com](https://wira.sasateguh.com). The first screen says which address to give a customer for
+   each token. "Run it on testnet" pays a deposit address there. "Measure again now" asks mainnet for a fresh answer.
 2. Run `npm ci && npm run judge` in a fresh clone. It needs Node 22.12 or later and nothing else. The last line starts
    with `PASS`.
 3. Contract ids and transaction hashes are in [docs/onchain.md](docs/onchain.md). What is mocked or unfinished is in
@@ -138,6 +138,7 @@ npm run build:web && npm start --workspace @wira/web    # http://localhost:3000
 | The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](#how-to-run) | `wira` in the list |
 | The router pays a token that refuses W | `npm run demo:testnet` | one refusal, two payments, both credited to one id |
 | The change makes a token accept and name the id | `npm run compare:testnet` | the first sample token `rejects`, the second `tags_id`, then a payment credited to its id |
+| The site pays a deposit address on testnet | `curl -N -X POST https://wira.sasateguh.com/api/demo/deposit` | one line for each step: `refused`, `address`, then `paid` and `credited` twice, with new transactions |
 | The site runs the router too | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | one line for each step: `refused`, then `routed` with a new transaction |
 | The rules of the router and the sample tokens hold | `cd contracts && cargo test` | passing tests; needs Rust |
 | The recorded testnet run took place | [docs/onchain.md](docs/onchain.md) | links to each transaction |

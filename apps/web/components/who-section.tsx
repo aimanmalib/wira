@@ -10,7 +10,7 @@ const READERS = [
   { reader: "exchange", href: "#atlas" },
   { reader: "wallet", href: "/api" },
   { reader: "token", href: "/fix", command: true },
-  { reader: "vault", href: "#router" },
+  { reader: "vault", href: "#run" },
 ];
 
 export function WhoSection() {

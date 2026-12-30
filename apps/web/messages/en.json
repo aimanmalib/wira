@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "{name}: which Stellar tokens can be paid to a muxed address",
-    "description": "A measured table of Stellar tokens that accept, refuse or lose the id of M and W addresses, with a live check and a testnet router for the ones that refuse."
+    "title": "{name}: which address should your customer pay on Stellar?",
+    "description": "Pick a Stellar token and see which kind of address names your customer: an M or W address, a plain address for each customer, or a router. Measured on mainnet."
   },
   "nav": {
     "skip": "Skip to the content",
@@ -17,6 +17,61 @@
     "source": "GitHub",
     "dark": "Dark colours"
   },
+  "hero": {
+    "title": "Which address should your customer pay?",
+    "lead": "A deposit address with a customer id works only if the token keeps the id. On Stellar mainnet {today} of the {total} active custom tokens do. Pick a token and see which kind of address works."
+  },
+  "reach": {
+    "today": "of the {total} name the customer today.",
+    "todayNote": "Paid to an M or W address, measured on mainnet.",
+    "withWira": "of the {total} with Wira, tested, not sent.",
+    "withWiraNote": "A test on the real token code and balances, with the signature of the payer assumed. The contracts are on testnet and not audited."
+  },
+  "answer": {
+    "label": "The address for one customer",
+    "token": "Token",
+    "picks": "Three examples",
+    "direct": "Give this customer this {kind} address",
+    "deposit": "Give each customer a plain address of their own",
+    "router": "Let the payer call the router",
+    "none": "No way to pay this customer worked",
+    "not_measured": "Not measured",
+    "example": "Example, not to be paid.",
+    "for": "For {to} and customer",
+    "notYet": "Not on mainnet yet.",
+    "testnet": "See it work on testnet",
+    "call": "Contract that has {function}:",
+    "evidence": {
+      "test": "Tested on the code and balances of this token at ledger {ledger}. Nothing was sent.",
+      "simulation": "Simulated on mainnet at ledger {ledger}. Nothing was sent.",
+      "payment": "Paid at ledger {ledger}."
+    },
+    "ownTitle": "Use your own address",
+    "to": "Your address",
+    "toPlaceholder": "G… or C…",
+    "id": "Customer number",
+    "submit": "Get the answer",
+    "asking": "Looking it up",
+    "copy": "Copy address",
+    "others": "XLM, USDC and other Stellar Asset Contracts are not in this list. The network keeps the id for them.",
+    "measure": "Measure any other token",
+    "failure": {
+      "invalid_token": "This is not a token contract. Choose one from the list.",
+      "invalid_to": "Enter an address of your own that starts with G or C, with all 56 characters. A token contract cannot be used.",
+      "invalid_id": "Enter a whole number from 0 to 18446744073709551615.",
+      "unknown_network": "This network is not known here.",
+      "offline": "The site could not be reached. Check your connection and ask again."
+    }
+  },
+  "way": {
+    "column": "Way to pay an id, tested",
+    "direct": "M or W address",
+    "deposit": "Plain address for each customer",
+    "router": "Call to the router",
+    "none": "None worked",
+    "note": "The last column is a test of the contracts of this site on the code and balances of each token. Nothing was sent, and those contracts are not on mainnet yet.",
+    "all": "Each payment of the test"
+  },
   "headline": {
     "title": "{tags} of the {total} custom tokens active on Stellar mainnet can carry a customer id.",
     "titleApart": "Of the {total} custom tokens active on Stellar mainnet, {tagsW} can carry a customer id in a W address and {tagsM} in an M address.",
@@ -30,7 +85,8 @@
     "split": "Of the {refused} that refuse, {simulated} are confirmed by simulation and {spec} by the contract spec alone.",
     "measured": "Active means moved in the last {span} ledgers. Measured at ledger {ledger}, {date}.",
     "why": "Exchanges and wallets take deposits from many people at one address. The id inside a muxed address says whose money it is. A contract call has no memo to fall back on.",
-    "guide": "Read the Stellar guide"
+    "guide": "Read the Stellar guide",
+    "measure": "Measure a token now"
   },
   "film": {
     "link": "Watch the film ({seconds} seconds)",
@@ -201,7 +257,8 @@
     "badgeLead": "A badge for your README. It shows the result of the last scan and links to this page.",
     "badgeAlt": "The badge of this token",
     "fix": "Change the token to carry an id",
-    "router": "See the testnet router for tokens like this"
+    "router": "See the testnet router for tokens like this",
+    "deposit": "See a deposit address on testnet for tokens like this"
   },
   "builds": {
     "finding": "The {total} tokens run on {builds} builds of contract code. The {busiest} busiest builds emitted {share}% of those transfers, and each of them refuses both kinds of address.",
@@ -224,25 +281,12 @@
     "transfers": "Transfers: {transfers}"
   },
   "run": {
-    "title": "Run the workaround on testnet",
-    "lead": "Pay a token that refuses W addresses, first directly and then through the router. Each step shows what the network answered.",
-    "button": "Run it on testnet",
     "again": "Run it again",
     "working": "Running…",
-    "time": "About 30 seconds, no wallet.",
-    "label": "Testnet only. The token is a mock, written to refuse W addresses, and has no value.",
     "listLive": "Steps of this run",
     "waiting": "Another run is in progress. Runs ahead of yours: {ahead}. Yours starts by itself.",
     "now": "In progress: {step}.",
-    "done": "Finished. The payment arrived and the event names its id.",
-    "funded": "Create and fund a test account",
-    "fundedNote": "Friendbot gave the account test XLM for fees, and it minted {amount} WMOCK for itself. It pays to this W address, with a new id:",
-    "refused": "Pay the W address directly",
     "refusedNote": "Refused in simulation at ledger {ledger}, so nothing was sent. The plain address was accepted.",
-    "routed": "Pay the same address through the router",
-    "routedNote": "The payment arrived.",
-    "event": "Read the event of the router",
-    "eventNote": "The routed event credits {amount} WMOCK to id",
     "transaction": "View transaction",
     "recorded": "Recorded run from {date}",
     "unreachable": "Friendbot or the testnet endpoint did not answer, so the steps shown are from an earlier run. Try again in a minute.",
@@ -251,7 +295,43 @@
     "offline": "The connection to this site was lost, so the steps shown are from an earlier run. Check your connection and try again.",
     "busy": "The queue is full. Run it again at {time}.",
     "visitor_limit": "You have used your runs for this hour. The next one is possible at {time}.",
-    "site_limit": "This site has used its runs for this hour. The next one is possible at {time}."
+    "site_limit": "This site has used its runs for this hour. The next one is possible at {time}.",
+    "deposit": {
+      "title": "Pay a deposit address on testnet",
+      "lead": "One customer gets a plain address. It is computed from the address of the recipient and the customer number, and it can be paid before anything exists there. Then a third account moves the money to the recipient, and the event names the customer.",
+      "button": "Run it on testnet",
+      "time": "About 40 seconds, no wallet.",
+      "label": "Testnet only, not audited. The token is a mock, written to refuse W addresses, and has no value. The amount and the recipient are fixed.",
+      "done": "Finished. Both payments arrived, and each event names the customer.",
+      "funded": "Create a customer and a third account",
+      "fundedNote": "Friendbot gave both test XLM for fees, and the customer minted {amount} WMOCK. The W address of this customer, with a new id:",
+      "refused": "Try the W address",
+      "refusedEarlier": "Refused in simulation at ledger {ledger}, on {date}. The plain address was accepted.",
+      "address": "Compute the plain address of this customer",
+      "addressNote": "No node was needed. The factory gives the same address, and nothing exists there yet.",
+      "paid1": "The customer pays it",
+      "credited1": "A third account moves the money on",
+      "paid2": "The customer pays the same address again",
+      "credited2": "The second payment is moved on",
+      "paidNote": "A normal transfer of {amount} WMOCK.",
+      "creditedNote": "The recipient got {amount} WMOCK, and the event names customer",
+      "fee": "Network fee {fee} XLM."
+    },
+    "router": {
+      "title": "Pay through the router on testnet",
+      "lead": "Some tokens accept approved addresses only, so a new address would be refused. The payer calls the router instead, and the money goes straight to the approved address.",
+      "button": "Run the router on testnet",
+      "time": "About 30 seconds, no wallet.",
+      "label": "Testnet only. The token is a mock, written to refuse W addresses, and has no value.",
+      "done": "Finished. The payment arrived and the event names its id.",
+      "funded": "Create and fund a test account",
+      "fundedNote": "Friendbot gave the account test XLM for fees, and it minted {amount} WMOCK for itself. It pays to this W address, with a new id:",
+      "refused": "Pay the W address directly",
+      "routed": "Pay the same address through the router",
+      "routedNote": "The payment arrived.",
+      "event": "Read the event of the router",
+      "eventNote": "The routed event credits {amount} WMOCK to id"
+    }
   },
   "who": {
     "title": "Who needs it",
@@ -266,8 +346,8 @@
     "tokenCommand": "./wira check <your token contract>",
     "tokenLink": "See the change, before and after",
     "vault": "Teams building deposit vaults on W addresses",
-    "vaultDo": "A vault can only take in tokens that accept its address. Choose from those, or have the others paid through the router, which is on testnet.",
-    "vaultLink": "See how the router works",
+    "vaultDo": "A vault can only take in tokens that accept its address. Choose from those, or give each depositor a plain address, which is on testnet.",
+    "vaultLink": "See a deposit address on testnet",
     "leftOut": "Why two projects leave custom tokens out",
     "leftOutNote": "Both are public and take payments on Stellar. They do not use Wira.",
     "mentions": "Named in new repositories",
@@ -352,6 +432,7 @@
     "transaction": "View transaction",
     "contractsTitle": "Contracts on testnet",
     "routerId": "Router",
+    "factoryId": "Deposit factory",
     "sampleId": "Sample token (mock)",
     "receiverId": "Demo receiver"
   },
@@ -367,12 +448,14 @@
     "atlasNote": "Measured on mainnet once, on {date}. It does not refresh by itself.",
     "check": "Token check",
     "checkNote": "Asks public mainnet RPC endpoints when you press the button.",
+    "deposit": "Deposit addresses",
+    "depositNote": "The factory is on testnet, not audited, not on mainnet. The result for the {total} mainnet tokens is a test.",
     "router": "Router contract",
     "routerNote": "Deployed on testnet, not audited, not on mainnet.",
-    "sample": "Token in the router demo",
+    "sample": "Token in the testnet runs",
     "sampleNote": "Written for the demo so that something refuses a W address. It has no value.",
     "wallet": "Wallet connection",
-    "walletNote": "The site never asks for a signature. The button above pays from a test account that the server makes for each run."
+    "walletNote": "The site never asks for a signature. The buttons above pay from test accounts that the server makes for each run."
   },
   "fix": {
     "metaTitle": "{name}: the change that lets a Stellar token carry the id",
@@ -441,10 +524,20 @@
     "docs": "The same guide in the repository"
   },
   "api": {
-    "metaTitle": "{name} API: check a Stellar token before you send",
-    "metaDescription": "Two addresses that say in JSON whether a Stellar token can be paid to an M or W address, for wallets and exchanges. No key is needed.",
-    "title": "Check a token before you send",
-    "lead": "A wallet can ask here before the payer signs, and warn when the payment would fail or arrive without its id. The answers are JSON. You need no key, and a page on any site can call them from the browser.",
+    "metaTitle": "{name} API: which address a customer should pay",
+    "metaDescription": "Three addresses that answer in JSON: which address a customer should pay in a Stellar token, whether the token keeps an id, and the whole atlas. No key is needed.",
+    "title": "Ask before you give out an address, or send",
+    "lead": "A deposit page can ask which address to show to a customer. A wallet can ask before the payer signs, and warn when the payment would fail or arrive without its id. The answers are JSON. You need no key, and a page on any site can call them from the browser.",
+    "address": "Which address should a customer pay?",
+    "addressLead": "Name the token, your address and the customer number. The answer has the way, the address and the reason. The address is null when there is none to give. It is read from the saved test, so it comes at once.",
+    "ways": "What the field route means",
+    "way": {
+      "direct": "An M or W address in address. Show it to the customer.",
+      "deposit": "A plain address for this customer, once the contract is on the network. On mainnet address is null for now.",
+      "router": "The payer calls pay of the router. There is no address to show.",
+      "none": "No way to pay an id worked in the test.",
+      "not_measured": "The token was not tested, so there is no address. The reason has the command that measures it."
+    },
     "check": "One token, measured now",
     "checkLead": "Simulates transfers of the token on mainnet, as the form on the home page does. Nothing is sent. Add network=testnet to ask about a testnet token.",
     "atlas": "The atlas",

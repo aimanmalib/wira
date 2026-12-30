@@ -1,6 +1,6 @@
 # 0017. The first screen shows a result
 
-- Status: accepted
+- Status: accepted; what opens the page is replaced by [0028](0028-answer-first.md)
 - Date: 2026-12-30
 
 ## Context

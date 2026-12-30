@@ -5,7 +5,8 @@ import { t } from "@/lib/text";
 
 type State = "copy" | "copied" | "copyFailed";
 
-export function CopyCommand({ command }: { command: string }) {
+/** A text to copy, with its button. `label` names the button when the text is not a command. */
+export function CopyCommand({ command, label = t("evidence.copy") }: { command: string; label?: string }) {
   const [state, setState] = useState<State>("copy");
   const copy = async () => {
     try {
@@ -23,7 +24,7 @@ export function CopyCommand({ command }: { command: string }) {
         onClick={copy}
         className="min-h-touch shrink-0 rounded-control border border-ink bg-panel px-4 text-note font-bold hover:bg-page"
       >
-        <span aria-live="polite">{t(`evidence.${state}`)}</span>
+        <span aria-live="polite">{state === "copy" ? label : t(`evidence.${state}`)}</span>
       </button>
     </div>
   );

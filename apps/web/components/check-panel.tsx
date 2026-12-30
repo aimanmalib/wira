@@ -33,6 +33,7 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
   const field = useId();
   const input = useRef<HTMLInputElement>(null);
   const result = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const latest = useRef(0);
   const asked = useRef("");
 
@@ -60,7 +61,10 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
   // A link can carry a token. The form also lands here when it is sent before this script has loaded.
   useEffect(() => {
     const token = new URLSearchParams(window.location.search).get("token");
-    if (token !== null) void check(token);
+    if (token === null) return;
+    // The panel is not on the first screen, and the answer takes a while.
+    panel.current?.scrollIntoView();
+    void check(token);
   }, []);
 
   // The form is below the result, so on a phone a new answer can be above the screen.
@@ -77,7 +81,7 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
   };
   const wrongInput = step.step === "failed" && !again && WRONG_INPUT.has(step.failure);
   return (
-    <section aria-labelledby={`${field}-title`} className="border-2 border-ink bg-panel p-4 sm:p-6" data-step={step.step} data-contract={shown.contract}>
+    <section ref={panel} aria-labelledby={`${field}-title`} className="border-2 border-ink bg-panel p-4 sm:p-6" data-step={step.step} data-contract={shown.contract}>
       <div ref={result} className="scroll-mt-4" aria-live="polite">
         <Result id={`${field}-title`} record={shown} probeId={probeId} cacheMinutes={cacheMinutes} />
       </div>
@@ -142,9 +146,9 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
 function Result({ id, record, probeId, cacheMinutes }: { id: string; record: TokenRecord | CheckAnswer; probeId: string; cacheMinutes: number }) {
   return (
     <>
-      <h2 id={id} className="text-heading wrap-anywhere">
+      <h3 id={id} className="text-heading wrap-anywhere">
         {t("check.title", { symbol: printable(record.symbol ?? t("check.unnamed")) })}
-      </h2>
+      </h3>
       <p className="mt-1 text-small text-muted">{measuredAt(record, cacheMinutes)}</p>
       <Payments record={record} id={probeId} />
     </>

@@ -1,13 +1,14 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
-import { isMeasurementFile, summarizeBuilds, type Atlas, type Demand, type Mentions, type SavedMeasurement, type TokenRecord, type Verdict } from "@wira/core";
+import { isMeasurementFile, summarizeBuilds, type Atlas, type Demand, type Mentions, type Routes, type SavedMeasurement, type TokenRecord, type Verdict } from "@wira/core";
 
 const repository = join(import.meta.dirname, "..", "..", "..");
 const read = (file: string): unknown => JSON.parse(readFileSync(join(repository, file), "utf8"));
 
 export const en = read("apps/web/messages/en.json") as typeof import("../messages/en.json");
 export const atlas = read("atlas/mainnet.json") as Atlas;
+export const routes = read("atlas/routes.json") as Routes;
 export const { builds } = summarizeBuilds(atlas, 1);
 export const demand = read("atlas/demand.json") as Demand;
 export const mentions = read("atlas/github-mentions.json") as Mentions;
@@ -64,12 +65,12 @@ export async function expectLayout(page: Page) {
   expect(found).toEqual({ overflow: 0, wide: [], small: [] });
 }
 
-/** Answers POST /api/demo/router from the page itself: each `send` is one line, `end` closes the answer. */
-export async function stubRun(page: Page) {
-  await page.addInitScript(() => {
+/** Answers the POST of a testnet demo from the page itself: each `send` is one line, `end` closes the answer. */
+export async function stubRun(page: Page, endpoint: "/api/demo/router" | "/api/demo/deposit") {
+  await page.addInitScript((endpoint) => {
     const real = window.fetch;
     window.fetch = async (input, init) => {
-      if (input !== "/api/demo/router") return real(input, init);
+      if (input !== endpoint) return real(input, init);
       const body = new ReadableStream<Uint8Array>({
         start(controller) {
           Object.assign(window, {
@@ -80,7 +81,7 @@ export async function stubRun(page: Page) {
       });
       return new Response(body, { status: 200 });
     };
-  });
+  }, endpoint);
   return {
     send: (line: object) => page.evaluate((value) => (window as unknown as { runSend(line: unknown): void }).runSend(value), line),
     end: () => page.evaluate(() => (window as unknown as { runEnd(): void }).runEnd()),

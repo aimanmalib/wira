@@ -1,5 +1,6 @@
 import { summarizeBuilds } from "@wira/core";
 import settings from "../../../wira.config.json" with { type: "json" };
+import { AddressPanel } from "@/components/address-panel";
 import { Anatomy } from "@/components/anatomy";
 import { AtlasBrowser } from "@/components/atlas-browser";
 import { AtlasTable, Legend, PassedOver, TokenRow } from "@/components/atlas-table";
@@ -7,16 +8,19 @@ import { AtlasViews } from "@/components/atlas-views";
 import { BuildTable } from "@/components/build-table";
 import { CheckPanel } from "@/components/check-panel";
 import { DemandSection } from "@/components/demand-section";
+import { DepositRun } from "@/components/deposit-run";
 import { FilmSection } from "@/components/film-section";
+import { Reach } from "@/components/reach";
 import { RouterRun } from "@/components/router-run";
 import { RouterSection } from "@/components/router-section";
 import { Tally } from "@/components/tally";
 import { WhoSection } from "@/components/who-section";
 import { Wired } from "@/components/wired";
+import { example, exampleAnswers, reach, routes, wayOf } from "@/lib/answers";
 import { atlas, buildsFinding, examples, headline, rows, tally, utc } from "@/lib/atlas";
 import { entryOf } from "@/lib/atlas-filter";
-import { recordedRun } from "@/lib/recorded-run";
-import { site } from "@/lib/site";
+import { recordedDeposit, recordedRun } from "@/lib/recorded-run";
+import { repositoryFile, site } from "@/lib/site";
 import { t } from "@/lib/text";
 
 const MINUTE_MS = 60_000;
@@ -29,12 +33,35 @@ export default function Home() {
   const builds = summarizeBuilds(atlas, settings.builds.busiest);
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
-      <div className="grid grid-cols-1 gap-x-14 gap-y-4 pt-2 pb-10 md:pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-y-7">
+      <div className="grid grid-cols-1 gap-x-14 gap-y-4 pt-2 pb-10 md:pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-y-8">
         <div>
-          <h1 className="text-title">{title}</h1>
-          <Tally groups={groups} />
+          <h1 className="text-title">{t("hero.title")}</h1>
+          <p className="mt-2 max-w-measure md:mt-5 md:text-lead">{t("hero.lead", reach(routes))}</p>
         </div>
-        <div id="check" className="scroll-mt-4 lg:row-span-2">
+        <div className="lg:row-span-2">
+          <AddressPanel tokens={exampleAnswers()} picks={site.picks} example={example} />
+        </div>
+        <div className="max-lg:mt-4">
+          <Reach />
+          <p className="mt-3">
+            <a href="#film" className="inline-flex min-h-touch items-center font-bold underline">{t("film.link", { seconds: site.film.seconds })}</a>
+          </p>
+        </div>
+      </div>
+      {settings.routerDemo.enabled && <DepositRun recorded={recordedDeposit()} />}
+
+      <section id="census" aria-labelledby="census-title" className="mt-section grid scroll-mt-4 grid-cols-1 gap-x-14 gap-y-6 pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div>
+          <h2 id="census-title" className="text-heading">{title}</h2>
+          <Tally groups={groups} />
+          <p className="mt-6 max-w-measure">
+            {t("headline.why")} <a href={site.guide} className="underline">{t("headline.guide")}</a>
+          </p>
+          <p className="mt-3 max-w-measure text-note text-muted" data-testid="measured">
+            {[t("headline.measured", { span, ledger: String(atlas.ledger), date: utc(atlas.generated_at) }), split, ...notes].join(" ")}
+          </p>
+        </div>
+        <div id="check" className="scroll-mt-4">
           <CheckPanel
             featured={rows(atlas, [site.featured])[0]!}
             probeId={atlas.probe.id}
@@ -42,18 +69,7 @@ export default function Home() {
             cacheMinutes={settings.web.cacheMs / MINUTE_MS}
           />
         </div>
-        <div className="max-w-measure">
-          <p>
-            {t("headline.why")} <a href={site.guide} className="underline">{t("headline.guide")}</a>
-          </p>
-          <p className="mt-1">
-            <a href="#film" className="inline-flex min-h-touch items-center font-bold underline">{t("film.link", { seconds: site.film.seconds })}</a>
-          </p>
-          <p className="mt-1 text-note text-muted" data-testid="measured">
-            {[t("headline.measured", { span, ledger: String(atlas.ledger), date: utc(atlas.generated_at) }), split, ...notes].join(" ")}
-          </p>
-        </div>
-      </div>
+      </section>
       <Anatomy probe={atlas.probe} />
       <FilmSection />
 
@@ -73,7 +89,7 @@ export default function Home() {
         <AtlasViews
           byToken={
             <AtlasBrowser
-              rows={rows(atlas, sample.custom).map((record) => ({ ...entryOf(record), row: <TokenRow key={record.contract} record={record} /> }))}
+              rows={rows(atlas, sample.custom).map((record) => ({ ...entryOf(record), row: <TokenRow key={record.contract} record={record} way={wayOf(record.contract)} /> }))}
               label={t("atlas.title")}
               smallBelow={window.small_below}
             />
@@ -81,6 +97,9 @@ export default function Home() {
           byBuild={<BuildTable summary={builds} />}
         />
         <p className="mt-4 max-w-measure text-note text-muted">{t("atlas.note")}</p>
+        <p className="mt-3 max-w-measure text-note text-muted">
+          {t("way.note")} <a href={repositoryFile("docs/routes.md")} className="underline">{t("way.all")}</a>
+        </p>
         <PassedOver contracts={sample.not_tokens} />
         <Legend />
         <h3 className="mt-12 text-lead">{t("atlas.sacTitle")}</h3>
@@ -94,10 +113,10 @@ export default function Home() {
         </p>
       </section>
 
-      {settings.routerDemo.enabled && <RouterRun recorded={recordedRun()} />}
       <WhoSection />
       <DemandSection />
       <RouterSection />
+      {settings.routerDemo.enabled && <RouterRun recorded={recordedRun()} />}
       <Wired date={atlas.generated_at.slice(0, 10)} />
     </main>
   );

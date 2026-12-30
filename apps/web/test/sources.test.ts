@@ -2,7 +2,9 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { ROUTES } from "@wira/core";
 import en from "../messages/en.json" with { type: "json" };
+import { recordedDeposit, recordedRun } from "../lib/recorded-run";
 import { t } from "../lib/text";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -49,6 +51,20 @@ describe("sources", () => {
     const failures = [...union.matchAll(/"(\w+)"/g)].map(([, name]) => name!);
     expect(failures.length).toBeGreaterThan(5);
     for (const failure of [...failures, "offline"]) expect(t(`failure.${failure}`, { seconds: 1 })).not.toBe("");
+  });
+
+  it("has a sentence for each way and each failure of the address question", () => {
+    for (const way of [...ROUTES, "not_measured"]) {
+      expect(t(`answer.${way}`, { kind: "M" })).not.toBe("");
+      expect(t(`api.way.${way}`)).not.toBe("");
+    }
+    const failures = JSON.parse(readFileSync(`${root}/../../docs/schema/address.schema.json`, "utf8")).$defs.failure.properties.error.enum as string[];
+    for (const failure of [...failures, "offline"]) expect(t(`answer.failure.${failure}`)).not.toBe("");
+  });
+
+  it("has a text for each step of the runs", () => {
+    for (const { step } of recordedRun().steps) expect(t(`run.router.${step}`)).not.toBe("");
+    for (const found of recordedDeposit().steps) expect(t(`run.deposit.${found.step}${"round" in found ? found.round : ""}`)).not.toBe("");
   });
 
   it.each([

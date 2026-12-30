@@ -1,4 +1,4 @@
-import type { PassedOver as Contract, TokenRecord } from "@wira/core";
+import type { PassedOver as Contract, Route, TokenRecord } from "@wira/core";
 import type { Verdict } from "@wira/core/classify";
 import { printable } from "@wira/core/printable";
 import { shortAddress } from "@/lib/address";
@@ -21,12 +21,13 @@ export function AtlasTable({ records, label }: { records: TokenRecord[]; label: 
   );
 }
 
-export function TokenRow({ record }: { record: TokenRecord }) {
+/** `way` is left out for the tokens that the test did not cover. */
+export function TokenRow({ record, way = null }: { record: TokenRecord; way?: Route | null }) {
   const { contract, symbol, label, activity, verdict, basis } = record;
   return (
     <li className={ITEM} data-contract={contract}>
       <details className="group">
-        <summary className={ROW}>
+        <summary className={way ? `${ROW} lg:atlas-columns-way` : ROW}>
           <span className="min-w-0 max-md:col-span-2 max-md:pr-8">
             <span className="block text-body font-bold wrap-anywhere">{displaySymbol(symbol)}</span>
             <span className="block text-small text-muted">
@@ -45,6 +46,12 @@ export function TokenRow({ record }: { record: TokenRecord }) {
             <Column name={t("atlas.m")} stacked />
             <VerdictLabel verdict={verdict.m} basis={basis.m} />
           </span>
+          {way && (
+            <span className="max-lg:col-span-full md:max-lg:order-2" data-way={way}>
+              <span className="mr-2 text-small text-muted max-md:mb-0.5 max-md:block lg:sr-only">{t("way.column")}</span>
+              <b>{t(`way.${way}`)}</b>
+            </span>
+          )}
           <Chevron />
         </summary>
         <div className="border-t border-rule px-4 py-5 md:px-5 md:py-6">
@@ -64,7 +71,7 @@ export function Chevron() {
     <svg
       viewBox="0 0 16 16"
       aria-hidden="true"
-      className="size-4 fill-none stroke-ink stroke-2 transition-transform group-open:rotate-180 motion-reduce:transition-none max-md:absolute max-md:top-5 max-md:right-4"
+      className="size-4 fill-none stroke-ink stroke-2 transition-transform group-open:rotate-180 md:order-1 motion-reduce:transition-none max-md:absolute max-md:top-5 max-md:right-4"
     >
       <path d="m3 6 5 5 5-5" />
     </svg>

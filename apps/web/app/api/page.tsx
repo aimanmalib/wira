@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import type { ReactNode } from "react";
-import type { Verdict } from "@wira/core";
+import { ROUTES, type AddressAnswer, type Verdict } from "@wira/core";
 import settings from "../../../../wira.config.json" with { type: "json" };
 import { CopyCommand } from "@/components/copy-command";
 import { VerdictLabel } from "@/components/verdict";
+import { example as asked } from "@/lib/answers";
 import { atlas } from "@/lib/atlas";
 import type { CheckFailure } from "@/lib/check-handler";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -16,6 +17,8 @@ export const metadata = pageMetadata("/api", t("api.metaTitle"), t("api.metaDesc
 const MINUTE_MS = 60_000;
 const EXAMPLE = "examples/check-before-send.ts";
 const LINK = "inline-flex min-h-touch items-center underline";
+
+const WAYS: AddressAnswer["route"][] = [...ROUTES, "not_measured"];
 
 const VERDICTS: Verdict[] = ["tags_id", "drops_id", "rejects", "rejects_static", "accepts_static", "not_sep41", "unknown"];
 
@@ -37,6 +40,24 @@ export default function ApiPage() {
       <p className="mt-5 max-w-measure text-lead">{t("api.lead")}</p>
 
       <div className="mt-10 grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-2">
+        <Endpoint
+          id="address"
+          schema="address"
+          title={t("api.address")}
+          lead={t("api.addressLead")}
+          path={`/api/address?token=${site.picks[0]}&to=${asked.to}&id=${asked.id}`}
+        />
+        <section aria-labelledby="ways-title">
+          <h2 id="ways-title" className="text-body">{t("api.ways")}</h2>
+          <dl className="mt-3 border-b border-rule text-note">
+            {WAYS.map((way) => (
+              <div key={way} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-4 border-t border-rule py-2.5">
+                <dt><code>{way}</code></dt>
+                <dd className="text-muted">{t(`api.way.${way}`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         <Endpoint id="check" schema="check" title={t("api.check")} lead={t("api.checkLead")} path={`/api/check?token=${atlas.sample.custom[0]}`} />
         <Endpoint id="atlas" schema="atlas" title={t("api.atlas")} lead={t("api.atlasLead")} path="/api/atlas.json" />
       </div>

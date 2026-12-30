@@ -3,9 +3,9 @@ import type { DemoStep } from "@wira/core/router-demo";
 import { describe, expect, it, vi } from "vitest";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
 import { readJsonLines } from "../lib/json-lines";
-import { recordedRun } from "../lib/recorded-run";
-import { routerDemoHandler } from "../lib/router-demo-handler";
-import { RouterDemoService, type RunLimits, type RunLine } from "../lib/router-demo-service";
+import { demoRunHandler } from "../lib/demo-run-handler";
+import { DemoRunService, type Demo, type RunLimits, type RunLine } from "../lib/demo-run-service";
+import { recordedDeposit, recordedRun } from "../lib/recorded-run";
 
 const LIMITS: RunLimits = { concurrentRuns: 1, queue: 2, runsPerClientPerHour: 2, runsPerHour: 4, timeoutMs: 5_000 };
 const HOUR_MS = 3_600_000;
@@ -42,9 +42,10 @@ function setup(limits: Partial<RunLimits> = {}, enabled = true) {
     }
   }
   const log = vi.fn();
-  const service = new RouterDemoService(demo, { ...LIMITS, ...limits }, log, () => clock.now);
+  const service = new DemoRunService({ ...LIMITS, ...limits }, log, () => clock.now);
   let client = "a";
-  const handle = routerDemoHandler({ service, enabled, findClient: () => client });
+  const handlerOf = <Step>(run: Demo<Step>) => demoRunHandler({ demo: run, service, enabled, findClient: () => client });
+  const handle = handlerOf(demo);
   const post = (as = "a", init: RequestInit = {}, query = "") => {
     client = as;
     return handle(new Request(`http://site/api/demo/router${query}`, { method: "POST", ...init }));
@@ -52,8 +53,8 @@ function setup(limits: Partial<RunLimits> = {}, enabled = true) {
   const open = async (as?: string) => {
     const response = await post(as);
     expect(response.status).toBe(200);
-    const lines = readJsonLines<RunLine>(response.body!);
-    return { response, lines, next: async () => (await lines.next()).value as RunLine | undefined, close: () => lines.return() };
+    const lines = readJsonLines<RunLine<DemoStep>>(response.body!);
+    return { response, lines, next: async () => (await lines.next()).value as RunLine<DemoStep> | undefined, close: () => lines.return() };
   };
   const finish = async (run: number) => {
     for (const _ of STEPS) {
@@ -61,7 +62,7 @@ function setup(limits: Partial<RunLimits> = {}, enabled = true) {
       await new Promise((resolve) => setTimeout(resolve));
     }
   };
-  return { clock, runs, counts, log, post, open, finish };
+  return { clock, runs, counts, log, post, open, finish, handlerOf };
 }
 
 const refusal = async (response: Response) => ({
@@ -135,6 +136,24 @@ describe("POST /api/demo/router", () => {
     await open("a");
   });
 
+  it("counts the runs of every demo together, and lets only one of them run", async () => {
+    const { open, handlerOf, counts } = setup();
+    const first = await open("a");
+    await first.next();
+    let begun = 0;
+    const other = handlerOf(async function* () {
+      begun++;
+      yield { step: "address" };
+    });
+    const post = () => other(new Request("http://site/api/demo/deposit", { method: "POST" }));
+    const second = await post();
+    const lines = readJsonLines<object>(second.body!);
+    expect((await lines.next()).value).toEqual({ step: "waiting", ahead: 1 });
+    expect([begun, counts.active]).toEqual([0, 1]);
+    // Two runs an hour for one visitor: one of each demo.
+    expect(await refusal(await post())).toMatchObject({ status: 429, error: "visitor_limit" });
+  });
+
   it("stops the run of a visitor who leaves, and holds the place until its last request has ended", async () => {
     const { open, runs, counts } = setup();
     const first = await open("a");
@@ -186,7 +205,7 @@ describe("POST /api/demo/router", () => {
     runs[0]!.fail(error);
     expect(await first.next()).toEqual({ step: "stopped", reason });
     expect(await first.next()).toBeUndefined();
-    expect(log.mock.calls).toEqual(reason === "failed" ? [["router demo: internal detail"]] : []);
+    expect(log.mock.calls).toEqual(reason === "failed" ? [["testnet demo: internal detail"]] : []);
     expect(await (await open("b")).next()).toEqual({ step: "started" });
   });
 });
@@ -199,6 +218,25 @@ it("the recorded run is the one in deployments/", () => {
   expect(steps.map(({ step }) => step)).toEqual(["funded", "refused", "routed", "event"]);
   expect(steps[2]).toEqual({ step: "routed", tx: demo.router_pay_tx });
   expect(steps[3]).toMatchObject({ id: demo.id, amount: demo.routed_amount });
+});
+
+it("the recorded deposit has every step, each amount and transaction from deployments/", () => {
+  const { date, refusedOn, steps } = recordedDeposit();
+  const { demo, deposit_demo: saved } = deployment;
+  expect([saved.recorded_at.slice(0, 10), demo.recorded_at.slice(0, 10)]).toEqual([date, refusedOn]);
+  expect(steps.map(({ step }) => step)).toEqual(["funded", "refused", "address", "paid", "credited", "paid", "credited"]);
+  expect(steps[0]).toMatchObject({ amount: "500000000", to: saved.to });
+  expect(steps[2]).toEqual({ step: "address", deposit: saved.deposit });
+  const transactions = steps.slice(3).map((step) => "tx" in step && step.tx);
+  expect(transactions).toEqual(saved.payments.flatMap(({ pay_tx, sweep_tx }) => [pay_tx, sweep_tx]));
+});
+
+it("two copies of the module, as in two routes, share one service", async () => {
+  const first = await import("../lib/demo-runs");
+  vi.resetModules();
+  const second = await import("../lib/demo-runs");
+  expect(second).not.toBe(first);
+  expect(second.demoRuns).toBe(first.demoRuns);
 });
 
 it("reads lines that arrive in pieces, also in the middle of a character", async () => {

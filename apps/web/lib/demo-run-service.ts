@@ -1,5 +1,4 @@
 import { errorMessage, RpcUnreachableError, type RouterDemoConfig } from "@wira/core";
-import type { DemoStep } from "@wira/core/router-demo";
 
 export type RunLimits = Omit<RouterDemoConfig, "enabled">;
 
@@ -10,10 +9,10 @@ export type RunRefusal = "busy" | "visitor_limit" | "site_limit";
 export type RunFailure = "unreachable" | "timeout" | "failed";
 
 /** One line of the answer: perhaps some waiting, then the start, the steps, and the reason if they end early. */
-export type RunLine =
+export type RunLine<Step> =
   | { step: "waiting"; ahead: number }
   | { step: "started" }
-  | DemoStep
+  | Step
   | { step: "stopped"; reason: RunFailure };
 
 export class RunRefusedError extends Error {
@@ -26,7 +25,8 @@ export class RunRefusedError extends Error {
   }
 }
 
-type Demo = (signal: AbortSignal) => AsyncGenerator<DemoStep, void, undefined>;
+/** A demo of `@wira/core`: it yields each step as soon as it is done. */
+export type Demo<Step> = (signal: AbortSignal) => AsyncGenerator<Step, void, undefined>;
 
 const HOUR_MS = 3_600_000;
 /** How soon to come back when the queue is full: about the length of one run. */
@@ -53,27 +53,26 @@ class Place {
 }
 
 /**
- * Runs the router demo for many visitors over one testnet endpoint and one friendbot.
+ * Runs the testnet demos for many visitors over one endpoint and one friendbot. All demos share the limits.
  *
  * A place is held until the last request of its run has ended, also when the visitor has left, so there are never more
  * runs than the limit. A visitor who leaves the queue gets that run back.
  */
-export class RouterDemoService {
+export class DemoRunService {
   /** In order of arrival. The first `concurrentRuns` are running, the others wait. */
   private readonly places: Place[] = [];
   /** Runs of the last hour. */
   private started: Place[] = [];
 
   constructor(
-    private readonly demo: Demo,
     private readonly limits: RunLimits,
     private readonly onError: (message: string) => void = console.error,
     private readonly now: () => number = Date.now,
   ) {}
 
   /** Takes a place or throws `RunRefusedError`. The caller has to read the lines, or abort `signal` and read on. */
-  start(client: string, signal: AbortSignal): AsyncGenerator<RunLine, void, undefined> {
-    return this.lines(this.admit(client), signal);
+  start<Step>(demo: Demo<Step>, client: string, signal: AbortSignal): AsyncGenerator<RunLine<Step>, void, undefined> {
+    return this.lines(demo, this.admit(client), signal);
   }
 
   private admit(client: string): Place {
@@ -96,8 +95,8 @@ export class RouterDemoService {
     for (const other of this.places) other.advance();
   }
 
-  private async *lines(place: Place, signal: AbortSignal): AsyncGenerator<RunLine, void, undefined> {
-    let steps: ReturnType<Demo> | undefined;
+  private async *lines<Step>(demo: Demo<Step>, place: Place, signal: AbortSignal): AsyncGenerator<RunLine<Step>, void, undefined> {
+    let steps: ReturnType<Demo<Step>> | undefined;
     const run = new AbortController();
     const abort = () => run.abort();
     signal.addEventListener("abort", abort, { once: true });
@@ -113,7 +112,7 @@ export class RouterDemoService {
       }
       if (run.signal.aborted) return;
       timer = setTimeout(abort, this.limits.timeoutMs);
-      steps = this.demo(run.signal);
+      steps = demo(run.signal);
       yield { step: "started" };
       for (;;) {
         const { value, done } = await untilAborted(steps.next(), run.signal);
@@ -141,7 +140,7 @@ export class RouterDemoService {
     if (run.aborted) return "timeout";
     if (error instanceof RpcUnreachableError) return "unreachable";
     // The message only: the error object may hold the transaction it was about.
-    this.onError(`router demo: ${errorMessage(error)}`);
+    this.onError(`testnet demo: ${errorMessage(error)}`);
     return "failed";
   }
 }
