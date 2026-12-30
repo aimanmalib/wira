@@ -28,6 +28,7 @@ const QUESTIONS = [
   ["none", { token: tokenOf("none"), to, id: "7" }],
   ["not_measured", { token: deployment.sample_token.contract, to, id: "7" }],
   ["deposit", { token: deployment.sample_token.contract, to, id: "7", network: "testnet" }],
+  ["deposit", { token: deployment.sample_token.contract, to: deployment.deployer, id: "7", network: "testnet" }],
   ["direct", { token: deployment.sample_muxed_token.contract, to, id: "7", network: "testnet" }],
 ] as const;
 
@@ -65,6 +66,9 @@ describe("GET /api/address", () => {
     expect(problems("address", { ...answer, address: to })).not.toEqual([]);
     expect(problems("address", { ...answer, evidence: null })).not.toEqual([]);
     expect(problems("address", { ...answer, score: 1 })).not.toEqual([]);
+    const { contract } = deployment.sample_twin;
+    expect(problems("address", { ...answer, twin: { ...answer.twin, contract } })).not.toEqual([]);
+    expect(problems("address", { ...answer, twin: { ...answer.twin, factory: contract } })).not.toEqual([]);
   });
 });
 

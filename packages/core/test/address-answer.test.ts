@@ -4,7 +4,9 @@ import { AddressQuestionError, answerAddress, type AddressNetwork, type AddressQ
 import { loadAddressSources } from "../src/address-files.js";
 import { depositAddress } from "../src/deposit-address.js";
 import type { Route } from "../src/routes.js";
+import { twinWorks } from "../src/routes.js";
 import { encodeMuxed, parseAddress } from "../src/strkey.js";
+import { twinAddress } from "../src/twin-address.js";
 
 const files = loadAddressSources(fileURLToPath(new URL("../../..", import.meta.url)));
 const mainnet = files.get("mainnet")!;
@@ -23,7 +25,7 @@ const tokens = (route: Route) => mainnet.routes!.tokens.filter((token) => token.
 const addressesIn = (answer: object) => JSON.stringify(answer).match(/\b(?:[CG][A-Z2-7]{55}|[MW][A-Z2-7]{68})\b/g) ?? [];
 
 /** The mainnet of the day the contracts are there: the same record, in another file. */
-const later = { mainnet: { deployment: { network: "mainnet", router: deployed.router!, deposit_factory: deployed.deposit_factory! } } };
+const later = { mainnet: { deployment: { network: "mainnet", router: deployed.router!, deposit_factory: deployed.deposit_factory!, twin_factory: deployed.twin_factory! } } };
 
 describe("on mainnet, where the contracts are not", () => {
   it("gives the W or M address of a token that keeps the id", () => {
@@ -132,6 +134,68 @@ describe("on testnet", () => {
   });
 });
 
+describe("the way through the twin", () => {
+  const network = "testnet";
+  const sample = deployed.sample_token!.contract;
+  const factory = deployed.twin_factory!.contract;
+  const paid = deployed.twin_demo!;
+
+  it("is named for each token where the test showed it, without any address on mainnet", () => {
+    const proven = mainnet.routes!.tokens.filter(twinWorks);
+    expect(proven.length).toBeGreaterThan(0);
+    for (const { contract, twin_w, twin_m } of mainnet.routes!.tokens) {
+      for (const to of [C, G]) {
+        const { twin } = ask({ token: contract, to });
+        if (!twinWorks({ twin_w, twin_m })) {
+          expect(twin).toBeNull();
+          continue;
+        }
+        expect(twin).toMatchObject({ factory: null, contract: null, address: null, memo: null });
+        expect(twin!.evidence).toEqual({ kind: "test", file: "atlas/routes.json", ledger: mainnet.routes!.ledger, tx: [] });
+        expect(twin!.reason).toContain("in a test");
+        expect(twin!.reason).toContain("not on mainnet yet");
+        expect(addressesIn(twin!)).toEqual([]);
+      }
+    }
+  });
+
+  it("gives an M address, or a G address with the id as memo, once the factory is there", () => {
+    const [token] = tokens("router");
+    const { twin } = ask({ token: token!, to: G }, later);
+    expect(twin).toMatchObject({
+      factory,
+      contract: twinAddress(mainnet.passphrase, factory, token!),
+      address: encodeMuxed(G, ID),
+      memo: { address: G, memo: ID },
+    });
+    expect(twin!.contract).not.toBe(twinAddress(testnet.passphrase, factory, token!));
+    expect(ask({ token: token! }, later).twin).toMatchObject({ address: encodeMuxed(C, ID), memo: null });
+    expect(ask({ token: tokens("none")[0]! }, later).twin).toBeNull();
+  });
+
+  it.each(["wasm_hash", "twin_wasm_hash"] as const)("gives no address when another build is there: %s", (field) => {
+    const twin_factory = { ...deployed.twin_factory!, [field]: "0".repeat(64) };
+    const { twin } = ask({ token: tokens("router")[0]! }, { mainnet: { deployment: { network: "mainnet", twin_factory } } });
+    expect(twin).toMatchObject({ factory: null, contract: null, address: null, memo: null });
+  });
+
+  it("needs both kinds of address to work in the test", () => {
+    const routes = structuredClone(mainnet.routes!);
+    const token = routes.tokens.find(twinWorks)!;
+    token.twin_m.named = false;
+    expect(ask({ token: token.contract }, { mainnet: { routes } }).twin).toBeNull();
+  });
+
+  it("on testnet is the twin that was opened and paid, for that token only", () => {
+    const { twin } = ask({ token: sample, to: G, network });
+    expect(twin).toMatchObject({ factory, contract: deployed.sample_twin!.contract, address: encodeMuxed(G, ID), memo: { address: G, memo: ID } });
+    expect(twin!.evidence).toMatchObject({ kind: "payment", ledger: paid.pay_ledger, tx: [deployed.sample_twin!.open_tx, paid.pay_tx] });
+    for (const token of [deployed.sample_muxed_token!.contract, tokens("router")[0]!]) expect(ask({ token, network }).twin).toBeNull();
+    const { twin_demo: _, ...unpaid } = deployed;
+    expect(ask({ token: sample, network }, { testnet: { deployment: unpaid } }).twin).toBeNull();
+  });
+});
+
 describe("a question with a mistake", () => {
   const token = tokens("direct")[0]!;
   it.each([
@@ -147,6 +211,8 @@ describe("a question with a mistake", () => {
     ["unknown_network", { network: "futurenet" }],
     ["invalid_to", { to: deployed.router!.contract, network: "testnet" }],
     ["invalid_to", { to: deployed.deposit_factory!.contract, network: "testnet" }],
+    ["invalid_to", { to: deployed.twin_factory!.contract, network: "testnet" }],
+    ["invalid_to", { token: deployed.sample_token!.contract, to: deployed.sample_twin!.contract, network: "testnet" }],
   ])("is refused as %s: %o", (code, change) => {
     let caught: unknown;
     try {

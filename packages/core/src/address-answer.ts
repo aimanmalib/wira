@@ -1,7 +1,8 @@
 import type { TokenRecord } from "./atlas.js";
 import { depositAddress } from "./deposit-address.js";
-import type { Route, Routes, TokenRoute } from "./routes.js";
+import { twinWorks, type Route, type Routes, type TokenRoute } from "./routes.js";
 import { AddressError, encodeMuxed, parseAddress, parseMuxedId, type AddressKind } from "./strkey.js";
+import { twinAddress } from "./twin-address.js";
 
 /** Version of the answer, described in docs/schema/address.schema.json. It goes up when a field changes. */
 export const ADDRESS_SCHEMA = 1;
@@ -33,6 +34,23 @@ export interface AddressCall {
   args: { token: string; to: string };
 }
 
+/**
+ * The second way: `transfer` of the token's twin, which moves the token itself and names the id. A wallet adds the twin
+ * as a token. Each address is null while the twin factory is not on the network.
+ */
+export interface AddressTwin {
+  /** Opens the twin: anyone calls `open(token)`, and nothing happens when it is open already. */
+  factory: string | null;
+  /** The twin: the contract to call `transfer` of. Not an address to pay. */
+  contract: string | null;
+  /** M or W address to pay through the twin, and never with the token itself. */
+  address: string | null;
+  /** For a G recipient: the same payment in a wallet that turns a memo into the id of an M address. */
+  memo: { address: string; memo: string } | null;
+  reason: string;
+  evidence: AddressEvidence;
+}
+
 /** Which address one customer should pay. `wira address --json` and `GET /api/address` both give exactly this. */
 export interface AddressAnswer {
   schema: typeof ADDRESS_SCHEMA;
@@ -43,6 +61,8 @@ export interface AddressAnswer {
   reason: string;
   evidence: AddressEvidence | null;
   call: AddressCall | null;
+  /** Null when no payment through a twin was shown to work for this token. */
+  twin: AddressTwin | null;
 }
 
 export type AddressFailure = "invalid_token" | "invalid_to" | "invalid_id" | "unknown_network";
@@ -58,10 +78,13 @@ export interface NetworkDeployment {
   network: string;
   router?: { contract: string; wasm_hash: string };
   deposit_factory?: { contract: string; wasm_hash: string; deposit_wasm_hash: string };
+  twin_factory?: { contract: string; wasm_hash: string; twin_wasm_hash: string };
   sample_token?: { contract: string };
   sample_muxed_token?: { contract: string };
   comparison?: { pay_tx: string };
   deposit_demo?: { payments: { pay_tx: string; sweep_tx: string; pay_ledger: number }[] };
+  sample_twin?: { contract: string; token: string; open_tx: string };
+  twin_demo?: { pay_tx: string; pay_ledger: number };
 }
 
 /** What this repository knows about one network. */
@@ -100,12 +123,15 @@ export function answerAddress(sources: AddressSources, question: AddressQuestion
   const base = kindOf(to);
   if (base !== "G" && base !== "C") throw new AddressQuestionError("invalid_to", `The recipient must be a G or C address, got "${to}"`);
   const { deployment, passphrase, builds } = known;
-  if ([token, deployment?.router?.contract, deployment?.deposit_factory?.contract].includes(to)) {
-    throw new AddressQuestionError("invalid_to", `The recipient cannot be the token, the router or the deposit factory, got "${to}"`);
+  const twins = deployment?.twin_factory?.contract;
+  const own = [deployment?.router?.contract, deployment?.deposit_factory?.contract, twins, twins && twinAddress(passphrase, twins, token)];
+  if (to === token || own.includes(to)) {
+    throw new AddressQuestionError("invalid_to", `The recipient cannot be the token or a contract of Wira, got "${to}"`);
   }
 
   const muxed = encodeMuxed(to, id);
   const kind = base === "G" ? "M" : "W";
+  const twin = twinOf(known, question, muxed, base === "G" ? { address: to, memo: String(id) } : null);
   const answer = (proven: Proven | null, reason: string, address: string | null = null, call: AddressCall | null = null): AddressAnswer => ({
     schema: ADDRESS_SCHEMA,
     route: proven?.route ?? "not_measured",
@@ -114,6 +140,7 @@ export function answerAddress(sources: AddressSources, question: AddressQuestion
     reason,
     evidence: proven?.evidence ?? null,
     call,
+    twin,
   });
 
   const proven = provenRoute(known, token);
@@ -178,11 +205,40 @@ function provenRoute({ routes, routesFile, deployment, deploymentFile: file }: A
   return null;
 }
 
+/** The way through the twin, when it was shown to work: by the test, or by the recorded payment of the sample token. */
+function twinOf(known: AddressNetwork, { token, network }: AddressQuestion, muxed: string, memo: AddressTwin["memo"]): AddressTwin | null {
+  const { routes, routesFile, deployment, deploymentFile, builds, passphrase } = known;
+  let evidence: AddressEvidence;
+  if (routes) {
+    const tested = routes.tokens.find(({ contract }) => contract === token);
+    if (!tested || !twinWorks(tested)) return null;
+    evidence = { kind: "test", file: routesFile, ledger: routes.ledger, tx: [] };
+  } else {
+    const { sample_twin, twin_demo } = deployment ?? {};
+    if (!twin_demo || sample_twin?.token !== token) return null;
+    evidence = { kind: "payment", file: deploymentFile, ledger: twin_demo.pay_ledger, tx: [sample_twin.open_tx, twin_demo.pay_tx] };
+  }
+  const factory = testedBuild(deployment, builds, "twin_factory");
+  if (factory === null) {
+    const reason = `A payment through the twin of this token named the id in a test. The twin is not on ${network} yet, so there is no address to give.`;
+    return { factory: null, contract: null, address: null, memo: null, reason, evidence };
+  }
+  return {
+    factory,
+    contract: twinAddress(passphrase, factory, token),
+    address: muxed,
+    memo,
+    reason: "The customer pays this address with a transfer of the twin, not of the token. The token itself moves straight to the recipient, and the event of the twin names the id. If the twin is not open yet, anyone can open it with open(token) of the factory.",
+    evidence,
+  };
+}
+
 /** The deployed contract, or null when it is missing or runs another build than the one tested on the mainnet tokens. */
-function testedBuild(deployment: NetworkDeployment | null, builds: Routes["wasm"], part: "router" | "deposit_factory"): string | null {
+function testedBuild(deployment: NetworkDeployment | null, builds: Routes["wasm"], part: "router" | "deposit_factory" | "twin_factory"): string | null {
   const deployed = deployment?.[part];
   if (!deployed || deployed.wasm_hash !== builds[part]) return null;
   if ("deposit_wasm_hash" in deployed && deployed.deposit_wasm_hash !== builds.deposit) return null;
+  if ("twin_wasm_hash" in deployed && deployed.twin_wasm_hash !== builds.twin) return null;
   return deployed.contract;
 }
 

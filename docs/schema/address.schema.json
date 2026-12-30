@@ -7,7 +7,7 @@
     "answer": {
       "description": "Status 200.",
       "type": "object",
-      "required": ["schema", "route", "address", "network", "reason", "evidence", "call"],
+      "required": ["schema", "route", "address", "network", "reason", "evidence", "call", "twin"],
       "properties": {
         "schema": { "const": 1 },
         "route": {
@@ -22,7 +22,11 @@
         "network": { "type": "string" },
         "reason": { "type": "string", "description": "For a person to read. The wording can change without a new `schema`." },
         "evidence": { "oneOf": [{ "$ref": "#/$defs/evidence" }, { "type": "null" }] },
-        "call": { "oneOf": [{ "$ref": "#/$defs/call" }, { "type": "null" }] }
+        "call": { "oneOf": [{ "$ref": "#/$defs/call" }, { "type": "null" }] },
+        "twin": {
+          "oneOf": [{ "$ref": "#/$defs/twin" }, { "type": "null" }],
+          "description": "The second way, through the twin of the token. Null when no payment through a twin was shown to work for this token."
+        }
       },
       "allOf": [
         {
@@ -72,6 +76,49 @@
           "additionalProperties": false
         }
       },
+      "additionalProperties": false
+    },
+    "twin": {
+      "description": "A contract whose `transfer` moves the token itself and names the id. The four addresses are null while the twin factory is not on `network`.",
+      "type": "object",
+      "required": ["factory", "contract", "address", "memo", "reason", "evidence"],
+      "properties": {
+        "factory": {
+          "type": ["string", "null"],
+          "pattern": "^C[A-Z2-7]{55}$",
+          "description": "Opens the twin. Anyone calls `open(token)`, and nothing happens when it is open already."
+        },
+        "contract": {
+          "type": ["string", "null"],
+          "pattern": "^C[A-Z2-7]{55}$",
+          "description": "The twin: the contract whose `transfer` to call, or the token to add in a wallet. Not an address to pay."
+        },
+        "address": {
+          "type": ["string", "null"],
+          "pattern": "^[MW][A-Z2-7]{68}$",
+          "description": "What the customer pays with the twin, and never with the token itself."
+        },
+        "memo": {
+          "description": "The same payment in a wallet that turns a memo into the id of an M address. Null for a recipient that is a contract.",
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["address", "memo"],
+              "properties": {
+                "address": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+                "memo": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+              },
+              "additionalProperties": false
+            },
+            { "type": "null" }
+          ]
+        },
+        "reason": { "type": "string" },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      },
+      "if": { "properties": { "factory": { "type": "null" } } },
+      "then": { "properties": { "contract": { "type": "null" }, "address": { "type": "null" }, "memo": { "type": "null" } } },
+      "else": { "properties": { "contract": { "type": "string" }, "address": { "type": "string" } } },
       "additionalProperties": false
     },
     "failure": {

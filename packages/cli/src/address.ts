@@ -30,12 +30,18 @@ function answerFor({ token, to, id, network = "mainnet", json }: Flags): number 
   return ExitCode.ok;
 }
 
-export function describeAnswer({ route, address, network, reason, evidence, call }: AddressAnswer): string {
+export function describeAnswer({ route, address, network, reason, evidence, call, twin }: AddressAnswer): string {
   const lines = [`route     ${route}`, `address   ${address ?? "none"}`, `network   ${network}`, `reason    ${printable(reason)}`];
   if (evidence) {
     const { kind, file, ledger, tx } = evidence;
     lines.push(`evidence  ${kind}${ledger === null ? "" : ` at ledger ${ledger}`}, ${file}`, ...tx.map((hash) => `tx        ${hash}`));
   }
   if (call) lines.push(`call      ${call.function} of ${call.contract}`, `  token   ${call.args.token}`, `  to      ${call.args.to}`);
+  if (twin) {
+    lines.push(`twin      ${twin.contract ?? "none"}`);
+    if (twin.address) lines.push(`  to      ${twin.address}`);
+    if (twin.memo) lines.push(`  or      ${twin.memo.address} with the memo ${twin.memo.memo}`);
+    lines.push(`  reason  ${printable(twin.reason)}`);
+  }
   return lines.join("\n");
 }

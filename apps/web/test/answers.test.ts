@@ -18,7 +18,7 @@ describe("the answers on the first screen", () => {
   it("give an address only when it needs no contract that is missing on mainnet, and never one of testnet", () => {
     for (const { answer } of answers) expect(answer.address === null).toBe(answer.route !== "direct");
     const text = JSON.stringify(answers);
-    for (const part of ["router", "deposit_factory", "receiver"] as const) expect(text).not.toContain(deployment[part].contract);
+    for (const part of ["router", "deposit_factory", "twin_factory", "sample_twin", "receiver"] as const) expect(text).not.toContain(deployment[part].contract);
     expect(text).not.toContain(deployment.deposit_demo.deposit);
   });
 

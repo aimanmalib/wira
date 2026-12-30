@@ -178,7 +178,20 @@ The whole answer, with line breaks added:
     "ledger": 66255357,
     "tx": []
   },
-  "call": null
+  "call": null,
+  "twin": {
+    "factory": null,
+    "contract": null,
+    "address": null,
+    "memo": null,
+    "reason": "A payment through the twin of this token named the id in a test. The twin is not on mainnet yet, so there is no address to give.",
+    "evidence": {
+      "kind": "test",
+      "file": "atlas/routes.json",
+      "ledger": 66274153,
+      "tx": []
+    }
+  }
 }
 ```
 
@@ -186,14 +199,25 @@ The whole answer, with line breaks added:
 |---|---|---|
 | `direct` | The W or M address | The customer pays it with a normal transfer, and the event of the token names the id |
 | `deposit` | A plain address of this customer alone | The customer pays it with a normal transfer. Then anyone calls `sweep` with the values in `call`, which moves the money on and names the id |
-| `router` | `null` | The payer calls `pay` with the values in `call`, `from` and `amount`. The contract in `call` is not an address to send tokens to |
+| `router` | `null` | For software that calls contracts itself: the payer calls `pay` with the values in `call`, `from` and `amount`. The contract in `call` is not an address to send tokens to |
 | `none` | `null` | No way to pay an id worked in the test |
 | `not_measured` | `null` | The token was not tested. `reason` has the command that measures what it does with an id |
 
+`twin` is a second way, for each token where it worked in the test. The [twin](limits.md#the-twin-of-a-token) of a token is a contract with
+the same balances, whose `transfer` moves the token itself and names the id:
+
+| Field of `twin` | What it is |
+|---|---|
+| `contract` | The twin. The customer calls its `transfer`, or adds it to a wallet as a token. Not an address to send to |
+| `address` | The M or W address to pay with the twin. Do not pay it with the token itself, which can drop the id |
+| `memo` | The same payment as a G address and a memo, for a wallet that turns the memo into the id of an M address. In a contract call without that step the memo is lost. `null` when the recipient is a contract |
+| `factory` | Opens the twin with `open(token)`. Anyone can call it, and nothing happens when the twin is open |
+| `reason`, `evidence` | As above, for this way |
+
 - **An address is given only for a proven way.** On mainnet the ways come from [a test](routes.md) on the code and balances of the
   tokens. Nothing was sent in it.
-- **The deposit factory and the router are not on mainnet.** For a mainnet token with `deposit` or `router`, `address` and `call` are
-  `null`, and `reason` says so.
+- **The deposit factory, the router and the twin factory are not on mainnet.** For a mainnet token with `deposit` or `router`, `address`
+  and `call` are `null`, and so are the four addresses of `twin`. Each `reason` says so.
 - **An address belongs to one network.** A C address does not say which, so check `network`. With `network=testnet` the API answers for the
   two sample tokens in [onchain.md](onchain.md).
 - Status 400 comes with `invalid_token`, `invalid_to`, `invalid_id` or `unknown_network` in `error`. The recipient has to be a G or C

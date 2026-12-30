@@ -32,6 +32,9 @@ describe("wira address --token", () => {
     expect(onTestnet.status).toBe(0);
     expect(onTestnet.stdout).toMatch(/^route {5}deposit\naddress {3}C[A-Z2-7]{55}\nnetwork {3}testnet\n/);
     expect(onTestnet.stdout).toContain(`call      sweep of ${deployment.deposit_factory.contract}`);
+    expect(onTestnet.stdout).toContain(`twin      ${deployment.sample_twin.contract}\n  to      W`);
+    const toAccount = wira(...question.map((part) => (part === receiver.contract ? deployment.deployer : part)), "--network", "testnet");
+    expect(toAccount.stdout).toContain(`  or      ${deployment.deployer} with the memo 7\n`);
     expect(wira(...question).stdout).toMatch(/^route {5}not_measured\naddress {3}none\nnetwork {3}mainnet\n/);
   });
 
