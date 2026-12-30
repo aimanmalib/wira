@@ -49,11 +49,13 @@ export async function expectLayout(page: Page) {
     const name = (element: Element) => `${element.tagName} "${element.textContent?.trim().slice(0, 40)}"`;
     const wide = visible.filter((element) => element.getBoundingClientRect().right > clientWidth + 0.5).map(name);
     const small = visible
-      .filter((element) => element.matches("a, button, input, summary"))
+      .filter((element) => element.matches("a, button, input, select, summary"))
       // Links inside a sentence or a value follow the text size.
       .filter((element) => !(element.matches("a") && getComputedStyle(element).display === "inline"))
       .filter((element) => {
-        const { width, height } = element.getBoundingClientRect();
+        // The label of a checkbox is what gets tapped.
+        const target = element.matches("[type=checkbox]") ? (element.closest("label") ?? element) : element;
+        const { width, height } = target.getBoundingClientRect();
         return width < touch - 0.5 || height < touch - 0.5;
       })
       .map(name);

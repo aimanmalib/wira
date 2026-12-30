@@ -4,7 +4,9 @@ import { printable } from "@wira/core/printable";
 import { shortAddress } from "@/lib/address";
 import { explorerUrl } from "@/lib/site";
 import { t } from "@/lib/text";
-import { Chevron, Column, ROW, TableFrame, displaySymbol } from "./atlas-table";
+import { displaySymbol, tokenPath } from "@/lib/token-name";
+import { Chevron, Column, ROW } from "./atlas-table";
+import { ITEM, TableFrame } from "./table-frame";
 import { VerdictLabel } from "./verdict";
 
 /** Shares have one decimal, so a smaller one would read as nothing. */
@@ -27,7 +29,7 @@ export function BuildTable({ summary: { builds, drops } }: { summary: BuildSumma
 function Row({ build }: { build: Build }) {
   const { wasm_hash, tokens, transfers, share_of_transfers: share, verdicts, conflict } = build;
   return (
-    <li className="border-rule not-last:border-b" data-build={wasm_hash}>
+    <li className={ITEM} data-build={wasm_hash}>
       <details className="group">
         <summary className={ROW}>
           <span className="min-w-0 max-md:col-span-2 max-md:pr-8">
@@ -50,7 +52,7 @@ function Row({ build }: { build: Build }) {
           <ul className="grid gap-x-10 md:grid-cols-2">
             {tokens.map(({ contract, symbol, transfers: moved }) => (
               <li key={contract} data-token={contract} className="flex flex-wrap items-center gap-x-3">
-                <b className="wrap-anywhere">{displaySymbol(symbol)}</b>
+                <a href={tokenPath(contract)} className="inline-flex min-h-touch min-w-touch items-center font-bold wrap-anywhere underline">{displaySymbol(symbol)}</a>
                 <a href={explorerUrl("public", "contract", contract)} className="inline-flex min-h-touch items-center underline"><code>{shortAddress(contract)}</code></a>
                 <span className="tabular text-muted">{t("builds.transfers", { transfers: moved })}</span>
               </li>

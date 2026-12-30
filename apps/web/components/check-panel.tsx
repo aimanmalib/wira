@@ -3,17 +3,12 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { TokenRecord } from "@wira/core";
 import { printable } from "@wira/core/printable";
-import type { CheckFailure } from "@/lib/check-handler";
+import { askCheck, measuredAt, type Failure } from "@/lib/ask-check";
 import type { CheckAnswer } from "@/lib/check-service";
 import { t } from "@/lib/text";
 import { Evidence } from "./evidence";
 import { Payments } from "./payments";
 import { VerdictLabel } from "./verdict";
-
-interface Failure {
-  failure: CheckFailure | "offline";
-  seconds: number;
-}
 
 /** `again` says which button asked, so that its answer is next to it. */
 type Step =
@@ -43,7 +38,7 @@ export function CheckPanel({ featured, probeId, examples, cacheMinutes }: Props)
     if (input.current && !again) input.current.value = address;
     const turn = ++latest.current;
     setStep({ step: "working", again });
-    const next = await ask(address);
+    const next = await askCheck(address);
     // A slow answer to an earlier question must not replace a newer one.
     if (turn !== latest.current) return;
     if ("answer" in next) {
@@ -178,30 +173,10 @@ function Verdicts({ record }: { record: TokenRecord }) {
   );
 }
 
-function measuredAt(record: TokenRecord | CheckAnswer, minutes: number): string {
-  const ledger = String(record.ledger);
-  if (!("cache" in record)) return t("check.saved", { ledger });
-  if (record.cache === "miss") return t("check.fresh", { ledger });
-  return t("check.cached", { ledger, time: record.checked_at.slice(11, 16) + " UTC", minutes });
-}
-
-const WRONG_INPUT = new Set<CheckFailure | "offline">([
+const WRONG_INPUT = new Set<Failure["failure"]>([
   "missing_token",
   "invalid_address",
   "account_address",
   "muxed_address",
   "not_found",
 ]);
-
-async function ask(token: string): Promise<{ answer: CheckAnswer } | Failure> {
-  try {
-    const response = await fetch(`/api/check?${new URLSearchParams({ token: token.trim() })}`);
-    const body = (await response.json()) as CheckAnswer | { error: CheckFailure };
-    if ("error" in body) {
-      return { failure: body.error, seconds: Number(response.headers.get("Retry-After") ?? 0) };
-    }
-    return { answer: body };
-  } catch {
-    return { failure: "offline", seconds: 0 };
-  }
-}

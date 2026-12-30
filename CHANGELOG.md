@@ -31,6 +31,8 @@
 - `wira check --wasm <file>` reads a contract build that is not deployed yet and says whether its `transfer` takes M and W
   addresses, by its spec alone. It needs no network, and exits with 0 for yes, 1 for no and 2 for a file it cannot judge.
 - `npm run deploy:testnet -- --only <contract>` replaces one contract. `contracts/rust-toolchain.toml` pins the Rust version.
+- The atlas on the site can be searched by code, contract or project, filtered by result and ordered. Each token has a page
+  of its own, `/token/<contract>`, with both results, the payments behind them, and a button that measures it again.
 - `GET /badge/<contract>.svg` is a badge with the result of the last scan, for the README of a token.
 - The GitHub action `wira-check` measures a token in a workflow and fails the job on the verdicts you name. `wira check`
   takes `--fail-on` for any other CI.

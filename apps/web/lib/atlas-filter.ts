@@ -1,0 +1,68 @@
+import type { TokenRecord } from "@wira/core";
+import { outcomeOf, OUTCOMES, type Outcome } from "./outcome";
+import { displaySymbol } from "./token-name";
+
+export type Result = Outcome | "other";
+export type Order = "most" | "fewest" | "name";
+
+export const ORDERS: Order[] = ["most", "fewest", "name"];
+
+/** What the controls of the atlas need to know about one row. */
+export interface Entry {
+  contract: string;
+  name: string;
+  /** The code, name and project, in lower case. A search looks anywhere in them. */
+  text: string;
+  transfers: number;
+  /** One result, or two when W and M differ. */
+  results: Result[];
+}
+
+export interface Choice {
+  query: string;
+  result: Result | "all";
+  order: Order;
+  /** Tokens with fewer transfers are left out. Zero leaves out none. */
+  atLeast: number;
+}
+
+export const EVERYTHING: Choice = { query: "", result: "all", order: "most", atLeast: 0 };
+
+export function entryOf({ contract, symbol, name, label, activity, verdict }: TokenRecord): Entry {
+  const shown = displaySymbol(symbol);
+  return {
+    contract,
+    name: shown,
+    text: [shown, name, label?.project].filter(Boolean).join("\n").toLowerCase(),
+    transfers: activity?.transfers ?? 0,
+    results: [...new Set([outcomeOf(verdict.w), outcomeOf(verdict.m)])],
+  };
+}
+
+/** The entries to show, in order. Entries that compare as equal keep the order of the atlas. */
+export function choose<T extends Entry>(entries: T[], { query, result, order, atLeast }: Choice): T[] {
+  const wanted = query.trim().toLowerCase();
+  return entries
+    .filter((entry) => finds(entry, wanted) && entry.transfers >= atLeast && (result === "all" || entry.results.includes(result)))
+    .sort(COMPARE[order]);
+}
+
+/** An address is searched from its start or its end, as people shorten it. The middle would match short words by chance. */
+function finds({ text, contract }: Entry, wanted: string): boolean {
+  const address = contract.toLowerCase();
+  return text.includes(wanted) || address.startsWith(wanted) || address.endsWith(wanted);
+}
+
+const COMPARE: Record<Order, (a: Entry, b: Entry) => number> = {
+  most: (a, b) => b.transfers - a.transfers,
+  fewest: (a, b) => a.transfers - b.transfers,
+  name: (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+};
+
+/** The results that some row has, with the number of rows, so that no choice leads to an empty table by itself. */
+export function resultCounts(entries: Entry[]): { result: Result; count: number }[] {
+  const all: Result[] = [...OUTCOMES.map(([outcome]) => outcome), "other"];
+  return all
+    .map((result) => ({ result, count: entries.filter(({ results }) => results.includes(result)).length }))
+    .filter(({ count }) => count > 0);
+}

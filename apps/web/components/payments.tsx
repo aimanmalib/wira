@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { TokenRecord } from "@wira/core";
+import type { PaidPair, TokenRecord } from "@wira/core";
 import type { Verdict } from "@wira/core/classify";
 import { printable } from "@wira/core/printable";
 import { muxedIdOf, type SimulationOutcome } from "@wira/core/simulate";
@@ -11,7 +11,10 @@ import { Sign } from "./sign";
 /** The two simulated payments behind a verdict: the same address, without and with an id. */
 export function Payments({ record, id }: { record: TokenRecord; id: string }) {
   const { contract_dest, account_dest } = record.dynamic;
-  const pair = contract_dest ?? account_dest;
+  return <PaymentPair pair={contract_dest ?? account_dest} id={id} />;
+}
+
+export function PaymentPair({ pair, id }: { pair: PaidPair | null; id: string }) {
   if (!pair) return <p className="mt-3 text-note text-muted">{t("evidence.notSimulated")}</p>;
   return (
     <dl className="mt-3 border-b border-rule text-note">

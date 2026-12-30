@@ -1,11 +1,12 @@
-import type { ReactNode } from "react";
 import type { PassedOver as Contract, TokenRecord } from "@wira/core";
 import type { Verdict } from "@wira/core/classify";
 import { printable } from "@wira/core/printable";
 import { shortAddress } from "@/lib/address";
 import { explorerUrl } from "@/lib/site";
 import { t } from "@/lib/text";
+import { displaySymbol, tokenPath } from "@/lib/token-name";
 import { Evidence } from "./evidence";
+import { ITEM, TableFrame } from "./table-frame";
 import { VerdictLabel } from "./verdict";
 
 export const ROW =
@@ -15,31 +16,15 @@ export const ROW =
 export function AtlasTable({ records, label }: { records: TokenRecord[]; label: string }) {
   return (
     <TableFrame first={t("atlas.token")} label={label}>
-      {records.map((record) => <Row key={record.contract} record={record} />)}
+      {records.map((record) => <TokenRow key={record.contract} record={record} />)}
     </TableFrame>
   );
 }
 
-/** The head and the border that the list of tokens and the list of builds share. */
-export function TableFrame({ first, label, children }: { first: string; label: string; children: ReactNode }) {
-  return (
-    <div className="border border-ink bg-panel">
-      <div aria-hidden="true" className="grid atlas-columns gap-x-8 border-b border-ink px-5 py-3 text-small text-muted max-md:hidden">
-        <span>{first}</span>
-        <span className="text-right">{t("atlas.transfers")}</span>
-        <span>{t("atlas.w")}</span>
-        <span>{t("atlas.m")}</span>
-        <span className="w-4" />
-      </div>
-      <ul aria-label={label}>{children}</ul>
-    </div>
-  );
-}
-
-function Row({ record }: { record: TokenRecord }) {
+export function TokenRow({ record }: { record: TokenRecord }) {
   const { contract, symbol, label, activity, verdict, basis } = record;
   return (
-    <li className="border-rule not-last:border-b" data-contract={contract}>
+    <li className={ITEM} data-contract={contract}>
       <details className="group">
         <summary className={ROW}>
           <span className="min-w-0 max-md:col-span-2 max-md:pr-8">
@@ -62,7 +47,12 @@ function Row({ record }: { record: TokenRecord }) {
           </span>
           <Chevron />
         </summary>
-        <div className="border-t border-rule px-4 py-5 md:px-5 md:py-6"><Evidence record={record} /></div>
+        <div className="border-t border-rule px-4 py-5 md:px-5 md:py-6">
+          <Evidence record={record} />
+          <a href={tokenPath(contract)} className="mt-3 inline-flex min-h-touch items-center text-note font-bold underline">
+            {t("atlas.page", { symbol: displaySymbol(symbol) })}
+          </a>
+        </div>
       </details>
     </li>
   );
@@ -83,11 +73,6 @@ export function Chevron() {
 
 export function Column({ name, stacked = false }: { name: string; stacked?: boolean }) {
   return <span className={`mr-2 text-small text-muted md:sr-only ${stacked ? "max-md:mb-0.5 max-md:block" : ""}`}>{name}</span>;
-}
-
-/** The contract of XLM calls itself "native". */
-export function displaySymbol(symbol: string | null): string {
-  return symbol === "native" ? "XLM" : printable(symbol ?? t("check.unnamed"));
 }
 
 /** What moved in the same ledgers and is not a row, with the declaration that is the reason. */

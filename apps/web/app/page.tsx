@@ -1,7 +1,8 @@
 import { summarizeBuilds } from "@wira/core";
 import settings from "../../../wira.config.json" with { type: "json" };
 import { Anatomy } from "@/components/anatomy";
-import { AtlasTable, Legend, PassedOver } from "@/components/atlas-table";
+import { AtlasBrowser } from "@/components/atlas-browser";
+import { AtlasTable, Legend, PassedOver, TokenRow } from "@/components/atlas-table";
 import { AtlasViews } from "@/components/atlas-views";
 import { BuildTable } from "@/components/build-table";
 import { CheckPanel } from "@/components/check-panel";
@@ -12,6 +13,7 @@ import { Tally } from "@/components/tally";
 import { WhoSection } from "@/components/who-section";
 import { Wired } from "@/components/wired";
 import { atlas, buildsFinding, examples, headline, rows, tally, utc } from "@/lib/atlas";
+import { entryOf } from "@/lib/atlas-filter";
 import { recordedRun } from "@/lib/recorded-run";
 import { site } from "@/lib/site";
 import { t } from "@/lib/text";
@@ -64,7 +66,13 @@ export default function Home() {
         </p>
         <p className="mt-3 max-w-measure font-bold" data-testid="builds-finding">{buildsFinding(atlas, builds)}</p>
         <AtlasViews
-          byToken={<AtlasTable records={rows(atlas, sample.custom)} label={t("atlas.title")} />}
+          byToken={
+            <AtlasBrowser
+              rows={rows(atlas, sample.custom).map((record) => ({ ...entryOf(record), row: <TokenRow key={record.contract} record={record} /> }))}
+              label={t("atlas.title")}
+              smallBelow={window.small_below}
+            />
+          }
           byBuild={<BuildTable summary={builds} />}
         />
         <p className="mt-4 max-w-measure text-note text-muted">{t("atlas.note")}</p>

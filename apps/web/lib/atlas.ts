@@ -2,6 +2,7 @@ import type { Atlas, BuildSummary, Demand, DestinationTotals, Mentions, TokenRec
 import counted from "../../../atlas/demand.json" with { type: "json" };
 import searched from "../../../atlas/github-mentions.json" with { type: "json" };
 import saved from "../../../atlas/mainnet.json" with { type: "json" };
+import { OUTCOMES, type Outcome } from "./outcome";
 import { t } from "./text";
 
 export const atlas = saved as unknown as Atlas;
@@ -9,8 +10,6 @@ export const atlas = saved as unknown as Atlas;
 export const demand = counted as Demand;
 
 export const mentions = searched as Mentions;
-
-export type Outcome = "tags" | "refuses" | "drops";
 
 export interface Headline {
   title: string;
@@ -47,12 +46,6 @@ export function headline({ totals }: Atlas): Headline {
 function agree({ w, m }: Atlas["totals"]): boolean {
   return JSON.stringify(w) === JSON.stringify(m);
 }
-
-const OUTCOMES: [Outcome, Verdict[]][] = [
-  ["tags", ["tags_id"]],
-  ["refuses", ["rejects", "rejects_static"]],
-  ["drops", ["drops_id"]],
-];
 
 /** Every custom token as one sign under its result, and in words what those signs leave out. */
 export function tally(source: Atlas): { groups: { outcome: Outcome; signs: Verdict[] }[]; notes: string[] } {

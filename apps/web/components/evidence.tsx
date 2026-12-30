@@ -11,45 +11,54 @@ import { VerdictLabel } from "./verdict";
 
 /** Everything behind one row: the two pairs of simulations, what the contract declares, and how to repeat it. */
 export function Evidence({ record }: { record: TokenRecord }) {
-  const { verdict, basis, dynamic, label, notes } = record;
+  const { verdict, basis, dynamic } = record;
   return (
     <div className="@container grid grid-cols-1 gap-6">
       <div className="grid grid-cols-1 gap-6 @2xl:grid-cols-2">
         <Destination title={t("evidence.toW")} verdict={verdict.w} basis={basis.w} pair={dynamic.contract_dest} />
         <Destination title={t("evidence.toM")} verdict={verdict.m} basis={basis.m} pair={dynamic.account_dest} />
       </div>
-      <dl className="grid gap-x-6 gap-y-3 text-note @2xl:grid-cols-[auto_minmax(0,1fr)]">
-        <Fact name={t("evidence.contract")}>
-          <code className="break-all">{record.contract}</code>{" "}
-          <a href={explorerUrl("public", "contract", record.contract)} className="whitespace-nowrap underline">
-            {t("evidence.explorer")}
-          </a>
-        </Fact>
-        <Fact name={t("evidence.spec")}>{declared(record)}</Fact>
-        <Fact name={t("evidence.payer")}>
-          {dynamic.holder === null ? t("evidence.payerNone") : <code className="break-all">{dynamic.holder}</code>}
-        </Fact>
-        <Fact name={t("evidence.ledger")}>
-          <span className="tabular">{record.ledger}</span>
-        </Fact>
-        {label && (
-          <Fact name={t("evidence.project")}>
-            <a href={label.url} rel="nofollow" className="underline">{label.project}</a>
-          </Fact>
-        )}
-        {notes.length > 0 && (
-          <Fact name={t("evidence.notes")}>
-            {notes.map((note) => (
-              <p key={note} className="max-w-measure wrap-anywhere">{printable(note)}</p>
-            ))}
-          </Fact>
-        )}
-      </dl>
+      <Facts record={record} />
       <div className="grid gap-2">
         <p className="text-note font-bold">{t("evidence.repeat")}</p>
         <CopyCommand command={record.reproduce} />
       </div>
     </div>
+  );
+}
+
+/** What was measured, from where and when. The caller can add facts of its own. */
+export function Facts({ record, children }: { record: TokenRecord; children?: ReactNode }) {
+  const { dynamic: { holder }, label, notes } = record;
+  return (
+    <dl className="grid gap-x-6 gap-y-3 text-note @2xl:grid-cols-[auto_minmax(0,1fr)]">
+      <Fact name={t("evidence.contract")}>
+        <code className="break-all">{record.contract}</code>{" "}
+        <a href={explorerUrl("public", "contract", record.contract)} className="whitespace-nowrap underline">
+          {t("evidence.explorer")}
+        </a>
+      </Fact>
+      <Fact name={t("evidence.spec")}>{declared(record)}</Fact>
+      <Fact name={t("evidence.payer")}>
+        {holder === null ? t("evidence.payerNone") : <code className="break-all">{holder}</code>}
+      </Fact>
+      <Fact name={t("evidence.ledger")}>
+        <span className="tabular">{record.ledger}</span>
+      </Fact>
+      {label && (
+        <Fact name={t("evidence.project")}>
+          <a href={label.url} rel="nofollow" className="underline">{label.project}</a>
+        </Fact>
+      )}
+      {notes.length > 0 && (
+        <Fact name={t("evidence.notes")}>
+          {notes.map((note) => (
+            <p key={note} className="max-w-measure wrap-anywhere">{printable(note)}</p>
+          ))}
+        </Fact>
+      )}
+      {children}
+    </dl>
   );
 }
 
@@ -93,7 +102,7 @@ function Outcome({ name, children }: { name: string; children: ReactNode }) {
   );
 }
 
-function Fact({ name, children }: { name: string; children: ReactNode }) {
+export function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
     <div className="@2xl:contents">
       <dt className="text-muted">{name}</dt>

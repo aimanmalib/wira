@@ -20,10 +20,10 @@ const CONCERN: Verdict[] = ["tags_id", "accepts_static", "drops_id", "unknown", 
 export function badgeOf({ tokens: measured }: Pick<Atlas, "tokens">, contract: string): string {
   const record = measured.find((token) => token.contract === contract);
   if (!record) return drawBadge(t("badge.label"), t("badge.notMeasured"), muted);
-  return drawBadge(t("badge.label"), result(record), color(record), t("badge.ledger", { ledger: String(record.ledger) }));
+  return drawBadge(t("badge.label"), badgeLabel(record), color(record), t("badge.ledger", { ledger: String(record.ledger) }));
 }
 
-function result({ verdict: { w, m } }: TokenRecord): string {
+export function badgeLabel({ verdict: { w, m } }: TokenRecord): string {
   if (w === m) return t(`badge.${w}`);
   return t("badge.apart", { w: t(`badge.${w}`), m: t(`badge.${m}`) });
 }

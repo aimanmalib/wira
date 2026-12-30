@@ -1,5 +1,5 @@
 import type { Verdict } from "@wira/core/classify";
-import type { Outcome } from "@/lib/atlas";
+import type { Outcome } from "@/lib/outcome";
 import { t } from "@/lib/text";
 import { Sign } from "./sign";
 import { TONE } from "./verdict";

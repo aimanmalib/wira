@@ -156,7 +156,7 @@ export async function warningBeforeSend(token: string, to: string): Promise<stri
 `https://wira.sasateguh.com/badge/<contract>.svg` is an image with the result of the last scan. In the README of a token:
 
 ```md
-[![muxed address support](https://wira.sasateguh.com/badge/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN.svg)](https://wira.sasateguh.com/#atlas)
+[![muxed address support](https://wira.sasateguh.com/badge/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN.svg)](https://wira.sasateguh.com/token/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN)
 ```
 
 | Badge | Meaning |

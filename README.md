@@ -115,7 +115,7 @@ the address or drops the id:
 ```
 
 A README can show the result of the last scan, as here for SolvBTC:
-[![muxed: rejects](https://wira.sasateguh.com/badge/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN.svg)](https://wira.sasateguh.com/#atlas)
+[![muxed: rejects](https://wira.sasateguh.com/badge/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN.svg)](https://wira.sasateguh.com/token/CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN)
 The badge and the inputs of the action are described in [docs/api.md](docs/api.md#a-badge-for-your-token).
 
 The mainnet endpoints are listed in [wira.config.json](wira.config.json). To run the site locally:
