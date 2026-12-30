@@ -26,7 +26,8 @@ it.each([".", ...folders])("the package in %s has the version of the changelog",
 });
 
 it("the lock file has the same versions", () => {
-  const { packages } = JSON.parse(text("package-lock.json")) as { packages: Record<string, Manifest> };
+  const { version, packages } = JSON.parse(text("package-lock.json")) as Manifest & { packages: Record<string, Manifest> };
+  expect(version).toBe(released);
   for (const folder of ["", ...folders]) expect(packages[folder]?.version, folder || "root").toBe(released);
 });
 
