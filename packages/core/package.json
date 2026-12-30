@@ -10,6 +10,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./address-files": {
+      "types": "./dist/address-files.d.ts",
+      "default": "./dist/address-files.js"
+    },
     "./classify": {
       "types": "./dist/classify.d.ts",
       "default": "./dist/classify.js"

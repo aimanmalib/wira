@@ -20,6 +20,7 @@ const USAGE = `Usage:
   wira scan [--out <directory>] [--rpc <url>]
   wira demand [--ledger <n>] [--save <file>] [--rpc <url>]
   wira demand --markdown
+  wira address --token <token contract> --to <G or C address> --id <id> [--network mainnet|testnet] [--json]
   wira address encode <G or C address> <id>
   wira address decode <address>
 
@@ -27,7 +28,7 @@ Exit codes: 0 done, 1 a measurement differs, has a verdict named in --fail-on, o
 
 /** Options each command accepts; an option it would ignore is refused. */
 const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], flags: Flags) => Promise<number> | number }> = {
-  address: { flags: [], run: runAddress },
+  address: { flags: ["token", "to", "id", "network", "json"], run: runAddress },
   check: { flags: ["network", "holder", "recipient", "fail-on", "wasm", "rpc", "json", "save"], run: runCheck },
   demand: { flags: ["ledger", "save", "rpc", "markdown"], run: runDemand },
   scan: { flags: ["out", "rpc"], run: runScan },

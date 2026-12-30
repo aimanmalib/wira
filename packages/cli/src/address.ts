@@ -1,8 +1,14 @@
-import { encodeMuxed, parseAddress } from "@wira/core";
+import { answerAddress, encodeMuxed, parseAddress, printable, type AddressAnswer } from "@wira/core";
+import { loadAddressSources } from "@wira/core/address-files";
 import { ExitCode, UsageError } from "./exit.js";
+import { repoPath } from "./files.js";
+import type { Flags } from "./flags.js";
 
-export function runAddress(args: string[]): number {
+export function runAddress(args: string[], flags: Flags): number {
+  if (args.length === 0) return answerFor(flags);
   const [action, address, id] = args;
+  const flag = Object.keys(flags)[0];
+  if (flag !== undefined) throw new UsageError(`"address ${action}" does not take --${flag}`);
   if (action === "encode" && args.length === 3) {
     console.log(encodeMuxed(address!, id!));
     return ExitCode.ok;
@@ -14,4 +20,22 @@ export function runAddress(args: string[]): number {
     return ExitCode.ok;
   }
   throw new UsageError('Expected "address encode <address> <id>" or "address decode <address>"');
+}
+
+/** Which address one customer should pay. Reads files of this repository only. */
+function answerFor({ token, to, id, network = "mainnet", json }: Flags): number {
+  if (token === undefined || to === undefined || id === undefined) throw new UsageError('"address" needs --token, --to and --id');
+  const answer = answerAddress(loadAddressSources(repoPath(".")), { token, to, id, network });
+  console.log(json ? JSON.stringify(answer, null, 2) : describeAnswer(answer));
+  return ExitCode.ok;
+}
+
+export function describeAnswer({ route, address, network, reason, evidence, call }: AddressAnswer): string {
+  const lines = [`route     ${route}`, `address   ${address ?? "none"}`, `network   ${network}`, `reason    ${printable(reason)}`];
+  if (evidence) {
+    const { kind, file, ledger, tx } = evidence;
+    lines.push(`evidence  ${kind}${ledger === null ? "" : ` at ledger ${ledger}`}, ${file}`, ...tx.map((hash) => `tx        ${hash}`));
+  }
+  if (call) lines.push(`call      ${call.function} of ${call.contract}`, `  token   ${call.args.token}`, `  to      ${call.args.to}`);
+  return lines.join("\n");
 }

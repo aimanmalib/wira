@@ -2,6 +2,9 @@ import type { parseArgs } from "node:util";
 
 export const OPTIONS = {
   network: { type: "string" },
+  token: { type: "string" },
+  to: { type: "string" },
+  id: { type: "string" },
   holder: { type: "string" },
   recipient: { type: "string", multiple: true },
   "fail-on": { type: "string" },
