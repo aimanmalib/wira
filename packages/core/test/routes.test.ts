@@ -55,6 +55,8 @@ describe("atlas/routes.json", () => {
   });
 
   it("does not pass with another build", () => {
+    // The five contracts that the test runs, as the saved file names them.
+    expect([...ROUTE_BUILDS].sort()).toEqual(Object.keys(saved().wasm).sort());
     for (const build of ROUTE_BUILDS) {
       expect(after(({ wasm }) => { wasm[build] = "0".repeat(64); })).toContain(`another build of ${build}.wasm`);
     }
