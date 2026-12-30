@@ -28,8 +28,15 @@ const ATLAS: &str = include_str!("../../../atlas/mainnet.json");
 const ROUTER: &[u8] = include_bytes!("../../../fixtures/own-wasm/router.wasm");
 const DEPOSIT: &[u8] = include_bytes!("../../../fixtures/own-wasm/deposit.wasm");
 const FACTORY: &[u8] = include_bytes!("../../../fixtures/own-wasm/deposit_factory.wasm");
+const TWIN: &[u8] = include_bytes!("../../../fixtures/own-wasm/twin.wasm");
+const TWINS: &[u8] = include_bytes!("../../../fixtures/own-wasm/twin_factory.wasm");
 /// Public endpoints are shared, so two tokens at a time.
 const THREADS: usize = 2;
+/// The symbol `transfer` as XDR, which is how `getEvents` filters.
+const TRANSFER: &str = "AAAADwAAAAh0cmFuc2Zlcg==";
+/// Where to look for another holder: in the last ledgers, and at most this many addresses.
+const HOLDER_WINDOW: u32 = 9_000;
+const HOLDERS: usize = 25;
 const ID: u64 = 4_815_162_342;
 
 /// What one way to pay gave.
@@ -85,20 +92,24 @@ fn each_token_of_the_atlas() {
         return;
     }
     if let Ok(file) = std::env::var("WIRA_ROUTES") {
-        let wasm = json!({ "router": sha256(ROUTER), "deposit": sha256(DEPOSIT), "deposit_factory": sha256(FACTORY) });
+        let wasm = json!({
+            "router": sha256(ROUTER), "deposit": sha256(DEPOSIT), "deposit_factory": sha256(FACTORY),
+            "twin": sha256(TWIN), "twin_factory": sha256(TWINS),
+        });
         let saved =
             json!({ "network": "mainnet", "ledger": ledger, "wasm": wasm, "totals": totals, "tokens": measured });
         std::fs::write(file, serde_json::to_string_pretty(&saved).unwrap() + "\n").unwrap();
     }
 }
 
-/// Pays one unit of the token in four ways, each to the same recipient.
+/// Pays one unit of the token in four ways, each to the same recipient, and then through its twin to a W and an M address.
 fn measure(token: &Value, ledger: u32) -> Value {
     let text = |value: &Value| value.as_str().unwrap().to_owned();
     let (env, reads) = mainnet(ledger);
     let contract = address(&env, &text(&token["contract"]));
-    let holder = address(&env, &text(&token["dynamic"]["holder"]));
     let base = address(&env, &text(&token["dynamic"]["contract_dest"]["to"]));
+    let account = address(&env, &text(&token["dynamic"]["account_dest"]["to"]));
+    let holder = payer(&env, &contract, token, &[&base, &account], ledger);
     let to = MuxedAddress::new(base.clone(), ID);
     let arrives = |emitter: &Address, pay: &dyn Fn() -> Result<(), String>| {
         let before = balance(&env, &contract, &base);
@@ -126,6 +137,36 @@ fn measure(token: &Value, ledger: u32) -> Value {
             .map_err(|error| format!("sweep: {error}"))
     });
 
+    env.mock_all_auths();
+    let wasm = env.deployer().upload_contract_wasm(Bytes::from_slice(&env, TWIN));
+    let twins = env.register(TWINS, (wasm,));
+    let twin_of = |function: &str| -> Address {
+        env.invoke_contract(&twins, &Symbol::new(&env, function), (contract.clone(),).into_val(&env))
+    };
+    let twin = twin_of("twin_of");
+    let through_twin = |to: &MuxedAddress| {
+        let before = balance(&env, &contract, &to.address());
+        let error = call(&env, &twins, "open", (contract.clone(),).into_val(&env))
+            .map_err(|error| format!("open: {error}"))
+            .and_then(|()| transfer(&env, &twin, &holder, to.to_val()))
+            .err();
+        let named = error.is_none() && names_id(&env, &twin);
+        Outcome { arrived: balance(&env, &contract, &to.address()) > before, named, error }
+    };
+    let twin_w = through_twin(&to);
+    let twin_m = through_twin(&MuxedAddress::new(account.clone(), ID));
+    if twin_w.credited() {
+        // One balance and not two: the twin reads it from the token.
+        assert_eq!(balance(&env, &twin, &base), balance(&env, &contract, &base));
+    }
+    println!(
+        "  twin {:<11} W {} M {} {}",
+        token["symbol"].as_str().unwrap_or("?"),
+        twin_w.credited(),
+        twin_m.credited(),
+        twin_w.error.clone().or(twin_m.error.clone()).unwrap_or_default()
+    );
+
     // The host has to agree with what the atlas found by simulation on a real node.
     if token["basis"]["w"] == "simulation" {
         let verdict = &token["verdict"]["w"];
@@ -147,7 +188,42 @@ fn measure(token: &Value, ledger: u32) -> Value {
     json!({
         "contract": token["contract"], "symbol": token["symbol"], "route": route, "plain": plain.json(),
         "muxed": muxed.json(), "deposit": deposit.json(), "router": router.json(),
+        "twin_w": twin_w.json(), "twin_m": twin_m.json(),
     })
+}
+
+/// The address that pays. The holder that the atlas used may have spent its balance since. Then it is an address from
+/// the latest transfers that still has some.
+fn payer(env: &Env, token: &Address, saved: &Value, except: &[&Address], ledger: u32) -> Address {
+    let first = address(env, saved["dynamic"]["holder"].as_str().unwrap());
+    let holds = |who: &Address| {
+        let (name, args) = (Symbol::new(env, "balance"), (who.clone(),).into_val(env));
+        let answer = env.try_invoke_contract::<i128, soroban_sdk::Error>(token, &name, args);
+        matches!(answer, Ok(Ok(amount)) if amount > 0)
+    };
+    if holds(&first) {
+        return first;
+    }
+    let filter =
+        json!({ "type": "contract", "contractIds": [saved["contract"]], "topics": [[TRANSFER, "*", "*", "**"]] });
+    let query = json!({
+        "startLedger": ledger - HOLDER_WINDOW, "filters": [filter], "pagination": { "limit": 1000 },
+        "xdrFormat": "json",
+    });
+    let events = rpc("getEvents", query);
+    let mut seen = Vec::new();
+    for event in events["events"].as_array().unwrap().iter().rev() {
+        for topic in event["topicJson"].as_array().unwrap()[1..3].iter().rev() {
+            let Some(text) = topic["address"].as_str().filter(|text| !seen.contains(text)) else { continue };
+            seen.push(text);
+            let who = address(env, text);
+            if seen.len() <= HOLDERS && !except.contains(&&who) && holds(&who) {
+                println!("  {}: the saved holder is empty, {text} pays", saved["symbol"].as_str().unwrap_or("?"));
+                return who;
+            }
+        }
+    }
+    first
 }
 
 fn call(env: &Env, contract: &Address, function: &str, args: soroban_sdk::Vec<Val>) -> Result<(), String> {

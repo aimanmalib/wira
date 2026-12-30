@@ -1,0 +1,19 @@
+[package]
+name = "twin"
+description = "A second contract for a token: the same balances, and a transfer that keeps the customer id"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+sample-legacy-token = { path = "../sample-legacy-token" }

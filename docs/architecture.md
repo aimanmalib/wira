@@ -31,6 +31,7 @@ flowchart TD
 | `apps/web` | A Next.js site: which address to pay for each token, the atlas, a page and a badge for each token, and a page about the [API](api.md). The table comes from files at build time, the check, the address and the testnet runs call the same functions as the commands |
 | `contracts/router` | `pay` moves a token from payer to base address and publishes the id |
 | `contracts/deposit-factory`, `contracts/deposit` | A plain address for each customer id, and the call that empties it to the base address and publishes the id |
+| `contracts/twin-factory`, `contracts/twin` | A second contract for a token: the same balances, and a `transfer` that names the customer id. The factory gives each token one, at an address that follows from the token |
 | `contracts/fork` | A test of these contracts on the code and balances of the mainnet tokens. It writes `atlas/routes.json`, the source of [routes.md](routes.md) |
 | `contracts/sample-legacy-token`, `contracts/sample-muxed-token` | A mock token that refuses W, and the same token after the change that lets it take W and name the id |
 | `contracts/omnibus-demo` | An address to receive at |
