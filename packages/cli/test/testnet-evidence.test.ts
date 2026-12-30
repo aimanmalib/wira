@@ -190,7 +190,8 @@ it("every id and hash in docs/onchain.md is one of the recorded ones", () => {
   const runs = [demo.payer, demo.to, comparison.payer, comparison.to];
   const deposits = [deposit_demo.payer, deposit_demo.sweeper, deposit_demo.to, deposit_demo.deposit];
   const twins = [sample_twin.contract, twin_demo.payer, twin_demo.to];
-  expect([...ids].sort()).toEqual([...listed, deployment.deployer, ...runs, ...deposits, ...twins].sort());
+  const wallet = [walletRun.payer, walletRun.deposit.address];
+  expect([...ids].sort()).toEqual([...listed, deployment.deployer, ...runs, ...deposits, ...twins, ...wallet].sort());
   expect(own).toContain(`${Number(twin_demo.pay_fee) / 1e7} XLM`);
   for (const { sweep_fee } of deposit_demo.payments) expect(own).toContain(`${Number(sweep_fee) / 1e7} XLM`);
 });

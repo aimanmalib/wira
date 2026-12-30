@@ -1,8 +1,12 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { ExitCode } from "../src/exit.js";
 import { repoPath } from "../src/files.js";
+import { runVerify } from "../src/verify.js";
 import { loadWallet } from "../src/wallet-files.js";
-import { loadRunAnswer, loadRunContracts, WALLET_RUN, walletRunProblems, type WalletRun } from "../src/wallet-run.js";
+import { loadRunAnswer, loadRunContracts, loadWalletRun, WALLET_RUN, walletRunProblems, type WalletRun } from "../src/wallet-run.js";
+
+vi.mock("../src/wallet-run.js", { spy: true });
 
 const { wallet, run } = loadWallet();
 const contracts = loadRunContracts();
@@ -33,11 +37,25 @@ describe("the recorded run of the wallet", () => {
     expect(after(change).join("\n")).toContain(problem);
   });
 
-  it("does not take an answer that is filed under another hash", () => {
-    const swapped = (hash: string) => loadRunAnswer(hash === run.deposit.tx ? run.deposit.sweep_tx : hash);
-    expect(walletRunProblems({ ...run, payer: "" }, wallet, contracts, swapped).join("\n")).toContain("no saved payment");
-    const answer = { ...loadRunAnswer(run.deposit.sweep_tx)!, status: "FAILED" };
-    expect(walletRunProblems(run, wallet, contracts, () => answer as ReturnType<typeof loadRunAnswer>)).not.toEqual([]);
+  it("does not take a transaction that failed, or one that is filed under another hash", () => {
+    const { tx, sweep_tx } = run.deposit;
+    const failed = (hash: string) => ({ ...loadRunAnswer(hash)!, ...(hash === tx && { status: "FAILED" }) }) as ReturnType<typeof loadRunAnswer>;
+    expect(walletRunProblems(run, wallet, contracts, failed)).toEqual(["no saved payment of the wallet's account"]);
+    const other = "0".repeat(64);
+    const renamed = { ...run, deposit: { ...run.deposit, sweep_tx: other } };
+    const filed = (hash: string) => loadRunAnswer(hash === other ? sweep_tx : hash);
+    expect(walletRunProblems(renamed, wallet, contracts, filed)).toContain("no saved sweep by another account");
+  });
+
+  it("makes wira verify --offline fail when it does not hold", async () => {
+    const lines: string[] = [];
+    vi.spyOn(console, "log").mockImplementation((line) => void lines.push(String(line)));
+    const verify = () => runVerify([], { offline: true });
+    expect(await verify()).toBe(ExitCode.ok);
+    vi.mocked(loadWalletRun).mockReturnValue({ ...run, twin: run.refused.contract });
+    expect(await verify()).toBe(ExitCode.differs);
+    expect(lines).toContain("DIFFERENT  wallet run: the twin is not the one of the sample token");
+    vi.restoreAllMocks();
   });
 
   it("holds nothing that reads like a recovery phrase or a secret key", () => {
