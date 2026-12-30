@@ -10,10 +10,12 @@ import { CheckPanel } from "@/components/check-panel";
 import { DemandSection } from "@/components/demand-section";
 import { DepositRun } from "@/components/deposit-run";
 import { FilmSection } from "@/components/film-section";
+import { Fold } from "@/components/fold";
 import { Reach } from "@/components/reach";
 import { RouterRun } from "@/components/router-run";
 import { RouterSection } from "@/components/router-section";
 import { Tally } from "@/components/tally";
+import { WalletNote } from "@/components/wallet-note";
 import { WhoSection } from "@/components/who-section";
 import { Wired } from "@/components/wired";
 import { example, exampleAnswers, reach, routes, wayOf } from "@/lib/answers";
@@ -33,10 +35,12 @@ export default function Home() {
   const builds = summarizeBuilds(atlas, settings.builds.busiest);
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
-      <div className="grid grid-cols-1 gap-x-14 gap-y-4 pt-2 pb-10 md:pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-y-8">
+      <div className="grid grid-cols-1 gap-x-14 gap-y-4 pt-2 md:pt-10 md:pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-y-8">
         <div>
           <h1 className="text-title">{t("hero.title")}</h1>
-          <p className="mt-2 max-w-measure md:mt-5 md:text-lead">{t("hero.lead", reach(routes))}</p>
+          <p className="mt-2 max-w-measure md:mt-5 md:text-lead">
+            {t("hero.lead")} <span className="max-md:hidden">{t("hero.count", reach(routes))}</span> {t("hero.pick")}
+          </p>
         </div>
         <div className="lg:row-span-2">
           <AddressPanel tokens={exampleAnswers()} picks={site.picks} example={example} />
@@ -49,25 +53,30 @@ export default function Home() {
         </div>
       </div>
       {settings.routerDemo.enabled && <DepositRun recorded={recordedDeposit()} />}
+      <WalletNote />
 
-      <section id="census" aria-labelledby="census-title" className="mt-section grid scroll-mt-4 grid-cols-1 gap-x-14 gap-y-6 pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <section id="census" aria-labelledby="census-title" className="mt-section grid scroll-mt-4 grid-cols-1 gap-x-14 md:gap-y-6 md:pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
           <h2 id="census-title" className="text-heading">{title}</h2>
           <Tally groups={groups} />
-          <p className="mt-6 max-w-measure">
-            {t("headline.why")} <a href={site.guide} className="underline">{t("headline.guide")}</a>
-          </p>
-          <p className="mt-3 max-w-measure text-note text-muted" data-testid="measured">
-            {[t("headline.measured", { span, ledger: String(atlas.ledger), date: utc(atlas.generated_at) }), split, ...notes].join(" ")}
-          </p>
+          <Fold title={t("headline.about")} className="md:mt-6">
+            <p className="max-w-measure">
+              {t("headline.why")} <a href={site.guide} className="underline">{t("headline.guide")}</a>
+            </p>
+            <p className="mt-3 max-w-measure text-note text-muted" data-testid="measured">
+              {[t("headline.measured", { span, ledger: String(atlas.ledger), date: utc(atlas.generated_at) }), split, ...notes].join(" ")}
+            </p>
+          </Fold>
         </div>
-        <div id="check" className="scroll-mt-4">
-          <CheckPanel
-            featured={rows(atlas, [site.featured])[0]!}
-            probeId={atlas.probe.id}
-            examples={examples(atlas, site.examples)}
-            cacheMinutes={settings.web.cacheMs / MINUTE_MS}
-          />
+        <div id="check" className="scroll-mt-4 max-md:-mt-px">
+          <Fold title={t("check.fold")} openFor="token">
+            <CheckPanel
+              featured={rows(atlas, [site.featured])[0]!}
+              probeId={atlas.probe.id}
+              examples={examples(atlas, site.examples)}
+              cacheMinutes={settings.web.cacheMs / MINUTE_MS}
+            />
+          </Fold>
         </div>
       </section>
       <Anatomy probe={atlas.probe} />
@@ -92,25 +101,29 @@ export default function Home() {
         <AtlasViews
           byToken={
             <AtlasBrowser
-              rows={rows(atlas, sample.custom).map((record) => ({ ...entryOf(record), row: <TokenRow key={record.contract} record={record} way={wayOf(record.contract)} /> }))}
+              rows={rows(atlas, sample.custom).map((record) => ({ ...entryOf(record), row: <TokenRow record={record} way={wayOf(record.contract)} /> }))}
               label={t("atlas.title")}
               smallBelow={window.small_below}
+              busiest={site.busiestOnPhone}
             />
           }
           byBuild={<BuildTable summary={builds} />}
         />
         <p className="mt-4 max-w-measure text-note text-muted">{t("atlas.note")}</p>
-        <p className="mt-3 max-w-measure text-note text-muted">
-          {t("supply.note")} <a href={repositoryFile("docs/supply.md")} className="underline">{t("supply.all")}</a>
-        </p>
-        <p className="mt-3 max-w-measure text-note text-muted">
-          {t("way.note")} <a href={repositoryFile("docs/routes.md")} className="underline">{t("way.all")}</a>
-        </p>
-        <PassedOver contracts={sample.not_tokens} />
-        <Legend />
-        <h3 className="mt-12 text-lead">{t("atlas.sacTitle")}</h3>
-        <p className="mt-2 max-w-measure text-note text-muted">{t("atlas.sacLead")}</p>
-        <div className="mt-4"><AtlasTable records={rows(atlas, sample.sac)} label={t("atlas.sacTitle")} /></div>
+        <Fold title={t("atlas.reading")} className="mt-5 md:mt-3">
+          <p className="max-w-measure text-note text-muted">
+            {t("supply.note")} <a href={repositoryFile("docs/supply.md")} className="underline">{t("supply.all")}</a>
+          </p>
+          <p className="mt-3 max-w-measure text-note text-muted">
+            {t("way.note")} <a href={repositoryFile("docs/routes.md")} className="underline">{t("way.all")}</a>
+          </p>
+          <PassedOver contracts={sample.not_tokens} />
+          <Legend />
+        </Fold>
+        <Fold title={t("atlas.sacTitle")} wideTitle size="max-md:text-body md:text-lead" className="-mt-px md:mt-12">
+          <p className="md:mt-2 max-w-measure text-note text-muted">{t("atlas.sacLead")}</p>
+          <div className="mt-4"><AtlasTable records={rows(atlas, sample.sac)} label={t("atlas.sacTitle")} /></div>
+        </Fold>
         <p className="mt-4 flex flex-wrap gap-x-6 text-note">
           <a href="/api/atlas.json" className="inline-flex min-h-touch items-center underline">{t("atlas.download")}</a>
           <a href={`${site.repo}/blob/main/docs/decisions/0009-token-census.md`} className="inline-flex min-h-touch items-center underline">

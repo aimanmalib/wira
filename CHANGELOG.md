@@ -63,6 +63,8 @@
   for two published advisories, and `npm audit` reports none.
 - The encoder for M and W addresses is compared with a second one, written from SEP-23, on 1,000 random ids of each kind.
 - The site has dark colours. They follow the device, and a button in the header switches them.
+- On a phone the home page is a third of its former height: details are folded under their titles, and the list starts with the
+  labelled and the busiest tokens. The search still finds every token.
 - The film can be played on the home page. YouTube is contacted only after a press.
 - A check on the site shows how long it has been running. When it fails, the earlier result stays and the check can be
   tried once more.

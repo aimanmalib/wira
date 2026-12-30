@@ -12,60 +12,58 @@ import { ITEM, TableFrame } from "./table-frame";
 import { VerdictLabel } from "./verdict";
 
 export const ROW =
-  "relative grid cursor-pointer grid-cols-2 gap-x-4 gap-y-2.5 px-4 py-4 text-note hover:bg-page md:atlas-columns md:items-center md:gap-x-8 md:px-5 md:py-3";
+  "relative grid cursor-pointer grid-cols-2 gap-x-4 gap-y-1.5 px-4 py-3 text-note hover:bg-page md:atlas-columns md:items-center md:gap-x-8 md:px-5 md:py-3";
 
 /** Rows open without JavaScript. On a phone each row stacks and names its own columns. */
 export function AtlasTable({ records, label }: { records: TokenRecord[]; label: string }) {
   return (
     <TableFrame first={t("atlas.token")} label={label}>
-      {records.map((record) => <TokenRow key={record.contract} record={record} />)}
+      {records.map((record) => <li key={record.contract} className={ITEM} data-contract={record.contract}><TokenRow record={record} /></li>)}
     </TableFrame>
   );
 }
 
-/** `way` is left out for the tokens that the test did not cover. */
+/** The content of one row, without its list item. `way` is left out for the tokens that the test did not cover. */
 export function TokenRow({ record, way = null }: { record: TokenRecord; way?: Route | null }) {
   const { contract, symbol, kind, label, activity, verdict, basis } = record;
   const supply = supplyOf(contract)?.text;
   return (
-    <li className={ITEM} data-contract={contract}>
-      <details className="group">
-        <summary className={way ? `${ROW} lg:atlas-columns-way` : ROW}>
-          <span className="min-w-0 max-md:col-span-2 max-md:pr-8">
-            <span className="block text-body font-bold wrap-anywhere">{displaySymbol(symbol)}</span>
-            <span className="block text-small text-muted">
-              <code>{shortAddress(contract)}</code> {label?.project ?? (kind === "custom" && t("supply.noLabel"))}
-            </span>
-            {supply && <span className="tabular block text-small wrap-anywhere text-muted" data-supply={supply}>{t("supply.row", { supply })}</span>}
+    <details className="group">
+      <summary className={way ? `${ROW} lg:atlas-columns-way` : ROW}>
+        <span className="min-w-0 max-md:col-span-2">
+          <span className="block text-body font-bold wrap-anywhere max-md:pr-40">{displaySymbol(symbol)}</span>
+          <span className="mr-3 block text-small text-muted max-md:inline">
+            <code>{shortAddress(contract)}</code> {label?.project ?? (kind === "custom" && t("supply.noLabel"))}
           </span>
-          <span className="tabular max-md:col-span-2 md:text-right">
-            <Column name={t("atlas.transfers")} />
-            {(activity?.transfers ?? 0).toLocaleString("en-US")}
+          {supply && <span className="tabular block text-small wrap-anywhere text-muted max-md:inline" data-supply={supply}>{t("supply.row", { supply })}</span>}
+        </span>
+        <span className="tabular max-md:absolute max-md:top-3 max-md:right-12 md:text-right">
+          <Column name={t("atlas.transfers")} />
+          {(activity?.transfers ?? 0).toLocaleString("en-US")}
+        </span>
+        <span>
+          <Column name={t("atlas.w")} stacked />
+          <VerdictLabel verdict={verdict.w} basis={basis.w} />
+        </span>
+        <span>
+          <Column name={t("atlas.m")} stacked />
+          <VerdictLabel verdict={verdict.m} basis={basis.m} />
+        </span>
+        {way && (
+          <span className="max-lg:col-span-full md:max-lg:order-2" data-way={way}>
+            <span className="mr-2 text-small text-muted max-md:mb-0.5 max-md:block lg:sr-only">{t("way.column")}</span>
+            <b>{t(`way.${way}`)}</b>
           </span>
-          <span>
-            <Column name={t("atlas.w")} stacked />
-            <VerdictLabel verdict={verdict.w} basis={basis.w} />
-          </span>
-          <span>
-            <Column name={t("atlas.m")} stacked />
-            <VerdictLabel verdict={verdict.m} basis={basis.m} />
-          </span>
-          {way && (
-            <span className="max-lg:col-span-full md:max-lg:order-2" data-way={way}>
-              <span className="mr-2 text-small text-muted max-md:mb-0.5 max-md:block lg:sr-only">{t("way.column")}</span>
-              <b>{t(`way.${way}`)}</b>
-            </span>
-          )}
-          <Chevron />
-        </summary>
-        <div className="border-t border-rule px-4 py-5 md:px-5 md:py-6">
-          <Evidence record={record}><SupplyFacts record={record} /></Evidence>
-          <a href={tokenPath(contract)} className="mt-3 inline-flex min-h-touch items-center text-note font-bold underline">
-            {t("atlas.page", { symbol: displaySymbol(symbol) })}
-          </a>
-        </div>
-      </details>
-    </li>
+        )}
+        <Chevron />
+      </summary>
+      <div className="border-t border-rule px-4 py-5 md:px-5 md:py-6">
+        <Evidence record={record}><SupplyFacts record={record} /></Evidence>
+        <a href={tokenPath(contract)} className="mt-3 inline-flex min-h-touch items-center text-note font-bold underline">
+          {t("atlas.page", { symbol: displaySymbol(symbol) })}
+        </a>
+      </div>
+    </details>
   );
 }
 
@@ -75,7 +73,7 @@ export function Chevron() {
     <svg
       viewBox="0 0 16 16"
       aria-hidden="true"
-      className="size-4 fill-none stroke-ink stroke-2 transition-transform group-open:rotate-180 md:order-1 motion-reduce:transition-none max-md:absolute max-md:top-5 max-md:right-4"
+      className="size-4 fill-none stroke-ink stroke-2 transition-transform group-open:rotate-180 md:order-1 motion-reduce:transition-none max-md:absolute max-md:top-4 max-md:right-4"
     >
       <path d="m3 6 5 5 5-5" />
     </svg>

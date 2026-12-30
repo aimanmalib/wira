@@ -40,6 +40,28 @@ export async function followMenu(page: Page, name: string) {
   await page.getByRole("banner").getByRole("link", { name, exact: true }).click();
 }
 
+/** On a phone, opens the folded part that holds `inside`. A wide screen shows it already. */
+export async function unfold(page: Page, inside: string) {
+  const button = page.locator(inside).first().locator("xpath=ancestor::*[@data-fold][1]/*[self::h2 or self::h3]/button");
+  if (!(await button.isVisible())) return;
+  // The first press can come before the script of the page is ready.
+  await expect(async () => {
+    if ((await button.getAttribute("aria-expanded")) === "false") await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
+  }).toPass();
+}
+
+/** Opens every row, every folded part, and the whole list of tokens. */
+export async function openEverything(page: Page) {
+  const closed = page.locator("[data-fold=closed] > :is(h2, h3) > button:visible");
+  await expect(async () => {
+    while ((await closed.count()) > 0) await closed.first().click({ timeout: 1000 });
+  }).toPass();
+  const more = page.locator("[data-view=token] button:visible").filter({ hasText: /^Show all/ });
+  if ((await more.count()) > 0) await more.click();
+  await page.evaluate(() => document.querySelectorAll("details").forEach((details) => (details.open = true)));
+}
+
 const TOUCH = 44;
 
 /** Nothing is wider than the screen, and everything that can be tapped is large enough. */

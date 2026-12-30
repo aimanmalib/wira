@@ -113,3 +113,10 @@
 @utility atlas-columns-way {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.6fr) minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, 1.25fr) auto;
 }
+
+/* Closed on a phone. Without JavaScript nothing could open it, so then it stays in the page. The width is the one of `md`. */
+@utility phone-folded {
+  @media (width < 48rem) and (scripting: enabled) {
+    display: none;
+  }
+}

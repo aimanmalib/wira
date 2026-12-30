@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { atlas, en, expectLayout, watch } from "./helpers";
+import { atlas, en, expectLayout, openEverything, unfold, watch } from "./helpers";
 import supplies from "../../../atlas/supply.json" with { type: "json" };
 import { entryOf, choose, EVERYTHING } from "../lib/atlas-filter";
 
@@ -17,6 +17,7 @@ test("the atlas is searched, filtered and ordered, and the census above it does 
   const title = await page.getByRole("heading", { level: 1 }).textContent();
   expect(await contractsOf(page)).toEqual(expected({}));
 
+  await unfold(page, "[data-view=token] select");
   await page.getByLabel(en.filter.result).selectOption("drops");
   expect(await contractsOf(page)).toEqual(expected({ result: "drops" }));
   await page.getByLabel(en.filter.order).selectOption("name");
@@ -131,6 +132,7 @@ test("each row shows the supply that its token reported, the page of the token g
   await expect(rowsOf(page).locator("[data-supply]")).toHaveCount(reported.length);
   await expect(rowsOf(page)).toHaveCount(custom.length);
   await expect(page.locator("#atlas").getByText(en.supply.noLabel)).toHaveCount(custom.filter(({ label }) => label === null).length);
+  await openEverything(page);
   await expectLayout(page);
 
   const longest = reported.toSorted((a, b) => b.supply!.length - a.supply!.length)[0]!;

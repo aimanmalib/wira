@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { deployment, en, expectLayout, followMenu, watch } from "./helpers";
+import { deployment, en, expectLayout, followMenu, watch, unfold } from "./helpers";
 
 test("the menu leads to the guide for token teams, which shows the change and both results, down to 320 px", async ({ page }) => {
   const log = watch(page);
@@ -23,6 +23,7 @@ test("the menu leads to the guide for token teams, which shows the change and bo
 
 test("the row for token teams leads to the guide", async ({ page }) => {
   await page.goto("/#who");
+  await unfold(page, '#who a[href="/fix"]');
   await page.getByRole("link", { name: en.who.tokenLink }).click();
   await expect(page).toHaveURL(/\/fix$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.fix.title);

@@ -3,6 +3,7 @@ import deployments from "../../../deployments/testnet.json" with { type: "json" 
 import { shortAddress } from "@/lib/address";
 import { explorerUrl } from "@/lib/site";
 import { t } from "@/lib/text";
+import { Fold } from "./fold";
 import { Id } from "./id";
 import { Sign } from "./sign";
 
@@ -17,31 +18,32 @@ const CONTRACTS = [
 export function RouterSection() {
   return (
     <section id="router" aria-labelledby="router-title" className="mt-section scroll-mt-4">
-      <h2 id="router-title" className="text-heading">{t("router.title")}</h2>
-      <p className="mt-3 max-w-measure text-lead">{t("router.lead")}</p>
-      <Flow />
-      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-        <div>
-          <h3 className="text-lead">{t("router.trustTitle")}</h3>
-          <ul className="mt-4 grid gap-3 text-body">
-            {["trustHold", "trustAdmin", "trustAmount", "trustReader"].map((key) => (
-              <li key={key} className="border-t border-rule pt-3">{t(`router.${key}`)}</li>
-            ))}
-          </ul>
-        </div>
-        <Demo />
-      </div>
-      <h3 className="mt-12 text-lead">{t("router.contractsTitle")}</h3>
-      <dl className="mt-4 grid text-note md:grid-cols-[auto_minmax(0,1fr)]">
-        {CONTRACTS.map(({ name, contract }) => (
-          <div key={contract} className="border-t border-rule py-3 md:contents">
-            <dt className="text-muted md:border-t md:border-rule md:py-3 md:pr-6">{t(name)}</dt>
-            <dd className="md:border-t md:border-rule md:py-3">
-              <a href={explorerUrl("testnet", "contract", contract)} className="font-mono break-all underline">{contract}</a>
-            </dd>
+      <Fold title={t("router.title")} as="h2" size="text-heading" titleId="router-title" wideTitle>
+        <p className="mb-5 max-w-measure text-lead md:mt-3 md:mb-8">{t("router.lead")}</p>
+        <Flow />
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+          <div>
+            <h3 className="text-lead">{t("router.trustTitle")}</h3>
+            <ul className="mt-4 grid gap-3 text-body">
+              {["trustHold", "trustAdmin", "trustAmount", "trustReader"].map((key) => (
+                <li key={key} className="border-t border-rule pt-3">{t(`router.${key}`)}</li>
+              ))}
+            </ul>
           </div>
-        ))}
-      </dl>
+          <Demo />
+        </div>
+        <h3 className="mt-12 text-lead">{t("router.contractsTitle")}</h3>
+        <dl className="mt-4 grid text-note md:grid-cols-[auto_minmax(0,1fr)]">
+          {CONTRACTS.map(({ name, contract }) => (
+            <div key={contract} className="border-t border-rule py-3 md:contents">
+              <dt className="text-muted md:border-t md:border-rule md:py-3 md:pr-6">{t(name)}</dt>
+              <dd className="md:border-t md:border-rule md:py-3">
+                <a href={explorerUrl("testnet", "contract", contract)} className="font-mono break-all underline">{contract}</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Fold>
     </section>
   );
 }
@@ -49,7 +51,7 @@ export function RouterSection() {
 /** Payer to receiver is one straight line: the router stands beside the money, not in its way. */
 function Flow() {
   return (
-    <figure className="mt-8 border border-ink bg-panel p-5 md:p-7">
+    <figure className="border border-ink bg-panel p-5 md:p-7">
       <figcaption className="text-note font-bold">{t("router.flow")}</figcaption>
       <div className="mt-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] md:gap-x-5">
         <Party name={t("router.payer")} note={t("router.payerNote")} />

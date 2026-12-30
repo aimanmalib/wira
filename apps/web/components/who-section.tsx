@@ -1,7 +1,8 @@
 import { mentions } from "@/lib/atlas";
 import { site } from "@/lib/site";
 import { t } from "@/lib/text";
-import { LeftOut, WalletNote } from "./wallet-note";
+import { Fold } from "./fold";
+import { LeftOut } from "./wallet-note";
 
 const LINK = "inline-flex min-h-touch items-center underline";
 
@@ -17,25 +18,32 @@ export function WhoSection() {
   return (
     <section id="who" aria-labelledby="who-title" className="mt-section scroll-mt-4">
       <h2 id="who-title" className="text-heading">{t("who.title")}</h2>
-      <ul className="mt-6 border-b border-rule">
+      <ul className="mt-5 md:mt-6 md:border-b md:border-rule">
         {READERS.map(({ reader, href, command }) => (
-          <li key={reader} className="grid gap-x-10 gap-y-1 border-t border-rule py-4 md:grid-cols-[14rem_minmax(0,1fr)_15rem]">
-            <h3>{t(`who.${reader}`)}</h3>
-            <div className="max-w-measure">
-              <p>{t(`who.${reader}Do`)}</p>
-              {command && <code className="mt-2 block font-mono text-small break-words">{t(`who.${reader}Command`)}</code>}
-            </div>
-            <p className="text-note md:-mt-2.5">
-              <a href={href} className={LINK}>{t(`who.${reader}Link`)}</a>
-            </p>
+          <li key={reader} className="max-md:-mt-px md:border-t md:border-rule md:py-4">
+            <Fold
+              title={t(`who.${reader}`)}
+              wideTitle
+              className="gap-x-10 md:grid md:grid-cols-[14rem_minmax(0,1fr)_15rem]"
+              bodyClassName="md:contents"
+            >
+              <div className="max-w-measure">
+                <p>{t(`who.${reader}Do`)}</p>
+                {command && <code className="mt-2 block font-mono text-small break-words">{t(`who.${reader}Command`)}</code>}
+              </div>
+              <p className="text-note md:-mt-2.5">
+                <a href={href} className={LINK}>{t(`who.${reader}Link`)}</a>
+              </p>
+            </Fold>
           </li>
         ))}
       </ul>
-      <WalletNote />
-      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
-        <LeftOut />
-        <Mentions />
-      </div>
+      <Fold title={t("who.others")} className="-mt-px md:mt-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
+          <LeftOut />
+          <Mentions />
+        </div>
+      </Fold>
     </section>
   );
 }

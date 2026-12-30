@@ -2,6 +2,7 @@ import type { Verdict } from "@wira/core/classify";
 import { site, repositoryFile } from "@/lib/site";
 import { t } from "@/lib/text";
 import { wallet, walletComparison, walletRows } from "@/lib/wallet";
+import { Fold } from "./fold";
 import { Sign } from "./sign";
 import { TONE } from "./verdict";
 
@@ -11,44 +12,46 @@ export function WalletNote() {
   const { tokens, offered, offeredAndDropped, notOfferedButNamed, acceptsW, namesW } = compared;
   const { name, formerly, version, released, parameter, sources } = wallet;
   return (
-    <div id="wallets" className="mt-12 scroll-mt-4" data-testid="wallet">
-      <h3 className="text-lead">{t("wallet.title")}</h3>
+    <section id="wallets" aria-labelledby="wallets-title" className="mt-section scroll-mt-4" data-testid="wallet">
+      <h2 id="wallets-title" className="text-heading">{t("wallet.title")}</h2>
       <p className="mt-3 max-w-measure">{t("wallet.lead", { name, formerly, version, released })}</p>
-      <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-14">
-        <div>
-          <h4 className="font-bold">{t("wallet.nameTitle")}</h4>
-          <p className="mt-2">{t("wallet.name", { parameter, offered, tokens, dropped: offeredAndDropped, named: notOfferedButNamed })}</p>
-          <ul className="mt-4 border-b border-rule">
-            {walletRows(compared).map(({ rule, signs }) => (
-              <li key={rule} data-rule={rule} className="border-t border-rule py-3">
-                <p className="text-note">
-                  <b className="tabular">{signs.length}</b> {t(`wallet.${rule}`)}
-                </p>
-                <p className="mt-1.5 flex flex-wrap gap-1">
-                  {signs.map((verdict, i) => (
-                    <span key={i} className={TONE[verdict]}><Sign verdict={verdict} className="size-5" /></span>
-                  ))}
-                </p>
-                <p className="mt-1.5 text-note text-muted">{results(signs)}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="text-note">
-            <a href={repositoryFile("docs/wallets.md")} className="inline-flex min-h-touch items-center underline">{t("wallet.table")}</a>
-          </p>
+      <p className="mt-3 max-w-measure font-bold">{t("wallet.point")}</p>
+      <Fold title={t("wallet.rules")} className="mt-5 md:mt-6">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-14">
+          <div>
+            <h3 className="font-bold">{t("wallet.nameTitle")}</h3>
+            <p className="mt-2">{t("wallet.name", { parameter, offered, tokens, dropped: offeredAndDropped, named: notOfferedButNamed })}</p>
+            <ul className="mt-4 border-b border-rule">
+              {walletRows(compared).map(({ rule, signs }) => (
+                <li key={rule} data-rule={rule} className="border-t border-rule py-3">
+                  <p className="text-note">
+                    <b className="tabular">{signs.length}</b> {t(`wallet.${rule}`)}
+                  </p>
+                  <p className="mt-1.5 flex flex-wrap gap-1">
+                    {signs.map((verdict, i) => (
+                      <span key={i} className={TONE[verdict]}><Sign verdict={verdict} className="size-5" /></span>
+                    ))}
+                  </p>
+                  <p className="mt-1.5 text-note text-muted">{results(signs)}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-note">
+              <a href={repositoryFile("docs/wallets.md")} className="inline-flex min-h-touch items-center underline">{t("wallet.table")}</a>
+            </p>
+          </div>
+          <div>
+            <h3 className="font-bold">{t("wallet.contractTitle")}</h3>
+            <p className="mt-2">{t("wallet.contract", { accept: acceptsW, names: namesW, tokens })}</p>
+            <p className="mt-4 text-note">
+              {t("wallet.sources")} <a href={sources.contractRule} className="underline">{t("wallet.contractRule")}</a>,{" "}
+              <a href={sources.nameRule} className="underline">{t("wallet.nameRule")}</a>,{" "}
+              <a href={sources.change} className="underline">{t("wallet.change")}</a>.
+            </p>
+          </div>
         </div>
-        <div>
-          <h4 className="font-bold">{t("wallet.contractTitle")}</h4>
-          <p className="mt-2">{t("wallet.contract", { accept: acceptsW, names: namesW, tokens })}</p>
-          <p className="mt-4 text-note">
-            {t("wallet.sources")} <a href={sources.contractRule} className="underline">{t("wallet.contractRule")}</a>,{" "}
-            <a href={sources.nameRule} className="underline">{t("wallet.nameRule")}</a>,{" "}
-            <a href={sources.change} className="underline">{t("wallet.change")}</a>.
-          </p>
-          <p className="mt-4">{t("wallet.point")}</p>
-        </div>
-      </div>
-    </div>
+      </Fold>
+    </section>
   );
 }
 

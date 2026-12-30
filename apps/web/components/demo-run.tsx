@@ -70,7 +70,8 @@ export function DemoRun<Step>({ id, endpoint, texts, order, recorded, outcome, s
           <p className="mt-3 max-w-measure text-note text-muted">{t(`${texts}.label`)}</p>
           <p role="status" className="mt-5 max-w-measure text-note font-bold">{message(state, texts, order)}</p>
         </div>
-        <div>
+        {/* On a phone the steps would be a screen of empty boxes before anything has run. */}
+        <div className={state.phase === "idle" ? "phone-folded" : ""}>
           {state.phase === "recorded" && (
             <p className="border-2 border-b-0 border-ink bg-ink px-4 py-2 text-note font-bold text-panel">
               {t("run.recorded", { date: recorded.date })}

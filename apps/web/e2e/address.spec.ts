@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { encodeMuxed } from "@wira/core";
 import site from "../site.config.json" with { type: "json" };
-import { atlas, deployment, en, expectLayout, routes, watch } from "./helpers";
+import { atlas, deployment, en, expectLayout, routes, unfold, watch } from "./helpers";
 
 const [direct, deposit, router] = site.picks as [string, string, string];
 const none = routes.tokens.find(({ route }) => route === "none")!.contract;
@@ -13,6 +13,7 @@ const answer = (page: Page) => page.getByTestId("answer");
 const pick = (page: Page, contract: string) => page.getByLabel(en.answer.token, { exact: true }).selectOption(contract);
 
 async function own(page: Page, { to, id } = OWN) {
+  await unfold(page, "input[name=to]");
   await page.getByLabel(en.answer.to).fill(to);
   await page.getByLabel(en.answer.id).fill(id);
   await page.getByRole("button", { name: en.answer.submit }).click();

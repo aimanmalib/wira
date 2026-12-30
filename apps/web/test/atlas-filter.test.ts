@@ -1,7 +1,7 @@
 import type { TokenRecord } from "@wira/core";
 import { describe, expect, it } from "vitest";
 import { atlas, rows } from "../lib/atlas";
-import { choose, entryOf, EVERYTHING, resultCounts, type Choice } from "../lib/atlas-filter";
+import { choose, entryOf, EVERYTHING, firstRows, resultCounts, type Choice } from "../lib/atlas-filter";
 
 const record = (contract: string, edit: Partial<TokenRecord>) =>
   ({ contract, symbol: contract, name: null, label: null, activity: null, verdict: { w: "rejects", m: "rejects" }, ...edit }) as TokenRecord;
@@ -49,6 +49,19 @@ describe("the choice of tokens", () => {
 
   it("leaves out tokens below the limit and keeps the ones on it", () => {
     expect(shown({ atLeast: 10 })).toEqual(["CAAA", "CBBB", "CDXYZDDD"]);
+  });
+
+  it("starts a phone with the labelled and the busiest tokens, and hides nothing that was asked for", () => {
+    const first = (choice: Partial<Choice>, busiest: number) => {
+      const now = { ...EVERYTHING, ...choice };
+      return [...firstRows(choose(entries, now), now, busiest)];
+    };
+    expect(first({}, 0)).toEqual(["CAAA"]);
+    expect(first({}, 1)).toEqual(["CAAA", "CBBB"]);
+    expect(first({ order: "fewest" }, 1)).toEqual(["CCCC", "CAAA"]);
+    expect(first({ query: "a" }, 0)).toEqual(shown({ query: "a" }));
+    expect(first({ result: "other" }, 0)).toEqual(["CDXYZDDD"]);
+    expect(first({ atLeast: 10 }, 0)).toEqual(["CAAA", "CBBB", "CDXYZDDD"]);
   });
 
   it("counts the results that exist", () => {

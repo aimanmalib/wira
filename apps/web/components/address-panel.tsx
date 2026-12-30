@@ -8,6 +8,7 @@ import type { ExampleAnswer } from "@/lib/answers";
 import { askAddress, type AskFailure } from "@/lib/ask-address";
 import { t } from "@/lib/text";
 import { CopyCommand } from "./copy-command";
+import { Fold } from "./fold";
 import { Id, MuxedAddress } from "./id";
 import { Sign } from "./sign";
 import { TONE } from "./verdict";
@@ -110,46 +111,47 @@ export function AddressPanel({ tokens, picks, example }: Props) {
         {state.step === "own" && <Answer answer={state.answer} customer={state.customer} own />}
       </div>
 
-      <form onSubmit={submit} noValidate className="mt-4 border-t border-rule pt-3">
-        <h2 className="text-body font-bold">{t("answer.ownTitle")}</h2>
-        <div className="mt-2 grid gap-3 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <label className="grid gap-1 text-note">
-            {t("answer.to")}
-            <input
-              ref={toField}
-              name="to"
-              placeholder={t("answer.toPlaceholder")}
-              autoComplete="off"
-              autoCapitalize="characters"
-              autoCorrect="off"
-              spellCheck={false}
-              aria-invalid={failure === "invalid_to"}
-              aria-describedby={failure === "invalid_to" ? `${field}-failure` : undefined}
-              className={`${FIELD} font-mono caret-ink placeholder:text-muted aria-invalid:border-no`}
-            />
-          </label>
-          <label className="grid gap-1 text-note">
-            {t("answer.id")}
-            <input
-              ref={idField}
-              name="id"
-              inputMode="numeric"
-              placeholder={example.id}
-              autoComplete="off"
-              aria-invalid={failure === "invalid_id"}
-              aria-describedby={failure === "invalid_id" ? `${field}-failure` : undefined}
-              className={`${FIELD} font-mono caret-ink placeholder:text-muted aria-invalid:border-no`}
-            />
-          </label>
-        </div>
-        <button
-          type="submit"
-          disabled={state.step === "asking"}
-          className="mt-3 h-12 rounded-control bg-ink px-5 text-note font-bold text-panel hover:bg-muted disabled:bg-muted max-sm:w-full"
-        >
-          {t("answer.submit")}
-        </button>
-      </form>
+      <Fold title={t("answer.ownTitle")} as="h2" wideTitle className="mt-4 md:border-t md:border-rule md:pt-3">
+        <form onSubmit={submit} noValidate>
+          <div className="grid md:mt-2 gap-3 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+            <label className="grid gap-1 text-note">
+              {t("answer.to")}
+              <input
+                ref={toField}
+                name="to"
+                placeholder={t("answer.toPlaceholder")}
+                autoComplete="off"
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-invalid={failure === "invalid_to"}
+                aria-describedby={failure === "invalid_to" ? `${field}-failure` : undefined}
+                className={`${FIELD} font-mono caret-ink placeholder:text-muted aria-invalid:border-no`}
+              />
+            </label>
+            <label className="grid gap-1 text-note">
+              {t("answer.id")}
+              <input
+                ref={idField}
+                name="id"
+                inputMode="numeric"
+                placeholder={example.id}
+                autoComplete="off"
+                aria-invalid={failure === "invalid_id"}
+                aria-describedby={failure === "invalid_id" ? `${field}-failure` : undefined}
+                className={`${FIELD} font-mono caret-ink placeholder:text-muted aria-invalid:border-no`}
+              />
+            </label>
+          </div>
+          <button
+            type="submit"
+            disabled={state.step === "asking"}
+            className="mt-3 h-12 rounded-control bg-ink px-5 text-note font-bold text-panel hover:bg-muted disabled:bg-muted max-sm:w-full"
+          >
+            {t("answer.submit")}
+          </button>
+        </form>
+      </Fold>
       <p className="mt-3 text-note text-muted">
         {t("answer.others")} <a href="#check" className="underline">{t("answer.measure")}</a>
       </p>

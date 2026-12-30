@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import tokens from "../design/tokens.json" with { type: "json" };
-import { en, expectLayout, recordWith, watch } from "./helpers";
+import { en, expectLayout, openEverything, recordWith, watch } from "./helpers";
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)).join(", ")})`;
 const LIGHT = rgb(tokens.color.page);
@@ -76,10 +76,11 @@ for (const scheme of ["light", "dark"] as const) {
     for (const path of ["/", "/fix", "/api", `/token/${recordWith("rejects").contract}`]) {
       await page.goto(path);
       if (path === "/") {
+        await openEverything(page);
         await page.getByRole("button", { name: en.check.again }).click();
         await expect(page.getByText(en.failure.unreachable)).toBeVisible();
       }
-      await page.evaluate(() => document.querySelectorAll("details").forEach((details) => (details.open = true)));
+      await openEverything(page);
       expect(await faint(page), path).toEqual({ found: [], enough: true });
     }
   });

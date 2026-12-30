@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { atlas, builds, demand, en, expectLayout, followMenu, mentions, recordWith, watch } from "./helpers";
+import { atlas, builds, demand, en, expectLayout, followMenu, mentions, openEverything, recordWith, unfold, watch } from "./helpers";
 import site from "../site.config.json" with { type: "json" };
 
 const NARROW = { width: 320, height: 640 };
@@ -12,6 +12,7 @@ async function answerWith(page: Page, status: number, body: object, headers: Rec
 }
 
 async function check(page: Page, token: string) {
+  await unfold(page, "#check form");
   await page.getByLabel(en.check.label).fill(token);
   await page.getByRole("button", { name: en.check.submit }).click();
 }
@@ -26,6 +27,7 @@ test("the census shows each token once, and a payment that fails, before anythin
     await expect(row.locator("b")).toHaveText(String(count));
     await expect(row.locator("svg")).toHaveCount(count);
   }
+  await unfold(page, "#check form");
   const { ledger, dynamic } = featured;
   const { control, muxed } = dynamic.contract_dest!;
   expect([control.ok, muxed.ok]).toEqual([true, false]);
@@ -42,6 +44,7 @@ test("the census shows each token once, and a payment that fails, before anythin
 test("Measure again now asks for the token on show, and a failure keeps the result", async ({ page }) => {
   await answerWith(page, 502, { error: "unreachable" });
   await page.goto("/");
+  await unfold(page, "#check form");
   const again = page.getByRole("button", { name: en.check.again });
   await again.click();
   await expect(page.getByText(en.failure.unreachable)).toBeVisible();
@@ -88,6 +91,7 @@ test("the phone menu fits at 320 px, opened after a scroll, and closes on Escape
 test("a row of the atlas opens to its evidence and the command that repeats it", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
+  await unfold(page, "[data-testid=passed-over]");
   await expect(page.getByTestId("passed-over").getByRole("listitem")).toHaveCount(sample.not_tokens.length);
   await expect(page.locator("#atlas li[data-contract]")).toHaveCount(sample.custom.length + sample.sac.length);
   const record = atlas.tokens.find(({ verdict }) => verdict.w === "rejects")!;
@@ -121,7 +125,7 @@ test("the switch groups the same tokens by build, with the figures of the stats,
   }
   await rows.first().locator("summary").click();
   await expect(rows.first().getByText(builds[0]!.wasm_hash!)).toBeVisible();
-  await page.evaluate(() => document.querySelectorAll("details").forEach((details) => (details.open = true)));
+  await openEverything(page);
   await expectLayout(page);
   await page.getByRole("radio", { name: en.builds.byBuild }).press("ArrowLeft");
   await expect(token).toBeVisible();
@@ -134,6 +138,7 @@ test("the menu leads to who needs it, with a next step for each reader and the s
   await page.goto("/");
   await followMenu(page, en.nav.who);
   await expect(page.getByRole("heading", { name: en.who.title })).toBeInViewport();
+  await openEverything(page);
   for (const reader of ["exchange", "wallet", "token", "vault"] as const) {
     const row = page.locator("#who li").filter({ has: page.getByRole("heading", { name: en.who[reader], exact: true }) });
     const href = await row.getByRole("link", { name: en.who[`${reader}Link`] }).getAttribute("href");
@@ -153,6 +158,7 @@ test("the menu leads to who needs it, with a next step for each reader and the s
 
 test("the share of tagged transfers is drawn as wide as it is", async ({ page }) => {
   await page.goto("/");
+  await unfold(page, "#demand li");
   const rows = page.locator("#demand li");
   await expect(rows).toHaveCount(demand.assets.length);
   for (const [i, { code, tagged, transfers }] of demand.assets.entries()) {
@@ -183,6 +189,7 @@ test("an example fills the field and the id that arrives is shown", async ({ pag
   const record = recordWith("tags_id");
   await answerWith(page, 200, { ...record, checked_at: "2026-12-28T20:00:00.000Z", cache: "hit" });
   await page.goto("/");
+  await unfold(page, "#check form");
   const example = page.locator("#check form button[type=button]").first();
   await example.click();
   await expect(page.getByLabel(en.check.label)).toHaveValue(/^C[A-Z2-7]{55}$/);
@@ -241,7 +248,7 @@ test("nothing overflows at 320 px, with every row open and a result shown", asyn
   await expectLayout(page);
   await check(page, record.contract);
   await expect(page.locator("#check [data-step=done]")).toBeVisible();
-  await page.evaluate(() => document.querySelectorAll("details").forEach((details) => (details.open = true)));
+  await openEverything(page);
   await expectLayout(page);
   await page.goto("/no-such-page");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.notFound.title);

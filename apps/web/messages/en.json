@@ -19,7 +19,9 @@
   },
   "hero": {
     "title": "Which address should your customer pay?",
-    "lead": "A deposit address with a customer id works only if the token keeps the id. On Stellar mainnet {today} of the {total} active custom tokens do. Pick a token and see which kind of address works."
+    "lead": "A deposit address with a customer id works only if the token keeps the id.",
+    "count": "On Stellar mainnet {today} of the {total} active custom tokens do.",
+    "pick": "Pick a token and see which kind of address works."
   },
   "reach": {
     "today": "of the {total} name the customer today.",
@@ -84,6 +86,7 @@
     "apart": "The signs are for a W address. For an M address, {refused} refuse and {drops} drop the id.",
     "split": "Of the {refused} that refuse, {simulated} are confirmed by simulation and {spec} by the contract spec alone.",
     "measured": "Active means moved in the last {span} ledgers. Measured at ledger {ledger}, {date}.",
+    "about": "Why it matters, and how it was measured",
     "why": "Exchanges and wallets take deposits from many people at one address. The id inside a muxed address says whose money it is. A contract call has no memo to fall back on.",
     "guide": "Read the Stellar guide",
     "measure": "Measure a token now"
@@ -134,6 +137,7 @@
     "rejects_static": "The contract declares a plain address. No plain payment worked to compare with."
   },
   "check": {
+    "fold": "Measure any token yourself",
     "title": "A payment in {symbol}",
     "plain": "Pay to a plain address",
     "muxed": "Pay to the same address with an id",
@@ -187,6 +191,7 @@
     "passedOverNone": "no transfer function",
     "sacTitle": "Stellar Asset Contracts",
     "sacLead": "The network itself implements these, so they behave alike. Their transfers were counted in fewer and shorter windows and cannot be compared with the numbers above.",
+    "reading": "How to read the table",
     "legend": "Signs in the table",
     "download": "Atlas as JSON",
     "method": "How the tokens were found",
@@ -209,6 +214,7 @@
     "legend": "Choose the tokens to show",
     "search": "Search",
     "placeholder": "Code, contract or project",
+    "more": "Filter and order",
     "result": "Result",
     "order": "Order",
     "all": "All results ({count})",
@@ -222,6 +228,7 @@
     "name": "Name",
     "hideSmall": "Hide tokens with fewer than {below} transfers",
     "shown": "Tokens shown: {count} of {total}",
+    "showAll": "Show all {total} tokens",
     "none": "No custom token matches",
     "noneHint": "Stellar Asset Contracts, such as USDC, are in a table of their own below. A token that did not move in these ledgers is not in the atlas.",
     "noneCheck": "Measure it with its address",
@@ -362,6 +369,7 @@
     "vault": "Teams building deposit vaults on W addresses",
     "vaultDo": "A vault can only take in tokens that accept its address. Choose from those, or give each depositor a plain address, which is on testnet.",
     "vaultLink": "See a deposit address on testnet",
+    "others": "What other projects write",
     "leftOut": "Why two projects leave custom tokens out",
     "leftOutNote": "Both are public and take payments on Stellar. They do not use Wira.",
     "mentions": "Named in new repositories",
@@ -373,6 +381,7 @@
   "wallet": {
     "title": "What a wallet does today",
     "lead": "{name} (formerly {formerly}) is the wallet built by the Stellar Development Foundation. I read the source of release {version}, dated {released}, next to the measurements on this page. I did not test the app itself.",
+    "rules": "Both rules, next to each result",
     "nameTitle": "M addresses and memos",
     "name": "The wallet looks for a parameter named {parameter}. {offered} of the {tokens} custom tokens have one. {dropped} of the {offered} leave the id out of the event, so the money arrives without a name. {named} tokens without that name do keep the id.",
     "offered": "tokens the wallet offers an id for",
