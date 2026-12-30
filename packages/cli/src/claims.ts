@@ -22,6 +22,8 @@ const SPLIT_AFTER = new RegExp(`\\b(simulation|spec)(?:s|ification)?(?::| \\(| (
 const REPOSITORIES = new RegExp(`\\b(${NUMBER})(?: (?:new|public|GitHub)){0,3} (?:repositories|repos)\\b`, "gi");
 /** "21 builds", "the three busiest builds". */
 const BUILDS = new RegExp(`\\b(${NUMBER})(?: (?:different|separate|busiest)){0,2} builds\\b`, "gi");
+/** "5 keep the id", "13 drop it", "16 refuse the payment". In "10 of the 12 drop the id" the figures are a pair. */
+const OUTCOME = new RegExp(`(?<!\\bof (?:the )?)\\b(${NUMBER}) (keep|drop|refuse) (?:the id|it|the payment)\\b`, "gi");
 /** "every token", "all custom tokens on mainnet", "each of the active tokens". */
 const COMPLETE = /\b(?:every|all)\b(?: [\w-]+){0,4} tokens?\b/gi;
 
@@ -62,6 +64,11 @@ export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand, m
     if (!known.splits.has(`${toNumber(count!)} by ${basis!.toLowerCase()}`)) {
       problems.push(`"${claim}" is not the split in the atlas`);
     }
+  }
+  const { verdicts, cannot_be_paid: refuse } = atlas.totals.w;
+  const outcomes: Record<string, number> = { keep: verdicts.tags_id, drop: verdicts.drops_id, refuse };
+  for (const [claim, count, verb] of flat.matchAll(OUTCOME)) {
+    if (outcomes[verb!.toLowerCase()] !== toNumber(count!)) problems.push(`"${claim}" is not a count in the atlas`);
   }
   for (const [claim, share] of flat.matchAll(SHARE)) {
     if (!known.shares.has(Number(share))) problems.push(`"${claim}" is not a share in the atlas`);

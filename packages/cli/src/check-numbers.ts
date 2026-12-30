@@ -18,7 +18,7 @@ import { placeExamples, workedExamples } from "./worked-examples.js";
 import { loadWallet } from "./wallet-files.js";
 import { customTagsSentence, placeWalletNote, WALLET_GUIDE, walletFacts, walletNote } from "./wallet-text.js";
 import { loadRoutes } from "./routes-files.js";
-import { outcomeTable, ROUTES_GUIDE, routeFacts, untestedClaims } from "./routes-text.js";
+import { outcomeTable, ROUTES_GUIDE, routeFacts, untestedClaims, wrongGrowth } from "./routes-text.js";
 import { loadSupply, SUPPLY_FILE } from "./supply-files.js";
 import { SUPPLY_GUIDE, supplyFacts } from "./supply-text.js";
 import { coverageGaps, unsupportedClaims } from "./claims.js";
@@ -89,8 +89,10 @@ const texts = [
 ];
 for (const { name, path, source, counted } of texts) {
   const text = readFileSync(path, "utf8");
-  const unsupported = unsupportedClaims(text, source, counted, counted && mentions, otherLedgers, counted && otherPairs);
-  problems.push(...[...unsupported, ...untestedClaims(text, routes)].map((problem) => `${name}: ${problem}`));
+  // The wallet, the routes and the supplies were read for the tokens of the current atlas, so they fit a snapshot of that ledger too.
+  const pairs = source.ledger === atlas.ledger ? otherPairs : undefined;
+  const unsupported = unsupportedClaims(text, source, counted, counted && mentions, otherLedgers, pairs);
+  problems.push(...[...unsupported, ...untestedClaims(text, routes), ...wrongGrowth(text, routes)].map((problem) => `${name}: ${problem}`));
 }
 
 for (const problem of problems) console.error(problem);

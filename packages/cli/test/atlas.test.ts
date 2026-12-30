@@ -9,12 +9,16 @@ import {
   type TokenRecord,
 } from "@wira/core";
 import { describe, expect, it } from "vitest";
-import { auditAtlas, loadSnapshot } from "../src/atlas-files.js";
+import { auditAtlas, loadAtlas, loadSnapshot } from "../src/atlas-files.js";
 import { buildsHeadline } from "../src/builds-text.js";
 import { coverageGaps, unsupportedClaims } from "../src/claims.js";
 import { findings, headline } from "../src/stats.js";
 import { compareRecords, paidParticipants, pickRows, pickSample } from "../src/verify.js";
 import { repoPath } from "../src/files.js";
+import { loadRoutes } from "../src/routes-files.js";
+import { routeFacts } from "../src/routes-text.js";
+import { loadWallet } from "../src/wallet-files.js";
+import { walletFacts } from "../src/wallet-text.js";
 import { wira } from "./wira.js";
 
 // An atlas made of the recorded measurements in fixtures/, so that a new scan does not change these tests.
@@ -150,16 +154,26 @@ describe("the snapshot behind the demo film", () => {
     "$file states its figures and no others", ({ atlas: path, file }) => {
       const snapshot = loadSnapshot(repoPath(path));
       const text = readFileSync(repoPath(file), "utf8");
-      expect(unsupportedClaims(text, snapshot)).toEqual([]);
+      const pairs = [...walletFacts(loadWallet().compared), ...routeFacts(loadRoutes(loadAtlas()).routes)];
+      const problems = () => unsupportedClaims(text, snapshot, undefined, undefined, [], pairs);
+      expect(problems()).toEqual([]);
       const { cannot_be_paid: refused, confirmed_by_spec: declared } = snapshot.totals.w;
       snapshot.ledger += 1;
       snapshot.window.to_ledger += 1;
       snapshot.tokens.forEach((token) => (token.ledger += 1000));
       Object.assign(snapshot.totals.w, { cannot_be_paid: refused + 1, confirmed_by_spec: declared + 1 });
       Object.assign(snapshot.totals.m, { cannot_be_paid: refused + 1, confirmed_by_spec: declared + 1 });
-      expect(unsupportedClaims(text, snapshot)).not.toEqual([]);
+      expect(problems()).not.toEqual([]);
     },
   );
+
+  it("counts the tokens that keep the id, drop it and refuse the payment", () => {
+    const snapshot = loadSnapshot(repoPath(claims.snapshots[0]!.atlas));
+    const { verdicts: { tags_id: keep, drops_id: drop }, cannot_be_paid: refuse } = snapshot.totals.w;
+    const problems = (text: string) => unsupportedClaims(text, snapshot);
+    expect(problems(`${keep} keep the id. ${drop} drop\nit. ${refuse} refuse the payment.`)).toEqual([]);
+    expect(problems(`${keep + 1} keep the id. ${drop + 1} drop it. ${refuse + 1} refuse the payment.`)).toHaveLength(3);
+  });
 });
 
 describe("findings", () => {

@@ -4,7 +4,7 @@ import { loadAtlas } from "../src/atlas-files.js";
 import { unsupportedClaims } from "../src/claims.js";
 import { repoPath } from "../src/files.js";
 import { loadRoutes } from "../src/routes-files.js";
-import { outcomeTable, reached, ROUTES_GUIDE, routeFacts, untestedClaims } from "../src/routes-text.js";
+import { outcomeTable, reached, ROUTES_GUIDE, routeFacts, untestedClaims, wrongGrowth } from "../src/routes-text.js";
 
 const atlas = loadAtlas();
 const { routes, problems, report } = loadRoutes(atlas);
@@ -58,5 +58,14 @@ describe("untestedClaims", () => {
     expect(untestedClaims(`| a test |\n| ${n}/${all} |`, routes)).toHaveLength(1);
     expect(untestedClaims(`the latest ${n} of ${all}`, routes)).toHaveLength(1);
     expect(untestedClaims(page, routes)).toEqual([]);
+  });
+});
+
+describe("wrongGrowth", () => {
+  it("wants the two figures of the test, also over a line break", () => {
+    const { direct } = routes.totals;
+    expect(wrongGrowth(`In that test, ${direct} became\n${n}.`, routes)).toEqual([]);
+    expect(wrongGrowth(`In that test, ${direct} became ${n - 1}.`, routes)).toHaveLength(1);
+    expect(wrongGrowth(`In that test, ${direct + 1} became ${n}.`, routes)).toHaveLength(1);
   });
 });

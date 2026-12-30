@@ -119,3 +119,11 @@ export function untestedClaims(text: string, routes: Routes): string[] {
     .filter((sentence) => claim.test(sentence) && !/\btest(?:s|ed)?\b/i.test(sentence))
     .map((sentence) => `"${sentence.trim()}" does not say that this was a test`);
 }
+
+/** "5 became 33", as the film says it, with other figures than the test gave. */
+export function wrongGrowth(text: string, routes: Routes): string[] {
+  const right = `${routes.totals.direct} became ${reached(routes)}`;
+  return [...text.replace(/\s+/g, " ").matchAll(/\b\d+ became \d+\b/g)]
+    .filter(([claim]) => claim !== right)
+    .map(([claim]) => `"${claim}" is not what the test gives: ${right}`);
+}
