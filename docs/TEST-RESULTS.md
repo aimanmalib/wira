@@ -1,19 +1,19 @@
 # Test results
 
-Measured on 29 December 2026 (UTC) at commit `c841822`, unless a row says otherwise.
+Measured on 30 December 2026 (UTC) at commit `9f6168b`.
 
 ## From a clean clone
 
-`git archive` of the commit, unpacked in an empty container with an empty npm cache and 2 CPUs, then
-`npm ci && npm run judge`:
+`git archive` of the commit, unpacked in a container with an empty npm cache and a limit of 2 CPUs, then
+`npm ci && npm run judge`. The three ran one after the other, while other work shared the machine:
 
-| Image | Node | `npm ci` | `npm run judge` | Result |
-|---|---|---|---|---|
-| `node:22-slim` | 22.24.0 | 35 s | 73 s | `PASS 4/4` |
-| `node:24-slim` | 24.24.0 | 34 s | 71 s | `PASS 4/4` |
-| `node:26-slim` | 26.15.1 | 23 s | 47 s | `PASS 4/4` |
+| Node | `npm ci` | `npm run judge` | Result |
+|---|---|---|---|
+| 22.24.0 | 17 s | 113 s | `PASS 4/4` |
+| 24.24.0 | 23 s | 102 s | `PASS 4/4` |
+| 26.15.1 | 20 s | 83 s | `PASS 4/4` |
 
-The runs on 22 and 24 shared the machine, the run on 26 did not.
+The shorter times in the [README](../README.md#check-each-claim) are from another run on the same day.
 
 With an endpoint that does not answer (`npm run judge -- --rpc https://127.0.0.1:9`, Node 26), the live step reports
 `LIVE SKIPPED`, the result is `PASS 3/3` and the exit code is 0.
@@ -22,15 +22,34 @@ With an endpoint that does not answer (`npm run judge -- --rpc https://127.0.0.1
 
 | Suite | Command | Result |
 |---|---|---|
-| Unit tests | `npm test` | 253 passed in 25 files |
-| Recorded measurements | `./wira verify --offline` | 7/7 give the same record; the atlas follows from its evidence |
+| All offline checks and the site build | `npm run gate`, on Node 22, 24 and 26 | `GATE PASSED` on each |
+| Unit tests | `npm test` | 705 passed in 62 files |
+| Recorded measurements | `./wira verify --offline` | 9/9 give the same record; the atlas follows from its evidence |
 | Atlas against mainnet | `./wira verify --sample 5` | 5/5 agree |
-| All offline checks and the site build | `npm run gate` | `GATE PASSED` |
-| Router demo on testnet | `npm run demo:testnet` | direct payment refused, two payments credited to one id |
-| Contracts | `cd contracts && cargo test` | 18 passed at commit `2764778`: router 10, sample tokens 3 and 4, demo recipient 1. `contracts/` is unchanged since |
-| Site, WebKit iPhone 13 and Chromium 1440 px | `npm run e2e --workspace @wira/web` | 43 passed in each, at commit `4dc92e7` |
+| Router on testnet | `npm run demo:testnet` | direct payment refused, two payments credited to one id |
+| Deposit address on testnet | `npm run demo:deposit` | W address refused, two payments to a plain address credited to one id |
+| Contracts | `cd contracts && cargo test --locked` | 32 passed: deposit factory 13, router 10, sample tokens 3 and 4, demo recipient 1, and the test below 1 |
+| The contracts on the code and balances of the mainnet tokens | `npm run fork` | a way to pay an id worked for 32 of the 35 tokens in this test, at ledger 66271049 |
+| Site, WebKit iPhone 13 and Chromium 1440 px | `npm run e2e --workspace @wira/web` | 52 passed in each |
+| GitHub action, on SolvBTC | [`wira-check`](../.github/actions/wira-check/action.yml), its script in a clean copy | `rejects` for W and M; exit code 0 with `fail-on: none`, 1 with the default |
+
+The saved run of `npm run fork` ([routes.md](routes.md), ledger 66266293) has 33 of the 35 in the same test. The one that is
+missing now is `EUTBL`: the holder that the test pays from has spent its balance ([limits.md](limits.md)).
+
+The jobs of [ci.yml](../.github/workflows/ci.yml) were run by hand in Linux containers. The macOS job has not run yet.
 
 ## Do the tests notice a mistake?
 
-Eleven faults were put into a copy of the code behind `npm run judge` and `npm run check:numbers`, one at a time, such as
-counting a failed step as passed or ignoring a wrong split between simulation and spec. The unit tests failed for each.
+Thirteen faults were put into a copy of the code, one at a time, and the unit tests of that part failed for each:
+
+| Part | Faults |
+|---|---|
+| Verdicts | report a refusal as a dropped id; accept another id than the one sent |
+| Ways to pay | count a payment that lost its id; accept a token listed twice |
+| Deposit addresses | write the id in the other byte order; allow the factory as the recipient |
+| Answer for a customer | give an M address that was not measured; give an address for a token that was not tested |
+| Address format | accept an id that does not fit in 64 bits |
+| Wallet comparison | turn the comparison round |
+| Supply | accept a negative supply |
+| Figures in the texts | accept a count that is not in the atlas |
+| `npm run judge` | skip a failed offline step |
