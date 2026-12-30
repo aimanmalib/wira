@@ -34,8 +34,8 @@ export default function FixPage() {
       <Section id="change" title={t("fix.change")} lead={t("fix.changeLead")}>
         <ol className="mt-8 grid gap-8">
           {change().map((hunk, at) => (
-            <li key={hunk.after} className="grid grid-cols-1 gap-x-10 gap-y-3 lg:grid-cols-[17rem_minmax(0,1fr)]">
-              <p>{t(`fix.hunk.${HUNK_NOTES[at]}`)}</p>
+            <li key={hunk.after} className="grid grid-cols-1 gap-y-3">
+              <p className="max-w-measure">{t(`fix.hunk.${HUNK_NOTES[at]}`)}</p>
               <Diff hunk={hunk} label={t("fix.hunkLabel", { line: hunk.after })} />
             </li>
           ))}

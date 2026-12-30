@@ -10,13 +10,11 @@ const LINE = {
   added: { sign: "+", tag: "ins", tone: "bg-yes/10" },
 } as const;
 
-/** One hunk of the change. The sign is text, so that the difference does not rest on colour. */
+/** One hunk of the change. The sign is text, so that the difference does not rest on colour. Long lines wrap on a phone. */
 export function Diff({ hunk, label }: { hunk: Hunk; label: string }) {
   return (
-    <pre tabIndex={0} role="region" aria-label={label} className="overflow-x-auto border border-ink bg-panel py-3 font-mono text-small">
-      <code className="block w-max min-w-full">
-        {hunk.lines.map((line, at) => <Line key={at} {...line} />)}
-      </code>
+    <pre role="region" aria-label={label} className="border border-ink bg-panel py-3 font-mono text-small whitespace-pre-wrap">
+      <code>{hunk.lines.map((line, at) => <Line key={at} {...line} />)}</code>
     </pre>
   );
 }
@@ -24,11 +22,12 @@ export function Diff({ hunk, label }: { hunk: Hunk; label: string }) {
 function Line({ kind, text }: DiffLine) {
   const { sign, tag: Tag, tone } = LINE[kind];
   return (
-    <Tag className={`block px-4 no-underline ${tone}`}>
-      {kind !== "same" && <span className="sr-only">{t(`fix.${kind}`)} </span>}
-      <span aria-hidden="true" className="select-none">{sign} </span>
-      {kind === "added" ? markId(text) : text}
-      {"\n"}
+    <Tag className={`grid grid-cols-[2ch_minmax(0,1fr)] px-2 no-underline sm:px-4 ${tone}`}>
+      <span className="select-none">
+        <span aria-hidden="true">{sign}</span>
+        {kind !== "same" && <span className="sr-only">{t(`fix.${kind}`)}</span>}
+      </span>
+      <span className="wrap-anywhere">{kind === "added" ? markId(text) : text}{"\n"}</span>
     </Tag>
   );
 }
