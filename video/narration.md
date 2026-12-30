@@ -5,10 +5,10 @@ The words of the demo film, and what is on screen. `npm run check:numbers` compa
 | On screen | Words |
 |---|---|
 | Terminal: `./wira check` on SolvBTC, and the W address the check pays | On Stellar mainnet, this token can be paid to a plain address. Put a customer id in the address, and the same payment fails. |
-| Three W addresses of the demo recipient with ids 1001, 1002 and 1003, and a line from the Protocol 30 guide | Exchanges and wallets take deposits from many people at one address. The id says whose money it is. Whether that works is up to each token, and I could not find a list. |
-| The live site: a check of SolvBTC, before, during and after | So I built Wira. It reads the contract spec, then simulates the same transfer with and without the id. No wallet, no key, no fee. |
-| The atlas on the live site | 7 of the 10 most active custom tokens could not be paid to a muxed address: 3 confirmed by simulation, 4 by the contract spec alone. |
-| The two rows that accept a payment and drop the id | Two more accept the payment, but leave the id out of the event. |
-| The open row of SolvBTC, then the result lines of `npm run judge` | Each row opens to its evidence. One command measures tokens again from your own machine. |
-| How a payment goes through the router, with the recorded testnet payment | For a token that refuses, there is a small router contract, live on testnet. You pay through it, the token goes straight to the receiver, and the router records the id. The router never holds the funds. |
-| Name, site and repository | Enter a token and see for yourself. Wira. |
+| Three W addresses of the demo recipient with ids 1001, 1002 and 1003, and a line from the Stellar docs about the memo | Exchanges and vaults take deposits from many people at one address. The id says whose money it is. A contract call has no memo to fall back on. |
+| The first screen of the live site, then its three groups of tokens one after the other | So I measured every custom token that moved in the last 100,000 ledgers. 5 of the 35 deliver the id. 16 refuse the payment: 15 confirmed by simulation, 1 by the contract spec alone. 13 take it and drop the id. |
+| The atlas on the live site, by build, with the three busiest builds lit | Three contract builds carry 98.9% of those transfers, and all three refuse. |
+| The page of SolvBTC: both results, the command that repeats them, and the badge. Then the address of the API | Each token has a page with its evidence, and one command that measures it again from your own machine. There is a badge for a README, and an API for wallets. |
+| The lines that change in the sample token, and what `npm run compare:testnet` found for the token before and after | For token teams, the fix is one type and one event. Here is the same mock token on testnet, before and after. The first refuses. The second carries the id. |
+| How a payment goes through the router, with the recorded testnet payment | Until a token changes, a small router on testnet gets it paid. The token goes straight to the receiver, and the router records the id. It never holds the funds. You can run it from the site, without a wallet. |
+| Name, site and repository | No wallet needed. Enter a token and see for yourself. Wira. |

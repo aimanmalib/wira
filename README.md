@@ -5,7 +5,7 @@
 <p align="center"><a href="https://github.com/aimanmalib/wira/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/wira/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-13211f" alt="Licence: Apache-2.0"></a></p>
 
 <p align="center"><b>Which Stellar tokens can be paid to a muxed address (M or W), measured on mainnet.</b><br>
-<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/1LVo3ptTxFI">▶︎ video, 67 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
+<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/75iHJkT5HsI">▶︎ video, 78 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 16 of the 35 custom tokens that moved in the last 100,000 ledgers could not be paid to one: 15 confirmed by simulation, 1
@@ -25,8 +25,6 @@ contract can receive. Wira measures it.
    with `PASS`.
 3. Contract ids and transaction hashes are in [docs/onchain.md](docs/onchain.md). What is mocked or unfinished is in
    [docs/limits.md](docs/limits.md).
-
-The video was made with the first, smaller atlas, so its figures differ from the ones on this page.
 
 Built for Stellar Hacks: Full Orbit, 14 December 2026 to 1 January 2027.
 

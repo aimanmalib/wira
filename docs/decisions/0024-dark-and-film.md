@@ -14,7 +14,7 @@ The site had light colours only. The film was a link in the README. A running or
 - **Both sets of colours are in `apps/web/design/tokens.json`.** `scripts/tokens.mjs` stops the build when text in either
   set has a contrast under 4.5, or when a colour has no dark value. A browser test measures the text of four pages as drawn.
 - **Yellow still marks the id, and only the id.** Text on yellow has a colour of its own (`on-id`), which stays dark.
-- **The film is loaded from YouTube only after a press.** Until then the page shows 3.8 silent seconds of it from our own
+- **The film is loaded from YouTube only after a press.** Until then the page shows a few silent seconds of it from our own
   server, played once when they come into view, and not at all for visitors who ask for less motion.
 - **A failed check keeps the result that was there, says so, and offers to try once more** when the same question can
   succeed later. After a rate limit the button waits as long as the server asked. A running check counts the seconds.

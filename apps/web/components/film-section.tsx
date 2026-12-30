@@ -13,7 +13,6 @@ export function FilmSection() {
       <div>
         <h2 id="film-title" className="text-heading">{t("film.title")}</h2>
         <p className="mt-3 max-w-measure">{t("film.lead")}</p>
-        <p className="mt-3 max-w-measure text-note text-muted">{t("film.note")}</p>
         <p className="mt-3 max-w-measure text-note text-muted">{t("film.source")}</p>
         <a href={`${watch}${id}`} className="mt-1 inline-flex min-h-touch items-center text-note underline">{t("film.watch")}</a>
       </div>

@@ -1,111 +1,131 @@
 1
-00:00:00,450 --> 00:00:01,200
+00:00:00,350 --> 00:00:01,100
 On Stellar mainnet,
 
 2
-00:00:01,210 --> 00:00:03,220
+00:00:01,110 --> 00:00:03,120
 this token can be paid to a plain address.
 
 3
-00:00:03,230 --> 00:00:05,050
+00:00:03,130 --> 00:00:04,950
 Put a customer id in the address,
 
 4
-00:00:05,060 --> 00:00:07,470
+00:00:04,960 --> 00:00:07,370
 and the same payment fails.
 
 5
-00:00:07,920 --> 00:00:12,530
-Exchanges and wallets take deposits from many people at one address.
+00:00:07,870 --> 00:00:12,080
+Exchanges and vaults take deposits from many people at one address.
 
 6
-00:00:12,540 --> 00:00:14,360
+00:00:12,090 --> 00:00:13,580
 The id says whose money it is.
 
 7
-00:00:14,370 --> 00:00:16,390
-Whether that works is up to each token,
+00:00:13,590 --> 00:00:16,250
+A contract call has no memo to fall back on.
 
 8
-00:00:16,400 --> 00:00:17,980
-and I could not find a list.
+00:00:16,740 --> 00:00:20,370
+So I measured every custom token that moved in the last 100,000
 
 9
-00:00:18,410 --> 00:00:19,010
-So I built Wira.
+00:00:20,380 --> 00:00:21,530
+ledgers.
 
 10
-00:00:19,020 --> 00:00:20,540
-It reads the contract spec,
+00:00:21,540 --> 00:00:23,530
+5 of the 35 deliver the id.
 
 11
-00:00:20,550 --> 00:00:24,610
-then simulates the same transfer with and without the id.
+00:00:23,540 --> 00:00:28,170
+16 refuse the payment: 15 confirmed by simulation,
 
 12
-00:00:24,620 --> 00:00:25,890
-No wallet, no key,
+00:00:28,180 --> 00:00:30,010
+1 by the contract spec alone.
 
 13
-00:00:25,900 --> 00:00:26,710
-no fee.
+00:00:30,020 --> 00:00:31,920
+13 take it and drop the id.
 
 14
-00:00:27,660 --> 00:00:31,170
-7 of the 10 most active custom tokens could not be paid
+00:00:32,410 --> 00:00:36,140
+Three contract builds carry 98.9% of those transfers,
 
 15
-00:00:31,180 --> 00:00:34,270
-to a muxed address: 3 confirmed by simulation,
+00:00:36,150 --> 00:00:38,790
+and all three refuse.
 
 16
-00:00:34,280 --> 00:00:36,440
-4 by the contract spec alone.
+00:00:39,270 --> 00:00:41,700
+Each token has a page with its evidence,
 
 17
-00:00:36,870 --> 00:00:38,360
-Two more accept the payment,
+00:00:41,710 --> 00:00:45,050
+and one command that measures it again from your own machine.
 
 18
-00:00:38,370 --> 00:00:40,770
-but leave the id out of the event.
+00:00:45,060 --> 00:00:46,640
+There is a badge for a README,
 
 19
-00:00:41,500 --> 00:00:42,900
-Each row opens to its evidence.
+00:00:46,650 --> 00:00:48,530
+and an API for wallets.
 
 20
-00:00:42,910 --> 00:00:46,840
-One command measures tokens again from your own machine.
+00:00:49,000 --> 00:00:50,050
+For token teams,
 
 21
-00:00:48,970 --> 00:00:49,830
-For a token that refuses,
+00:00:50,060 --> 00:00:51,940
+the fix is one type and one event.
 
 22
-00:00:49,840 --> 00:00:51,640
-there is a small router contract,
+00:00:51,950 --> 00:00:54,250
+Here is the same mock token on testnet,
 
 23
-00:00:51,650 --> 00:00:52,540
-live on testnet.
+00:00:54,260 --> 00:00:55,310
+before and after.
 
 24
-00:00:52,550 --> 00:00:53,630
-You pay through it,
+00:00:55,320 --> 00:00:56,670
+The first refuses.
 
 25
-00:00:53,640 --> 00:00:55,620
-the token goes straight to the receiver,
+00:00:56,680 --> 00:00:59,380
+The second carries the id.
 
 26
-00:00:55,630 --> 00:00:56,720
-and the router records the id.
+00:00:59,860 --> 00:01:01,370
+Until a token changes,
 
 27
-00:00:56,730 --> 00:00:59,430
-The router never holds the funds.
+00:01:01,380 --> 00:01:03,420
+a small router on testnet gets it paid.
 
 28
-00:01:00,510 --> 00:01:03,210
-Enter a token and see for yourself. Wira.
+00:01:03,430 --> 00:01:05,730
+The token goes straight to the receiver,
+
+29
+00:01:05,740 --> 00:01:07,580
+and the router records the id.
+
+30
+00:01:07,590 --> 00:01:09,230
+It never holds the funds.
+
+31
+00:01:09,240 --> 00:01:10,070
+You can run it from the site,
+
+32
+00:01:10,080 --> 00:01:11,600
+without a wallet.
+
+33
+00:01:12,130 --> 00:01:17,400
+No wallet needed. Enter a token and see for yourself. Wira.

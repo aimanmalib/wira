@@ -47,6 +47,8 @@
 - The film can be played on the home page. YouTube is contacted only after a press.
 - A check on the site shows how long it has been running. When it fails, the earlier result stays and the check can be
   tried once more.
+- A new demo film with the figures of the full atlas: the census, the builds, a token page, the sample token before and
+  after the change, and the router. Its atlas is kept in `atlas/snapshots/66255376.json`.
 
 ## 1.0.1 (2026-12-29)
 
