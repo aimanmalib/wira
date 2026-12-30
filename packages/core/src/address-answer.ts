@@ -35,8 +35,8 @@ export interface AddressCall {
 }
 
 /**
- * The second way: `transfer` of the token's twin, which moves the token itself and names the id. A wallet adds the twin
- * as a token. Each address is null while the twin factory is not on the network.
+ * The second way: `transfer` of the token's twin, which moves the token itself and names the id. An app that
+ * calls contracts makes the call. Each address is null while the twin factory is not on the network.
  */
 export interface AddressTwin {
   /** Opens the twin: anyone calls `open(token)`, and nothing happens when it is open already. */
@@ -45,7 +45,7 @@ export interface AddressTwin {
   contract: string | null;
   /** M or W address to pay through the twin, and never with the token itself. */
   address: string | null;
-  /** For a G recipient: the same payment in a wallet that turns a memo into the id of an M address. */
+  /** For a G recipient: the same payment in an app that turns a memo into the id of an M address. */
   memo: { address: string; memo: string } | null;
   reason: string;
   evidence: AddressEvidence;

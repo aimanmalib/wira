@@ -32,6 +32,7 @@ npm run build
 | `npm run compare:wallet` | none | the rule of a wallet next to the measurement of each custom token |
 | `npm run demand:custom` | mainnet RPC | ids in the real transfers of the custom tokens, over the ledgers of the atlas, about a minute |
 | `npm run supply` | mainnet RPC | the supply that each custom token reports, under a minute; writes `atlas/supply.json` and `docs/supply.md` |
+| `npm run demo:wallet -- --out <folder>` | testnet RPC, friendbot, Chromium (`npx playwright install chromium`) | the send screen of a real wallet refuses the sample token, pays a deposit address and cannot pay the twin, about three minutes |
 | `npm run demo:twin` | testnet RPC, friendbot | a token refuses an M address, then a plain `transfer` of its twin names the id, under a minute |
 | `npm run demo:testnet` | testnet RPC, friendbot | router demo with a new test key, about 30 seconds |
 | `npm run compare:testnet` | testnet RPC, friendbot | the sample token before and after the change, about a minute |

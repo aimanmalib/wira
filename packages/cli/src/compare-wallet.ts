@@ -13,7 +13,7 @@ if (args.some((arg) => arg !== "--save")) {
   console.error("Usage: npm run compare:wallet [-- --save]");
   process.exit(2);
 }
-const { wallet, compared, report } = loadWallet();
+const { wallet, compared, report, run } = loadWallet();
 console.log(`${"Token".padEnd(14)}${`${wallet.name} ${wallet.version}`.padEnd(22)}Token, measured`);
 for (const { symbol, offered, m, agrees } of compared.rows) {
   const rule = offered ? "offers an id" : "does not offer it";
@@ -29,5 +29,5 @@ W addresses are blocked for each custom token; in simulations ${acceptsW} of the
 if (args.includes("--save")) {
   const readme = repoPath("README.md");
   writeFileSync(repoPath(WALLET_GUIDE), `${report}\n`);
-  writeFileSync(readme, placeWalletNote(readFileSync(readme, "utf8"), walletNote(compared, wallet)));
+  writeFileSync(readme, placeWalletNote(readFileSync(readme, "utf8"), walletNote(compared, wallet, run)));
 }

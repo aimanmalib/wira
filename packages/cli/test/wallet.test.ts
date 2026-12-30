@@ -10,13 +10,13 @@ import { customTagsSentence, placeWalletNote, WALLET_GUIDE, walletFacts, walletN
 const atlas = loadAtlas();
 const page = readFileSync(repoPath(WALLET_GUIDE), "utf8");
 const readme = readFileSync(repoPath("README.md"), "utf8");
-const { wallet, compared, tags, report } = loadWallet(atlas);
+const { wallet, compared, tags, report, run } = loadWallet(atlas);
 const check = (text: string) => unsupportedClaims(text, atlas, undefined, undefined, [], walletFacts(compared));
 
 describe("the texts about the wallet", () => {
   it("are what the atlas and its evidence give", () => {
     expect(`${report}\n`).toBe(page);
-    expect(placeWalletNote(readme, walletNote(compared, wallet))).toBe(readme);
+    expect(placeWalletNote(readme, walletNote(compared, wallet, run))).toBe(readme);
   });
 
   it("change when one parameter in the evidence has another name", () => {
@@ -38,9 +38,12 @@ describe("the texts about the wallet", () => {
     expect(unsupportedClaims(`${offeredAndDropped} of the ${offered}`, atlas)).toHaveLength(1);
   });
 
-  it("say that the app was not tested, and give no verdict on the wallet", () => {
-    for (const text of [page, walletNote(compared, wallet)]) {
-      expect(text).toContain("I did not test the app itself");
+  it("say what the app did and did not do, and give no verdict on the wallet", () => {
+    for (const text of [page, walletNote(compared, wallet, run)]) {
+      expect(text).toContain(`"${run.refused.text}"`);
+      expect(text).toContain("This screen cannot pay it.");
+      expect(text).toContain(`"${run.muxed.answer}"`);
+      for (const hash of [run.deposit.tx, run.deposit.sweep_tx]) expect(text).toContain(`/testnet/tx/${hash}`);
       expect(text).not.toMatch(/\b(bugs?|broken|wrong|vulnerab\w*)\b/i);
     }
   });

@@ -39,8 +39,9 @@ What Wira does not do, and what its results do not say.
 
 ## The wallet
 
-- **The source was read, the app was not tested.** [wallets.md](wallets.md) compares two rules in one release of one wallet
-  with the atlas. The app may have other checks, and a later release may have other rules.
+- **One screen of one wallet was tried.** The send screen of Varial 5.55.0 paid a deposit address on testnet, and it could not pay a
+  twin ([wallets.md](wallets.md#the-run)). That was one new account with one sample token. Nothing was tried on mainnet.
+- **Two rules were read in the source** and compared with the atlas. A later release may have other rules.
 
 ## The router
 
@@ -85,8 +86,12 @@ What Wira does not do, and what its results do not say.
 
 - **Testnet only, and not audited.** Do not use it with real funds. One twin is open there, for the sample token
   ([onchain.md](onchain.md#the-twin-of-the-sample-token)). For the mainnet tokens it was tested in a local host on their code and
-  balances ([routes.md](routes.md)), with the payer's signature assumed. No wallet was tried with it.
-- **A memo alone does not reach it.** The id has to be in the address. A G address with a memo works only in a wallet that turns the
+  balances ([routes.md](routes.md)), with the payer's signature assumed.
+- **The send screen of Varial 5.55.0 cannot pay it.** The server of the wallet does not prepare a transfer that also signs for a second
+  contract, and a twin has to call the token ([wallets.md](wallets.md#the-run)). An app that calls contracts has to make the call. Other
+  wallets were not tried.
+- **It refuses an amount of 0.** An app that simulates a payment of 0 to learn the fee gets an error.
+- **A memo alone does not reach it.** The id has to be in the address. A G address with a memo works only in an app that turns the
   two into an M address before it calls the contract.
 - **It is not a copy of the token and not a complete token.** It has no `approve`, `transfer_from` or `burn`, so an application that
   needs an allowance has to use the token itself.

@@ -53,8 +53,8 @@ const guide = readFileSync(repoPath(FIX_GUIDE), "utf8");
 if (guide !== placeFix(guide)) {
   problems.push(`${FIX_GUIDE}: the change or a report is not what contracts/ and fixtures/testnet give. Run npm run readme:examples`);
 }
-const { wallet, compared, tags, report } = loadWallet(atlas);
-if (readFileSync(repoPath(WALLET_GUIDE), "utf8").trimEnd() !== report.trimEnd() || written !== placeWalletNote(written, walletNote(compared, wallet))) {
+const { wallet, compared, tags, report, run } = loadWallet(atlas);
+if (readFileSync(repoPath(WALLET_GUIDE), "utf8").trimEnd() !== report.trimEnd() || written !== placeWalletNote(written, walletNote(compared, wallet, run))) {
   problems.push(`${WALLET_GUIDE} or its section in README.md is not what the atlas gives. Run npm run compare:wallet -- --save`);
 }
 if (!readFileSync(repoPath("docs/limits.md"), "utf8").replace(/\s+/g, " ").includes(customTagsSentence(tags))) {

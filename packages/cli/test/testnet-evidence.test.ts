@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { Asset, Networks, TransactionBuilder, xdr, type Transaction } from "@stellar/stellar-sdk/base";
 import type { Api } from "@stellar/stellar-sdk/rpc";
 import { depositAddress, field, isMeasurementFile, parseAddress, toPlain, twinAddress } from "@wira/core";
+import type { WalletRun } from "../src/wallet-run.js";
 import { describe, expect, it } from "vitest";
 import { readDeposit } from "../../../examples/receiver-indexer.js";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
@@ -12,6 +13,7 @@ const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 const evidence = (hash: string) =>
   JSON.parse(read(`deployments/testnet-evidence/${hash}.json`)) as Api.RawGetTransactionResponse;
 
+const walletRun = JSON.parse(read("fixtures/wallet/varial-5.55.0.json")) as WalletRun;
 const { router, sample_token, receiver, sample_muxed_token, deposit_factory, twin_factory, sample_twin, demo, comparison, deposit_demo, twin_demo } = deployment;
 const contracts = {
   "router.wasm": router,
@@ -34,6 +36,8 @@ const transactions = [
   sample_twin.open_tx,
   twin_demo.mint_tx,
   twin_demo.pay_tx,
+  walletRun.deposit.tx,
+  walletRun.deposit.sweep_tx,
 ];
 
 const envelopeOf = (hash: string) =>

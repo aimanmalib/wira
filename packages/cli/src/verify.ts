@@ -17,6 +17,8 @@ import { ExitCode, UsageError } from "./exit.js";
 import { loadConfig, repoPath } from "./files.js";
 import type { Flags } from "./flags.js";
 import { openPool } from "./pool.js";
+import { loadWallet } from "./wallet-files.js";
+import { loadRunContracts, loadWalletRun, walletRunProblems } from "./wallet-run.js";
 
 /** Tokens on mainnet, and the two sample tokens on testnet. */
 const FIXTURES = ["fixtures", "fixtures/testnet"];
@@ -48,7 +50,13 @@ function verifyOffline(): number {
   const problems = auditAtlas(atlas, loadAtlasEvidence());
   for (const problem of problems) console.log(`DIFFERENT  atlas ${problem}`);
   if (problems.length === 0) console.log(`atlas: ${atlas.tokens.length} tokens and the totals follow from atlas/evidence`);
-  return files.length > 0 && different === 0 && problems.length === 0 ? ExitCode.ok : ExitCode.differs;
+
+  const { wallet } = loadWallet(atlas);
+  const run = loadWalletRun();
+  const unproven = walletRunProblems(run, wallet, loadRunContracts());
+  for (const problem of unproven) console.log(`DIFFERENT  wallet run: ${problem}`);
+  if (unproven.length === 0) console.log(`wallet: the run of ${wallet.name} ${wallet.version} follows from its saved transactions`);
+  return files.length > 0 && different === 0 && problems.length === 0 && unproven.length === 0 ? ExitCode.ok : ExitCode.differs;
 }
 
 /** What changed in the record of one saved measurement; empty when it still follows from its evidence. */

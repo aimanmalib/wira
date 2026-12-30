@@ -62,12 +62,17 @@
     "version": "5.55.0",
     "released": "22 December 2026",
     "parameter": "to_muxed",
+    "build": {
+      "url": "https://github.com/stellar/freighter/releases/download/5.55.0-beta.0/build-5.55.0-beta.0.zip",
+      "sha256": "5cb505ba7e72a387de789bc2964ed939c3983104228004c3395e6945458dec1e"
+    },
     "sources": {
       "release": "https://github.com/stellar/freighter/releases/tag/5.55.0",
       "contractRule": "https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendAmount/index.tsx#L335-L344",
       "nameRule": "https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/helpers/muxedAddress.ts#L51-L61",
       "plainRule": "https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendTo/index.tsx#L195-L203",
       "change": "https://github.com/stellar/freighter/pull/3047",
+      "serverRule": "https://github.com/stellar/freighter-backend/blob/bfd0074f291c4fa7202692c68435b5d07e222ea9/src/route/index.ts#L1490-L1492",
       "example": "https://github.com/stellar/soroban-examples/blob/2c482d3eafba836731fcde04569bf07aeac0aeaa/token/src/contract.rs#L120",
       "standard": "https://github.com/stellar/stellar-protocol/blob/4db3e802b2929c865a27bd43f2544c979150137d/ecosystem/sep-0041.md?plain=1#L123"
     }

@@ -43,18 +43,18 @@
     "notYet": "Not on mainnet yet.",
     "testnet": "See it work on testnet",
     "twin": {
-      "title": "From a wallet: the twin of the token",
-      "lead": "The payer adds the twin as a token and sends it to an {kind} address with the customer number. The token itself moves straight to you. No wallet was tried yet.",
-      "contract": "Add this token to the wallet",
-      "address": "Then send it to this address",
+      "title": "From an app that calls contracts: the twin of the token",
+      "lead": "The app calls transfer on the twin, to the {kind} address with the customer number. The token itself moves straight to you. The send screen of the wallet I tried did not pay a twin.",
+      "contract": "Call transfer on this contract",
+      "address": "With this address as the recipient",
       "never": "Do not pay this address with the token itself. The number can get lost.",
-      "memo": "If the wallet has a memo field, it may take {to} with this memo instead:",
-      "copyContract": "Copy token",
+      "memo": "An app that turns a memo into the number can take {to} with this memo:",
+      "copyContract": "Copy contract",
       "shown": "See it paid on testnet"
     },
     "plain": {
-      "title": "From anywhere: a plain address for each customer",
-      "lead": "The customer pays a normal transfer to an address of their own. Anyone can then move the money on to you, and that event names the customer."
+      "title": "From a wallet: a plain address for each customer",
+      "lead": "The customer pays a normal transfer to an address of their own. Anyone can then move the money on to you, and that event names the customer. I paid one on testnet from the wallet Varial."
     },
     "refusesPlain": "This token refuses a new plain address.",
     "software": "Software that calls contracts can use the router.",
@@ -396,7 +396,7 @@
   },
   "wallet": {
     "title": "What a wallet does today",
-    "lead": "{name} (formerly {formerly}) is the wallet built by the Stellar Development Foundation. I read the source of release {version}, dated {released}, next to the measurements on this page. I did not test the app itself.",
+    "lead": "{name} (formerly {formerly}) is the wallet built by the Stellar Development Foundation. I read the source of release {version}, dated {released}, next to the measurements on this page. Then I used its send screen on testnet: it paid a plain deposit address, and it could not pay the twin of a token.",
     "rules": "Both rules, next to each result",
     "nameTitle": "M addresses and memos",
     "name": "The wallet looks for a parameter named {parameter}. {offered} of the {tokens} custom tokens have one. {dropped} of the {offered} leave the id out of the event, so the money arrives without a name. {named} tokens without that name do keep the id.",
@@ -577,7 +577,7 @@
       "none": "No way to pay an id worked in the test.",
       "not_measured": "The token was not tested, so there is no address. The reason has the command that measures it."
     },
-    "twin": "The field twin is the way from a wallet: a contract to add as a token, and the address to send it to. On mainnet both are null for now. When twin is null, no twin was shown to work for this token.",
+    "twin": "The field twin is the way from an app that calls contracts: the contract to call, and the address to pay. On mainnet both are null for now. When twin is null, no twin was shown to work for this token.",
     "check": "One token, measured now",
     "checkLead": "Simulates transfers of the token on mainnet, as the form on the home page does. Nothing is sent. Add network=testnet to ask about a testnet token.",
     "atlas": "The atlas",

@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-12-30T23:28:07.000Z",
+  "network": "testnet",
+  "wallet": {
+    "name": "Varial",
+    "version": "5.55.0",
+    "build": "https://github.com/stellar/freighter/releases/download/5.55.0-beta.0/build-5.55.0-beta.0.zip",
+    "sha256": "5cb505ba7e72a387de789bc2964ed939c3983104228004c3395e6945458dec1e"
+  },
+  "payer": "GDMQ7TC6UQVN4LETNMA72RL47K7SASTRE5DARADQ7NTGTCWK4KDT3H55",
+  "refused": {
+    "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+    "to": "MBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUAAAAAAAAAAECJ24C",
+    "text": "This token does not support muxed address (M-) as a target destination."
+  },
+  "twin": "CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH",
+  "muxed": {
+    "to": "MBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUAAAAAAAAAAECJ24C",
+    "id": "1042",
+    "asked_to": "MBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUAAAAAAAAAAECJ24C",
+    "shown": "Failed to fetch your transaction details",
+    "answer": "Transfer authorizes sub-invocations to another contract"
+  },
+  "memo": {
+    "to": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+    "memo": "1042",
+    "id": "1042",
+    "asked_to": "MBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUAAAAAAAAAAECJ24C",
+    "shown": "Failed to fetch your transaction details",
+    "answer": "Transfer authorizes sub-invocations to another contract"
+  },
+  "deposit": {
+    "factory": "CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL",
+    "customer": "MBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUAAAAAAAAAAECJ24C",
+    "id": "1042",
+    "address": "CBXJ4S3MZR7665IGBE6VFWXVZWIWT6Y5FZYVXDIOWBLCDBFCEX6K4UMR",
+    "amount": "15000000",
+    "tx": "574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414",
+    "ledger": 6529925,
+    "sweep_tx": "e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87",
+    "sweep_ledger": 6529945
+  }
+}

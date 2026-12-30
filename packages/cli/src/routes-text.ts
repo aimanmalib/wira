@@ -74,7 +74,8 @@ The first way that works is the one listed, in the order of the table.
 ## The twin of a token
 
 A twin is a second contract for one token. It shows the token's own balances, and its \`transfer\` moves the token from the payer
-straight to the recipient and names the id. The payer calls the same function as for any token. No wallet was tried with it yet.
+straight to the recipient and names the id. The payer calls the same function as for any token. The send screen of the
+wallet that was tried [does not pay a twin](wallets.md), so the call has to come from another app.
 
 In the same test, the twin named the customer for ${works.twin} of the ${all} custom tokens, for a W and for an M address. The other contracts
 work for these many in the test, counted whether or not a simpler way exists:

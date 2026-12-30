@@ -29,6 +29,8 @@
   the id. `npm run compare:testnet` measures the token before and after it. The README holds the result.
 - A guide for token teams, `docs/fix.md` and the page `/fix`: the change line by line, what it means for existing callers,
   and how to test it before and after. The diff is taken from the source of the two sample tokens.
+- `npm run demo:wallet` drives the send screen of Varial 5.55.0 on testnet. It refused the sample token to an M address, paid a
+  deposit address, and could not pay the twin of the token. `docs/wallets.md` shows the run, and `wira verify --offline` checks it.
 - `npm run compare:wallet` puts the rule of a wallet next to the measurement of each custom token: the wallet looks at the
   name of a parameter. The result is `docs/wallets.md`, and a section of the README and the site.
 - `npm run demand:custom` reads the real transfers of the custom tokens again and counts the ids in them.
@@ -45,7 +47,7 @@
   `examples/receiver-indexer.ts` credits the payment, only for a twin of a factory that the recipient named.
 - `wira address` and `GET /api/address` have a field `twin`: the contract, the M or W address and, for an account, the G address with a
   memo. On mainnet it says that the twin is not there yet, and gives no address.
-- The first screen shows both ways for a token that loses the id: the twin, to pay from a wallet, and a plain address for each customer.
+- The first screen shows both ways for a token that loses the id: the twin, for an app that calls contracts, and a plain address for each customer.
   For a token that refuses a new plain address it shows the twin alone. `GET /api/healthz` answers in JSON.
 - `npm run supply` asks each custom token of the atlas for its supply. The result is `atlas/supply.json` and `docs/supply.md`, and the
   site shows it for each token. Tokens with a public label come first in the table, and the others say that they have none.

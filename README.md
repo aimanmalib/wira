@@ -293,7 +293,7 @@ The factory has two functions. `address_of(to)` gives the plain address for an M
 what that address holds:
 
 1. The address follows from the factory, the base address and the id. A server can compute it without a node.
-2. The customer pays it with a normal transfer, from any wallet that sends to contract addresses.
+2. The customer pays it with a normal transfer, from a wallet that sends to contract addresses. I [paid one from Varial](#what-a-wallet-does-today).
 3. Anyone may call `sweep`. The first call deploys a small contract there. The money can only go to the base address.
 4. The factory emits a `credited` event with the id and the amount that arrived.
 
@@ -312,7 +312,8 @@ A twin is a second contract for one token. It holds nothing: its balances, symbo
 
 The recipient credits events only from a twin whose address its factory gives;
 [examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how. There is no administrator, no allowance and no
-upgrade path. No wallet was tried with it yet. Code: [contracts/twin/src/lib.rs](contracts/twin/src/lib.rs). Reasons:
+upgrade path. The send screen of the wallet I tried [does not pay a twin](#what-a-wallet-does-today), so the call has to come from
+an app that calls contracts. Code: [contracts/twin/src/lib.rs](contracts/twin/src/lib.rs). Reasons:
 [decision 0031](docs/decisions/0031-token-twin.md).
 
 **The router** does the same for software that calls contracts itself, with one function, `pay(token, from, to, amount)`:
@@ -379,12 +380,19 @@ These projects do not use Wira, and I have not contacted them.
 
 ### What a wallet does today
 
-Varial (formerly Freighter) is the wallet built by the Stellar Development Foundation. I read the source of
-[release 5.55.0](https://github.com/stellar/freighter/releases/tag/5.55.0), dated 22 December 2026, next to the measurements in this repository. I did not test the app itself.
+Varial (formerly Freighter) is the wallet built by the Stellar Development Foundation. On 30 December 2026 I installed
+version 5.55.0 ([this build](https://github.com/stellar/freighter/releases/download/5.55.0-beta.0/build-5.55.0-beta.0.zip) from its GitHub releases) and used its send screen on testnet, for a customer with the number 1042. The [sample
+token](docs/onchain.md) refuses such a number, as some tokens on mainnet do.
+
+- **The token, to an M address.** The wallet stops and says: "This token does not support muxed address (M-) as a target destination."
+- **The token, to the customer's [deposit address](docs/onchain.md#the-deposit-address).** [The wallet paid it](https://stellar.expert/explorer/testnet/tx/574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414). Another account then moved the money on, and [that event](https://stellar.expert/explorer/testnet/tx/e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87) names the customer.
+- **The token's twin.** This screen cannot pay it. The wallet takes the M address, and it turns a plain address with a memo into the same M address. Its server then [does not prepare a transfer that calls a second contract](https://github.com/stellar/freighter-backend/blob/bfd0074f291c4fa7202692c68435b5d07e222ea9/src/route/index.ts#L1490-L1492), which a twin has to do: "Transfer authorizes sub-invocations to another contract".
+
+I also read the source of [the release](https://github.com/stellar/freighter/releases/tag/5.55.0), dated 22 December 2026, next to the measurements in this repository:
 
 - **W addresses.** The send screen [blocks a W address for each custom token](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendAmount/index.tsx#L335-L344). [The change that added this](https://github.com/stellar/freighter/pull/3047) says "Only a SAC accepts `W`." In simulations, 18 of the 35 custom tokens accept one, and 5 of the 35 also keep the id.
 - **M addresses and memos.** The wallet [looks for a parameter named `to_muxed`](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/helpers/muxedAddress.ts#L51-L61). 12 of the 35 have one. 10 of the 12 leave the id out of the event, so the money arrives without a name. 3 tokens without that name do keep the id.
-- **Plain contract addresses.** The wallet [accepts them as a destination](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendTo/index.tsx#L195-L203), and a Wira deposit address is one. Those exist on testnet only.
+- **Plain contract addresses.** The wallet [accepts them as a destination](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/popup/components/send/SendTo/index.tsx#L195-L203), and a Wira deposit address is one. The deposit addresses exist on testnet only.
 
 A name in the interface cannot say what a contract does with the id. A simulation of the payment can.
 `npm run compare:wallet` prints both for each token. Table: [docs/wallets.md](docs/wallets.md).
