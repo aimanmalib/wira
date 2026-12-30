@@ -34,6 +34,8 @@ test("the atlas is searched, filtered and ordered, and the census above it does 
   await page.setViewportSize(NARROW);
   await expectLayout(page);
   await page.getByRole("button", { name: en.filter.reset }).click();
+  // At this width the filters are folded, unless the test began on a phone and opened them.
+  await unfold(page, "[data-view=token] select");
   await expect(small).not.toBeChecked();
   expect(await contractsOf(page)).toEqual(expected({}));
   await page.getByLabel(en.filter.search).fill(contract.slice(0, 12).toLowerCase());
