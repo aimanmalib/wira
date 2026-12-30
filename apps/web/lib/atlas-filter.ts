@@ -3,9 +3,9 @@ import { outcomeOf, OUTCOMES, type Outcome } from "./outcome";
 import { displaySymbol } from "./token-name";
 
 export type Result = Outcome | "other";
-export type Order = "most" | "fewest" | "name";
+export type Order = "labelled" | "most" | "fewest" | "name";
 
-export const ORDERS: Order[] = ["most", "fewest", "name"];
+export const ORDERS: Order[] = ["labelled", "most", "fewest", "name"];
 
 /** What the controls of the atlas need to know about one row. */
 export interface Entry {
@@ -14,6 +14,8 @@ export interface Entry {
   /** The code, name and project, in lower case. A search looks anywhere in them. */
   text: string;
   transfers: number;
+  /** The public directory has an entry for it. */
+  labelled: boolean;
   /** One result, or two when W and M differ. */
   results: Result[];
 }
@@ -26,7 +28,7 @@ export interface Choice {
   atLeast: number;
 }
 
-export const EVERYTHING: Choice = { query: "", result: "all", order: "most", atLeast: 0 };
+export const EVERYTHING: Choice = { query: "", result: "all", order: "labelled", atLeast: 0 };
 
 export function entryOf({ contract, symbol, name, label, activity, verdict }: TokenRecord): Entry {
   const shown = displaySymbol(symbol);
@@ -35,6 +37,7 @@ export function entryOf({ contract, symbol, name, label, activity, verdict }: To
     name: shown,
     text: [shown, name, label?.project].filter(Boolean).join("\n").toLowerCase(),
     transfers: activity?.transfers ?? 0,
+    labelled: label !== null,
     results: [...new Set([outcomeOf(verdict.w), outcomeOf(verdict.m)])],
   };
 }
@@ -54,6 +57,7 @@ function finds({ text, contract }: Entry, wanted: string): boolean {
 }
 
 const COMPARE: Record<Order, (a: Entry, b: Entry) => number> = {
+  labelled: (a, b) => Number(b.labelled) - Number(a.labelled) || b.transfers - a.transfers,
   most: (a, b) => b.transfers - a.transfers,
   fewest: (a, b) => a.transfers - b.transfers,
   name: (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }),

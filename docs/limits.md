@@ -81,6 +81,13 @@ What Wira does not do, and what its results do not say.
 - **A recipient has to know the factory.** Anyone can deploy a contract that publishes `credited` events. Trust those from the
   factory id you know, for the tokens you accept.
 
+## The supply of a token
+
+- **It is what the contract answered,** at a later ledger than the atlas. Nobody compared it with reserves.
+- **It is not a value.** The tokens are in different currencies, so the numbers cannot be added up or compared with each other.
+- **"No public label" says nothing about a token.** The directory has no entry for that contract. Some tokens name their issuer
+  themselves and still have none.
+
 ## Not done
 
 - Wallet connection on the site. You cannot pay from your own account there.

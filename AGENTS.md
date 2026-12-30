@@ -31,6 +31,7 @@ npm run build
 | `npm run demand:github` | GitHub search, no key | public repositories whose README names these addresses, under a minute |
 | `npm run compare:wallet` | none | the rule of a wallet next to the measurement of each custom token |
 | `npm run demand:custom` | mainnet RPC | ids in the real transfers of the custom tokens, over the ledgers of the atlas, about a minute |
+| `npm run supply` | mainnet RPC | the supply that each custom token reports, under a minute; writes `atlas/supply.json` and `docs/supply.md` |
 | `npm run demo:testnet` | testnet RPC, friendbot | router demo with a new test key, about 30 seconds |
 | `npm run compare:testnet` | testnet RPC, friendbot | the sample token before and after the change, about a minute |
 | `npm run demo:deposit` | testnet RPC, friendbot | a deposit address, computed, paid twice and emptied twice by a third account, about a minute |
@@ -63,6 +64,8 @@ npm run build
 - `docs/wallets.md` and the README section "What a wallet does today" are written by `npm run compare:wallet -- --save`.
 - `atlas/routes.json` is written by `npm run fork`, and `docs/routes.md` from it by `npm run routes`. A text that gives the number
   of tokens reached has to say in the same sentence that it is a test.
+- `atlas/supply.json` and `docs/supply.md` are written by `npm run supply`. Each reading has a later ledger than the atlas. The README holds
+  the sentence that the command prints.
 - Files under `atlas/` are written by `./wira scan`, which replaces the published measurement. `atlas/snapshots/` keeps
   the ones that the demo films quote.
 - Figures in the files listed under `claims` in `wira.config.json` have to come from the atlas.

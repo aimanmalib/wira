@@ -30,6 +30,12 @@ describe("wira.config.json", () => {
     const unlimited = load();
     delete unlimited.routerDemo.runsPerHour;
     expect(() => readConfig(unlimited)).toThrow("routerDemo.runsPerHour");
+    const unnamed = load();
+    unnamed.supply.functions = [];
+    expect(() => readConfig(unnamed)).toThrow("supply.functions");
+    const unknown = load();
+    unknown.supply.quoted = [unknown.networks.mainnet.probe.account];
+    expect(() => readConfig(unknown)).toThrow("supply.quoted");
     const empty = load();
     empty.networks.testnet.rpc = [];
     expect(() => readConfig(empty)).toThrow("networks.testnet.rpc");

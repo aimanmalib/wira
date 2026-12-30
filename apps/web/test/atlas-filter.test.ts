@@ -16,9 +16,12 @@ const entries = [
 const shown = (choice: Partial<Choice>) => choose(entries, { ...EVERYTHING, ...choice }).map(({ contract }) => contract);
 
 describe("the choice of tokens", () => {
-  it("shows every token at first, in the order of the atlas", () => {
+  it("shows every token at first: those with a public label, then the others, each by transfers", () => {
     const all = rows(atlas, atlas.sample.custom).map(entryOf);
-    expect(choose(all, EVERYTHING)).toEqual(all);
+    const first = choose(all, EVERYTHING);
+    expect(first).toEqual([...all.filter(({ labelled }) => labelled), ...all.filter(({ labelled }) => !labelled)]);
+    expect(first.map(({ contract }) => contract).sort()).toEqual([...atlas.sample.custom].sort());
+    expect(shown({})).toEqual(["CAAA", "CBBB", "CDXYZDDD", "CCCC"]);
   });
 
   it.each([
@@ -45,7 +48,7 @@ describe("the choice of tokens", () => {
   });
 
   it("leaves out tokens below the limit and keeps the ones on it", () => {
-    expect(shown({ atLeast: 10 })).toEqual(["CBBB", "CAAA", "CDXYZDDD"]);
+    expect(shown({ atLeast: 10 })).toEqual(["CAAA", "CBBB", "CDXYZDDD"]);
   });
 
   it("counts the results that exist", () => {

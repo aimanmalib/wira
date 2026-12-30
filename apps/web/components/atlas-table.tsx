@@ -3,9 +3,11 @@ import type { Verdict } from "@wira/core/classify";
 import { printable } from "@wira/core/printable";
 import { shortAddress } from "@/lib/address";
 import { explorerUrl } from "@/lib/site";
+import { supplyOf } from "@/lib/supply";
 import { t } from "@/lib/text";
 import { displaySymbol, tokenPath } from "@/lib/token-name";
 import { Evidence } from "./evidence";
+import { SupplyFacts } from "./supply-facts";
 import { ITEM, TableFrame } from "./table-frame";
 import { VerdictLabel } from "./verdict";
 
@@ -23,7 +25,8 @@ export function AtlasTable({ records, label }: { records: TokenRecord[]; label: 
 
 /** `way` is left out for the tokens that the test did not cover. */
 export function TokenRow({ record, way = null }: { record: TokenRecord; way?: Route | null }) {
-  const { contract, symbol, label, activity, verdict, basis } = record;
+  const { contract, symbol, kind, label, activity, verdict, basis } = record;
+  const supply = supplyOf(contract)?.text;
   return (
     <li className={ITEM} data-contract={contract}>
       <details className="group">
@@ -31,8 +34,9 @@ export function TokenRow({ record, way = null }: { record: TokenRecord; way?: Ro
           <span className="min-w-0 max-md:col-span-2 max-md:pr-8">
             <span className="block text-body font-bold wrap-anywhere">{displaySymbol(symbol)}</span>
             <span className="block text-small text-muted">
-              <code>{shortAddress(contract)}</code> {label?.project}
+              <code>{shortAddress(contract)}</code> {label?.project ?? (kind === "custom" && t("supply.noLabel"))}
             </span>
+            {supply && <span className="tabular block text-small wrap-anywhere text-muted" data-supply={supply}>{t("supply.row", { supply })}</span>}
           </span>
           <span className="tabular max-md:col-span-2 md:text-right">
             <Column name={t("atlas.transfers")} />
@@ -55,7 +59,7 @@ export function TokenRow({ record, way = null }: { record: TokenRecord; way?: Ro
           <Chevron />
         </summary>
         <div className="border-t border-rule px-4 py-5 md:px-5 md:py-6">
-          <Evidence record={record} />
+          <Evidence record={record}><SupplyFacts record={record} /></Evidence>
           <a href={tokenPath(contract)} className="mt-3 inline-flex min-h-touch items-center text-note font-bold underline">
             {t("atlas.page", { symbol: displaySymbol(symbol) })}
           </a>

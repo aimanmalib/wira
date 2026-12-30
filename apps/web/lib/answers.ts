@@ -1,4 +1,4 @@
-import { answerAddress, type AddressAnswer, type Route, type Routes } from "@wira/core";
+import { answerAddress, labelledFirst, type AddressAnswer, type Route, type Routes } from "@wira/core";
 import { loadAddressSources } from "@wira/core/address-files";
 import tested from "../../../atlas/routes.json" with { type: "json" };
 import { atlas, rows } from "./atlas";
@@ -24,7 +24,7 @@ export const example = { to: config.networks[atlas.network]!.probe.account, id: 
 /** The answer for each tested token, from the function behind /api/address. Read once, while the site is built from `apps/web`. */
 export function exampleAnswers(root = `${/* turbopackIgnore: true */ process.cwd()}/../..`): ExampleAnswer[] {
   const sources = loadAddressSources(root);
-  return rows(atlas, atlas.sample.custom).map(({ contract, symbol }) => ({
+  return labelledFirst(rows(atlas, atlas.sample.custom)).map(({ contract, symbol }) => ({
     contract,
     name: displaySymbol(symbol),
     answer: answerAddress(sources, { token: contract, ...example, network: atlas.network }),

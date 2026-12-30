@@ -1,0 +1,289 @@
+{
+ "schema": 1,
+ "network": "mainnet",
+ "generated_at": "2026-12-30T14:51:06.633Z",
+ "from_ledger": 66270148,
+ "to_ledger": 66270150,
+ "tokens": [
+  {
+   "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+   "symbol": "SolvBTC",
+   "decimals": 8,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "27297484189"
+  },
+  {
+   "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+   "symbol": "xSolvBTC",
+   "decimals": 8,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "8147664358"
+  },
+  {
+   "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
+   "symbol": "eurSAFO",
+   "decimals": 5,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "195205390774281"
+  },
+  {
+   "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+   "symbol": "EUTBL",
+   "decimals": 5,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "21494400939779"
+  },
+  {
+   "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+   "symbol": "XAUM",
+   "decimals": 9,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "1382364000000"
+  },
+  {
+   "contract": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
+   "symbol": "SAFO",
+   "decimals": 5,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "16137782488934"
+  },
+  {
+   "contract": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+   "symbol": "CPAL",
+   "decimals": 7,
+   "ledger": 66270148,
+   "function": "get_total_supply",
+   "supply": "228626595170"
+  },
+  {
+   "contract": "CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC",
+   "symbol": "CPAL",
+   "decimals": 7,
+   "ledger": 66270148,
+   "function": "get_total_supply",
+   "supply": "11849017090179"
+  },
+  {
+   "contract": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
+   "symbol": "gbpSAFO",
+   "decimals": 5,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "2869358632139"
+  },
+  {
+   "contract": "CDZHPQ5TLEXXLMQGW4ZHVT7IAQBEN5ZP3ACTS4X6JSK4PZP4IOGHAQ6K",
+   "symbol": "EURAUstg",
+   "decimals": 6,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "4339702140002"
+  },
+  {
+   "contract": "CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO",
+   "symbol": "USTBL",
+   "decimals": 5,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "3444596156427"
+  },
+  {
+   "contract": "CDUDT3X4AUZQY55XPKLLSISRMBCHPWWQFUA26CNR5OXLP4IILTLLZPDW",
+   "symbol": "CAT",
+   "decimals": 7,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CD2AZ7QNAV77GANJMOO2PGNZORFOZZ7BUKBAXOXDGBO6TJTOI2K5ZLE4",
+   "symbol": "agUSD",
+   "decimals": 7,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "1670010444"
+  },
+  {
+   "contract": "CC64WBDGS6QQP22QTTIACYIXT3WF7BBQEYOQPLTP7GTKYY7PZ74QYGSL",
+   "symbol": "deJAAA",
+   "decimals": 18,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "17909652914833023142825366"
+  },
+  {
+   "contract": "CDGO3D7DM6WEIL52W37BB72UC4ACJNKA6DSLPZKV5SPNVYJWHUY4I7VH",
+   "symbol": "QCAT",
+   "decimals": 7,
+   "ledger": 66270148,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+   "symbol": "CPAL",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "get_total_supply",
+   "supply": "5316016118477"
+  },
+  {
+   "contract": "CCCWWXJ5XAINL5ONNAKO5ZV7Z346G7S76XHNGACML3PXMTPZ3XD7E2J5",
+   "symbol": "LUMEN",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "9855774792001572"
+  },
+  {
+   "contract": "CCT4ZYIYZ3TUO2AWQFEOFGBZ6HQP3GW5TA37CK7CRZVFRDXYTHTYX7KP",
+   "symbol": "BnUSD",
+   "decimals": 18,
+   "ledger": 66270149,
+   "function": null,
+   "supply": null
+  },
+  {
+   "contract": "CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR",
+   "symbol": "UKTBL",
+   "decimals": 5,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "746486055345"
+  },
+  {
+   "contract": "CAJD2IBSP7VO2VYJQUYJSOGPJINTUYV7MQITINXVPTIH3CCLCUENNMW4",
+   "symbol": "chfSAFO",
+   "decimals": 5,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "517736398214"
+  },
+  {
+   "contract": "CBAPZAZNNB4X3VPXV2LYA5RMV7XHXIVREES2GG7R5GUXDZ4R4CKOY4EU",
+   "symbol": "HITZ",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "1000000000000000"
+  },
+  {
+   "contract": "CAQH5KW7DUTXGPDIIOQZJZL5CFSVN4RDK3VJR44KMNPKAZOPPRFKA224",
+   "symbol": "SAFFAS",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CA7XXH7AJLZD7SQDTCHZURQ2TPO5KAWTEFEA7O7QXELGPHOASKSFOSZP",
+   "symbol": "FSNFT",
+   "decimals": null,
+   "ledger": 66270149,
+   "function": null,
+   "supply": null
+  },
+  {
+   "contract": "CAD7MSZFZ6EH5YRAOTSM5BY4LT27H2VMUSLY3YKAFUCIJ3KZQ4MY7NZ3",
+   "symbol": "ADAD",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+   "symbol": "CPAL",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "get_total_supply",
+   "supply": "1862083261311633634135993981"
+  },
+  {
+   "contract": "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV",
+   "symbol": "deJTRSY",
+   "decimals": 18,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "7562528802325514898508352"
+  },
+  {
+   "contract": "CBVE45FAF5IETE7VBWCKKJ2V4PJLUAEG7N6DUZHN5C6ARBY4JH6CXLVI",
+   "symbol": "SMOKEEC3E8",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CCQEJWGQVNSLHVDUSQS6BNXGQMWEK7OVBGYNN7TJ4Y4O7U7EG5USBCVA",
+   "symbol": "TOKEN",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CCX5E3XIYHRUBF3D2OT32QGC56LWC6RFR6QVHHG642NFL6KJ66J7BMNF",
+   "symbol": "BALLON",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CDYHMTBFPYMNUWN5QXE2P4T3HLY6T4FVNPJCT63QW4DQSXIRAHT4EC2V",
+   "symbol": "zw12",
+   "decimals": 1,
+   "ledger": 66270149,
+   "function": null,
+   "supply": null
+  },
+  {
+   "contract": "CB2MX4WXJHOHCTDTN5DCFC7G3TLFLOYLCRCINPK7G2A3EUVW2AYVA56N",
+   "symbol": "xvXLMUSDC",
+   "decimals": 13,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "0"
+  },
+  {
+   "contract": "CB7OOP3VSAWBZOOTOG2YEFANVU45GVWYUUM5HI32DKLHVKUDOFVQ37XP",
+   "symbol": "XRP",
+   "decimals": 6,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "30320397634"
+  },
+  {
+   "contract": "CCAHKGDMNKXTUTAUARAFCTW4I4INKI5RPADP7K46JFSAWR4O2TOW6UMR",
+   "symbol": "TEST",
+   "decimals": 7,
+   "ledger": 66270149,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CCUTZQNB23MDIJWPQF6B2JJYERENROUQT5F3YTHINWWXTBUGN5OQXYHN",
+   "symbol": "SMOKEUD8B9",
+   "decimals": 7,
+   "ledger": 66270150,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  },
+  {
+   "contract": "CD45PJD6F2TKAXBXBCC35NZ3LYJPTXLIFABYJBXCB7GKMEHUL5MN77TM",
+   "symbol": "KEYTEST",
+   "decimals": 7,
+   "ledger": 66270150,
+   "function": "total_supply",
+   "supply": "10000000000000000"
+  }
+ ]
+}

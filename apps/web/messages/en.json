@@ -192,6 +192,19 @@
     "method": "How the tokens were found",
     "page": "Open the page of {symbol}"
   },
+  "supply": {
+    "name": "Supply",
+    "row": "Supply {supply}",
+    "reading": "{supply}, reported by the contract at ledger {ledger}",
+    "none": "Not reported by the contract, asked at ledger {ledger}",
+    "directory": "Public label",
+    "noLabel": "no public label",
+    "noLabelNote": "None. The public directory has no entry for this contract.",
+    "platform": "Its tokens in this table refuse a customer id.",
+    "source": "See the figure on RWA.xyz",
+    "note": "Supply is what each contract answered when it was asked, after the atlas was measured. The tokens are in different currencies, so the numbers cannot be added up.",
+    "all": "Every supply with its ledger"
+  },
   "filter": {
     "legend": "Choose the tokens to show",
     "search": "Search",
@@ -203,6 +216,7 @@
     "refuses": "Refuses ({count})",
     "drops": "Drops the id ({count})",
     "other": "Not confirmed ({count})",
+    "labelled": "Labelled tokens first",
     "most": "Most transfers",
     "fewest": "Fewest transfers",
     "name": "Name",

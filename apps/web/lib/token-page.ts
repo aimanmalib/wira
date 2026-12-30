@@ -1,4 +1,4 @@
-import type { Atlas, TokenRecord } from "@wira/core";
+import { labelledFirst, type Atlas, type TokenRecord } from "@wira/core";
 import { badgeLabel } from "./badge";
 import { site } from "./site";
 import { t } from "./text";
@@ -18,7 +18,7 @@ export function tokenLead({ kind, verdict: { w, m } }: TokenRecord): string {
 /** The other tokens of the atlas that run the same contract code. */
 export function sameBuild({ tokens }: Pick<Atlas, "tokens">, { contract, wasm_hash }: TokenRecord): TokenRecord[] {
   if (wasm_hash === null) return [];
-  return tokens.filter((token) => token.wasm_hash === wasm_hash && token.contract !== contract);
+  return labelledFirst(tokens.filter((token) => token.wasm_hash === wasm_hash && token.contract !== contract));
 }
 
 /** Markdown for the README of the token: its badge, with a link to its page. */

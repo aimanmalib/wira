@@ -19,6 +19,11 @@
       "url": "https://github.com/Kite-01/server/blob/e247c75872d5b630b7fc0c6cbc04a1d60f90e1ca/README.md?plain=1#L49"
     }
   ],
+  "platform": {
+    "project": "Spiko",
+    "text": "Spiko is the largest platform for tokenised assets on Stellar: RWA.xyz showed $2.6B on 30 December 2026.",
+    "url": "https://app.rwa.xyz/networks/stellar"
+  },
   "quote": {
     "project": "Muxflow",
     "text": "CAP-84 does not make every Soroban contract accept `W...` destinations.",

@@ -22,6 +22,7 @@ export * from "./source-change.js";
 export * from "./spec.js";
 export * from "./stats.js";
 export * from "./strkey.js";
+export * from "./supply.js";
 export * from "./transfer.js";
 export * from "./wallet.js";
 export * from "./wasm.js";

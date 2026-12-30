@@ -39,8 +39,14 @@ export async function simulateTransfer(
 
 /** Return value of a read-only call without arguments, or null when the contract refuses it. */
 export async function readValue(server: Server, passphrase: string, token: string, method: string): Promise<unknown> {
+  return (await readAt(server, passphrase, token, method)).value;
+}
+
+/** The same with the ledger that the answer belongs to. */
+export async function readAt(server: Server, passphrase: string, token: string, method: string): Promise<{ value: unknown; ledger: number }> {
   const result = await simulateCall(server, passphrase, token, method, []);
-  return "result" in result && result.result ? scValToNative(result.result.retval) : null;
+  const value = "result" in result && result.result ? scValToNative(result.result.retval) : null;
+  return { value, ledger: result.latestLedger };
 }
 
 /** The source account is a fresh random key: a simulation needs neither funds nor a signature. */

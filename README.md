@@ -95,7 +95,7 @@ public labels of tokens in each build; the same code does not prove the same pub
 Most of the tokens are small: 22 of the 35 had fewer than 10 transfers, and the table shows the number for each. Two other
 contracts moved and are listed apart, because their `transfer` is not the one of a fungible token.
 
-![The top of the atlas: the custom tokens with the most transfers, with a verdict for W and M addresses](docs/images/atlas.png)
+![The top of the atlas: the custom tokens with a public label first, each with its supply, its transfers and a verdict for W and M addresses](docs/images/atlas.png)
 
 This is a compatibility note. A token that takes only plain addresses works as designed, and
 accepting an id is a choice of each token team. Full table: [docs/findings.md](docs/findings.md). Data:
@@ -166,6 +166,7 @@ Besides those [at the top](#check-each-claim):
 | Claim | Command | What you should see |
 |---|---|---|
 | Three reference tokens refuse, tag and drop the id | `npm run judge` | SolvBTC `rejects`, XAUM `tags_id`, CPAL `drops_id` |
+| The tokens report this supply | `npm run supply` | the four supplies in [Who needs this](#who-needs-this), as they are now. It writes the new readings to `atlas/supply.json` |
 | Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
@@ -338,6 +339,13 @@ what it means for existing callers and how to test it: [docs/fix.md](docs/fix.md
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
 | Token teams | Before you deploy, read the build with `./wira check --wasm <file>`. Measure a deployed contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id. [Guide with the whole change](docs/fix.md) |
 | Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or give each depositor [a plain address](#the-deposit-address), which is on testnet |
+
+**Size.** Spiko is the largest platform for tokenised assets on Stellar: RWA.xyz showed $2.6B on 30 December 2026
+([source](https://app.rwa.xyz/networks/stellar)). Its tokens in the atlas refuse a customer id. Between ledger 66270148
+and ledger 66270150, the contracts reported a supply of 1,952,053,907.74 eurSAFO, 214,944,009.39 EUTBL, 161,377,824.88
+SAFO and 272.97 SolvBTC. These are different currencies, so they cannot be added up. 8 of the 35 tokens have a label in
+the public directory; the site lists those first and marks the others. Supply of each token:
+[docs/supply.md](docs/supply.md).
 
 **Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM
 transfers (9.4%) and 522 of the last 5,000 USDC transfers (10.4%) carried a deposit tag (memo or muxed id). A tag is not

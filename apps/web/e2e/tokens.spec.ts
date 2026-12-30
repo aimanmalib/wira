@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { atlas, en, expectLayout, watch } from "./helpers";
+import supplies from "../../../atlas/supply.json" with { type: "json" };
 import { entryOf, choose, EVERYTHING } from "../lib/atlas-filter";
 
 const NARROW = { width: 320, height: 640 };
@@ -120,4 +121,22 @@ test("a token measured again on its page is compared with the atlas, and a failu
   await again.click();
   await expect(page.locator("[data-measure=done]")).toContainText(en.token.changed.replace("{ledger}", String(record.ledger)));
   await expect(page.locator("[data-destination=w]")).toHaveAttribute("data-verdict", "tags_id");
+});
+
+test("each row shows the supply that its token reported, the page of the token gives its ledger, and 320 pixels hold both", async ({ page }) => {
+  const log = watch(page);
+  await page.setViewportSize(NARROW);
+  await page.goto("/");
+  const reported = supplies.tokens.filter(({ supply }) => supply !== null);
+  await expect(rowsOf(page).locator("[data-supply]")).toHaveCount(reported.length);
+  await expect(rowsOf(page)).toHaveCount(custom.length);
+  await expect(page.locator("#atlas").getByText(en.supply.noLabel)).toHaveCount(custom.filter(({ label }) => label === null).length);
+  await expectLayout(page);
+
+  const longest = reported.toSorted((a, b) => b.supply!.length - a.supply!.length)[0]!;
+  const shown = await rowsOf(page).and(page.locator(`[data-contract=${longest.contract}]`)).locator("[data-supply]").getAttribute("data-supply");
+  await page.goto(`/token/${longest.contract}`);
+  await expect(page.getByText(en.supply.reading.replace("{supply}", shown!).replace("{ledger}", String(longest.ledger)))).toBeVisible();
+  await expectLayout(page);
+  log.expectClean();
 });

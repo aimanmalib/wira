@@ -86,6 +86,9 @@ export default function Home() {
           })}
         </p>
         <p className="mt-3 max-w-measure font-bold" data-testid="builds-finding">{buildsFinding(atlas, builds)}</p>
+        <p className="mt-3 max-w-measure" data-testid="platform">
+          {site.platform.text} {t("supply.platform")} <a href={site.platform.url} className="underline">{t("supply.source")}</a>
+        </p>
         <AtlasViews
           byToken={
             <AtlasBrowser
@@ -97,6 +100,9 @@ export default function Home() {
           byBuild={<BuildTable summary={builds} />}
         />
         <p className="mt-4 max-w-measure text-note text-muted">{t("atlas.note")}</p>
+        <p className="mt-3 max-w-measure text-note text-muted">
+          {t("supply.note")} <a href={repositoryFile("docs/supply.md")} className="underline">{t("supply.all")}</a>
+        </p>
         <p className="mt-3 max-w-measure text-note text-muted">
           {t("way.note")} <a href={repositoryFile("docs/routes.md")} className="underline">{t("way.all")}</a>
         </p>

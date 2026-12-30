@@ -107,6 +107,13 @@ describe("public sources", () => {
     for (const { project, text, url } of site.leftOut) expect(readme).toContain(`- [${project}](${url}): "${text}"`);
     expect(readme).toContain(`"${site.quote.text}"`);
     expect(readme).toContain(`[${site.quote.project}](${site.quote.url})`);
+    expect(readme).toContain(`${site.platform.text.replace(/\.$/, "")} ([source](${site.platform.url}))`);
+  });
+
+  it("name a platform whose tokens in the atlas all refuse an id, as the page says", () => {
+    const tokens = atlas.tokens.filter(({ name, label }) => label?.project === site.platform.project || name?.startsWith(`${site.platform.project} `));
+    expect(tokens.length).toBeGreaterThan(0);
+    for (const { verdict } of tokens) expect([verdict.w, verdict.m].every((one) => one === "rejects" || one === "rejects_static")).toBe(true);
   });
 });
 

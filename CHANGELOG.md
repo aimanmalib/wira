@@ -38,6 +38,8 @@
   a third account empty it. `examples/receiver-indexer.ts` also credits these deposits.
 - `npm run fork` tests the router and the deposit addresses on the code and balances of each custom token of the atlas. The result
   is `atlas/routes.json` and `docs/routes.md`.
+- `npm run supply` asks each custom token of the atlas for its supply. The result is `atlas/supply.json` and `docs/supply.md`, and the
+  site shows it for each token. Tokens with a public label come first in the table, and the others say that they have none.
 - `wira address --token … --to … --id …` and `GET /api/address` say which address one customer should pay, and why. They give an address only
   for a way that was tested with this token, on a network that has the contract. `examples/address-for-customer.ts` uses the API.
 - `wira check --wasm <file>` reads a contract build that is not deployed yet and says whether its `transfer` takes M and W

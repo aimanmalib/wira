@@ -72,6 +72,13 @@ export interface BuildsConfig {
   busiest: number;
 }
 
+export interface SupplyConfig {
+  /** Names that tokens give to the function that returns their supply, in the order to try them. */
+  functions: string[];
+  /** Custom tokens whose supply the README states. */
+  quoted: string[];
+}
+
 /** The button on the site that runs the router on testnet. */
 export interface RouterDemoConfig {
   enabled: boolean;
@@ -92,6 +99,7 @@ export interface WiraConfig {
   discover: DiscoverConfig;
   demand: DemandConfig;
   builds: BuildsConfig;
+  supply: SupplyConfig;
   routerDemo: RouterDemoConfig;
   probe: { id: string };
 }
@@ -124,6 +132,11 @@ export function readConfig(json: unknown): WiraConfig {
   if (!Array.isArray(config.demand.assets) || config.demand.assets.length === 0) throw new ConfigError("demand.assets is empty");
   for (const { code, contract } of config.demand.assets) {
     if (!code || parseAddress(contract).kind !== "C") throw new ConfigError("demand.assets needs a code and a C address for each asset");
+  }
+  const { functions, quoted } = config.supply ?? {};
+  if (!Array.isArray(functions) || functions.length === 0) throw new ConfigError("supply.functions is empty");
+  if (!Array.isArray(quoted) || quoted.some((contract) => parseAddress(contract).kind !== "C")) {
+    throw new ConfigError("supply.quoted has to be a list of C addresses");
   }
   parseMuxedId(String(config.probe?.id));
   if (Object.keys(config.networks ?? {}).length === 0) throw new ConfigError("networks is empty");

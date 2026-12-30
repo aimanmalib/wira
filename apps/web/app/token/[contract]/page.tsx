@@ -4,6 +4,7 @@ import settings from "../../../../../wira.config.json" with { type: "json" };
 import { CopyCommand } from "@/components/copy-command";
 import { Fact, Facts } from "@/components/evidence";
 import { Sign } from "@/components/sign";
+import { SupplyFacts } from "@/components/supply-facts";
 import { TokenMeasurement } from "@/components/token-measurement";
 import { TONE } from "@/components/verdict";
 import { shortAddress } from "@/lib/address";
@@ -63,6 +64,7 @@ export default async function TokenPage({ params }: Props) {
       <section aria-labelledby="details" className="@container mt-12">
         <h2 id="details" className="mb-4 text-heading">{t("token.details")}</h2>
         <Facts record={record}>
+          <SupplyFacts record={record} />
           {activity && (
             <Fact name={t("atlas.transfers")}>
               <span className="tabular">{t("token.transfers", { transfers: activity.transfers, ledgers: activity.window_ledgers })}</span>

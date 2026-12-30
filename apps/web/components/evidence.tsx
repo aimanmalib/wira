@@ -9,8 +9,8 @@ import { CopyCommand } from "./copy-command";
 import { Id } from "./id";
 import { VerdictLabel } from "./verdict";
 
-/** Everything behind one row: the two pairs of simulations, what the contract declares, and how to repeat it. */
-export function Evidence({ record }: { record: TokenRecord }) {
+/** Everything behind one row: the two pairs of simulations, what the contract declares, and how to repeat it. The caller can add facts. */
+export function Evidence({ record, children }: { record: TokenRecord; children?: ReactNode }) {
   const { verdict, basis, dynamic } = record;
   return (
     <div className="@container grid grid-cols-1 gap-6">
@@ -18,7 +18,7 @@ export function Evidence({ record }: { record: TokenRecord }) {
         <Destination title={t("evidence.toW")} verdict={verdict.w} basis={basis.w} pair={dynamic.contract_dest} />
         <Destination title={t("evidence.toM")} verdict={verdict.m} basis={basis.m} pair={dynamic.account_dest} />
       </div>
-      <Facts record={record} />
+      <Facts record={record}>{children}</Facts>
       <div className="grid gap-2">
         <p className="text-note font-bold">{t("evidence.repeat")}</p>
         <CopyCommand command={record.reproduce} />

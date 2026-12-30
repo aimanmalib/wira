@@ -11,7 +11,7 @@ const routeOf = (contract: string) => answers.find((token) => token.contract ===
 
 describe("the answers on the first screen", () => {
   it("cover each tested token once, with the way of the test", () => {
-    expect(answers.map(({ contract }) => contract)).toEqual(atlas.sample.custom);
+    expect(answers.map(({ contract }) => contract).sort()).toEqual([...atlas.sample.custom].sort());
     for (const { contract, answer } of answers) expect(answer.route).toBe(wayOf(contract));
   });
 
