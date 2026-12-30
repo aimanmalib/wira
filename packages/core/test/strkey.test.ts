@@ -53,6 +53,56 @@ describe("SEP-23 invalid vectors", () => {
   });
 });
 
+describe("random addresses", () => {
+  const CASES = 1_000;
+  const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  /** First byte of each kind, from SEP-23: the letter's base32 value, shifted left by three bits. */
+  const versionByte = (kind: string) => ALPHABET.indexOf(kind) << 3;
+
+  /** A second encoder, written from SEP-23 without the SDK: version, payload, CRC16-XModem (low byte first), base32. */
+  function strkey(kind: string, payload: Uint8Array): string {
+    const body = [versionByte(kind), ...payload];
+    let crc = 0;
+    for (const byte of body) {
+      crc ^= byte << 8;
+      for (let bit = 0; bit < 8; bit++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xffff;
+    }
+    const bits = [...body, crc & 0xff, crc >> 8].map((byte) => byte.toString(2).padStart(8, "0")).join("");
+    return (bits.match(/.{1,5}/g) ?? []).map((five) => ALPHABET[parseInt(five.padEnd(5, "0"), 2)]).join("");
+  }
+
+  /** mulberry32 with a fixed seed: every run sees the same cases. */
+  function randomInts(seed: number) {
+    return (below: number) => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) % below;
+    };
+  }
+
+  it.each([
+    ["G", "M"],
+    ["C", "W"],
+  ])(`${CASES} random %s addresses and ids give the %s address of SEP-23, and come back`, (plain, muxed) => {
+    const random = randomInts(23);
+    for (let i = 0; i < CASES; i++) {
+      const key = Uint8Array.from({ length: 32 }, () => random(256));
+      const idBytes = Uint8Array.from({ length: 8 }, () => random(256));
+      const id = idBytes.reduce((sum, byte) => sum * 256n + BigInt(byte), 0n);
+      const base = strkey(plain, key);
+      const address = encodeMuxed(base, id);
+      expect(address).toBe(strkey(muxed, Uint8Array.from([...key, ...idBytes])));
+      expect(parseAddress(address)).toEqual({ kind: muxed, address, base, id });
+
+      const at = random(address.length);
+      const wrong = ALPHABET[(ALPHABET.indexOf(address[at]!) + 1 + random(31)) % 32];
+      const typo = address.slice(0, at) + wrong + address.slice(at + 1);
+      expect(() => parseAddress(typo), `${address} with "${wrong}" at ${at}`).toThrow(AddressError);
+    }
+  });
+});
+
 describe("muxed ids", () => {
   it("round-trips the largest id for both kinds", () => {
     const max = 2n ** 64n - 1n;

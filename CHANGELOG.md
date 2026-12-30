@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - The atlas covers each custom token that moved in the last 100,000 ledgers, instead of the 10 most active, and eight
   Stellar Asset Contracts instead of three.
@@ -36,6 +36,9 @@
   succeeds to a plain address and fails with an id. "Measure again now" repeats it on mainnet. Phones get a full menu.
 - `check:numbers` fails when the atlas leaves out a token that moved, and compares the words of the film with the atlas
   they were written from.
+- The packages carry the version of this file. `axios`, which the Stellar SDK brings along, is raised from 1.20.0 to 1.22.0
+  for two published advisories, and `npm audit` reports none.
+- The encoder for M and W addresses is compared with a second one, written from SEP-23, on 1,000 random ids of each kind.
 
 ## 1.0.1 (2026-12-29)
 

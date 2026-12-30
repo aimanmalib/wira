@@ -1,6 +1,6 @@
 {
   "name": "@wira/core",
-  "version": "0.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Measurement engine: muxed address codec, simulation and classification.",
   "license": "Apache-2.0",

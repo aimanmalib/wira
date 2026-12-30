@@ -36,6 +36,8 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run judge
+      # The launcher that the README names, with the shell of macOS.
+      - run: ./wira verify --offline
   action:
     name: wira-check action, SolvBTC
     if: ${{ !github.event.repository.private }}
