@@ -28,6 +28,7 @@ const config: WiraConfig = {
   builds: { busiest: 3 },
   supply: { functions: ["total_supply"], quoted: [] },
   routerDemo: { enabled: true, concurrentRuns: 1, queue: 1, runsPerClientPerHour: 1, runsPerHour: 1, timeoutMs: 1 },
+  watch: { pollMs: 1, retryMs: 1, inclusionFee: 1, maxFee: 1 },
   probe: { id: "4815162342" },
 };
 

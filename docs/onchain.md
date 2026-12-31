@@ -59,7 +59,7 @@ The payer is `GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y`.
 | 2 XLM `transfer` straight to the W address | [`92a5370595c710623b420e500248bee45337bbfc9621ecaf5c3921db4b3147bd`](https://stellar.expert/explorer/testnet/tx/92a5370595c710623b420e500248bee45337bbfc9621ecaf5c3921db4b3147bd) |
 
 The router payment carries the id in a `routed` event, the XLM payment in `to_muxed_id` of its `transfer` event.
-[`examples/receiver-indexer.ts`](../examples/receiver-indexer.ts) reads both and credits them to the same id.
+[`packages/core/src/deposits.ts`](../packages/core/src/deposits.ts) reads both and credits them to the same id.
 
 ### The token after the change
 

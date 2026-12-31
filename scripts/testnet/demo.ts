@@ -5,10 +5,9 @@
  * the run in `deployments/`. The first steps are the ones the site runs, from `@wira/core/router-demo`.
  */
 import { parseArgs } from "node:util";
-import { RpcPool } from "@wira/core";
+import { creditDeposits, findDeposits, RpcPool } from "@wira/core";
 import { DEMO_AMOUNT, DEMO_UNIT, runRouterDemo, TestnetClient, type DemoStep } from "@wira/core/router-demo";
 import { Address, Asset, Keypair, nativeToScVal } from "@stellar/stellar-sdk/base";
-import { creditDeposits, findDeposits } from "../../examples/receiver-indexer.js";
 import { loadConfig, loadDeployment, saveDeployment, saveEvidence } from "./files.js";
 import { expectBuild, run, show, step, units } from "./run.js";
 
@@ -67,7 +66,7 @@ await run(async () => {
   const direct = await client.call(xlm, "transfer", ...accounts, nativeToScVal(XLM_AMOUNT, { type: "i128" }));
   show("tx", direct.txHash);
 
-  step("5. What the recipient sees (examples/receiver-indexer.ts)");
+  step("5. What the recipient sees (findDeposits in packages/core/src/deposits.ts)");
   const recipient = { address: receiver, tokens: [token, xlm], router };
   const deposits = (await findDeposits(pool, recipient, funded.ledger)).filter((deposit) => deposit.id === id);
   for (const { token: paid, amount, via, tx } of deposits) {

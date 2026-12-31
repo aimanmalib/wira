@@ -27,14 +27,17 @@ export interface Signer {
   sign(transaction: Transaction): Promise<Transaction>;
   /** How long a transaction stays valid, which includes the time to sign it. */
   seconds: number;
+  /** Stroops offered for a place in a ledger, next to the fee for the resources of the call. */
+  inclusionFee?: number;
 }
 
-const FEE = "1000000";
+const INCLUSION_FEE = 1_000_000;
 const TIMEOUT_S = 120;
 const POLL_ATTEMPTS = 60;
 const POLL_MS = 1000;
 
-const keySigner = (key: Keypair): Signer => ({
+/** Signs with a key that this process holds. */
+export const keySigner = (key: Keypair): Signer => ({
   address: key.publicKey(),
   seconds: TIMEOUT_S,
   sign: async (transaction) => {
@@ -86,9 +89,14 @@ export class TestnetClient {
 
   /** What a function returns. Simulated only: nothing is signed or sent. */
   async read(contract: string, method: string, ...args: ScVal[]): Promise<ScVal> {
+    return (await this.readAt(contract, method, ...args)).value;
+  }
+
+  /** The same, with the ledger it was read at. */
+  async readAt(contract: string, method: string, ...args: ScVal[]): Promise<{ value: ScVal; ledger: number }> {
     const { simulation } = await this.simulate(new Contract(contract).call(method, ...args));
     if (!simulation.result) throw new Error(`${method} returned nothing`);
-    return simulation.result.retval;
+    return { value: simulation.result.retval, ledger: simulation.latestLedger };
   }
 
   /** Keeps contracts and builds readable for `ledgers` more ledgers. A new one is archived after about a week. */
@@ -103,7 +111,7 @@ export class TestnetClient {
 
   private async simulate(operation: OperationXdr, footprint?: SorobanData) {
     const account = await this.ask("getLedgerEntries", (server) => server.getAccount(this.signer.address));
-    const builder = new TransactionBuilder(account, { fee: FEE, networkPassphrase: this.passphrase })
+    const builder = new TransactionBuilder(account, { fee: String(this.signer.inclusionFee ?? INCLUSION_FEE), networkPassphrase: this.passphrase })
       .addOperation(operation)
       .setTimeout(this.signer.seconds);
     if (footprint) builder.setSorobanData(footprint);

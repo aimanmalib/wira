@@ -22,6 +22,8 @@ flowchart TD
   T3[deposit address on testnet: compute, pay, sweep] --> SITE
   T3 --> DEMO2[npm run demo:deposit]
   T4[twin of a token on testnet: open, pay] --> DEMO3[npm run demo:twin]
+  RPC --> W[wira watch: read payments, call sweep on testnet]
+  W --> L[payments.jsonl of the recipient]
   G[GitHub search: new repositories that name these addresses] --> SITE
 ```
 
@@ -37,7 +39,8 @@ flowchart TD
 | `contracts/sample-legacy-token`, `contracts/sample-muxed-token` | A mock token that refuses W, and the same token after the change that lets it take W and name the id |
 | `contracts/omnibus-demo` | An address to receive at |
 | `scripts/wallet` | Drives the released wallet in a browser: its send screen, and a payment link |
-| `scripts/testnet`, `examples` | Deploy and demo on testnet, and a recipient that credits deposits by id |
+| `scripts/testnet` | Deploy and demo on testnet |
+| `examples` | Two programs that use the API, and a list of customers for `wira watch` |
 
 Two rules hold it together:
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
 import { AddressError, ConfigError, ContractNotFoundError, RpcUnreachableError, WasmError } from "@wira/core";
+import { WatchError } from "@wira/core/watch";
 import { runAddress } from "./address.js";
 import { runCheck } from "./check.js";
 import { runDemand } from "./demand.js";
@@ -9,6 +10,7 @@ import { OPTIONS, type Flags } from "./flags.js";
 import { runScan } from "./scan.js";
 import { runStats } from "./stats.js";
 import { runVerify } from "./verify.js";
+import { runWatch } from "./watch.js";
 
 const USAGE = `Usage:
   wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--recipient <address>]...
@@ -21,6 +23,7 @@ const USAGE = `Usage:
   wira demand [--ledger <n>] [--save <file>] [--rpc <url>]
   wira demand --markdown
   wira address --token <token contract> --to <G or C address> --id <id> [--network mainnet|testnet] [--json]
+  wira watch <list of customers> --out <directory> [--ledger <n>] [--rpc <url>]
   wira address encode <G or C address> <id>
   wira address decode <address>
 
@@ -34,6 +37,7 @@ const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], f
   scan: { flags: ["out", "rpc"], run: runScan },
   stats: { flags: ["json", "markdown"], run: runStats },
   verify: { flags: ["offline", "sample", "rpc"], run: runVerify },
+  watch: { flags: ["out", "ledger", "rpc"], run: runWatch },
 };
 
 async function main(argv: string[]): Promise<number> {
@@ -64,7 +68,7 @@ try {
   if (error instanceof UsageError) {
     console.error(`${error.message}\n\n${USAGE}`);
     process.exitCode = ExitCode.input;
-  } else if (error instanceof AddressError || error instanceof ConfigError || error instanceof ContractNotFoundError || error instanceof WasmError) {
+  } else if (error instanceof AddressError || error instanceof ConfigError || error instanceof ContractNotFoundError || error instanceof WasmError || error instanceof WatchError) {
     console.error(error.message);
     process.exitCode = ExitCode.input;
   } else if (error instanceof RpcUnreachableError) {

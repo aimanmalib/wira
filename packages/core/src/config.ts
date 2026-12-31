@@ -92,6 +92,18 @@ export interface RouterDemoConfig {
   timeoutMs: number;
 }
 
+/** `wira watch`, on testnet. */
+export interface WatchConfig {
+  /** Pause between two looks at the network. */
+  pollMs: number;
+  /** How long to leave a deposit address alone after a `sweep` that did not work. */
+  retryMs: number;
+  /** Stroops offered for a place in a ledger, next to the fee for the resources of the call. */
+  inclusionFee: number;
+  /** Most stroops that one `sweep` may cost in all. A call that could cost more is not signed. */
+  maxFee: number;
+}
+
 export interface WiraConfig {
   networks: Record<string, NetworkConfig>;
   rpc: RpcConfig;
@@ -101,6 +113,7 @@ export interface WiraConfig {
   builds: BuildsConfig;
   supply: SupplyConfig;
   routerDemo: RouterDemoConfig;
+  watch: WatchConfig;
   probe: { id: string };
 }
 
@@ -118,6 +131,7 @@ export function readConfig(json: unknown): WiraConfig {
     ["demand", ["events", "windowLedgers", "maxWindows", "pageEvents"]],
     ["builds", ["busiest"]],
     ["routerDemo", ["concurrentRuns", "queue", "runsPerClientPerHour", "runsPerHour", "timeoutMs"]],
+    ["watch", ["pollMs", "retryMs", "inclusionFee", "maxFee"]],
   ] as const) {
     const values = config?.[group] as unknown as Record<string, unknown> | undefined;
     for (const key of keys) {

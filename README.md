@@ -180,6 +180,7 @@ Besides those [at the top](#check-each-claim):
 | The change makes a token accept and name the id | `npm run compare:testnet` | the first sample token `rejects`, the second `tags_id`, then a payment credited to its id |
 | The site pays a deposit address on testnet | `curl -N -X POST https://wira.sasateguh.com/api/demo/deposit` | one line for each step: `refused`, `address`, then `paid` and `credited` twice, with new transactions |
 | The router pays a token that refuses W, and names the customer | `npm run demo:testnet` | the direct payment refused, then two payments credited to one id |
+| A recipient can be killed and lose nothing | `npm run demo:watch` | six payments, a real process ended with SIGKILL and started again, then the ledger next to the balances |
 | The site runs the router too | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | one line for each step: `refused`, then `routed` with a new transaction |
 | The rules of the router and the sample tokens hold | `cd contracts && cargo test` | passing tests; needs Rust |
 | The recorded testnet run took place | [docs/onchain.md](docs/onchain.md) | links to each transaction |
@@ -304,6 +305,15 @@ On testnet the first `sweep` cost 0.0050719 XLM in fees and the next one 0.00069
 path. Code: [contracts/deposit-factory/src/lib.rs](contracts/deposit-factory/src/lib.rs). Reasons and earlier work:
 [decision 0026](docs/decisions/0026-deposit-addresses.md).
 
+**`wira watch`** does the work of the recipient on testnet. It reads [a list of customers and tokens](examples/customers.json), looks for payments to
+their deposit addresses, through a twin or the router, and straight to an M or W address, calls `sweep` itself, and writes one JSON line
+for each arrival: event, id, token, amount. Kill it at any moment and start it again: it goes on from where it stopped, and counts nothing
+twice. `npm run demo:watch` shows that with six payments. Reasons and limits: [decision 0041](docs/decisions/0041-watch.md).
+
+```sh
+WIRA_SWEEPER_SECRET=S... ./wira watch examples/customers.json --out ledger    # a testnet account that pays the fees
+```
+
 ### The twin of a token
 
 A twin is a second contract for one token. It holds nothing: its balances, symbol and decimals are those of the token.
@@ -314,7 +324,7 @@ A twin is a second contract for one token. It holds nothing: its balances, symbo
 4. It emits the standard `transfer` event with the id and the amount that arrived.
 
 The recipient credits events only from a twin whose address its factory gives;
-[examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how. There is no administrator, no allowance and no
+[packages/core/src/deposits.ts](packages/core/src/deposits.ts) shows how. There is no administrator, no allowance and no
 upgrade path. The send screen of the wallet I tried [does not pay a twin](#what-a-wallet-does-today), so the call has to come from
 an app that calls contracts. A [payment link](#a-payment-link-for-each-customer) makes it. Code: [contracts/twin/src/lib.rs](contracts/twin/src/lib.rs). Reasons:
 [decision 0031](docs/decisions/0031-token-twin.md).

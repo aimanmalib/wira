@@ -40,6 +40,7 @@ npm run build
 | `npm run demo:testnet` | testnet RPC, friendbot | router demo with a new test key, about 30 seconds |
 | `npm run compare:testnet` | testnet RPC, friendbot | the sample token before and after the change, about a minute |
 | `npm run demo:deposit` | testnet RPC, friendbot | a deposit address, computed, paid twice and emptied twice by a third account, about a minute |
+| `npm run demo:watch` | testnet RPC, friendbot | `wira watch` is killed in the middle of six payments and counts each once, about a minute |
 | `curl -N -X POST "https://wira.sasateguh.com/api/demo/deposit?id=1042"` | the live site, testnet | the address of customer 1042 paid and emptied twice, one JSON line for each step; shares its limit with the next one |
 | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | the live site, testnet | the same router payment, one JSON line for each step; a few runs an hour |
 | `cd contracts && cargo test` | crates.io | contract tests; needs Rust |

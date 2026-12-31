@@ -66,6 +66,22 @@ describe("an account that signs somewhere else", () => {
     expect(sent).toHaveLength(1);
   });
 
+  it("offers the fee that the signer names, on top of the fee for the resources", async () => {
+    const fees: string[] = [];
+    const server = {
+      getAccount: async (address: string) => new Account(address, "1"),
+      simulateTransaction: async () => ({ ...answer, transactionData: new SorobanDataBuilder().setResourceFee(7) }),
+    };
+    const config = { timeoutMs: 1, concurrency: 1, retries: 0, backoffMs: 0 };
+    const pool = new RpcPool(["https://rpc.example"], config, { connect: () => server as unknown as Server });
+    const signer = { address: key.publicKey(), seconds: 300, inclusionFee: 100, sign: async (transaction: Transaction) => {
+      fees.push(transaction.fee);
+      throw new Error("not now");
+    } };
+    await expect(new TestnetClient(pool, Networks.TESTNET, signer).call(CONTRACT, "pay")).rejects.toThrow("not now");
+    expect(fees).toEqual(["107"]);
+  });
+
   it("knows whether the account is on the network", async () => {
     const pool = (entries: object[]) => new RpcPool(["https://rpc.example"], { timeoutMs: 1, concurrency: 1, retries: 0, backoffMs: 0 },
       { connect: () => ({ getLedgerEntries: async () => ({ entries }) }) as unknown as Server });

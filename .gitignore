@@ -18,3 +18,5 @@ deploy/CURRENT_TAG
 deploy/PREVIOUS_TAG
 deploy/HISTORY.log
 deploy/.deploy.lock
+# The folder that the README gives to `wira watch`.
+/ledger/

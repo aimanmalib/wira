@@ -7,6 +7,7 @@ export * from "./contract.js";
 export * from "./demand.js";
 export * from "./custom-tags.js";
 export * from "./deposit-address.js";
+export * from "./deposits.js";
 export * from "./discover.js";
 export * from "./evidence.js";
 export * from "./exchange-payments.js";

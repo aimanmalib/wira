@@ -23,6 +23,7 @@
     "demo:testnet": "npm run --silent build && node dist/scripts/testnet/demo.js",
     "demo:deposit": "npm run --silent build && node dist/scripts/testnet/deposit.js",
     "demo:twin": "npm run --silent build && node dist/scripts/testnet/twin.js",
+    "demo:watch": "npm run --silent build && node dist/scripts/testnet/watch.js",
     "demo:wallet": "npm run --silent build && node scripts/wallet/varial.mjs",
     "demo:wallet-fixed": "npm run --silent build && node scripts/wallet/changed-token.mjs",
     "demo:pay-page": "npm run --silent build && node scripts/wallet/pay-page.mjs",

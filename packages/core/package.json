@@ -53,6 +53,10 @@
     "./twin-demo": {
       "types": "./dist/twin-demo.d.ts",
       "default": "./dist/twin-demo.js"
+    },
+    "./watch": {
+      "types": "./dist/watch.d.ts",
+      "default": "./dist/watch.js"
     }
   },
   "dependencies": {

@@ -5,10 +5,9 @@
  * run in `deployments/`. The steps come from `@wira/core/twin-demo`.
  */
 import { parseArgs } from "node:util";
-import { RpcPool } from "@wira/core";
+import { creditDeposits, findDeposits, RpcPool } from "@wira/core";
 import { DEMO_AMOUNT } from "@wira/core/router-demo";
 import { runTwinDemo, type TwinStep } from "@wira/core/twin-demo";
-import { creditDeposits, findDeposits } from "../../examples/receiver-indexer.js";
 import { loadConfig, loadDeployment, saveDeployment, saveEvidence } from "./files.js";
 import { expectBuild, run, show, step, units } from "./run.js";
 
@@ -62,7 +61,7 @@ await run(async () => {
   const received = await next("received");
   show("received", `${units(BigInt(received.amount))} WMOCK, the token itself`);
 
-  step("5. What the recipient sees (examples/receiver-indexer.ts)");
+  step("5. What the recipient sees (findDeposits in packages/core/src/deposits.ts)");
   const recipient = { address: receiver, tokens: [token], router: deployment.router.contract, twins: { factory, passphrase } };
   const deposits = (await findDeposits(pool, recipient, funded.ledger)).filter((found) => found.id === id);
   for (const { amount, via, tx } of deposits) show("WMOCK", `${units(amount)}  ${via.padEnd(8)}  ${tx}`);

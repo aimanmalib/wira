@@ -147,6 +147,12 @@
     "runsPerHour": 60,
     "timeoutMs": 60000
   },
+  "watch": {
+    "pollMs": 2000,
+    "retryMs": 15000,
+    "inclusionFee": 10000,
+    "maxFee": 500000
+  },
   "judge": {
     "tokens": [
       "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",

@@ -7,10 +7,9 @@
  */
 import { randomBytes } from "node:crypto";
 import { parseArgs } from "node:util";
-import { encodeMuxed, measureToken, RpcPool, type Verdict } from "@wira/core";
+import { encodeMuxed, findDeposits, measureToken, RpcPool, type Verdict } from "@wira/core";
 import { DEMO_AMOUNT, TestnetClient } from "@wira/core/router-demo";
 import { Address, Keypair, nativeToScVal } from "@stellar/stellar-sdk/base";
-import { findDeposits } from "../../examples/receiver-indexer.js";
 import { loadConfig, loadDeployment, saveDeployment, saveEvidence, saveMeasurement, type Part } from "./files.js";
 import { run, show } from "./run.js";
 

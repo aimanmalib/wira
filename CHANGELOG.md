@@ -51,14 +51,17 @@
 - Two contracts give each customer id a plain address of its own, for tokens that refuse the id or drop it: `deposit-factory`
   computes the address and empties it, and `deposit` can only send to the base address. The factory is on testnet.
 - `depositAddress` in `@wira/core` computes that address without a node. `npm run demo:deposit` pays one twice on testnet and has
-  a third account empty it. `examples/receiver-indexer.ts` also credits these deposits.
+  a third account empty it. `findDeposits` in `@wira/core` also credits these deposits.
+- `wira watch` is a process for the recipient on testnet: it empties the deposit addresses of a list of customers and writes each payment
+  to a ledger, also after it was killed. `npm run demo:watch` kills it in the middle of six payments. The code that reads payments
+  moved from `examples/receiver-indexer.ts` to `@wira/core`.
 - `npm run fork` tests the router and the deposit addresses on the code and balances of each custom token of the atlas. The result
   is `atlas/routes.json` and `docs/routes.md`.
 - Two contracts let a plain `transfer` keep the id: `twin` shows the balances of one token, moves the token straight from the
   payer to the recipient and names the id, and `twin-factory` opens one for each token. `npm run fork` tests them on the mainnet
   tokens too, and pays from another holder when the saved one has spent its balance. The factory and one twin are on testnet.
 - `twinAddress` in `@wira/core` computes the address of a twin without a node. `npm run demo:twin` pays through one on testnet, and
-  `examples/receiver-indexer.ts` credits the payment, only for a twin of a factory that the recipient named.
+  `findDeposits` credits the payment, only for a twin of a factory that the recipient named.
 - `wira address` and `GET /api/address` have a field `twin`: the contract, the M or W address and, for an account, the G address with a
   memo. On mainnet it says that the twin is not there yet, and gives no address.
 - The first screen shows both ways for a token that loses the id: the twin, for an app that calls contracts, and a plain address for each customer.

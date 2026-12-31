@@ -94,7 +94,7 @@ Two things the sample does not have, and your token may:
 |---|---|
 | A wallet or contract that pays a plain G or C address | Nothing. The same call works and leaves the same event: the amount alone |
 | A payment to an M or W address | It used to fail. Now it works, and the event names the id |
-| An indexer that reads `transfer` events | A payment with an id has a map as its data, not a bare amount. The indexer has to read both forms. [examples/receiver-indexer.ts](../examples/receiver-indexer.ts) does |
+| An indexer that reads `transfer` events | A payment with an id has a map as its data, not a bare amount. The indexer has to read both forms. [packages/core/src/deposits.ts](../packages/core/src/deposits.ts) does |
 | A payer, or a smart wallet with rules about whom it pays | The authorization covers the muxed address with its id, so nobody else can change the id. A rule that reads the destination has to know that type too |
 | Balances | They stay under the base address. No stored data changes, and ids have no balances of their own |
 | Generated clients | The spec of `transfer` changes, so generate them again. In Rust, a call with a plain `&Address` still compiles. A client that passes arguments by name, such as the TypeScript bindings or `stellar contract invoke`, says `to_muxed` where it said `to` |

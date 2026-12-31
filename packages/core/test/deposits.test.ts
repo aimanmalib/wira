@@ -1,4 +1,3 @@
-import { RpcPool, encodeMuxed, twinAddress, type Json } from "@wira/core";
 import { Contract, Networks, nativeToScVal } from "@stellar/stellar-sdk/base";
 import type { Server } from "@stellar/stellar-sdk/rpc";
 import { describe, expect, it } from "vitest";
@@ -8,7 +7,11 @@ import {
   ledgerOf,
   readDeposit,
   type ContractEvent,
-} from "../../../examples/receiver-indexer.js";
+} from "../src/deposits.js";
+import type { Json } from "../src/json.js";
+import { RpcPool } from "../src/rpc.js";
+import { encodeMuxed } from "../src/strkey.js";
+import { twinAddress } from "../src/twin-address.js";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
 
 const LEGACY = deployment.sample_token.contract;

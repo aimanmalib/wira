@@ -49,7 +49,7 @@ What Wira does not do, and what its results do not say.
 - **The recipient has to take part.** An exchange that does not read `routed` events from this router will see the tokens
   arrive without an id.
 - **An event is worth as much as the token in it.** A dishonest token can report any balance. A recipient has to list the
-  tokens and the router it accepts, as `examples/receiver-indexer.ts` does.
+  tokens and the router it accepts, as `packages/core/src/deposits.ts` does.
 - **It cannot be changed.** A fix means a new contract with a new address.
 - The sample token after the change is a mock too, and not audited. It has no allowances and no burn, so it shows the
   change and is not a token to copy.
@@ -82,6 +82,19 @@ What Wira does not do, and what its results do not say.
   year.
 - **A recipient has to know the factory.** Anyone can deploy a contract that publishes `credited` events. Trust those from the
   factory id you know, for the tokens you accept.
+
+## `wira watch`
+
+- **Testnet only.** The key in `WIRA_SWEEPER_SECRET` pays the network fees. It never holds the money of a customer.
+- **It costs a fee for each payment to a deposit address,** also for a very small one. One `sweep` has a limit, `watch.maxFee` in
+  `wira.config.json`. There is no limit for a day.
+- **It has to run again before the endpoint forgets.** Public endpoints keep events for about seven days. After a longer pause it
+  refuses to start, because payments could be missing.
+- **A line is one arrival, not always one payment.** Two payments that wait at the same deposit address arrive together, as one line.
+- **A payment straight to the plain base address has no id,** so it is not in the ledger. One with an id that is not in the list is, with
+  `"listed": false`.
+- **It believes the network at once.** Stellar does not take back a closed ledger, but the answer comes from an RPC endpoint that you chose
+  to trust.
 
 ## The twin of a token
 

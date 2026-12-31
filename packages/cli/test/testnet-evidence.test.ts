@@ -2,10 +2,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Asset, Networks, TransactionBuilder, xdr, type Transaction } from "@stellar/stellar-sdk/base";
 import type { Api } from "@stellar/stellar-sdk/rpc";
-import { depositAddress, field, isMeasurementFile, parseAddress, toPlain, twinAddress } from "@wira/core";
+import { depositAddress, field, isMeasurementFile, parseAddress, readDeposit, toPlain, twinAddress } from "@wira/core";
 import type { WalletRun } from "../src/wallet-run.js";
 import { describe, expect, it } from "vitest";
-import { readDeposit } from "../../../examples/receiver-indexer.js";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
 
 const root = new URL("../../../", import.meta.url);
