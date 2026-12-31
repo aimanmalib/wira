@@ -1,4 +1,4 @@
-import { SAC_LABEL, summarizeBuilds, VERDICT_LABELS, encodeMuxed, type Atlas, type Verdict } from "@wira/core";
+import { SAC_LABEL, summarizeBuilds, VERDICT_LABELS, encodeMuxed, type Atlas, type FanIn, type Verdict } from "@wira/core";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -120,7 +120,10 @@ describe("public sources", () => {
 describe("the share of payments into exchanges", () => {
   it("stands next to the sentence that no exchange address received one of the tokens", () => {
     const note = t("demand.note", { date: "2026-12-31" });
-    expect(note).toContain(`None of them received one of the ${customTags.tokens.length} tokens in 100,000 ledgers.`);
+    const fanIn = JSON.parse(readFileSync(new URL("../../../atlas/fan-in.json", import.meta.url), "utf8")) as FanIn;
+    expect(fanIn.exchanges.received).toBe(0);
+    const ledgers = (fanIn.to_ledger - fanIn.from_ledger).toLocaleString("en-US");
+    expect(note).toContain(`In ${ledgers} ledgers none of the exchange addresses I read received one of the ${customTags.tokens.length} tokens.`);
   });
 });
 

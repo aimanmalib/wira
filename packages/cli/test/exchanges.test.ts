@@ -1,9 +1,9 @@
-import type { ExchangePayments } from "@wira/core";
+import type { ExchangePayments, FanIn } from "@wira/core";
 import { describe, expect, it } from "vitest";
 import { loadAtlas } from "../src/atlas-files.js";
 import { unsupportedClaims } from "../src/claims.js";
 import { loadExchanges, savedDemandReport } from "../src/demand.js";
-import { customContrast, exchangesFacts, exchangesHeadline, exchangesReport, exchangesTable, noneReceived, sharedHeadline } from "../src/exchanges-text.js";
+import { customContrast, exchangesFacts, exchangesHeadline, exchangesReport, exchangesTable, sharedHeadline } from "../src/exchanges-text.js";
 
 const times = { oldest: "2026-12-30T00:00:00Z", newest: "2026-12-30T10:00:00Z" };
 const exchanges: ExchangePayments = {
@@ -20,6 +20,7 @@ const atlas = loadAtlas();
 const { pairs, shares, ledgers } = exchangesFacts(exchanges);
 const check = (text: string) => unsupportedClaims(text, atlas, undefined, undefined, ledgers, pairs, shares);
 const tags = { transfers: 36650, tagged: 0 };
+const fanIn = { from_ledger: 69900100, to_ledger: 70000100, tokens: 35, exchanges: { ledger: 70000100, addresses: 3, received: 0 } } as FanIn;
 
 describe("texts about payments into exchange addresses", () => {
   it("give the day, the ledger and the counts, and call the tag a memo or a muxed id", () => {
@@ -42,13 +43,12 @@ describe("texts about payments into exchange addresses", () => {
   });
 
   it("say next to the share that none of these addresses received a custom token", () => {
-    const sentence = "In the 100,000 ledgers before ledger 70000100, none of these addresses received one of the 35 tokens.";
-    expect(noneReceived(exchanges, 35)).toBe(sentence);
-    expect(exchangesReport(exchanges, { ...tags } as never, 35)).toContain(`${sharedHeadline(exchanges)}\n\n${sentence}`);
+    const sentence = "In 100,000 ledgers none of the exchange addresses I read received one of the 35 tokens.";
+    expect(exchangesReport(exchanges, { ...tags } as never, fanIn)).toContain(`${sharedHeadline(exchanges)}\n\n${sentence}`);
   });
 
   it("agree with the count they are made from", () => {
-    expect(check(exchangesReport(exchanges, { ...tags } as never, 35))).toEqual([]);
+    expect(check(exchangesReport(exchanges, { ...tags } as never, fanIn))).toEqual([]);
   });
 
   it.each(["1,951 of the 2,000 latest payments", "97.4% of the payments", "before ledger 70000101", "1,089 of the 1,101"])(

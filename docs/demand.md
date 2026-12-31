@@ -4,7 +4,7 @@
 
 On 2026-12-31, before ledger 66281156, 42 exchange addresses that ask for a memo had been paid in the last 7 days. 5,311 of the 5,394 latest payments into them (98.5%) carried a memo or a muxed id. Kraken [says](https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-) that all its accounts use a single Stellar address, and that it takes muxed addresses. 1,115 of the 1,121 latest payments into that address (99.5%) carried a memo or a muxed id.
 
-In the 100,000 ledgers before ledger 66281156, none of these addresses received one of the 35 tokens.
+In 100,000 ledgers none of the exchange addresses I read received one of the 35 tokens.
 
 Of the 36,650 transfers of the 35 custom tokens in the atlas, none carried one. A custom token moves by contract call, and a contract call has
 no memo, so the id has to be in the address.
@@ -56,6 +56,33 @@ no memo, so the id has to be in the address.
 </details>
 
 `npm run demand:exchanges` counts again now. `npm run demand:exchanges -- --check` repeats the saved count at its own ledger.
+
+## How many payers share one address in the custom tokens
+
+In the 100,000 ledgers before ledger 66281156, 1,146 different payers sent custom tokens to one account, in 1,566 payments. None of those payments carried a customer id.
+
+| Address | Different payers | Transfers | With an id | Tokens |
+|---|---|---|---|---|
+| `CAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEDBS` | 1,761 | 2,351 | 0 | eurSAFO 1,995, EUTBL 239, SAFO 61, USTBL 25, gbpSAFO 23, UKTBL 6, chfSAFO 2 |
+| `GDIOD5AQAAJOPWFZFPFYLS5YTGSPNF7COOXRWDLCB7MKRWQSI26TWTXZ` | 1,146 | 1,566 | 0 | eurSAFO 1,495, EUTBL 69, USTBL 2 |
+| `CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A` | 55 | 13,053 | 0 | SolvBTC 6,531, xSolvBTC 6,522 |
+| `CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ` | 23 | 69 | 0 | CPAL 69 |
+| `CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO` | 22 | 43 | 0 | CPAL 36, CPAL 7 |
+| `CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK` | 18 | 210 | 0 | SolvBTC 141, XAUM 50, xSolvBTC 17, LUMEN 2 |
+| `CD2O2B6PWKXDVFXMHXHQMF25C4TWOSQAENA7DNFR5G27F5CHJ7AJP5F6` | 12 | 304 | 0 | SolvBTC 304 |
+
+- **Which transfers.** Each `transfer` event of the 35 custom tokens in the atlas, from ledger 66181156 up to ledger 66281156: 38,540
+  transfers to 2,209 addresses. A payer is the address that the tokens left. The table lists each address with 10 or
+  more payers.
+- **Accounts and contracts.** An address that starts with C is a contract, such as a pool. When a payer calls it, it knows
+  who paid. An account, which starts with G, only sees what the payment says.
+- **How an id was looked for.** In the event. A token that drops the id does not show it there, so for those the 159
+  signed transactions were read too.
+- **What it does not say.** Who owns the account, why it was paid, or that a payment was lost. Its owner can know the payers in
+  another way, such as a list of approved addresses. More in [limits.md](limits.md#the-count-of-payers-that-share-an-address).
+
+`npm run demand:fan-in` counts again now. `npm run demand:fan-in -- --check` repeats the saved count at its own ledgers, while the
+endpoints keep them (about seven days).
 
 ## How many XLM and USDC transfers carry a tag
 

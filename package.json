@@ -33,6 +33,7 @@
     "demand:github": "npm run --silent build && node packages/cli/dist/demand-github.js",
     "demand:custom": "npm run --silent build && node packages/cli/dist/demand-custom.js",
     "demand:exchanges": "npm run --silent build && node packages/cli/dist/demand-exchanges.js",
+    "demand:fan-in": "npm run --silent build && node packages/cli/dist/demand-fan-in.js",
     "supply": "npm run --silent build && node packages/cli/dist/supply.js",
     "compare:wallet": "npm run --silent build && node packages/cli/dist/compare-wallet.js",
     "fork": "cd contracts && WIRA_ROUTES=../../atlas/routes.json cargo test --locked -p fork -- --nocapture",

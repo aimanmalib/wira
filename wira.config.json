@@ -118,6 +118,9 @@
     "backoffMs": 1000,
     "timeoutMs": 25000
   },
+  "fanIn": {
+    "payers": 10
+  },
   "probe": {
     "id": "4815162342"
   },

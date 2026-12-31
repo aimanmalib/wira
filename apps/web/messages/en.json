@@ -539,7 +539,7 @@
     "title": "Exchanges rely on memos. Custom tokens have none.",
     "exchanges": "{tagged} of the latest {payments} payments into {count} exchange addresses carried a memo or a customer number.",
     "custom": "{tagged} of {payments} transfers of {count} custom tokens carried a customer number.",
-    "note": "Read on {date}. A public directory says that these addresses ask for a memo, so a high share is expected. None of them received one of the 35 tokens in 100,000 ledgers. No exchange took part.",
+    "note": "Read on {date}. A public directory says that these addresses ask for a memo, so a high share is expected. In 100,000 ledgers none of the exchange addresses I read received one of the 35 tokens. No exchange took part.",
     "method": "How this was counted"
   },
   "evidence": {

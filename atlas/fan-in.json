@@ -1,0 +1,156 @@
+{
+ "schema": 1,
+ "network": "mainnet",
+ "generated_at": "2026-12-31T11:21:14.009Z",
+ "from_ledger": 66181156,
+ "to_ledger": 66281156,
+ "tokens": 35,
+ "transfers": 38540,
+ "tagged": 0,
+ "calls_read": 159,
+ "recipients": 2209,
+ "min_payers": 10,
+ "addresses": [
+  {
+   "address": "CAVZK26ERVGKGXLQGEOKPAQGIZS2YKN4BSXOYDMUY365EV66ZNSFEDBS",
+   "payers": 1761,
+   "transfers": 2351,
+   "tagged": 0,
+   "tokens": [
+    {
+     "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
+     "transfers": 1995
+    },
+    {
+     "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+     "transfers": 239
+    },
+    {
+     "contract": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
+     "transfers": 61
+    },
+    {
+     "contract": "CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO",
+     "transfers": 25
+    },
+    {
+     "contract": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
+     "transfers": 23
+    },
+    {
+     "contract": "CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR",
+     "transfers": 6
+    },
+    {
+     "contract": "CAJD2IBSP7VO2VYJQUYJSOGPJINTUYV7MQITINXVPTIH3CCLCUENNMW4",
+     "transfers": 2
+    }
+   ]
+  },
+  {
+   "address": "GDIOD5AQAAJOPWFZFPFYLS5YTGSPNF7COOXRWDLCB7MKRWQSI26TWTXZ",
+   "payers": 1146,
+   "transfers": 1566,
+   "tagged": 0,
+   "tokens": [
+    {
+     "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
+     "transfers": 1495
+    },
+    {
+     "contract": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF",
+     "transfers": 69
+    },
+    {
+     "contract": "CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO",
+     "transfers": 2
+    }
+   ]
+  },
+  {
+   "address": "CCNXGPE4AQCSNEBZO3XJDKKDI3CRLYMVS6UWBBTVDLALLWMJEXBORQ2A",
+   "payers": 55,
+   "transfers": 13053,
+   "tagged": 0,
+   "tokens": [
+    {
+     "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+     "transfers": 6531
+    },
+    {
+     "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+     "transfers": 6522
+    }
+   ]
+  },
+  {
+   "address": "CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ",
+   "payers": 23,
+   "transfers": 69,
+   "tagged": 0,
+   "tokens": [
+    {
+     "contract": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+     "transfers": 69
+    }
+   ]
+  },
+  {
+   "address": "CAHCUKBPTW5DR5RNXOHCTJD5U76A6EEZXYZAQFRQEEQRXQ3CRUZ6Z3MO",
+   "payers": 22,
+   "transfers": 43,
+   "tagged": 0,
+   "tokens": [
+    {
+     "contract": "CA5HX3D47PQZWC2E7VWXCKH4534P2NOJEOIXAWU47MI4QV2FQUYY3FLC",
+     "transfers": 36
+    },
+    {
+     "contract": "CDQMIKIHKA5UY3FQJ2UDTLNX3GOPD3GPNZWSPTOBVOHEUMQJQXOPC7Y3",
+     "transfers": 7
+    }
+   ]
+  },
+  {
+   "address": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+   "payers": 18,
+   "transfers": 210,
+   "tagged": 0,
+   "tokens": [
+    {
+     "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+     "transfers": 141
+    },
+    {
+     "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+     "transfers": 50
+    },
+    {
+     "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+     "transfers": 17
+    },
+    {
+     "contract": "CCCWWXJ5XAINL5ONNAKO5ZV7Z346G7S76XHNGACML3PXMTPZ3XD7E2J5",
+     "transfers": 2
+    }
+   ]
+  },
+  {
+   "address": "CD2O2B6PWKXDVFXMHXHQMF25C4TWOSQAENA7DNFR5G27F5CHJ7AJP5F6",
+   "payers": 12,
+   "transfers": 304,
+   "tagged": 0,
+   "tokens": [
+    {
+     "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+     "transfers": 304
+    }
+   ]
+  }
+ ],
+ "exchanges": {
+  "ledger": 66281156,
+  "addresses": 42,
+  "received": 0
+ }
+}

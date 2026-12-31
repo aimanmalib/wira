@@ -1,5 +1,5 @@
 import type { DiscoverConfig } from "./config.js";
-import { consecutiveWindows, transfersIn } from "./discover.js";
+import { consecutiveWindows, transfersIn, type LedgerRange } from "./discover.js";
 import { field, toPlain, type Json } from "./json.js";
 import type { RpcPool } from "./rpc.js";
 import { tagOf } from "./simulate.js";
@@ -38,37 +38,67 @@ function holdsMuxed(value: Json | undefined): boolean {
   return typeof value === "object" && value !== null && Object.values(value).some(holdsMuxed);
 }
 
+type CustomTokens = Pick<Atlas, "sample" | "tokens">;
+
+/** One transfer of a custom token, and whether the payer gave it an id. */
+export interface CustomTransfer {
+  contract: string;
+  from: string;
+  to: string;
+  tagged: boolean;
+}
+
 /**
- * Reads each transfer of the custom tokens again, over the ledgers in which the atlas counted them.
- * A window that cannot be read is an error, because the count would be too low without saying so.
+ * Reads each transfer of the custom tokens over the ledgers of `range`.
+ * A window that cannot be read is an error, because a count would be too low without saying so.
  */
-export async function countCustomTags(
+export async function customTransfers(
   pool: RpcPool,
   config: Pick<DiscoverConfig, "pageEvents" | "windowLedgers">,
-  { network, window, sample, tokens: records }: Pick<Atlas, "network" | "window" | "sample" | "tokens">,
-): Promise<CustomTags> {
-  const tokens = sample.custom.map((contract) => ({ contract, transfers: 0, tagged: 0 }));
-  const byContract = new Map(tokens.map((token) => [token.contract, token]));
+  { sample, tokens: records }: CustomTokens,
+  range: LedgerRange,
+): Promise<{ transfers: CustomTransfer[]; callsRead: number }> {
+  const custom = new Set(sample.custom);
   // These take an M or a W address and leave no trace of the id, so their event proves nothing.
   const silent = new Set(records.filter(({ verdict }) => verdict.m === "drops_id" || verdict.m === "accepts_static").map(({ contract }) => contract));
   const calls = new Map<string, boolean>();
-  const windows = consecutiveWindows({ from: window.from_ledger, to: window.to_ledger }, config.windowLedgers);
-  await Promise.all(windows.map(async (range) => {
-    for (const { contractId, value, txHash } of await transfersIn(pool, config.pageEvents, 3, range)) {
-      const token = byContract.get(String(contractId));
-      if (!token) continue;
-      token.transfers++;
-      if (tagOf(toPlain(value)) !== null) token.tagged++;
-      else if (silent.has(token.contract)) {
+  const windows = await Promise.all(consecutiveWindows(range, config.windowLedgers).map(async (window) => {
+    const found: CustomTransfer[] = [];
+    for (const { contractId, topic, value, txHash } of await transfersIn(pool, config.pageEvents, 3, window)) {
+      const contract = String(contractId);
+      if (!custom.has(contract)) continue;
+      let tagged = tagOf(toPlain(value)) !== null;
+      if (!tagged && silent.has(contract)) {
         if (!calls.has(txHash)) calls.set(txHash, await readCall(pool, txHash));
-        if (calls.get(txHash)) token.tagged++;
+        tagged = calls.get(txHash)!;
       }
+      const [from, to] = [1, 2].map((at) => field(toPlain(topic[at]), "address"));
+      if (typeof from !== "string" || typeof to !== "string") throw new Error(`A transfer in ${txHash} does not name its two addresses`);
+      found.push({ contract, from, to, tagged });
     }
+    return found;
   }));
-  const sum = (key: "transfers" | "tagged") => tokens.reduce((total, token) => total + token[key], 0);
+  return { transfers: windows.flat(), callsRead: calls.size };
+}
+
+/** Counts the ids in the transfers of the custom tokens, over the ledgers in which the atlas counted them. */
+export async function countCustomTags(
+  pool: RpcPool,
+  config: Pick<DiscoverConfig, "pageEvents" | "windowLedgers">,
+  atlas: Pick<Atlas, "network" | "window"> & CustomTokens,
+): Promise<CustomTags> {
+  const { from_ledger, to_ledger } = atlas.window;
+  const { transfers, callsRead } = await customTransfers(pool, config, atlas, { from: from_ledger, to: to_ledger });
+  const tokens = atlas.sample.custom.map((contract) => ({ contract, transfers: 0, tagged: 0 }));
+  const byContract = new Map(tokens.map((token) => [token.contract, token]));
+  for (const { contract, tagged } of transfers) {
+    const token = byContract.get(contract)!;
+    token.transfers++;
+    if (tagged) token.tagged++;
+  }
   return {
-    schema: 1, network, generated_at: new Date().toISOString(), from_ledger: window.from_ledger, to_ledger: window.to_ledger,
-    transfers: sum("transfers"), tagged: sum("tagged"), calls_read: calls.size, tokens,
+    schema: 1, network: atlas.network, generated_at: new Date().toISOString(), from_ledger, to_ledger,
+    transfers: transfers.length, tagged: transfers.filter(({ tagged }) => tagged).length, calls_read: callsRead, tokens,
   };
 }
 

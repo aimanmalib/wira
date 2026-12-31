@@ -10,9 +10,10 @@ import { loadAtlas, loadComparison, loadExampleEvidence, loadSnapshot } from "./
 import { comparisonTable, placeComparison } from "./comparison.js";
 import { FIX_GUIDE, placeFix } from "./fix-guide.js";
 import { repoPath } from "./files.js";
-import { loadDemand, loadExchanges, loadMentions, savedDemandReport } from "./demand.js";
+import { loadDemand, loadExchanges, loadFanIn, loadMentions, savedDemandReport } from "./demand.js";
 import { mentionsHeadline } from "./demand-text.js";
-import { customContrast, exchangesFacts, exchangesHeadline, noneReceived } from "./exchanges-text.js";
+import { customContrast, exchangesFacts, exchangesHeadline } from "./exchanges-text.js";
+import { FAN_IN_FILE, fanInHeadline, fanInProblems, noneReceived, wrongPayers } from "./fan-in-text.js";
 import { buildsHeadline } from "./builds-text.js";
 import { findings } from "./stats.js";
 import { placeExamples, workedExamples } from "./worked-examples.js";
@@ -31,6 +32,7 @@ const atlas = loadAtlas();
 const demand = loadDemand();
 const mentions = loadMentions();
 const exchanges = loadExchanges();
+const fanIn = loadFanIn();
 const problems: string[] = [];
 
 if (Date.parse(atlas.generated_at) < Date.parse(claims.measuredSince)) {
@@ -59,9 +61,11 @@ const { wallet, compared, tags, report, run } = loadWallet(atlas);
 if (readFileSync(repoPath(WALLET_GUIDE), "utf8").trimEnd() !== report.trimEnd() || written !== placeWalletNote(written, walletNote(compared, wallet, run))) {
   problems.push(`${WALLET_GUIDE} or its section in README.md is not what the atlas gives. Run npm run compare:wallet -- --save`);
 }
-if (!readFileSync(repoPath("docs/limits.md"), "utf8").replace(/\s+/g, " ").includes(customTagsSentence(tags))) {
-  problems.push(`docs/limits.md does not hold the sentence that atlas/custom-tags.json gives: "${customTagsSentence(tags)}"`);
+const limits = readFileSync(repoPath("docs/limits.md"), "utf8").replace(/\s+/g, " ");
+for (const [file, sentence] of [["atlas/custom-tags.json", customTagsSentence(tags)], [FAN_IN_FILE, noneReceived(fanIn)]] as const) {
+  if (!limits.includes(sentence)) problems.push(`docs/limits.md does not hold the sentence that ${file} gives: "${sentence}"`);
 }
+problems.push(...fanInProblems(fanIn, atlas, exchanges).map((problem) => `${FAN_IN_FILE}: ${problem}. Run npm run demand:fan-in`));
 const { routes, problems: routeProblems, report: routesReport } = loadRoutes(atlas);
 problems.push(...routeProblems.map((problem) => `atlas/routes.json: ${problem}. Run npm run fork`));
 if (readFileSync(repoPath(ROUTES_GUIDE), "utf8").trimEnd() !== routesReport.trimEnd()) {
@@ -76,13 +80,13 @@ if (readFileSync(repoPath(SUPPLY_GUIDE), "utf8").trimEnd() !== supplyReport.trim
   problems.push(`${SUPPLY_GUIDE} is not what ${SUPPLY_FILE} gives. Run npm run supply -- --text`);
 }
 const readme = written.replace(/\s+/g, " ");
-for (const sentence of [exchangesHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(exchanges, atlas.totals.custom_tokens), mentionsHeadline(mentions), buildsHeadline(atlas), supplySentence]) {
+for (const sentence of [exchangesHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(fanIn), fanInHeadline(fanIn), mentionsHeadline(mentions), buildsHeadline(atlas), supplySentence]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }
 // A listed file that does not exist is an error: a check that skips silently checks nothing.
 const { before, after } = loadComparison();
 const paid = exchangesFacts(exchanges);
-const otherLedgers = [before.record.ledger, after.record.ledger, routes.ledger, ...paid.ledgers, ...supply.tokens.map(({ ledger }) => ledger)];
+const otherLedgers = [before.record.ledger, after.record.ledger, routes.ledger, ...paid.ledgers, fanIn.from_ledger, fanIn.to_ledger, ...supply.tokens.map(({ ledger }) => ledger)];
 const otherPairs = [...walletFacts(compared), ...routeFacts(routes), ...supplyFacts(supply, atlas), ...paid.pairs];
 const inRepo = (source: Atlas, counted?: Demand) => (file: string) => ({ name: file, path: repoPath(file), source, counted });
 const texts = [
@@ -95,7 +99,7 @@ for (const { name, path, source, counted } of texts) {
   // The wallet, the routes and the supplies were read for the tokens of the current atlas, so they fit a snapshot of that ledger too.
   const pairs = source.ledger === atlas.ledger ? otherPairs : undefined;
   const unsupported = unsupportedClaims(text, source, counted, counted && mentions, otherLedgers, pairs, counted && paid.shares);
-  problems.push(...[...unsupported, ...untestedClaims(text, routes), ...wrongGrowth(text, routes)].map((problem) => `${name}: ${problem}`));
+  problems.push(...[...unsupported, ...untestedClaims(text, routes), ...wrongGrowth(text, routes), ...wrongPayers(text, fanIn)].map((problem) => `${name}: ${problem}`));
 }
 
 for (const problem of problems) console.error(problem);

@@ -1,5 +1,6 @@
 /** Texts and figures made from `atlas/exchanges.json`, so that none of them is typed by hand. */
-import { namedShare, totalPaid, type CustomTags, type ExchangePayments, type PaidAddress } from "@wira/core";
+import { noneReceived } from "./fan-in-text.js";
+import { namedShare, totalPaid, type CustomTags, type ExchangePayments, type FanIn, type PaidAddress } from "@wira/core";
 
 export const EXCHANGES_FILE = "atlas/exchanges.json";
 const count = (n: number) => n.toLocaleString("en-US");
@@ -23,14 +24,6 @@ export function customContrast({ transfers, tagged }: Pick<CustomTags, "transfer
   return `Of the ${count(transfers)} transfers of the ${tokens} custom tokens in the atlas, ${tagged === 0 ? "none" : count(tagged)} carried one.`;
 }
 
-/** Ledgers read for `noneReceived`: as many as the atlas covers. */
-const READ_LEDGERS = 100_000;
-
-/** Stands next to the share, so that nobody takes it for deposits in custom tokens. Read on 2026-12-31, see ADR 0036. */
-export function noneReceived({ ledger }: ExchangePayments, tokens: number): string {
-  return `In the ${count(READ_LEDGERS)} ledgers before ledger ${ledger}, none of these addresses received one of the ${tokens} tokens.`;
-}
-
 export function exchangesTable({ addresses }: ExchangePayments): string {
   const names = [...new Set(addresses.map(({ name }) => name))].sort((a, b) => a.localeCompare(b, "en"));
   const rows = names.map((name) => {
@@ -47,14 +40,14 @@ function row(name: string, addresses: number, { received, memo, muxed, neither }
 }
 
 /** The part of `docs/demand.md` about exchanges. */
-export function exchangesReport(exchanges: ExchangePayments, tags: CustomTags, tokens: number): string {
+export function exchangesReport(exchanges: ExchangePayments, tags: CustomTags, fanIn: FanIn): string {
   return `## How exchanges know whose money arrived
 
 ${exchangesHeadline(exchanges)} ${sharedHeadline(exchanges)}
 
-${noneReceived(exchanges, tokens)}
+${noneReceived(fanIn)}
 
-${customContrast(tags, tokens)} A custom token moves by contract call, and a contract call has
+${customContrast(tags, fanIn.tokens)} A custom token moves by contract call, and a contract call has
 no memo, so the id has to be in the address.
 
 - **Which addresses.** Those that the [public directory](https://github.com/stellar-expert/public-directory) of StellarExpert

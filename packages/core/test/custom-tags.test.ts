@@ -28,7 +28,7 @@ function count(server = {}) {
   const answers = {
     getEvents: async ({ startLedger, endLedger }: { startLedger: number; endLedger: number }) => ({
       events: EVENTS.filter(([at]) => at >= startLedger && at < endLedger)
-        .map(([ledger, contractId, value, txHash]) => ({ ledger, contractId, value, txHash })),
+        .map(([ledger, contractId, value, txHash]) => ({ ledger, contractId, value, txHash, topic: [{ symbol: "transfer" }, { address: "GA" }, { address: "GB" }] })),
       cursor: `${(BigInt(endLedger) << 32n) - 1n}-0`,
     }),
     getTransaction: async (hash: string) => (read.push(hash), { envelopeXdr: hash === "with" ? WITH_ID : WITHOUT_ID }),

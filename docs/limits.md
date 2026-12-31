@@ -129,9 +129,19 @@ What Wira does not do, and what its results do not say.
 
 ## The count of payments into exchanges
 
-- **It is about XLM and issued assets.** In the 100,000 ledgers before ledger 66281156, none of these addresses received one
-  of the 35 tokens. The count shows how exchanges tell customers apart, and not that one takes a custom token.
+- **It is about XLM and issued assets.** In 100,000 ledgers none of the exchange addresses I read received one of the
+  35 tokens. The count shows how exchanges tell customers apart, and not that one takes a custom token.
 - **The addresses ask for a memo,** so a high share is expected. How it was counted: [demand.md](demand.md).
+
+## The count of payers that share an address
+
+- **A customer id is a muxed id.** The payments into the account with the most payers were found in the events of the tokens.
+  Those tokens refuse an M or a W address, so none of the payments could carry one.
+- **A token can have a text of its own.** The payments into that account that I opened call `safe_transfer`, a function of these tokens. It
+  takes a text that its [source](https://github.com/spiko-tech/stellar-contracts/blob/60b7110d042bdb7ab888013f72ace76db3ca0309/contracts/token/src/contract.rs#L304-L334)
+  describes as a key against sending twice. The event does not show it. I do not know whether the owner of the account also
+  uses it to match payments.
+- **Different payers are different addresses.** One person can have several.
 
 ## Not done
 

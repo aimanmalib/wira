@@ -12,6 +12,8 @@
   takes that number as `?id=`. The panel that answers for one token comes after it.
 - `npm run demand:exchanges` counts how many of the latest payments into exchange addresses carry a memo or a muxed id, at one
   ledger, and `-- --check` repeats the count. The result is `atlas/exchanges.json`, in `docs/demand.md` and in the README.
+- `npm run demand:fan-in` counts how many different payers share one address when they pay in one of the 35 custom tokens, how
+  many of those payments carry an id, and how many exchange addresses received one. `-- --check` repeats the saved count.
 - The README and the site say who needs this, with one thing to do for each reader. `npm run demand:github` counts the
   public repositories created since 14 December whose README names a muxed or W address.
 - Tokens are also grouped by build, which is the contract code they run: `./wira stats --json`, `docs/findings.md`, and a

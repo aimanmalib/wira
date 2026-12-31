@@ -171,6 +171,7 @@ Besides those [at the top](#check-each-claim):
 | The tokens report this supply | `npm run supply` | the four supplies in [Who needs this](#who-needs-this), as they are now. It writes the new readings to `atlas/supply.json` |
 | Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
+| Many payers pay one account without an id | `npm run demand:fan-in -- --check` | the saved count again, at its own ledgers, in about a minute, while the endpoints keep them (seven days) |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
 | The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](#how-to-run) | `wira` in the list |
@@ -371,13 +372,17 @@ the public directory; the site lists those first and marks the others. Supply of
 [docs/supply.md](docs/supply.md).
 
 **Exchanges.** On 2026-12-31, before ledger 66281156, 42 exchange addresses that ask for a memo had been paid in the
-last 7 days. 5,311 of the 5,394 latest payments into them (98.5%) carried a memo or a muxed id. In the 100,000 ledgers
-before ledger 66281156, none of these addresses received one of the 35 tokens. Kraken
+last 7 days. 5,311 of the 5,394 latest payments into them (98.5%) carried a memo or a muxed id. In 100,000 ledgers
+none of the exchange addresses I read received one of the 35 tokens. Kraken
 [says](https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-) that all its
 accounts use a single Stellar address, and that it takes muxed addresses. 1,115 of the 1,121 latest payments into that
 address (99.5%) carried a memo or a muxed id. Of the 36,650 transfers of the 35 custom tokens in the atlas, none carried
 one. A custom token moves by contract call, which has no memo, so the id has to be in the address. Names, method and
 limits: [docs/demand.md](docs/demand.md).
+
+**Many payers, one account.** In the 100,000 ledgers before ledger 66281156, 1,146 different payers sent custom tokens to
+one account, in 1,566 payments. None of those payments carried a customer id. I do not know whose account it is, or how
+its owner tells the payers apart. `npm run demand:fan-in` counts again.
 
 **New projects.** On 2026-12-29, GitHub searches found 232 public repositories created since 2026-12-14 with "muxed" and
 "stellar" in the README, and 121 public repositories with "W address" and "stellar" in the README. A README that names

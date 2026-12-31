@@ -1,10 +1,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { measureDemand, toPlain, type Demand, type ExchangePayments, type Mentions } from "@wira/core";
+import { measureDemand, toPlain, type Demand, type ExchangePayments, type FanIn, type Mentions } from "@wira/core";
 import { loadAtlas } from "./atlas-files.js";
 import { demandHeadline, demandReport, demandTable } from "./demand-text.js";
 import { differences } from "./differences.js";
 import { EXCHANGES_FILE, exchangesReport } from "./exchanges-text.js";
 import { ExitCode, UsageError } from "./exit.js";
+import { FAN_IN_FILE, fanInReport } from "./fan-in-text.js";
 import { loadConfig, repoPath } from "./files.js";
 import type { Flags } from "./flags.js";
 import { openPool } from "./pool.js";
@@ -17,10 +18,14 @@ export const MENTIONS = "atlas/github-mentions.json";
 export const loadDemand = () => JSON.parse(readFileSync(repoPath(SAVED), "utf8")) as Demand;
 export const loadMentions = () => JSON.parse(readFileSync(repoPath(MENTIONS), "utf8")) as Mentions;
 export const loadExchanges = () => JSON.parse(readFileSync(repoPath(EXCHANGES_FILE), "utf8")) as ExchangePayments;
+export const loadFanIn = () => JSON.parse(readFileSync(repoPath(FAN_IN_FILE), "utf8")) as FanIn;
 
 /** `docs/demand.md` from the saved counts. */
-export const savedDemandReport = () =>
-  demandReport(loadDemand(), loadMentions(), exchangesReport(loadExchanges(), loadCustomTags(), loadAtlas().totals.custom_tokens));
+export function savedDemandReport(): string {
+  const fanIn = loadFanIn();
+  const parts = [exchangesReport(loadExchanges(), loadCustomTags(), fanIn), fanInReport(fanIn, loadAtlas())];
+  return demandReport(loadDemand(), loadMentions(), parts.join("\n\n"));
+}
 
 /**
  * Counts deposit tags in the latest transfers. `--ledger` counts back from an earlier ledger, and the one of the
