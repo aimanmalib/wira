@@ -1,6 +1,6 @@
 # Test results
 
-Measured on 31 December 2026 (UTC) at commit `3796808`. Later commits change texts only.
+Measured on 31 December 2026 (UTC). The clean clones ran at commit `296fdd1`, everything below them at `3796808`.
 
 ## From a clean clone
 
@@ -9,14 +9,14 @@ Measured on 31 December 2026 (UTC) at commit `3796808`. Later commits change tex
 
 | Node | `npm ci` | `npm run judge` | Result |
 |---|---|---|---|
-| 22.24.0 | 17 s | 72 s | `PASS 5/5` |
-| 24.24.0 | 25 s | 89 s | `PASS 5/5` |
-| 26.15.1 | 23 s | 82 s | `PASS 5/5` |
+| 22.24.0 | 17 s | 121 s | `PASS 6/6` |
+| 24.24.0 | 40 s | 73 s | `PASS 6/6` |
+| 26.15.1 | 22 s | 90 s | `PASS 6/6` |
 
-The times in the [README](../README.md#check-each-claim) are from the run on Node 22. In each, the fifth step found all 39 claims in
+The times in the [README](../README.md#check-each-claim) are from the run on Node 22. In each, the last step found all 39 claims in
 [deployments/claims.json](../deployments/claims.json) on testnet.
 
-With an endpoint that does not answer (`npm run judge -- --rpc https://127.0.0.1:9`, Node 26), the step on mainnet reports
+With an endpoint that does not answer (`npm run judge -- --rpc https://127.0.0.1:9`, Node 26), the two steps on mainnet report
 `LIVE SKIPPED`, the result is `PASS 4/4` and the exit code is 0. The step on testnet has its own endpoints and still ran.
 
 ## Suites

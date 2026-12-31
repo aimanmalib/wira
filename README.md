@@ -10,8 +10,11 @@ An address for each customer of an exchange on Stellar, also in tokens that lose
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Exchanges take everyone's deposits at one Stellar address, and a memo says who paid. A payment in a custom token has no memo.
-The customer number can go inside the address instead, but each token decides what happens to it. Of the 35 custom tokens
-that moved lately on mainnet, 5 name the customer. With Wira 33 of the 35 do, in a simulation on mainnet that you can run:
+The customer number can go inside the address instead, but each token decides what happens to it.
+
+Of the 35 custom tokens that moved lately on mainnet, 5 name the customer. With Wira 33 of the 35 do, in a simulation on mainnet.
+
+![The first screen of the Wira site: whose payment is this? A field holds customer number 1042, with a button that pays on testnet. Beside it, what the exchange sees: a payment to the shared address from an unknown customer, and one to an own address from customer 1042](docs/images/site.png)
 
 ```console
 $ npm ci && npm run build
@@ -27,8 +30,6 @@ My contracts are on testnet only, and this still runs them with the real tokens.
 throws it away, so nothing is signed or sent. In it, the builds of this repository go into the
 [Stellar Registry](https://github.com/stellar-registry/contracts), the contracts are created, and someone who holds the token now
 pays one unit to one customer. No key, no wallet, no XLM. `./wira try --all` does it for the 35 tokens in about 30 seconds.
-
-![The first screen of the Wira site: whose payment is this? A field holds customer number 1042, with a button that pays on testnet. Beside it, what the exchange sees: a payment to the shared address from an unknown customer, and one to an own address from customer 1042](docs/images/site.png)
 
 | A payment with a customer id, 35 custom tokens | To an M or W address, today | With Wira, tested |
 |---|---|---|
@@ -53,12 +54,12 @@ and [the event that names 1042](https://stellar.expert/explorer/testnet/tx/e7979
 
 | Claim | Command | Takes | Needs |
 |---|---|---|---|
-| The tests, the recorded results, the 35 tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 95 s | Node 22.12, network |
+| The tests, the recorded results, the 35 tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 2 min 18 s | Node 22.12, network |
 | 5 of the 35 tokens keep the number | `./wira verify --offline` | 1 s | Node |
-| A payment to a customer's own address names that customer | `npm run demo:deposit` | 32 s | Node, network |
-| A twin carries the number | `npm run demo:twin` | 25 s | Node, network |
-| 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 16 s | Node, network |
-| 33 of the 35 name the customer on mainnet now, in a simulation | `./wira try --all` | 22 s | Node, network |
+| A payment to a customer's own address names that customer | `npm run demo:deposit` | 33 s | Node, network |
+| A twin carries the number | `npm run demo:twin` | 19 s | Node, network |
+| 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 8 s | Node, network |
+| 33 of the 35 name the customer on mainnet now, in a simulation | `./wira try --all` | 16 s | Node, network |
 | The same 33 of the 35, in the test in a local host | `npm run fork` | 5 min 13 s | Rust, network |
 
 The site needs no install: [wira.sasateguh.com](https://wira.sasateguh.com) pays on testnet with a number you type, without a wallet.
