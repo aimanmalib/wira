@@ -22,6 +22,10 @@
       "types": "./dist/deposit-demo.d.ts",
       "default": "./dist/deposit-demo.js"
     },
+    "./payment": {
+      "types": "./dist/payment.d.ts",
+      "default": "./dist/payment.js"
+    },
     "./printable": {
       "types": "./dist/printable.d.ts",
       "default": "./dist/printable.js"
@@ -37,6 +41,14 @@
     "./source-change": {
       "types": "./dist/source-change.d.ts",
       "default": "./dist/source-change.js"
+    },
+    "./rpc": {
+      "types": "./dist/rpc.d.ts",
+      "default": "./dist/rpc.js"
+    },
+    "./testnet-client": {
+      "types": "./dist/testnet-client.d.ts",
+      "default": "./dist/testnet-client.js"
     },
     "./twin-demo": {
       "types": "./dist/twin-demo.d.ts",

@@ -13,6 +13,7 @@ export * from "./holders.js";
 export * from "./json.js";
 export * from "./measure.js";
 export * from "./mentions.js";
+export * from "./payment.js";
 export * from "./printable.js";
 export * from "./routes.js";
 export * from "./rpc.js";

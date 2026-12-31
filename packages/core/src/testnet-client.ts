@@ -2,8 +2,9 @@ import {
   Contract,
   Operation,
   SorobanDataBuilder,
+  Keypair,
   TransactionBuilder,
-  type Keypair,
+  type Transaction,
   type nativeToScVal,
   xdr,
 } from "@stellar/stellar-sdk/base";
@@ -20,19 +21,40 @@ export class CallRefusedError extends Error {
   override readonly name = "CallRefusedError";
 }
 
+/** An account that signs somewhere else, such as in a wallet. */
+export interface Signer {
+  address: string;
+  sign(transaction: Transaction): Promise<Transaction>;
+  /** How long a transaction stays valid, which includes the time to sign it. */
+  seconds: number;
+}
+
 const FEE = "1000000";
 const TIMEOUT_S = 120;
 const POLL_ATTEMPTS = 60;
 const POLL_MS = 1000;
 
-/** Signs with one test account and waits for every transaction. Once `signal` is aborted, it sends nothing more. */
+const keySigner = (key: Keypair): Signer => ({
+  address: key.publicKey(),
+  seconds: TIMEOUT_S,
+  sign: async (transaction) => {
+    transaction.sign(key);
+    return transaction;
+  },
+});
+
+/** Pays from one account and waits for every transaction. Once `signal` is aborted, it sends nothing more. */
 export class TestnetClient {
+  readonly signer: Signer;
+
   constructor(
     private readonly pool: RpcPool,
     private readonly passphrase: string,
-    private readonly signer: Keypair,
+    signer: Keypair | Signer,
     private readonly signal?: AbortSignal,
-  ) {}
+  ) {
+    this.signer = signer instanceof Keypair ? keySigner(signer) : signer;
+  }
 
   private ask<T>(method: string, request: (server: Server) => Promise<T>): Promise<T> {
     return this.pool.call(method, request, this.signal);
@@ -40,7 +62,7 @@ export class TestnetClient {
 
   /** Creates the account with friendbot. A retry finds it already there. */
   async fund(): Promise<void> {
-    const address = this.signer.publicKey();
+    const { address } = this.signer;
     await this.ask("friendbot", async (server) => {
       try {
         await server.getAccount(address);
@@ -48,6 +70,14 @@ export class TestnetClient {
         await server.fundAddress(address);
       }
     });
+  }
+
+  /** Whether the account is on the network. */
+  async exists(): Promise<boolean> {
+    const accountId = Keypair.fromPublicKey(this.signer.address).xdrPublicKey();
+    const key = xdr.LedgerKey.account(new xdr.LedgerKeyAccount({ accountId }));
+    const { entries } = await this.ask("getLedgerEntries", (server) => server.getLedgerEntries(key));
+    return entries.length > 0;
   }
 
   call(contract: string, method: string, ...args: ScVal[]) {
@@ -72,10 +102,10 @@ export class TestnetClient {
   }
 
   private async simulate(operation: OperationXdr, footprint?: SorobanData) {
-    const account = await this.ask("getLedgerEntries", (server) => server.getAccount(this.signer.publicKey()));
+    const account = await this.ask("getLedgerEntries", (server) => server.getAccount(this.signer.address));
     const builder = new TransactionBuilder(account, { fee: FEE, networkPassphrase: this.passphrase })
       .addOperation(operation)
-      .setTimeout(TIMEOUT_S);
+      .setTimeout(this.signer.seconds);
     if (footprint) builder.setSorobanData(footprint);
     const draft = builder.build();
     const simulation = await this.ask("simulateTransaction", (server) => server.simulateTransaction(draft));
@@ -85,8 +115,7 @@ export class TestnetClient {
 
   async submit(operation: OperationXdr, footprint?: SorobanData): Promise<Api.GetSuccessfulTransactionResponse> {
     const { draft, simulation } = await this.simulate(operation, footprint);
-    const transaction = assembleTransaction(draft, simulation).build();
-    transaction.sign(this.signer);
+    const transaction = await this.signer.sign(assembleTransaction(draft, simulation).build());
 
     // Sending the same signed transaction again is harmless: it can only be applied once.
     const { hash } = await this.ask("sendTransaction", async (server) => {

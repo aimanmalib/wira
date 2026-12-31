@@ -7,13 +7,14 @@
 import { randomBytes } from "node:crypto";
 import { Address, Keypair, nativeToScVal } from "@stellar/stellar-sdk/base";
 import type { Api } from "@stellar/stellar-sdk/rpc";
-import { field, toPlain } from "./json.js";
+import { idEvent } from "./id-event.js";
 import type { RpcPool } from "./rpc.js";
-import { muxedIdOf, readSimulation, type SimulationOutcome } from "./simulate.js";
+import { readSimulation, type SimulationOutcome } from "./simulate.js";
 import { encodeMuxed } from "./strkey.js";
 import { TestnetClient } from "./testnet-client.js";
 import { simulateTransfer } from "./transfer.js";
 
+export * from "./id-event.js";
 export * from "./testnet-client.js";
 
 /** The mock token has 7 decimals. */
@@ -103,27 +104,5 @@ export async function simulateRefusal({ pool, passphrase, token, from, receiver,
 /** Id and amount in the `routed` event that `router` itself emitted, or null when there is none. */
 export const routedEvent = (transaction: Pick<Api.GetSuccessfulTransactionResponse, "events">, router: string) =>
   idEvent(transaction, router, "routed");
-
-/** Id and amount in the first event called `event` that `contract` itself emitted, or null when there is none. */
-export function idEvent(
-  transaction: Pick<Api.GetSuccessfulTransactionResponse, "events">,
-  contract: string,
-  event: string,
-): { id: string; amount: string } | null {
-  for (const emitted of transaction.events.contractEventsXdr.flat()) {
-    const plain = toPlain(emitted);
-    const body = field(field(plain, "body"), "v0");
-    const topics = field(body, "topics");
-    const name = Array.isArray(topics) ? field(topics[0], "symbol") : undefined;
-    if (field(plain, "contract_id") !== contract || name !== event) continue;
-    const data = field(body, "data") ?? null;
-    const id = muxedIdOf(data);
-    const entries = field(data, "map");
-    const entry = Array.isArray(entries) ? entries.find((e) => field(field(e, "key"), "symbol") === "amount") : undefined;
-    const amount = field(field(entry, "val"), "i128");
-    if (id !== null && typeof amount === "string") return { id, amount };
-  }
-  return null;
-}
 
 const address = (value: string) => new Address(value).toScVal();
