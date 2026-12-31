@@ -54,3 +54,29 @@ Thirteen faults were put into a copy of the code, one at a time, and the unit te
 | Supply | accept a negative supply |
 | Figures in the texts | accept a count that is not in the atlas |
 | `npm run judge` | skip a failed offline step |
+
+## More checks
+
+Besides those in the [README](../README.md#check-each-claim):
+
+| Claim | Command | What you should see |
+|---|---|---|
+| Three reference tokens refuse, tag and drop the id | `npm run judge` | SolvBTC `rejects`, XAUM `tags_id`, CPAL `drops_id` |
+| The testnet contracts and transactions named here exist, and their events name these ids | `npm run judge:claims` | one line for each claim, with who answered, then `PASS` and the count |
+| The list still holds on mainnet, for five random tokens | `./wira verify --sample 5` | `5/5` agree |
+| A wallet's rule and the tokens differ for 13 of the 35 | `npm run compare:wallet` | both, for each token |
+| The figures in these texts come from the saved measurements | `npm run check:numbers` | the number of texts that agree |
+| The tokens report this supply | `npm run supply` | the four supplies in the [README](../README.md#who-needs-this), as they are now. It writes the new readings to `atlas/supply.json` |
+| Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
+| Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
+| Many payers pay one account without an id | `npm run demand:fan-in -- --check` | the saved count again, at its own ledgers, in about a minute, while the endpoints keep them (seven days) |
+| New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
+| Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
+| The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](../README.md#how-to-run) | `wira` in the list |
+| The change makes a token accept and name the id | `npm run compare:testnet` | the first sample token `rejects`, the second `tags_id`, then a payment credited to its id |
+| The site pays a deposit address on testnet | `curl -N -X POST https://wira.sasateguh.com/api/demo/deposit` | one line for each step: `refused`, `address`, then `paid` and `credited` twice, with new transactions |
+| The router pays a token that refuses W, and names the customer | `npm run demo:testnet` | the direct payment refused, then two payments credited to one id |
+| A recipient can be killed and lose nothing | `npm run demo:watch` | six payments, a real process ended with SIGKILL and started again, then the ledger next to the balances |
+| The site runs the router too | `curl -N -X POST https://wira.sasateguh.com/api/demo/router` | one line for each step: `refused`, then `routed` with a new transaction |
+| The rules of the router and the sample tokens hold | `cd contracts && cargo test` | passing tests; needs Rust |
+| The recorded testnet run took place | [onchain.md](onchain.md) | links to each transaction |

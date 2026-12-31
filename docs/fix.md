@@ -228,7 +228,7 @@ To see the whole comparison with a new test key, and a payment with an id sent s
   is not a token to copy. Have your own change reviewed.
 - **The upgrade is your decision, and your work.** The two samples are separate contracts, so no upgrade was tried here.
   The Stellar docs describe [how to upgrade a contract](https://developers.stellar.org/docs/build/guides/conventions/upgrading-contracts).
-- **A contract that cannot be upgraded cannot take this change.** A payment through [its twin](../README.md#the-twin-of-a-token)
+- **A contract that cannot be upgraded cannot take this change.** A payment through [its twin](how-it-works.md#the-twin-of-a-token)
   leaves such a token as it is. The twin is on testnet only and not audited.
 - **Tell the services that index your token first.** A reader that expects only an amount can miss a payment with an id.
 - Testnet is reset from time to time. After that the two contracts are gone, and the saved answers stay.

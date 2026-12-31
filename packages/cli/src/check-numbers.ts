@@ -11,14 +11,13 @@ import { comparisonTable, placeComparison } from "./comparison.js";
 import { FIX_GUIDE, placeFix } from "./fix-guide.js";
 import { repoPath } from "./files.js";
 import { loadDemand, loadExchanges, loadFanIn, loadMentions, savedDemandReport } from "./demand.js";
-import { mentionsHeadline } from "./demand-text.js";
 import { customContrast, exchangesFacts, exchangesHeadline } from "./exchanges-text.js";
 import { FAN_IN_FILE, fanInHeadline, fanInProblems, noneReceived, wrongPayers } from "./fan-in-text.js";
 import { buildsHeadline } from "./builds-text.js";
 import { findings } from "./stats.js";
-import { placeExamples, workedExamples } from "./worked-examples.js";
+import { EXAMPLES, placeExamples, workedExamples } from "./worked-examples.js";
 import { loadWallet } from "./wallet-files.js";
-import { customTagsSentence, placeWalletNote, WALLET_GUIDE, walletFacts, walletNote } from "./wallet-text.js";
+import { customTagsSentence, WALLET_GUIDE, walletFacts } from "./wallet-text.js";
 import { loadRoutes } from "./routes-files.js";
 import { outcomeTable, ROUTES_GUIDE, routeFacts, untestedClaims, wrongGrowth } from "./routes-text.js";
 import { loadSupply, SUPPLY_FILE } from "./supply-files.js";
@@ -47,19 +46,20 @@ if (readFileSync(repoPath("docs/demand.md"), "utf8").trimEnd() !== savedDemandRe
 }
 // The figures alone would also fit the wrong asset, so the README has to hold the sentences themselves.
 const written = readFileSync(repoPath("README.md"), "utf8");
-if (written !== placeExamples(written, workedExamples(loadExampleEvidence()))) {
-  problems.push("README.md: the worked examples are not what atlas/evidence gives. Run npm run readme:examples");
+const measured = readFileSync(repoPath(EXAMPLES), "utf8");
+if (measured !== placeExamples(measured, workedExamples(loadExampleEvidence()))) {
+  problems.push(`${EXAMPLES}: the worked examples are not what atlas/evidence gives. Run npm run readme:examples`);
 }
-if (written !== placeComparison(written, comparisonTable(loadComparison()))) {
-  problems.push("README.md: the table before and after the change is not what fixtures/testnet gives. Run npm run readme:examples");
+if (measured !== placeComparison(measured, comparisonTable(loadComparison()))) {
+  problems.push(`${EXAMPLES}: the table before and after the change is not what fixtures/testnet gives. Run npm run readme:examples`);
 }
 const guide = readFileSync(repoPath(FIX_GUIDE), "utf8");
 if (guide !== placeFix(guide)) {
   problems.push(`${FIX_GUIDE}: the change or a report is not what contracts/ and fixtures/testnet give. Run npm run readme:examples`);
 }
-const { wallet, compared, tags, report, run } = loadWallet(atlas);
-if (readFileSync(repoPath(WALLET_GUIDE), "utf8").trimEnd() !== report.trimEnd() || written !== placeWalletNote(written, walletNote(compared, wallet, run))) {
-  problems.push(`${WALLET_GUIDE} or its section in README.md is not what the atlas gives. Run npm run compare:wallet -- --save`);
+const { compared, tags, report } = loadWallet(atlas);
+if (readFileSync(repoPath(WALLET_GUIDE), "utf8").trimEnd() !== report.trimEnd()) {
+  problems.push(`${WALLET_GUIDE} is not what the atlas gives. Run npm run compare:wallet -- --save`);
 }
 const limits = readFileSync(repoPath("docs/limits.md"), "utf8").replace(/\s+/g, " ");
 for (const [file, sentence] of [["atlas/custom-tags.json", customTagsSentence(tags)], [FAN_IN_FILE, noneReceived(fanIn)]] as const) {
@@ -80,7 +80,7 @@ if (readFileSync(repoPath(SUPPLY_GUIDE), "utf8").trimEnd() !== supplyReport.trim
   problems.push(`${SUPPLY_GUIDE} is not what ${SUPPLY_FILE} gives. Run npm run supply -- --text`);
 }
 const readme = written.replace(/\s+/g, " ");
-for (const sentence of [exchangesHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(fanIn), fanInHeadline(fanIn), mentionsHeadline(mentions), buildsHeadline(atlas), supplySentence]) {
+for (const sentence of [exchangesHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(fanIn), fanInHeadline(fanIn), buildsHeadline(atlas), supplySentence]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }
 // A listed file that does not exist is an error: a check that skips silently checks nothing.

@@ -2,7 +2,7 @@
   "name": "wira",
   "version": "1.1.0",
   "private": true,
-  "description": "Measured map of which Stellar tokens accept muxed (M and W) destinations, a check you can run yourself, and a non-custodial router for tokens that do not.",
+  "description": "An address for each customer, also in Stellar tokens that lose the customer number: a measured list of the custom tokens on mainnet, a check for any token, and contracts for those that need one, on testnet.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {

@@ -70,7 +70,7 @@ sent 25 WMOCKM straight to the W address
 Its `transfer` event names the id `11582763885350655077`.
 
 The measurements of both tokens are in [`fixtures/testnet`](../fixtures/testnet), and the
-[README](../README.md#before-and-after-the-change) puts them side by side.
+[page of examples](examples.md#before-and-after-the-change) puts them side by side.
 
 ### The deposit address
 

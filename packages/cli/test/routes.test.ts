@@ -27,6 +27,9 @@ describe("docs/routes.md", () => {
     expect(check(`a test found ${n} of the ${all}`)).toEqual([]);
     expect(check(`a test found ${n + 1} of the ${all}`)).toHaveLength(1);
     expect(unsupportedClaims(`${n} of the ${all}`, atlas)).toHaveLength(1);
+    const twinOnly = routes.tokens.filter(({ route }) => route === "router").length;
+    expect(check(`${twinOnly} of the ${n} go through a twin in the test`)).toEqual([]);
+    expect(check(`${twinOnly + 1} of the ${n} go through a twin in the test`)).toHaveLength(1);
   });
 
   it("gives a count for each contract, and a text that repeats one has to call it a test", () => {

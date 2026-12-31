@@ -20,7 +20,7 @@
   public repositories created since 14 December whose README names a muxed or W address.
 - Tokens are also grouped by build, which is the contract code they run: `./wira stats --json`, `docs/findings.md`, and a
   "By token / By build" switch on the site.
-- The README opens with what happens to a payment today and in the test of the contracts, and one timed command for each
+- The README opens with the question, a wallet that refuses the customer number and then pays, and what happens to a payment today and in the test of the contracts, and one timed command for each
   claim. It gives the event dates up to the extended deadline, 1 January 2027.
 - `POST /api/demo/router` and a button on the site run the router demo on testnet: a payment to a W address is refused,
   then arrives through the router. `npm run demo:testnet` runs the same code.
@@ -29,12 +29,12 @@
 - A token that refuses the test address is measured with a payment to an address that moved it before. This turns most
   "spec only" verdicts into simulated ones. The record names the address in `to`, `wira check` takes `--recipient`, and the
   numbers go up: `schema` 3 for the atlas, `schema` 2 for `/api/check`.
-- The README explains one token for each result step by step, with values that `npm run readme:examples` takes from the
-  saved evidence, and shows how a verdict is reached in a diagram.
+- `docs/examples.md` explains one token for each result step by step, with values that `npm run readme:examples` takes from the
+  saved evidence, and the README shows how a verdict is reached in a diagram.
 - `stellar wira …` runs the tool as a plugin of the Stellar CLI, from a clone with `node_modules/.bin` on the `PATH`.
 - `docs/api.md` shows what the live site answered.
 - A second sample token on testnet shows the change for token teams: `transfer` takes a `MuxedAddress` and its event names
-  the id. `npm run compare:testnet` measures the token before and after it. The README holds the result.
+  the id. `npm run compare:testnet` measures the token before and after it. `docs/examples.md` holds the result.
 - A guide for token teams, `docs/fix.md` and the page `/fix`: the change line by line, what it means for existing callers,
   and how to test it before and after. The diff is taken from the source of the two sample tokens.
 - `npm run demo:wallet` drives the send screen of Varial 5.55.0 on testnet. It refused the sample token to an M address, paid a
@@ -46,7 +46,7 @@
   say why, and `npm run demo:wallet-fixed` pays it to an M address from the send screen of the wallet. `wira check --wasm` prints
   the name of the parameter and what the wallet does with it.
 - `npm run compare:wallet` puts the rule of a wallet next to the measurement of each custom token: the wallet looks at the
-  name of a parameter. The result is `docs/wallets.md`, and a section of the README and the site.
+  name of a parameter. The result is `docs/wallets.md`, and a section of the site.
 - `npm run demand:custom` reads the real transfers of the custom tokens again and counts the ids in them.
 - Two contracts give each customer id a plain address of its own, for tokens that refuse the id or drop it: `deposit-factory`
   computes the address and empties it, and `deposit` can only send to the base address. The factory is on testnet.

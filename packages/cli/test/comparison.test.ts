@@ -6,9 +6,10 @@ import { withContract, type Deployment } from "../../../scripts/testnet/files.js
 import { loadComparison } from "../src/atlas-files.js";
 import { comparisonTable, placeComparison } from "../src/comparison.js";
 import { repoPath } from "../src/files.js";
+import { EXAMPLES } from "../src/worked-examples.js";
 
 const { before, after } = loadComparison();
-const readme = readFileSync(repoPath("README.md"), "utf8");
+const page = readFileSync(repoPath(EXAMPLES), "utf8");
 const PAIRS = ["contract_dest", "account_dest"] as const;
 
 function edited(saved: SavedMeasurement, edit: (evidence: SavedMeasurement["evidence"]) => void): SavedMeasurement {
@@ -38,9 +39,9 @@ describe("the sample tokens before and after the change", () => {
   });
 });
 
-describe("the table in the README", () => {
+describe("the table before and after the change", () => {
   it("is what the saved measurements give", () => {
-    expect(placeComparison(readme, comparisonTable({ before, after }))).toBe(readme);
+    expect(placeComparison(page, comparisonTable({ before, after }))).toBe(page);
   });
 
   it("changes when an answer or a ledger in the evidence changes", () => {

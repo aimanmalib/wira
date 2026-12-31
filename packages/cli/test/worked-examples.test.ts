@@ -4,10 +4,10 @@ import { recordFromEvidence } from "@wira/core";
 import { describe, expect, it } from "vitest";
 import { loadExampleEvidence } from "../src/atlas-files.js";
 import { repoPath } from "../src/files.js";
-import { placeExamples, workedExamples } from "../src/worked-examples.js";
+import { EXAMPLES, placeExamples, workedExamples } from "../src/worked-examples.js";
 
 const saved = loadExampleEvidence();
-const readme = readFileSync(repoPath("README.md"), "utf8");
+const page = readFileSync(repoPath(EXAMPLES), "utf8");
 
 /** A copy whose evidence was edited, with the record that follows from it. */
 function edited(measurement: SavedMeasurement, edit: (evidence: SavedMeasurement["evidence"]) => void): SavedMeasurement {
@@ -22,8 +22,8 @@ describe("worked examples", () => {
     expect(saved.map(({ record }) => record.verdict.w).sort()).toEqual(["drops_id", "rejects", "tags_id"]);
   });
 
-  it("are in the README as the evidence gives them", () => {
-    expect(placeExamples(readme, workedExamples(saved))).toBe(readme);
+  it("are on their page as the evidence gives them", () => {
+    expect(placeExamples(page, workedExamples(saved))).toBe(page);
   });
 
   it("carry the declared type, the error, the ids and the verdicts of the record", () => {
@@ -60,9 +60,9 @@ describe("worked examples", () => {
     expect(() => workedExamples([other])).toThrow("lead to one verdict");
   });
 
-  it("need their heading in the README, and one after it", () => {
-    expect(placeExamples("# A\n\n### Worked examples\n\nold\n\n### Next\n", "new")).toMatch(/examples` writes this section\.\n\nnew\n\n### Next\n$/);
-    expect(() => placeExamples("# A\n\n### Next\n", "new")).toThrow("heading");
-    expect(() => placeExamples("# A\n\n### Worked examples\n", "new")).toThrow("heading");
+  it("need their heading on the page, and one after it", () => {
+    expect(placeExamples("# A\n\n## Worked examples\n\nold\n\n## Next\n", "new")).toMatch(/examples` writes this section\.\n\nnew\n\n## Next\n$/);
+    expect(() => placeExamples("# A\n\n## Next\n", "new")).toThrow("heading");
+    expect(() => placeExamples("# A\n\n## Worked examples\n", "new")).toThrow("heading");
   });
 });

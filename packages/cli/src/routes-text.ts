@@ -133,7 +133,8 @@ npm run routes                     # writes this page again
 /** The pairs that a text may state besides those of the atlas. */
 export function routeFacts(routes: Routes): string[] {
   const { totals } = routes;
-  return [reached(routes), ...Object.values(worksFor(routes)), ...ROUTES.map((route) => totals[route])].map((n) => `${n} of ${totals.tokens}`);
+  const all = [reached(routes), ...Object.values(worksFor(routes)), ...ROUTES.map((route) => totals[route])].map((n) => `${n} of ${totals.tokens}`);
+  return [...all, `${totals.router} of ${reached(routes)}`];
 }
 
 /** Sentences and table rows that give the number of tokens that a contract of this repository reached and do not say that it comes from a test. */

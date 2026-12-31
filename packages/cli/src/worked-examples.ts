@@ -1,7 +1,8 @@
-/** The step by step examples in the README, written from the saved evidence so that no value in them is typed by hand. */
+/** The step by step examples in `docs/examples.md`, written from the saved evidence so that no value in them is typed by hand. */
 import { field, muxedIdOf, printable, type Json, type SavedMeasurement, type SimulationOutcome, type Verdict } from "@wira/core";
 
-const HEADING = "### Worked examples";
+export const EXAMPLES = "docs/examples.md";
+const HEADING = "## Worked examples";
 
 /** What each simulated verdict follows from. A verdict from the spec alone has no pair to show. */
 const REASONS: Partial<Record<Verdict, { title: string; reason: string }>> = {
@@ -46,7 +47,7 @@ function workedExample({ evidence, record }: SavedMeasurement): string {
     ["6. Verdict", `W ${code(verdict.w)}, M ${code(verdict.m)}`, explained.reason],
   ];
   return `**${code(record.symbol ?? "?")} ${explained.title}.** Ledger ${record.ledger}, payer ${code(short(holder))}, id ${code(evidence.probe.id)}.
-All answers: [the evidence file](atlas/evidence/${contract}.json).
+All answers: [the evidence file](../atlas/evidence/${contract}.json).
 
 | Step | Input | Answer |
 |---|---|---|
@@ -88,17 +89,17 @@ export function code(text: string): string {
   return `\`${printable(text).replace(/[`|]/g, "")}\``;
 }
 
-/** The README with the examples in place. */
-export function placeExamples(readme: string, examples: string): string {
-  return placeSection(readme, HEADING, `${INTRODUCTION}\n\n${examples}`);
+/** The page with the examples in place. */
+export function placeExamples(page: string, examples: string): string {
+  return placeSection(page, HEADING, `${INTRODUCTION}\n\n${examples}`);
 }
 
 /** Replaces what stands between a heading and the next one. */
-export function placeSection(readme: string, heading: string, body: string): string {
-  const start = readme.indexOf(`\n${heading}\n`);
-  const length = readme.slice(start + heading.length + 1).search(/\n#{2,3} /);
-  if (start === -1 || length === -1) throw new Error(`README.md needs the heading "${heading}", and another after it`);
-  return `${readme.slice(0, start)}\n${heading}\n\n${body}\n${readme.slice(start + heading.length + 1 + length)}`;
+export function placeSection(page: string, heading: string, body: string): string {
+  const start = page.indexOf(`\n${heading}\n`);
+  const length = page.slice(start + heading.length + 1).search(/\n#{2,3} /);
+  if (start === -1 || length === -1) throw new Error(`${EXAMPLES} needs the heading "${heading}", and another after it`);
+  return `${page.slice(0, start)}\n${heading}\n\n${body}\n${page.slice(start + heading.length + 1 + length)}`;
 }
 
 const INTRODUCTION = `One token for each result, with the values from its saved evidence. Every payment is a simulation of the smallest unit on
