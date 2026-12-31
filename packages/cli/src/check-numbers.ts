@@ -13,6 +13,7 @@ import { repoPath } from "./files.js";
 import { loadDemand, loadExchanges, loadFanIn, loadMentions, savedDemandReport } from "./demand.js";
 import { customContrast, exchangesFacts, exchangesHeadline } from "./exchanges-text.js";
 import { FAN_IN_FILE, fanInHeadline, fanInProblems, noneReceived, wrongPayers } from "./fan-in-text.js";
+import { FILM_TEXTS, filmSentences, missingFromFilm } from "./film-text.js";
 import { buildsHeadline } from "./builds-text.js";
 import { findings } from "./stats.js";
 import { EXAMPLES, placeExamples, workedExamples } from "./worked-examples.js";
@@ -82,6 +83,10 @@ if (readFileSync(repoPath(SUPPLY_GUIDE), "utf8").trimEnd() !== supplyReport.trim
 const readme = written.replace(/\s+/g, " ");
 for (const sentence of [exchangesHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(fanIn), fanInHeadline(fanIn), buildsHeadline(atlas), supplySentence]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
+}
+for (const file of FILM_TEXTS) {
+  const missing = missingFromFilm(readFileSync(repoPath(file), "utf8"), filmSentences(atlas, routes, exchanges));
+  problems.push(...missing.map((sentence) => `${file} does not hold the words that the saved figures give: "${sentence}"`));
 }
 // A listed file that does not exist is an error: a check that skips silently checks nothing.
 const { before, after } = loadComparison();
