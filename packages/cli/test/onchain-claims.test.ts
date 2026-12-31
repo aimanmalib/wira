@@ -131,12 +131,16 @@ describe("a claim", () => {
   it("is refuted when a contract runs other code, or the listed build changed", async () => {
     expect(await checkContract(router, { ...live, codeHash: async () => "0".repeat(64) })).toMatchObject({ result: "refuted" });
     expect(await checkContract(router, { ...live, listedHash: () => "0".repeat(64) })).toMatchObject({ result: "refuted" });
+    const other = "0".repeat(64);
+    const created = await checkContract({ ...router, wasm_hash: other }, { ...later, listedHash: () => other });
+    expect(created).toMatchObject({ result: "refuted", reason: `it was created with the code ${router.wasm_hash}` });
     expect(await checkContract({ ...router, contract: deployment.sample_token.contract }, later)).toMatchObject({ result: "refuted" });
   });
 
   it("compares the ledger, the sender, the returned value and each part of the events", () => {
     const answer = saved(payment.tx);
     expect(transactionProblem(payment, answer)).toBeNull();
+    expect(transactionProblem({ ...payment, tx: stranger.tx }, answer)).toBe("the answer is of another transaction");
     expect(transactionProblem({ ...payment, ledger: 1 }, answer)).toContain("ledger");
     expect(transactionProblem({ ...payment, source: deployment.deployer }, answer)).toContain("sent by");
     expect(transactionProblem({ ...payment, events: payment.events.slice(1) }, answer)).toContain("events");
