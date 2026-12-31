@@ -314,6 +314,27 @@ describe("Watcher", () => {
     expect(world.store.payments).toHaveLength(250);
   });
 
+  it("counts once what it saved before it was killed, also in the middle of a ledger", async () => {
+    const world = newWorld();
+    const options = optionsFor(world);
+    const watcher = await Watcher.open(options);
+    // One ledger with more payments than a page. The second page is saved, but not that it was read.
+    for (let payment = 0; payment < 150; payment++) {
+      world.network.direct(ONE, 1n);
+      world.network.ledger--;
+    }
+    world.network.ledger++;
+    const { save } = options.store;
+    options.store.save = (state) => {
+      if (world.store.payments.length > 100) throw new Error("killed");
+      save(state);
+    };
+    await expect(watcher.read()).rejects.toThrow("killed");
+    expect(world.store.payments).toHaveLength(150);
+    await rounds(await Watcher.open(optionsFor(world)), 1);
+    expect(world.store.payments).toHaveLength(150);
+  });
+
   it("refuses to go on when the endpoint no longer has the events in between", async () => {
     const world = newWorld();
     await Watcher.open(optionsFor(world));
