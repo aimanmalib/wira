@@ -14,6 +14,7 @@ import { t } from "../lib/text";
 import { NoHolderError, tryWith } from "../lib/try-answer";
 import { tryHandler } from "../lib/try-handler";
 import { errorLabel, readTryAnswer } from "../lib/try-view";
+import nextConfig from "../next.config";
 import { problems } from "./schemas";
 
 const paid = vi.hoisted(() => vi.fn());
@@ -173,6 +174,14 @@ describe("the panel", () => {
     ['{"context":"invalid_action"}', "Error(Context, InvalidAction)"],
   ])("writes the error %s as the atlas does", (error, label) => {
     expect(errorLabel(error)).toBe(label);
+  });
+
+  it("says beside both buttons that nothing is signed or sent", () => {
+    for (const key of ["try.time", "reach.time"] as const) expect(t(key)).toContain("Nothing is signed or sent.");
+  });
+
+  it("has its builds in the container", () => {
+    for (const route of ["/api/try", "/api/try/all"]) expect(nextConfig.outputFileTracingIncludes?.[route]).toContain("../../fixtures/own-wasm/*.wasm");
   });
 
   it("offers one token for each result of the atlas, and says that it simulates before anything is pressed", () => {
