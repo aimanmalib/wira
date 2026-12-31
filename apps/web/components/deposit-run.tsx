@@ -60,7 +60,7 @@ export function DepositRun({ enabled, recorded, example, children }: Props) {
           <span className="grid size-10 place-items-center rounded-control border-2 border-dashed border-field text-heading text-muted md:size-18 md:text-figure">?</span>
         </Entry>
         {(credited.length > 0 ? credited : [null]).map((found, i) => (
-          <Entry key={i} name="own" amount={found?.amount} found={found}>
+          <Entry key={i} name="own" again={i > 0} amount={found?.amount} found={found}>
             <mark className={`bg-id px-2 font-mono text-on-id break-all md:py-1 ${(found?.id ?? typed).length > 9 ? "text-body md:text-lead" : "text-heading md:text-figure"}`}>
               {found?.id ?? (customerNumber(sent && running ? sent : typed)?.toString() || "?")}
             </mark>
@@ -118,18 +118,20 @@ export function DepositRun({ enabled, recorded, example, children }: Props) {
 interface EntryProps {
   /** Everyone pays one address, or each customer an address of their own. */
   name: "shared" | "own";
+  /** One more payment to the address of the entry above. */
+  again?: boolean;
   amount?: string | undefined;
   found?: Extract<DepositStep, { step: "credited" }> | null;
   children: ReactNode;
 }
 
 /** One payment as the recipient sees it: the money, and who it is from. */
-function Entry({ name, amount = "250000000", found = null, children }: EntryProps) {
+function Entry({ name, again = false, amount = "250000000", found = null, children }: EntryProps) {
   return (
     <div data-entry={name} data-paid={found !== null} className="flex gap-3 border-t-2 border-ink px-4 py-3 sm:gap-4 sm:px-6 md:py-5">
       <span className={name === "own" ? "text-yes" : "text-field"}><Sign verdict={name === "own" ? "tags_id" : "plain"} className="mt-0.5 size-6" /></span>
       <div className="min-w-0 flex-1">
-        <p className="font-bold">{t(`book.${name}`)}</p>
+        <p className="font-bold">{t(again ? "book.ownAgain" : `book.${name}`)}</p>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 md:mt-2 md:gap-y-2">
           <span className="text-note">{t("book.from", { amount: whole(amount) })}</span>
           {children}

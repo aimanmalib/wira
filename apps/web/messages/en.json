@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "{name}: which address should your customer pay on Stellar?",
+    "title": "{name}: know which customer paid, on Stellar",
     "description": "Pick a Stellar token and see which kind of address names your customer: an M or W address, a plain address for each customer, or the twin of the token. Measured on mainnet."
   },
   "nav": {
@@ -18,8 +18,8 @@
     "dark": "Dark colours"
   },
   "hero": {
-    "title": "Whose payment is this?",
-    "lead": "An exchange takes everyone's deposits at one address, and a memo says who paid. A payment in a custom token has no memo. Wira gives each customer an address of their own."
+    "title": "Know which customer paid.",
+    "lead": "An exchange takes everyone's deposits at one address, and a memo says who paid. Custom tokens have no memo, and only {today} of the {total} active on mainnet name the customer. Wira gives each customer an address of their own."
   },
   "book": {
     "title": "What the exchange sees",
@@ -30,6 +30,7 @@
     "shared": "Everyone pays one address",
     "sharedNote": "The money is there. Nothing says whose it is.",
     "own": "Each customer has an address",
+    "ownAgain": "The same address, paid again",
     "ownNote": "Pay with your number and it shows up here.",
     "from": "{amount} WMOCK from customer",
     "paid": "Paid just now.",
@@ -275,7 +276,7 @@
     "directory": "Public label",
     "noLabel": "no public label",
     "noLabelNote": "None. The public directory has no entry for this contract.",
-    "platform": "Its tokens in this table refuse a customer id.",
+    "platform": "Its tokens in the atlas refuse a customer number.",
     "source": "See the figure on RWA.xyz",
     "note": "Supply is what each contract answered when it was asked, after the atlas was measured. The tokens are in different currencies, so the numbers cannot be added up.",
     "all": "Every supply with its ledger"
@@ -549,6 +550,23 @@
     "mentionsRow": "with “{term}” and “{with}” in the README",
     "mentionsNote": "A README that names these addresses is not proof of a need. One repository can be in both counts.",
     "quoteBy": "From the README of {project}"
+  },
+  "questions": {
+    "title": "Questions",
+    "today": "Who needs this today?",
+    "todayAnswer": "Whoever takes payments from many people at one address. {projects} are two public projects that leave custom tokens out, because the number may not arrive. In 100,000 ledgers none of the exchange addresses I read received one of the 35 tokens.",
+    "todayLink": "Read what they write",
+    "sender": "Can the exchange look at the sender?",
+    "senderAnswer": "Not reliably. I read the latest {payments} payments into {count} exchange addresses. {shared} of them came from an address that paid for two or more customer numbers there.",
+    "why": "Why not a memo, or a W or M address?",
+    "whyAnswer": "A custom token moves by a contract call, and that has no memo. A W or M address works for {tags} of the {total} tokens, and then Wira tells you to use one. {drops} take the payment and lose the number, {refuses} refuse the address, and {other} stayed unconfirmed.",
+    "mainnet": "Are the contracts on mainnet?",
+    "mainnetAnswer": "No, they are on testnet and not audited. On mainnet you can run them in a simulation: a public node creates them, makes one payment and throws both away. Nothing is signed or sent.",
+    "mainnetLink": "Run them on a real token",
+    "money": "Who can take the money?",
+    "moneyAnswer": "Only the address you name. None of the contracts has an administrator, and a twin never holds the token.",
+    "cost": "What does it cost?",
+    "costAnswer": "On testnet, moving the first deposit of a customer cost {first} XLM, and the next one {next} XLM."
   },
   "wallet": {
     "title": "What a wallet does today",

@@ -51,17 +51,17 @@ describe("the choice of tokens", () => {
     expect(shown({ atLeast: 10 })).toEqual(["CAAA", "CBBB", "CDXYZDDD"]);
   });
 
-  it("starts a phone with the labelled and the busiest tokens, and hides nothing that was asked for", () => {
-    const first = (choice: Partial<Choice>, busiest: number) => {
+  it("starts with the first rows of any order, and hides nothing that was asked for", () => {
+    const first = (choice: Partial<Choice>) => {
       const now = { ...EVERYTHING, ...choice };
-      return [...firstRows(choose(entries, now), now, busiest)];
+      return [...firstRows(choose(entries, now), now, 2)];
     };
-    expect(first({}, 0)).toEqual(["CAAA"]);
-    expect(first({}, 1)).toEqual(["CAAA", "CBBB"]);
-    expect(first({ order: "fewest" }, 1)).toEqual(["CCCC", "CAAA"]);
-    expect(first({ query: "a" }, 0)).toEqual(shown({ query: "a" }));
-    expect(first({ result: "other" }, 0)).toEqual(["CDXYZDDD"]);
-    expect(first({ atLeast: 10 }, 0)).toEqual(["CAAA", "CBBB", "CDXYZDDD"]);
+    expect(first({})).toEqual(["CAAA", "CBBB"]);
+    expect(first({ order: "fewest" })).toEqual(["CCCC", "CAAA"]);
+    expect(first({ query: "c" })).toEqual(shown({ query: "c" }));
+    expect(first({ query: "c" }).length).toBeGreaterThan(2);
+    expect(first({ result: "other" })).toEqual(["CDXYZDDD"]);
+    expect(first({ atLeast: 10 })).toEqual(["CAAA", "CBBB", "CDXYZDDD"]);
   });
 
   it("counts the results that exist", () => {

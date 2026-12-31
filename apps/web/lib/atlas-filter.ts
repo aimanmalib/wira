@@ -28,16 +28,10 @@ export interface Choice {
   atLeast: number;
 }
 
-/**
- * The first rows, for a phone: the labelled tokens and the busiest ones, or as many from the start of another order.
- * A search or a filter has already made the list short, so then it is every row.
- */
-export function firstRows<T extends Entry>(chosen: T[], { query, result, order, atLeast }: Choice, busiest: number): Set<string> {
-  const contracts = (entries: T[]) => entries.map(({ contract }) => contract);
-  if (query.trim() !== "" || result !== "all" || atLeast > 0) return new Set(contracts(chosen));
-  const active = new Set(contracts([...chosen].sort(COMPARE.most).slice(0, busiest)));
-  const leading = chosen.filter(({ contract, labelled }) => labelled || active.has(contract));
-  return new Set(contracts(order === "labelled" ? leading : chosen.slice(0, leading.length)));
+/** The rows that the list starts with. A search or a filter is a question about all of them, so then it is every match. */
+export function firstRows<T extends Entry>(chosen: T[], { query, result, atLeast }: Choice, count: number): Set<string> {
+  const narrowed = query.trim() !== "" || result !== "all" || atLeast > 0;
+  return new Set((narrowed ? chosen : chosen.slice(0, count)).map(({ contract }) => contract));
 }
 
 export const EVERYTHING: Choice = { query: "", result: "all", order: "labelled", atLeast: 0 };

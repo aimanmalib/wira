@@ -157,6 +157,7 @@ test("the deposit run shows the address, two payments and the customer in both e
   await expect(deposit(page).getByRole("status")).toHaveText(en.run.deposit.done);
   await expect(deposit(page).getByText(saved.deposit)).toBeVisible();
   await expect(named(page)).toHaveText([LARGEST, LARGEST]);
+  await expect(deposit(page).locator("[data-entry=own] p:first-child")).toHaveText([en.book.own, en.book.ownAgain]);
   await expect(deposit(page).locator("[data-entry=own] a").first()).toHaveAttribute("href", /\/testnet\/tx\/(1b){32}$/);
   for (const round of [1, 2]) {
     await expect(deposit(page).locator(`[data-run-step=paid${round}] a`)).toHaveAttribute("href", new RegExp(`/testnet/tx/(${round}a){32}$`));

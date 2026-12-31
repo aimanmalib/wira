@@ -4,6 +4,8 @@
 
 - `wira try <token>` pays one unit of a real mainnet token to a customer in each way, in one simulation on a public node that also creates
   the contracts of this repository. `wira try --all` runs the 35 custom tokens and compares them with `atlas/routes.json`. `npm run judge` runs it.
+- The site shows who needs this and answers six questions before the tools and the list. The list starts with five rows on each
+  screen, and one button shows the others. The first screen says what a visitor gets.
 - `npm run demand:exchanges` also counts the payments whose sender paid for two or more customers of the same exchange.
 - The atlas covers each custom token that moved in the last 100,000 ledgers, instead of the 10 most active, and eight
   Stellar Asset Contracts instead of three.
@@ -11,7 +13,7 @@
   `schema` 2.
 - `wira demand` counts how many of the latest XLM and USDC transfers carry a deposit tag (memo or muxed id). The result is
   in `docs/demand.md`, in the README and on the site.
-- The first screen asks whose payment it is and pays on testnet with a customer number that the visitor types. `POST /api/demo/deposit`
+- The first screen pays on testnet with a customer number that the visitor types. `POST /api/demo/deposit`
   takes that number as `?id=`. The panel that answers for one token comes after it.
 - `npm run demand:exchanges` counts how many of the latest payments into exchange addresses carry a memo or a muxed id, at one
   ledger, and `-- --check` repeats the count. The result is `atlas/exchanges.json`, in `docs/demand.md` and in the README.

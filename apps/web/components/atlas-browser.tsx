@@ -13,16 +13,16 @@ interface Props {
   rows: (Entry & { row: ReactNode })[];
   label: string;
   smallBelow: number;
-  /** How many of the busiest tokens a phone shows at first, besides the labelled ones. */
-  busiest: number;
+  /** How many rows the list starts with. */
+  startsWith: number;
 }
 
 /**
  * The tokens of the atlas, with the controls that narrow and order them. The rows come from the server, so the whole
- * table is there without JavaScript, and an open row stays open while the choice changes. A phone starts with the first
+ * table is there without JavaScript, and an open row stays open while the choice changes. The list starts with the first
  * rows and a button for the others.
  */
-export function AtlasBrowser({ rows, label, smallBelow, busiest }: Props) {
+export function AtlasBrowser({ rows, label, smallBelow, startsWith }: Props) {
   const [choice, setChoice] = useState<Choice>(EVERYTHING);
   const [ready, setReady] = useState(false);
   const [all, setAll] = useState(false);
@@ -31,7 +31,7 @@ export function AtlasBrowser({ rows, label, smallBelow, busiest }: Props) {
   const change = (part: Partial<Choice>) => setChoice((now) => ({ ...now, ...part }));
   const shown = choose(rows, choice);
   const total = rows.length;
-  const first = firstRows(shown, choice, busiest);
+  const first = firstRows(shown, choice, startsWith);
   const folded = !all && first.size < shown.length;
   const showAll = () => {
     flushSync(() => setAll(true));
@@ -83,21 +83,20 @@ export function AtlasBrowser({ rows, label, smallBelow, busiest }: Props) {
         </Fold>
       </fieldset>
       <p role="status" className="tabular mb-3 max-md:mt-3 text-note text-muted" data-testid="shown">
-        {folded && <span className="md:hidden">{t("filter.shown", { count: first.size, total })}</span>}
-        <span className={folded ? "max-md:hidden" : ""}>{t("filter.shown", { count: shown.length, total })}</span>
+        {t("filter.shown", { count: folded ? first.size : shown.length, total })}
       </p>
       {shown.length > 0 ? (
         <div ref={list}>
           <TableFrame first={t("atlas.token")} label={label} way>
             {shown.map(({ contract, row }) => (
-              <li key={contract} data-contract={contract} className={`${ITEM} ${folded && !first.has(contract) ? "phone-folded" : ""}`}>{row}</li>
+              <li key={contract} data-contract={contract} className={`${ITEM} ${folded && !first.has(contract) ? "list-folded" : ""}`}>{row}</li>
             ))}
           </TableFrame>
           {folded && (
             <button
               type="button"
               onClick={showAll}
-              className="mt-3 h-12 w-full rounded-control border border-ink bg-panel px-5 text-note font-bold md:hidden"
+              className="mt-3 h-12 rounded-control border border-ink bg-panel px-5 text-note font-bold hover:bg-page max-md:w-full"
             >
               {t("filter.showAll", { total })}
             </button>

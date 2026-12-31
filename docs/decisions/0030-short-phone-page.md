@@ -1,6 +1,6 @@
 # 0030. A phone gets the short page
 
-- Status: accepted
+- Status: accepted; the order of the page is replaced by [0044](0044-who-and-why-before-the-list.md)
 - Date: 2026-12-31
 
 ## Context

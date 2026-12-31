@@ -1,12 +1,15 @@
-import { SAC_LABEL, summarizeBuilds, VERDICT_LABELS, encodeMuxed, type Atlas, type FanIn, type Verdict } from "@wira/core";
+import { SAC_LABEL, summarizeBuilds, VERDICT_LABELS, encodeMuxed, type Atlas, type ExchangePayments, type FanIn, type Verdict } from "@wira/core";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import deployment from "../../../deployments/testnet.json" with { type: "json" };
 import settings from "../../../wira.config.json" with { type: "json" };
+import { questions } from "../components/questions-section";
 import { splitMuxed } from "../lib/address";
 import { atlas, buildsFinding, customTags, examples, headline, rows, tally } from "../lib/atlas";
 import { site } from "../lib/site";
 import { createText, t } from "../lib/text";
+import en from "../messages/en.json" with { type: "json" };
 import { walletComparison, walletRows } from "../lib/wallet";
 
 const change = (edit: (copy: Atlas) => void): Atlas => {
@@ -124,6 +127,28 @@ describe("the share of payments into exchanges", () => {
     expect(fanIn.exchanges.received).toBe(0);
     const ledgers = (fanIn.to_ledger - fanIn.from_ledger).toLocaleString("en-US");
     expect(note).toContain(`In ${ledgers} ledgers none of the exchange addresses I read received one of the ${customTags.tokens.length} tokens.`);
+  });
+});
+
+describe("the questions", () => {
+  const answers = Object.fromEntries(questions().map(({ name, values }) => [name, t(`questions.${name}Answer`, values)]));
+
+  it("have a title and an answer each, and no others are left in the texts", () => {
+    const parts = questions().flatMap(({ name, href }) => [name, `${name}Answer`, ...(href ? [`${name}Link`] : [])]);
+    expect(Object.keys(en.questions).toSorted()).toEqual(["title", ...parts].toSorted());
+  });
+
+  it("take their figures from the saved files", () => {
+    const { payments } = deployment.deposit_demo;
+    const saved = JSON.parse(readFileSync(new URL("../../../atlas/exchanges.json", import.meta.url), "utf8")) as ExchangePayments;
+    const sum = (key: "received" | "shared_sender") => saved.addresses.reduce((total, address) => total + address[key], 0).toLocaleString("en-US");
+    expect(answers.sender).toContain(`the latest ${sum("received")} payments into ${saved.addresses.length} exchange addresses. ${sum("shared_sender")} of them`);
+    const { verdicts, cannot_be_paid } = atlas.totals.w;
+    const other = atlas.totals.custom_tokens - verdicts.tags_id - verdicts.drops_id - cannot_be_paid;
+    expect(answers.why).toContain(`works for ${verdicts.tags_id} of the ${atlas.totals.custom_tokens} tokens`);
+    expect(answers.why).toContain(`${verdicts.drops_id} take the payment and lose the number, ${cannot_be_paid} refuse the address, and ${other} stayed unconfirmed`);
+    for (const { sweep_fee } of payments) expect(answers.cost).toContain(`${(Number(sweep_fee) / 1e7).toFixed(4)} XLM`);
+    for (const { project } of site.leftOut) expect(answers.today).toContain(project);
   });
 });
 

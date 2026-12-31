@@ -14,7 +14,7 @@ The customer number can go inside the address instead, but each token decides wh
 
 Of the 35 custom tokens that moved lately on mainnet, 5 name the customer. With Wira 33 of the 35 do, in a simulation on mainnet.
 
-![The first screen of the Wira site: whose payment is this? A field holds customer number 1042, with a button that pays on testnet. Beside it, what the exchange sees: a payment to the shared address from an unknown customer, and one to an own address from customer 1042](docs/images/site.png)
+![The first screen of the Wira site: know which customer paid. A field holds customer number 1042, with a button that pays on testnet. Beside it, what the exchange sees: a payment to the shared address from an unknown customer, and one to an own address from customer 1042](docs/images/site.png)
 
 ```console
 $ npm ci && npm run build

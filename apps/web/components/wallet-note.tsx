@@ -92,7 +92,7 @@ function results(signs: Verdict[]): string {
 /** Two projects that leave custom tokens out, in their own words. */
 export function LeftOut() {
   return (
-    <div>
+    <div id="left-out" className="scroll-mt-4">
       <h3 className="text-lead">{t("who.leftOut")}</h3>
       <ul className="mt-3 grid gap-5">
         {site.leftOut.map(({ project, text, url }) => (

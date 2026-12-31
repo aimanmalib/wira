@@ -18,6 +18,9 @@ export function WhoSection() {
   return (
     <section id="who" aria-labelledby="who-title" className="mt-section scroll-mt-4">
       <h2 id="who-title" className="text-heading">{t("who.title")}</h2>
+      <p className="mt-3 max-w-measure" data-testid="platform">
+        {site.platform.text} {t("supply.platform")} <a href={site.platform.url} className="underline">{t("supply.source")}</a>
+      </p>
       <ul className="mt-5 md:mt-6 md:border-b md:border-rule">
         {READERS.map(({ reader, href, command }) => (
           <li key={reader} className="max-md:-mt-px md:border-t md:border-rule md:py-4">

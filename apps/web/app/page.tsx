@@ -12,6 +12,7 @@ import { DepositRun } from "@/components/deposit-run";
 import { FilmSection } from "@/components/film-section";
 import { Fold } from "@/components/fold";
 import { FontPreload } from "@/components/font-preload";
+import { QuestionsSection } from "@/components/questions-section";
 import { Reach } from "@/components/reach";
 import { RouterRun } from "@/components/router-run";
 import { RouterSection } from "@/components/router-section";
@@ -36,21 +37,24 @@ export default function Home() {
   const { window, totals, sample } = atlas;
   const span = window.to_ledger - window.from_ledger;
   const builds = summarizeBuilds(atlas, settings.builds.busiest);
+  const named = reach(routes);
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
       <FontPreload />
       <DepositRun enabled={settings.routerDemo.enabled} recorded={recordedDeposit()} example={site.customer}>
         <h1 id="page-title" className="text-title">{t("hero.title")}</h1>
-        <p className="mt-2 max-w-measure text-pretty md:mt-5 md:text-lead">{t("hero.lead")}</p>
+        <p className="mt-2 max-w-measure text-pretty md:mt-5 md:text-lead">{t("hero.lead", { today: named.today, total: named.total })}</p>
       </DepositRun>
       <TryPanel picks={rows(atlas, site.tryPicks).map(({ contract, symbol }) => ({ contract, name: displaySymbol(symbol) }))} id={site.customer} />
       <DemandSection />
       <div className="mt-10 md:mt-14">
-        <Reach {...reach(routes)} />
+        <Reach {...named} />
         <p className="mt-3">
           <a href="#film" className="inline-flex min-h-touch items-center font-bold underline">{t("film.link", { seconds: site.film.seconds })}</a>
         </p>
       </div>
+      <WhoSection />
+      <QuestionsSection />
       <section id="address" aria-labelledby="address-title" className="mt-section grid scroll-mt-4 grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div>
           <h2 id="address-title" className="text-heading">{t("pick.title")}</h2>
@@ -100,16 +104,13 @@ export default function Home() {
           })}
         </p>
         <p className="mt-3 max-w-measure font-bold" data-testid="builds-finding">{buildsFinding(atlas, builds)}</p>
-        <p className="mt-3 max-w-measure" data-testid="platform">
-          {site.platform.text} {t("supply.platform")} <a href={site.platform.url} className="underline">{t("supply.source")}</a>
-        </p>
         <AtlasViews
           byToken={
             <AtlasBrowser
               rows={rows(atlas, sample.custom).map((record) => ({ ...entryOf(record), row: <TokenRow record={record} way={wayOf(record.contract)} /> }))}
               label={t("atlas.title")}
               smallBelow={window.small_below}
-              busiest={site.busiestOnPhone}
+              startsWith={site.listStartsWith}
             />
           }
           byBuild={<BuildTable summary={builds} />}
@@ -137,7 +138,6 @@ export default function Home() {
         </p>
       </section>
 
-      <WhoSection />
       <RouterSection>{settings.routerDemo.enabled && <RouterRun recorded={recordedRun()} />}</RouterSection>
       <Wired date={atlas.generated_at.slice(0, 10)} />
     </main>

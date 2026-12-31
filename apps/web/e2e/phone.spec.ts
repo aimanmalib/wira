@@ -9,7 +9,7 @@ const PHONE = { width: 390, height: 664 };
 
 const custom = atlas.tokens.filter(({ contract }) => atlas.sample.custom.includes(contract)).map(entryOf);
 const everyRow = choose(custom, EVERYTHING);
-const first = firstRows(everyRow, EVERYTHING, site.busiestOnPhone);
+const first = firstRows(everyRow, EVERYTHING, site.listStartsWith);
 const rows = (page: Page) => page.locator("[data-view=token] li[data-contract]");
 const visibleRows = (page: Page) => rows(page).locator("visible=true").filter({ has: page.locator("summary") });
 const more = (page: Page) => page.getByRole("button", { name: en.filter.showAll.replace("{total}", String(custom.length)) });
@@ -22,22 +22,19 @@ test("the closed page is short, and the answers come before the list", async ({ 
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(TALLEST);
-  const tops = await Promise.all(["main", "run", "try", "demand", "address", "wallets", "census", "atlas", "who", "router", "limits"].map((id) => top(page, id)));
+  const tops = await Promise.all(["main", "run", "try", "demand", "who", "questions", "address", "wallets", "census", "atlas", "router", "limits"].map((id) => top(page, id)));
   expect(tops).toEqual(tops.toSorted((a, b) => a - b));
-  // The counts are below the first screen, which is about one token and its address.
-  await expect(page.getByText(/of the \d+/).locator("visible=true").first()).not.toBeInViewport();
+  // The first screen is about one payment. The signs of all tokens are below it.
+  await expect(page.locator("#demand")).not.toBeInViewport();
   await expectLayout(page);
   log.expectClean();
 });
 
-test("the list starts with the labelled and the busiest tokens, and one button brings the others", async ({ page }) => {
+test("the list starts with the first rows, and one button brings the others", async ({ page }) => {
   await page.goto("/");
   await expect(visibleRows(page)).toHaveCount(first.size);
   expect(first.size).toBeLessThan(custom.length);
-  for (const { contract } of custom.filter(({ labelled }) => labelled)) await expect(page.locator(`[data-view=token] li[data-contract=${contract}]`)).toBeVisible();
-  for (const { contract } of choose(custom, { ...EVERYTHING, order: "most" }).slice(0, site.busiestOnPhone)) {
-    await expect(page.locator(`[data-view=token] li[data-contract=${contract}]`)).toBeVisible();
-  }
+  for (const contract of first) await expect(page.locator(`[data-view=token] li[data-contract=${contract}]`)).toBeVisible();
   await expect(page.getByTestId("shown")).toHaveText(`Tokens shown: ${first.size} of ${custom.length}`, { useInnerText: true });
   await more(page).click();
   await expect(visibleRows(page)).toHaveCount(custom.length);
@@ -56,7 +53,7 @@ test("a search finds each token that is folded away", async ({ page }) => {
   }
   // More matches than the list starts with, and most of them without a label.
   const many = choose(custom, { ...EVERYTHING, query: "a" });
-  expect(many.length).toBeGreaterThan(first.size + site.busiestOnPhone);
+  expect(many.length).toBeGreaterThan(2 * first.size);
   await search.fill("a");
   await expect(visibleRows(page)).toHaveCount(many.length);
   await search.fill("");
@@ -96,7 +93,7 @@ test("every link inside the page leads to something that can be seen", async ({ 
   }
 });
 
-test("with everything open the page fits at 320 px, and a wide screen folds nothing", async ({ page }) => {
+test("with everything open the page fits at 320 px, and a wide screen folds only the list", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
   await openEverything(page);
@@ -104,9 +101,27 @@ test("with everything open the page fits at 320 px, and a wide screen folds noth
   await expectLayout(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.reload();
+  await expect(visibleRows(page)).toHaveCount(first.size);
+  await more(page).click();
   await expect(visibleRows(page)).toHaveCount(custom.length);
   await expect(page.locator("[data-fold] > :is(h2, h3) > button").locator("visible=true")).toHaveCount(0);
   await expect(page.locator(".phone-folded").first()).toBeVisible();
+});
+
+test("a question opens with the keyboard, and a wide screen shows every answer", async ({ page }) => {
+  await page.goto("/");
+  const answers = page.locator("#questions [data-fold] > div");
+  await expect(answers.locator("visible=true")).toHaveCount(0);
+  const sender = page.getByRole("button", { name: en.questions.sender });
+  await expect(async () => {
+    if ((await sender.getAttribute("aria-expanded")) === "false") await sender.press("Enter");
+    await expect(sender).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
+  }).toPass();
+  await expect(answers.locator("visible=true")).toHaveCount(1);
+  await expect(page.locator("#questions")).toContainText(/[\d,]+ of them came from an address that paid for two or more customer numbers/);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(answers.locator("visible=true")).toHaveCount(await answers.count());
+  await expectLayout(page);
 });
 
 test.describe("without JavaScript", () => {
@@ -114,6 +129,7 @@ test.describe("without JavaScript", () => {
   test("a phone gets the whole page", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#check form")).toBeVisible();
+    await expect(page.getByText(en.questions.moneyAnswer)).toBeVisible();
     await expect(visibleRows(page)).toHaveCount(custom.length);
   });
 });
