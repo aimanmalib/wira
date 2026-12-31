@@ -64,6 +64,10 @@ describe("one payment in a real token, read from the answer of the node", () => 
   it("lists everyone who would have to sign, once, without the account that pays the fee", () => {
     const auth = [{ credentials: "source_account" }, signature("address", HOLDER), signature("address_v2", HOLDER), signature("address", CALLER), signature("address_with_delegates", FUND)];
     expect(readTry(answers(), [], auth, context).signers).toEqual([HOLDER, FUND]);
+    // Each kind of entry on its own, so that one kind cannot hide another.
+    for (const kind of ["address", "address_v2", "address_with_delegates"]) {
+      expect(readTry(answers(), [], [signature(kind, HOLDER)], context).signers).toEqual([HOLDER]);
+    }
   });
 });
 
