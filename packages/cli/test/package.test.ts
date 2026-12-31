@@ -83,14 +83,18 @@ describe("the package that runs without a clone", () => {
 describe("the packages that a name leads to", () => {
   const locked = {
     "node_modules/a": { dependencies: { b: "2", c: "1" } },
-    "node_modules/a/node_modules/b": { dependencies: { c: "1" } },
+    "node_modules/a/node_modules/b": { dependencies: { c: "1", e: "2" } },
+    "node_modules/a/node_modules/e": {},
     "node_modules/b": {},
-    "node_modules/c": { optionalDependencies: { a: "1" } },
+    "node_modules/c": { optionalDependencies: { a: "1", d: "1" } },
+    "node_modules/d": {},
+    "node_modules/e": {},
     "node_modules/unused": {},
   };
 
   it("takes the nearest one, follows optional ones and ends in a circle", () => {
-    expect(lockedPaths(locked, ["a"])).toEqual(["node_modules/a", "node_modules/a/node_modules/b", "node_modules/c"]);
+    const nested = ["node_modules/a/node_modules/b", "node_modules/a/node_modules/e"];
+    expect(lockedPaths(locked, ["a"])).toEqual(["node_modules/a", ...nested, "node_modules/c", "node_modules/d"]);
   });
 
   it("refuses a name that is not locked", () => {
