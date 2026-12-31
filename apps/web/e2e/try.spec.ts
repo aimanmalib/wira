@@ -112,7 +112,8 @@ test.describe("every token", () => {
 
   test("one press counts them again on mainnet", async ({ page }) => {
     const log = watch(page);
-    const changed = rows.map((row, i) => (i === rows.findIndex(({ with_wira }) => with_wira) ? { ...row, today: false, with_wira: false } : row));
+    // A token that names the customer in both ways stops doing so, and both counts have to follow.
+    const changed = rows.map((row, i) => (i === rows.findIndex(({ today }) => today) ? { ...row, today: false, with_wira: false } : row));
     await answerWith(page, [...changed, { ended: "done", ledger: 66_289_928, seconds: 8.2, checked_at: "2026-12-31T18:00:00.000Z" }]);
     await page.goto("/");
     expect(await counts(page)).toEqual(saved);
@@ -123,7 +124,7 @@ test.describe("every token", () => {
     }).toPass();
     // The counts are those of the answers, not the saved ones.
     expect(await counts(page)).toEqual([changed, changed].map((all, i) => String(all.filter((row) => (i === 0 ? row.today : row.with_wira)).length)));
-    expect(await counts(page)).not.toEqual(saved);
+    expect(await counts(page)).toEqual(saved.map((count) => String(Number(count) - 1)));
     await expect(live(page).getByRole("status")).toHaveText("Simulated at 18:00 UTC, ledger 66289928, in 8.2 s. Nothing was signed or sent.");
     await expectLayout(page);
     log.expectClean();
