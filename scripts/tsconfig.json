@@ -5,6 +5,6 @@
     "rootDir": "..",
     "outDir": "../dist"
   },
-  "include": ["testnet/*.ts", "../examples/*.ts"],
+  "include": ["testnet/*.ts", "release/*.ts", "../examples/*.ts"],
   "references": [{ "path": "../packages/core" }]
 }

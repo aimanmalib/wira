@@ -41,6 +41,7 @@
     "fork": "cd contracts && WIRA_ROUTES=../../atlas/routes.json cargo test --locked -p fork -- --nocapture",
     "routes": "npm run --silent build && node packages/cli/dist/routes.js",
     "check:numbers": "node packages/cli/dist/check-numbers.js",
+    "pack:cli": "npm run --silent build && node dist/scripts/release/pack.js",
     "gate": "bash scripts/gate.sh",
     "build:web": "npm run --silent build && npm run build --workspace @wira/web"
   },

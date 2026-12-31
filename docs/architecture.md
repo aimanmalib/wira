@@ -40,6 +40,7 @@ flowchart TD
 | `contracts/omnibus-demo` | An address to receive at |
 | `scripts/wallet` | Drives the released wallet in a browser: its send screen, and a payment link |
 | `scripts/testnet` | Deploy and demo on testnet |
+| `scripts/release` | Packs the `wira` command with its measurements into one file, and runs that file from an empty folder |
 | `examples` | Two programs that use the API, and a list of customers for `wira watch` |
 
 Two rules hold it together:

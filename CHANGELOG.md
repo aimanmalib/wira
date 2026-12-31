@@ -32,6 +32,8 @@
 - `docs/examples.md` explains one token for each result step by step, with values that `npm run readme:examples` takes from the
   saved evidence, and the README shows how a verdict is reached in a diagram.
 - `stellar wira …` runs the tool as a plugin of the Stellar CLI, from a clone with `node_modules/.bin` on the `PATH`.
+- `npm run pack:cli` makes one file that holds the command, the packages it uses and the atlas, for use without a clone. It is tested
+  from an empty folder. `npm run gate` does this too.
 - `docs/api.md` shows what the live site answered.
 - A second sample token on testnet shows the change for token teams: `transfer` takes a `MuxedAddress` and its event names
   the id. `npm run compare:testnet` measures the token before and after it. `docs/examples.md` holds the result.

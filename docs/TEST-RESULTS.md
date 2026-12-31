@@ -72,6 +72,7 @@ Besides those in the [README](../README.md#check-each-claim):
 | Many payers pay one account without an id | `npm run demand:fan-in -- --check` | the saved count again, at its own ledgers, in about a minute, while the endpoints keep them (seven days) |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
+| The command runs without a clone, and without the npm registry | `npm run pack:cli` | `9/9` recorded results and one address, from an empty folder, then `dist/wira-1.1.0.tgz` and its sha256 |
 | The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](../README.md#how-to-run) | `wira` in the list |
 | The change makes a token accept and name the id | `npm run compare:testnet` | the first sample token `rejects`, the second `tags_id`, then a payment credited to its id |
 | The site pays a deposit address on testnet | `curl -N -X POST https://wira.sasateguh.com/api/demo/deposit` | one line for each step: `refused`, `address`, then `paid` and `credited` twice, with new transactions |
