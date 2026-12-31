@@ -19,7 +19,7 @@ import { Tally } from "@/components/tally";
 import { WalletNote } from "@/components/wallet-note";
 import { WhoSection } from "@/components/who-section";
 import { Wired } from "@/components/wired";
-import { example, exampleAnswers, payExample, reach, routes, wayOf } from "@/lib/answers";
+import { example, exampleAnswers, payExample, wayOf } from "@/lib/answers";
 import { atlas, buildsFinding, examples, headline, rows, tally, utc } from "@/lib/atlas";
 import { entryOf } from "@/lib/atlas-filter";
 import { recordedDeposit, recordedRun } from "@/lib/recorded-run";
@@ -37,24 +37,24 @@ export default function Home() {
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
       <FontPreload />
-      <div className="grid grid-cols-1 gap-x-14 gap-y-4 pt-2 md:pt-10 md:pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-y-8">
-        <div>
-          <h1 className="text-title">{t("hero.title")}</h1>
-          <p className="mt-2 max-w-measure md:mt-5 md:text-lead">
-            {t("hero.lead")} <span className="max-md:hidden">{t("hero.count", reach(routes))}</span> {t("hero.pick")}
-          </p>
-        </div>
-        <div className="lg:row-span-2">
-          <AddressPanel tokens={exampleAnswers()} picks={site.picks} example={example} payExample={payExample} />
-        </div>
-        <div className="max-lg:mt-4">
-          <Reach />
-          <p className="mt-3">
-            <a href="#film" className="inline-flex min-h-touch items-center font-bold underline">{t("film.link", { seconds: site.film.seconds })}</a>
-          </p>
-        </div>
+      <DepositRun enabled={settings.routerDemo.enabled} recorded={recordedDeposit()} example={site.customer}>
+        <h1 id="page-title" className="text-title">{t("hero.title")}</h1>
+        <p className="mt-2 max-w-measure text-pretty md:mt-5 md:text-lead">{t("hero.lead")}</p>
+      </DepositRun>
+      <DemandSection />
+      <div className="mt-10 md:mt-14">
+        <Reach />
+        <p className="mt-3">
+          <a href="#film" className="inline-flex min-h-touch items-center font-bold underline">{t("film.link", { seconds: site.film.seconds })}</a>
+        </p>
       </div>
-      {settings.routerDemo.enabled && <DepositRun recorded={recordedDeposit()} />}
+      <section id="address" aria-labelledby="address-title" className="mt-section grid scroll-mt-4 grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div>
+          <h2 id="address-title" className="text-heading">{t("pick.title")}</h2>
+          <p className="mt-3 max-w-measure">{t("pick.lead")}</p>
+        </div>
+        <AddressPanel tokens={exampleAnswers()} picks={site.picks} example={example} payExample={payExample} />
+      </section>
       <WalletNote />
 
       <section id="census" aria-labelledby="census-title" className="mt-section grid scroll-mt-4 grid-cols-1 gap-x-14 md:gap-y-6 md:pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
@@ -135,9 +135,7 @@ export default function Home() {
       </section>
 
       <WhoSection />
-      <DemandSection />
-      <RouterSection />
-      {settings.routerDemo.enabled && <RouterRun recorded={recordedRun()} />}
+      <RouterSection>{settings.routerDemo.enabled && <RouterRun recorded={recordedRun()} />}</RouterSection>
       <Wired date={atlas.generated_at.slice(0, 10)} />
     </main>
   );

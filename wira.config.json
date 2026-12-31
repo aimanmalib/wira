@@ -138,10 +138,10 @@
   },
   "routerDemo": {
     "enabled": true,
-    "concurrentRuns": 1,
-    "queue": 3,
-    "runsPerClientPerHour": 3,
-    "runsPerHour": 30,
+    "concurrentRuns": 2,
+    "queue": 6,
+    "runsPerClientPerHour": 6,
+    "runsPerHour": 60,
     "timeoutMs": 60000
   },
   "judge": {

@@ -1,5 +1,6 @@
-import type { Atlas, BuildSummary, Demand, DestinationTotals, Mentions, TokenRecord, Verdict } from "@wira/core";
-import counted from "../../../atlas/demand.json" with { type: "json" };
+import type { Atlas, BuildSummary, CustomTags, DestinationTotals, ExchangePayments, Mentions, TokenRecord, Verdict } from "@wira/core";
+import tags from "../../../atlas/custom-tags.json" with { type: "json" };
+import paid from "../../../atlas/exchanges.json" with { type: "json" };
 import searched from "../../../atlas/github-mentions.json" with { type: "json" };
 import saved from "../../../atlas/mainnet.json" with { type: "json" };
 import { OUTCOMES, type Outcome } from "./outcome";
@@ -7,7 +8,9 @@ import { t } from "./text";
 
 export const atlas = saved as unknown as Atlas;
 
-export const demand = counted as Demand;
+/** Payments into exchange addresses, and the transfers of the custom tokens: how many say which customer they are for. */
+export const exchanges = paid as ExchangePayments;
+export const customTags = tags as CustomTags;
 
 export const mentions = searched as Mentions;
 

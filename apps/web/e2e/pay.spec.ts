@@ -149,7 +149,7 @@ test("the panel gives the link of a customer that can be paid, and a test link f
   await page.goto("/");
   await unfold(page, "input[name=to]");
   await page.getByLabel(en.answer.to).fill(customer.to);
-  await page.getByLabel(en.answer.id).fill("7");
+  await page.locator("#address").getByLabel(en.answer.id).fill("7");
   await page.getByRole("button", { name: en.answer.submit }).click();
   const answer = page.getByTestId("answer");
   await expect(answer.locator("code").last()).toHaveText(new RegExp(`^http://127\\.0\\.0\\.1:\\d+/pay\\?token=${site.picks[0]}&to=${customer.to}&id=7&network=mainnet$`));

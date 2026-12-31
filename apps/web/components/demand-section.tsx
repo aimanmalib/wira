@@ -1,36 +1,35 @@
-import { taggedShare } from "@wira/core";
-import { demand, utc } from "@/lib/atlas";
-import { site } from "@/lib/site";
+import { namedShare, totalPaid } from "@wira/core";
+import { customTags, exchanges } from "@/lib/atlas";
+import { repositoryFile } from "@/lib/site";
 import { t } from "@/lib/text";
-import { Fold } from "./fold";
 
-/** The filled part of a bar has the colour of the id: it is the share of transfers that say whose they are. */
+/** The filled part of a bar has the colour of the id: it is the share of payments that say whose they are. */
 export function DemandSection() {
+  const paid = totalPaid(exchanges.addresses);
+  const bars = [
+    { name: "exchanges", tagged: paid.memo + paid.muxed, payments: paid.received, count: exchanges.addresses.length, share: namedShare(paid) },
+    { name: "custom", tagged: customTags.tagged, payments: customTags.transfers, count: customTags.tokens.length, share: Math.round((customTags.tagged / customTags.transfers) * 1000) / 10 },
+  ];
   return (
     <section id="demand" aria-labelledby="demand-title" className="mt-section scroll-mt-4">
-      <Fold title={t("demand.title")} as="h2" size="text-heading" titleId="demand-title" wideTitle>
-        <p className="md:mt-3 max-w-measure">{t("demand.lead")}</p>
-        <ul className="mt-6 grid gap-8 md:grid-cols-2 md:gap-14">
-          {demand.assets.map((asset) => (
-            <li key={asset.contract}>
-              <p className="flex items-baseline justify-between gap-4 font-bold">
-                <span>{t("demand.row", { tagged: asset.tagged, transfers: asset.transfers, code: asset.code })}</span>
-                <span className="tabular">{taggedShare(asset)}%</span>
-              </p>
-              <div data-meter aria-hidden="true" className="mt-2 h-4 border border-ink bg-panel">
-                <div className="h-full border-r border-ink bg-id" style={{ width: `${(asset.tagged / asset.transfers) * 100}%` }} />
-              </div>
-              <p className="mt-2 text-note text-muted">{t("demand.kinds", asset.kinds)}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 max-w-measure text-note text-muted">
-          {t("demand.measured", { ledger: String(demand.to_ledger), date: utc(demand.generated_at) })}
-        </p>
-        <p className="text-note">
-          <a href={`${site.repo}/blob/main/docs/demand.md`} className="inline-flex min-h-touch items-center underline">{t("demand.method")}</a>
-        </p>
-      </Fold>
+      <h2 id="demand-title" className="max-w-measure text-heading">{t("demand.title")}</h2>
+      <ul className="mt-5 grid gap-x-14 gap-y-5 md:grid-cols-2">
+        {bars.map(({ name, tagged, payments, count, share }) => (
+          <li key={name} data-bar={name} className="flex flex-col justify-end">
+            <p className="flex items-end justify-between gap-4">
+              <span>{t(`demand.${name}`, { tagged, payments, count })}</span>
+              <b className="tabular text-lead">{share}%</b>
+            </p>
+            <div data-meter aria-hidden="true" className="mt-2 h-4 border border-ink bg-panel">
+              {tagged > 0 && <div className="h-full border-r border-ink bg-id" style={{ width: `${(tagged / payments) * 100}%` }} />}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 max-w-measure text-note text-muted">
+        {t("demand.note", { date: exchanges.ledger_closed_at.slice(0, 10) })}{" "}
+        <a href={repositoryFile("docs/demand.md")} className="underline">{t("demand.method")}</a>
+      </p>
     </section>
   );
 }

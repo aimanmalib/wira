@@ -71,6 +71,31 @@ const refusal = async (response: Response) => ({
   wait: Number(response.headers.get("Retry-After")),
 });
 
+describe("the customer number in POST /api/demo/deposit?id=", () => {
+  const ask = async (query: string) => {
+    const ids: (bigint | undefined)[] = [];
+    async function* demo(_: AbortSignal, id?: bigint): AsyncGenerator<DemoStep, void, undefined> {
+      ids.push(id);
+      yield STEPS[0]!;
+    }
+    const service = new DemoRunService(LIMITS, vi.fn());
+    const handle = demoRunHandler({ demo, takesId: true, service, enabled: true, findClient: () => "a" });
+    const response = await handle(new Request(`http://site/api/demo/deposit${query}`, { method: "POST" }));
+    return { ids, status: response.status, body: await response.text() };
+  };
+
+  it.each([["", undefined], ["?id=0", 0n], ["?id=1042", 1042n], ["?id=18446744073709551615", 2n ** 64n - 1n]])("%j runs for that number", async (query, id) => {
+    expect(await ask(query)).toMatchObject({ status: 200, ids: [id] });
+  });
+
+  it.each([
+    ["?id=18446744073709551616", "invalid_id"], ["?id=-1", "invalid_id"], ["?id=", "invalid_id"], ["?id=abc", "invalid_id"],
+    ["?id=7&id=8", "unexpected_input"], ["?id=7&token=C", "unexpected_input"], ["?token=C", "unexpected_input"],
+  ])("%j is refused and starts nothing", async (query, error) => {
+    expect(await ask(query)).toEqual({ status: 400, ids: [], body: JSON.stringify({ error }) });
+  });
+});
+
 describe("POST /api/demo/router", () => {
   it("sends each step as soon as it is done", async () => {
     const { open, runs } = setup();
@@ -90,6 +115,7 @@ describe("POST /api/demo/router", () => {
   it.each([
     ["a body", { body: JSON.stringify({ amount: "1" }) }, ""],
     ["a query", {}, "?token=C"],
+    ["a customer number", {}, "?id=7"],
   ])("answers 400 to %s and starts nothing", async (_, init, query) => {
     const { post, runs, open } = setup({ runsPerClientPerHour: 1 });
     expect(await refusal(await post("a", init, query))).toMatchObject({ status: 400, error: "unexpected_input" });

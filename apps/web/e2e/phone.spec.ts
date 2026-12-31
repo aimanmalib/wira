@@ -22,7 +22,7 @@ test("the closed page is short, and the answers come before the list", async ({ 
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(TALLEST);
-  const tops = await Promise.all(["main", "run", "wallets", "census", "atlas", "who", "router", "run-router", "limits"].map((id) => top(page, id)));
+  const tops = await Promise.all(["main", "run", "demand", "address", "wallets", "census", "atlas", "who", "router", "limits"].map((id) => top(page, id)));
   expect(tops).toEqual(tops.toSorted((a, b) => a - b));
   // The counts are below the first screen, which is about one token and its address.
   await expect(page.getByText(/of the \d+/).locator("visible=true").first()).not.toBeInViewport();

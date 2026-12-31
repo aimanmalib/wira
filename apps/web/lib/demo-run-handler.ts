@@ -1,10 +1,14 @@
 import type { FindClient } from "./client-ip";
+import { customerNumber } from "./customer-number";
 import { RunRefusedError, type Demo, type DemoRunService, type RunRefusal } from "./demo-run-service";
 
-export type RunRejection = RunRefusal | "unexpected_input" | "disabled";
+export type RunRejection = RunRefusal | "unexpected_input" | "invalid_id" | "disabled";
 
 interface Options<Step> {
-  demo: Demo<Step>;
+  /** Runs for the customer number of the visitor, if there is one. */
+  demo: (signal: AbortSignal, id?: bigint) => ReturnType<Demo<Step>>;
+  /** Whether `?id=1042` may choose that number. */
+  takesId?: boolean;
   service: DemoRunService;
   enabled: boolean;
   findClient: FindClient;
@@ -13,16 +17,21 @@ interface Options<Step> {
 /**
  * POST /api/demo/router and POST /api/demo/deposit
  *
- * Takes no input: the scenario is fixed. Answers one JSON object a line, each sent as soon as its step is done.
+ * The scenario is fixed. The deposit demo takes one input, the customer number, as `?id=1042`. Answers one JSON object a
+ * line, each sent as soon as its step is done.
  */
-export function demoRunHandler<Step>({ demo, service, enabled, findClient }: Options<Step>) {
+export function demoRunHandler<Step>({ demo, takesId = false, service, enabled, findClient }: Options<Step>) {
   return async (request: Request): Promise<Response> => {
     if (!enabled) return rejection(404, "disabled");
-    if (new URL(request.url).search !== "" || (await hasBody(request))) return rejection(400, "unexpected_input");
+    const { search, searchParams } = new URL(request.url);
+    const asked = takesId && searchParams.size === 1 ? searchParams.get("id") : null;
+    if ((search !== "" && asked === null) || (await hasBody(request))) return rejection(400, "unexpected_input");
+    const id = asked === null ? undefined : customerNumber(asked);
+    if (id === null) return rejection(400, "invalid_id");
     const visit = new AbortController();
     const leave = () => visit.abort();
     try {
-      const lines = service.start(demo, findClient(request.headers), visit.signal);
+      const lines = service.start((signal) => demo(signal, id), findClient(request.headers), visit.signal);
       request.signal.addEventListener("abort", leave, { once: true });
       if (request.signal.aborted) leave();
       return new Response(stream(lines, leave), {

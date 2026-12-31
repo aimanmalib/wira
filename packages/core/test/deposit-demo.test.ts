@@ -3,7 +3,7 @@ import { Account, Address, Keypair, Networks, SorobanDataBuilder, nativeToScVal 
 import type { Server } from "@stellar/stellar-sdk/rpc";
 import { expect, it } from "vitest";
 import { depositAddress } from "../src/deposit-address.js";
-import { DEPOSIT_ROUNDS, runDepositDemo, type DepositStep } from "../src/deposit-demo.js";
+import { DEPOSIT_ROUNDS, newReceiver, runDepositDemo, type DepositStep } from "../src/deposit-demo.js";
 import { toPlain } from "../src/json.js";
 import { DEMO_AMOUNT, DemoError } from "../src/router-demo.js";
 import { RpcPool } from "../src/rpc.js";
@@ -93,8 +93,8 @@ function testnet(changes: Changes = {}) {
   }
   const config = { timeoutMs: 1, concurrency: 2, retries: 0, backoffMs: 0 };
   const pool = new RpcPool(["https://rpc.example"], config, { connect: () => server as unknown as Server });
-  const start = (signal?: AbortSignal) =>
-    runDepositDemo({ pool, passphrase: Networks.TESTNET, contracts, payer, sweeper, ...(signal ? { signal } : {}) });
+  const start = (signal?: AbortSignal, id?: bigint) =>
+    runDepositDemo({ pool, passphrase: Networks.TESTNET, contracts, payer, sweeper, ...(signal && { signal }), ...(id !== undefined && { id }) });
   return { payer, sweeper, asked, start };
 }
 
@@ -131,6 +131,18 @@ it.each<[string, Changes, string[]]>([
   const steps: DepositStep[] = [];
   await expect(collect(testnet(changes).start(), steps)).rejects.toThrow(DemoError);
   expect(steps.map(({ step }) => step)).toEqual(before);
+});
+
+it.each([0n, 1042n, 2n ** 64n - 1n])("credits the number it was given, %s", async (id) => {
+  const steps = await collect(testnet().start(undefined, id));
+  expect(steps[0]).toMatchObject({ id: String(id) });
+  expect(steps.filter(({ step }) => step === "credited")).toMatchObject([{ id: String(id) }, { id: String(id) }]);
+});
+
+it("a number that was paid before has an unused address with a new receiver", () => {
+  const receivers = [newReceiver(), newReceiver()];
+  for (const receiver of receivers) expect(parseAddress(receiver)).toMatchObject({ kind: "C" });
+  expect(new Set(receivers.map((receiver) => depositAddress(Networks.TESTNET, contracts.factory, receiver, 1042n))).size).toBe(2);
 });
 
 it("sends nothing more once it is stopped", async () => {

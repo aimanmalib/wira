@@ -1,12 +1,21 @@
 import type { Verdict } from "@wira/core/classify";
-import { site, repositoryFile } from "@/lib/site";
+import recorded from "../../../fixtures/wallet/varial-5.55.0.json" with { type: "json" };
+import paid from "../../../docs/images/wallet-paid.png";
+import refused from "../../../docs/images/wallet-refused.png";
+import { explorerUrl, site, repositoryFile } from "@/lib/site";
 import { t } from "@/lib/text";
 import { wallet, walletComparison, walletRows } from "@/lib/wallet";
 import { Fold } from "./fold";
 import { Sign } from "./sign";
 import { TONE } from "./verdict";
 
-/** What one wallet decides from the name of a parameter, drawn with the measured result of each token. */
+/** The part of each picture of the send screen that a reader needs. */
+const SCREENS = [
+  { name: "refused", picture: refused, part: "object-[50%_30%]", tx: null },
+  { name: "paid", picture: paid, part: "object-[50%_12%]", tx: recorded.deposit.sweep_tx },
+] as const;
+
+/** What one wallet did with a payment on testnet, and what it decides from the name of a parameter for each token. */
 export function WalletNote() {
   const compared = walletComparison();
   const { tokens, offered, offeredAndDropped, notOfferedButNamed, acceptsW, namesW } = compared;
@@ -15,7 +24,25 @@ export function WalletNote() {
     <section id="wallets" aria-labelledby="wallets-title" className="mt-section scroll-mt-4" data-testid="wallet">
       <h2 id="wallets-title" className="text-heading">{t("wallet.title")}</h2>
       <p className="mt-3 max-w-measure">{t("wallet.lead", { name, formerly, version, released })}</p>
-      <p className="mt-3 max-w-measure font-bold">{t("wallet.point")}</p>
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-14">
+        {SCREENS.map(({ name: screen, picture, part, tx }) => (
+          <figure key={screen}>
+            <img
+              src={picture.src}
+              width={picture.width}
+              height={picture.height}
+              loading="lazy"
+              alt={t(`wallet.screen.${screen}Alt`)}
+              className={`aspect-[10/6] h-auto w-full md:aspect-[10/7] border-2 border-ink object-cover ${part}`}
+            />
+            <figcaption className="mt-2 text-note">
+              {t(`wallet.screen.${screen}`, { id: recorded.deposit.id })}
+              {tx && <> <a href={explorerUrl("testnet", "tx", tx)} className="underline">{t("run.transaction")}</a></>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-5 max-w-measure font-bold max-md:hidden">{t("wallet.point")}</p>
       <Fold title={t("wallet.rules")} className="mt-5 md:mt-6">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-14">
           <div>

@@ -15,7 +15,7 @@ import { TONE } from "./verdict";
 /** The mock token has 7 decimals. */
 const DECIMALS = 7;
 
-type State<Step> =
+export type RunState<Step> =
   | { phase: "idle" }
   | { phase: "running"; steps: Step[]; ahead: number }
   | { phase: "done"; steps: Step[] }
@@ -36,20 +36,31 @@ interface Props<Step> {
   signs: Record<string, Verdict>;
 }
 
-/** A button that runs a fixed demo on testnet, and its steps as they are done. */
-export function DemoRun<Step>({ id, endpoint, texts, order, recorded, outcome, signs }: Props<Step>) {
-  const [state, setState] = useState<State<Step>>({ phase: "idle" });
+/** The state of a demo with this many steps, and the function that starts a run. */
+export function useRun<Step>(length: number) {
+  const [state, setState] = useState<RunState<Step>>({ phase: "idle" });
   const visit = useRef<AbortController>(null);
   useEffect(() => () => visit.current?.abort(), []);
 
-  const start = async () => {
+  const start = async (endpoint: string) => {
     const { signal } = (visit.current = new AbortController());
     setState({ phase: "running", steps: [], ahead: 0 });
-    for await (const next of follow<Step>(endpoint, order.length, signal)) if (!signal.aborted) setState(next);
+    for await (const next of follow<Step>(endpoint, length, signal)) if (!signal.aborted) setState(next);
   };
+  return { state, start };
+}
 
+/** What to show: the steps so far, or those of the recorded run when this one ended early. */
+export function stepsOf<Step>(state: RunState<Step>, recorded: RecordedRun<Step>): Step[] {
+  if (state.phase === "recorded") return recorded.steps;
+  return state.phase === "running" || state.phase === "done" ? state.steps : [];
+}
+
+/** A button that runs a fixed demo on testnet, and its steps as they are done. */
+export function DemoRun<Step>(props: Props<Step>) {
+  const { id, endpoint, texts, order } = props;
+  const { state, start } = useRun<Step>(order.length);
   const running = state.phase === "running";
-  const steps = state.phase === "recorded" ? recorded.steps : running || state.phase === "done" ? state.steps : [];
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="mt-section scroll-mt-4" data-phase={state.phase}>
       <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
@@ -59,7 +70,7 @@ export function DemoRun<Step>({ id, endpoint, texts, order, recorded, outcome, s
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <button
               type="button"
-              onClick={() => void start()}
+              onClick={() => void start(endpoint)}
               disabled={running}
               className="h-12 shrink-0 rounded-control bg-ink px-5 text-note font-bold text-panel hover:bg-muted disabled:bg-muted max-sm:w-full"
             >
@@ -68,37 +79,46 @@ export function DemoRun<Step>({ id, endpoint, texts, order, recorded, outcome, s
             <p className="text-note font-bold">{t(`${texts}.time`)}</p>
           </div>
           <p className="mt-3 max-w-measure text-note text-muted">{t(`${texts}.label`)}</p>
-          <p role="status" className="mt-5 max-w-measure text-note font-bold">{message(state, texts, order)}</p>
+          <p role="status" className="mt-5 max-w-measure text-note font-bold">{runMessage(state, texts, order)}</p>
         </div>
         {/* On a phone the steps would be a screen of empty boxes before anything has run. */}
         <div className={state.phase === "idle" ? "phone-folded" : ""}>
-          {state.phase === "recorded" && (
-            <p className="border-2 border-b-0 border-ink bg-ink px-4 py-2 text-note font-bold text-panel">
-              {t("run.recorded", { date: recorded.date })}
-            </p>
-          )}
-          <ol aria-label={t(state.phase === "recorded" ? "run.recorded" : "run.listLive", { date: recorded.date })} className="border-2 border-ink bg-panel text-note">
-            {order.map((name, i) => {
-              const found = steps[i];
-              const active = running && state.ahead === 0 && i === steps.length;
-              return (
-                <li key={name} data-run-step={name} data-state={found ? "done" : active ? "active" : "pending"} className="flex gap-3 border-rule px-4 py-3.5 not-last:border-b">
-                  <Mark sign={signs[name]} state={found ? "done" : active ? "active" : "pending"} />
-                  <div className="min-w-0 flex-1 pt-0.5">
-                    <h3 className={found || active ? "" : "text-muted"}>{t(`${texts}.${name}`)}</h3>
-                    {found && <div className="mt-1 text-muted">{outcome(found, state.phase === "recorded")}</div>}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <RunSteps {...props} state={state} />
         </div>
       </div>
     </section>
   );
 }
 
-function message<Step>(state: State<Step>, texts: string, order: string[]): string {
+/** Each step of a run with what it found, or of the recorded run when this one ended early. */
+export function RunSteps<Step>({ texts, order, recorded, outcome, signs, state }: Omit<Props<Step>, "id" | "endpoint"> & { state: RunState<Step> }) {
+  const steps = stepsOf(state, recorded);
+  return (
+    <>
+      {state.phase === "recorded" && (
+        <p className="border-2 border-b-0 border-ink bg-ink px-4 py-2 text-note font-bold text-panel">{t("run.recorded", { date: recorded.date })}</p>
+      )}
+      <ol aria-label={t(state.phase === "recorded" ? "run.recorded" : "run.listLive", { date: recorded.date })} className="border-2 border-ink bg-panel text-note">
+        {order.map((name, i) => {
+          const found = steps[i];
+          const active = state.phase === "running" && state.ahead === 0 && i === steps.length;
+          return (
+            <li key={name} data-run-step={name} data-state={found ? "done" : active ? "active" : "pending"} className="flex gap-3 border-rule px-4 py-3.5 not-last:border-b">
+              <Mark sign={signs[name]} state={found ? "done" : active ? "active" : "pending"} />
+              <div className="min-w-0 flex-1 pt-0.5">
+                <h3 className={found || active ? "" : "text-muted"}>{t(`${texts}.${name}`)}</h3>
+                {found && <div className="mt-1 text-muted">{outcome(found, state.phase === "recorded")}</div>}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
+
+/** One line on how the run is going, or why it ended. */
+export function runMessage<Step>(state: RunState<Step>, texts: string, order: string[]): string {
   switch (state.phase) {
     case "idle":
       return "";
@@ -140,7 +160,7 @@ function Mark({ sign, state }: { sign: Verdict | undefined; state: "pending" | "
 }
 
 /** Starts a run and yields what to show after each line of the answer. */
-async function* follow<Step>(endpoint: string, length: number, signal: AbortSignal): AsyncGenerator<State<Step>> {
+async function* follow<Step>(endpoint: string, length: number, signal: AbortSignal): AsyncGenerator<RunState<Step>> {
   const steps: Step[] = [];
   try {
     const response = await fetch(endpoint, { method: "POST", signal });

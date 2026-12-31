@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
-import { isMeasurementFile, summarizeBuilds, type Atlas, type Demand, type Mentions, type Routes, type SavedMeasurement, type TokenRecord, type Verdict } from "@wira/core";
+import { isMeasurementFile, summarizeBuilds, type Atlas, type CustomTags, type ExchangePayments, type Mentions, type Routes, type SavedMeasurement, type TokenRecord, type Verdict } from "@wira/core";
 
 const repository = join(import.meta.dirname, "..", "..", "..");
 const read = (file: string): unknown => JSON.parse(readFileSync(join(repository, file), "utf8"));
@@ -10,7 +10,8 @@ export const en = read("apps/web/messages/en.json") as typeof import("../message
 export const atlas = read("atlas/mainnet.json") as Atlas;
 export const routes = read("atlas/routes.json") as Routes;
 export const { builds } = summarizeBuilds(atlas, 1);
-export const demand = read("atlas/demand.json") as Demand;
+export const customTags = read("atlas/custom-tags.json") as CustomTags;
+export const exchanges = read("atlas/exchanges.json") as ExchangePayments;
 export const mentions = read("atlas/github-mentions.json") as Mentions;
 
 const recorded = readdirSync(join(repository, "fixtures"))
@@ -29,7 +30,8 @@ export function watch(page: Page) {
   const problems: string[] = [];
   page.on("console", (message) => message.type() === "error" && problems.push(`console: ${message.text()}`));
   page.on("pageerror", (error) => problems.push(`page: ${error.message}`));
-  page.on("requestfailed", (request) => problems.push(`request: ${request.url()}`));
+  // A browser may drop the preview of the film before its end. That it is served is a test of its own.
+  page.on("requestfailed", (request) => !request.url().includes("/film/") && problems.push(`request: ${request.url()}`));
   return { expectClean: () => expect(problems).toEqual([]) };
 }
 
@@ -88,7 +90,7 @@ export async function expectLayout(page: Page) {
 }
 
 /** Answers the POST of a testnet demo from the page itself: each `send` is one line, `end` closes the answer. */
-export async function stubRun(page: Page, endpoint: "/api/demo/router" | "/api/demo/deposit") {
+export async function stubRun(page: Page, endpoint: "/api/demo/router" | `/api/demo/deposit?id=${bigint}`) {
   await page.addInitScript((endpoint) => {
     const real = window.fetch;
     window.fetch = async (input, init) => {

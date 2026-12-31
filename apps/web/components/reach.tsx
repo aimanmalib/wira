@@ -6,7 +6,7 @@ import { Sign } from "./sign";
 export function Reach() {
   const { total, today, withWira } = reach(routes);
   return (
-    <dl className="grid gap-y-5 md:gap-y-7" data-testid="reach">
+    <dl className="grid gap-x-14 gap-y-5 lg:grid-cols-2" data-testid="reach">
       <Row name="today" count={today} total={total} />
       <Row name="withWira" count={withWira} total={total} />
     </dl>

@@ -5,7 +5,7 @@
  * keys stay in memory and are in none of the steps.
  */
 import { randomBytes } from "node:crypto";
-import { Address, Keypair, nativeToScVal } from "@stellar/stellar-sdk/base";
+import { Address, Keypair, nativeToScVal, StrKey } from "@stellar/stellar-sdk/base";
 import type { Api } from "@stellar/stellar-sdk/rpc";
 import { depositAddress } from "./deposit-address.js";
 import { DEMO_AMOUNT, DemoError, idEvent, simulateRefusal, type DemoOptions } from "./router-demo.js";
@@ -21,6 +21,12 @@ export interface DepositContracts {
   /** The base address, where the money ends up. */
   receiver: string;
 }
+
+/**
+ * A receiver that no run had before. A deposit address belongs to one receiver and one number, so a number that people
+ * choose often needs this to get an unused address. The mock token keeps a balance for an address without a contract.
+ */
+export const newReceiver = (): string => StrKey.encodeContract(randomBytes(32));
 
 /** The customer pays the same address this many times. Only the first `sweep` has to deploy the contract there. */
 export const DEPOSIT_ROUNDS = 2;
@@ -42,15 +48,17 @@ export interface DepositDemoOptions extends Omit<DemoOptions, "contracts"> {
   contracts: DepositContracts;
   /** Calls `sweep`. It has no relation to the payer or the receiver. */
   sweeper?: Keypair;
+  /** The number of the customer, from 0 to 2^64 - 1. Without one, each run gets a new one. */
+  id?: bigint;
 }
 
 export async function* runDepositDemo(options: DepositDemoOptions): AsyncGenerator<DepositStep, void, undefined> {
   const { pool, passphrase, contracts, payer = Keypair.random(), sweeper = Keypair.random(), signal } = options;
+  const { id = randomBytes(8).readBigUInt64BE() } = options;
   const { factory, token, receiver } = contracts;
   const customer = new TestnetClient(pool, passphrase, payer, signal);
   const stranger = new TestnetClient(pool, passphrase, sweeper, signal);
   const from = payer.publicKey();
-  const id = randomBytes(8).readBigUInt64BE();
   const to = encodeMuxed(receiver, id);
 
   await Promise.all([customer.fund(), stranger.fund()]);

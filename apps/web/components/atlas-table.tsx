@@ -51,8 +51,8 @@ export function TokenRow({ record, way = null }: { record: TokenRecord; way?: Ro
         </span>
         {way && (
           <span className="max-lg:col-span-full md:max-lg:order-2" data-way={way}>
-            <span className="mr-2 text-small text-muted max-md:mb-0.5 max-md:block lg:sr-only">{t("way.column")}</span>
-            <b>{t(`way.${way}`)}</b>
+            <span className="mr-2 text-small text-muted lg:sr-only">{t("way.column")}</span>
+            <b className="inline-block">{t(`way.${way}`)}</b>
           </span>
         )}
         <Chevron />

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import settings from "../../../wira.config.json" with { type: "json" };
 import { splitMuxed } from "../lib/address";
-import { atlas, buildsFinding, examples, headline, rows, tally } from "../lib/atlas";
+import { atlas, buildsFinding, customTags, examples, headline, rows, tally } from "../lib/atlas";
 import { site } from "../lib/site";
 import { createText, t } from "../lib/text";
 import { walletComparison, walletRows } from "../lib/wallet";
@@ -114,6 +114,13 @@ describe("public sources", () => {
     const tokens = atlas.tokens.filter(({ name, label }) => label?.project === site.platform.project || name?.startsWith(`${site.platform.project} `));
     expect(tokens.length).toBeGreaterThan(0);
     for (const { verdict } of tokens) expect([verdict.w, verdict.m].every((one) => one === "rejects" || one === "rejects_static")).toBe(true);
+  });
+});
+
+describe("the share of payments into exchanges", () => {
+  it("stands next to the sentence that no exchange address received one of the tokens", () => {
+    const note = t("demand.note", { date: "2026-12-31" });
+    expect(note).toContain(`None of them received one of the ${customTags.tokens.length} tokens in 100,000 ledgers.`);
   });
 });
 

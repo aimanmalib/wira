@@ -15,7 +15,8 @@ const CONTRACTS = [
   { name: "router.receiverId", ...receiver },
 ];
 
-export function RouterSection() {
+/** `children` is the run on testnet. A phone folds it with the rest. */
+export function RouterSection({ children }: { children: ReactNode }) {
   return (
     <section id="router" aria-labelledby="router-title" className="mt-section scroll-mt-4">
       <Fold title={t("router.title")} as="h2" size="text-heading" titleId="router-title" wideTitle>
@@ -43,6 +44,7 @@ export function RouterSection() {
             </div>
           ))}
         </dl>
+        {children}
       </Fold>
     </section>
   );

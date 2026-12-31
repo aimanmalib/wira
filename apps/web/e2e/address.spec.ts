@@ -16,21 +16,20 @@ const pick = (page: Page, contract: string) => page.getByLabel(en.answer.token, 
 
 async function own(page: Page, { to, id } = OWN) {
   await unfold(page, "input[name=to]");
-  await page.getByLabel(en.answer.to).fill(to);
-  await page.getByLabel(en.answer.id).fill(id);
+  await panel(page).getByLabel(en.answer.to).fill(to);
+  await panel(page).getByLabel(en.answer.id).fill(id);
   await page.getByRole("button", { name: en.answer.submit }).click();
 }
 
-test("the first screen answers for the first token before anything is pressed", async ({ page }) => {
+test("the panel answers for the first token before anything is pressed", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.hero.title);
-  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+  await page.locator("#address").scrollIntoViewIfNeeded();
   await expect(panel(page)).toHaveAttribute("data-token", direct);
   const address = page.getByTestId("address");
   await expect(address).toHaveText(encodeMuxed(atlas.probe.account, BigInt(atlas.probe.id)));
   const reason = answer(page).getByText("The token names the id of this M address");
-  for (const part of [answer(page).locator("[data-route=direct] > p").first(), address, reason]) await expect(part).toBeInViewport({ ratio: 1 });
+  for (const part of [answer(page).locator("[data-route=direct] > p").first(), address, reason]) await expect(part).toBeVisible();
   await expect(answer(page)).toContainText(en.answer.example);
   await expect(answer(page).getByRole("button")).toHaveCount(0);
   await expectLayout(page);
@@ -128,8 +127,8 @@ test("a wrong address or number is explained next to the field, and nothing is g
   ] as const) {
     await own(page, customer);
     await expect(answer(page)).toHaveText(message);
-    await expect(page.getByLabel(label)).toBeFocused();
-    await expect(page.getByLabel(label)).toHaveAttribute("aria-invalid", "true");
+    await expect(panel(page).getByLabel(label)).toBeFocused();
+    await expect(panel(page).getByLabel(label)).toHaveAttribute("aria-invalid", "true");
   }
   await page.route("**/api/address?*", (route) => route.abort());
   await own(page);

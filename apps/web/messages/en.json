@@ -18,14 +18,30 @@
     "dark": "Dark colours"
   },
   "hero": {
+    "title": "Whose payment is this?",
+    "lead": "An exchange takes everyone's deposits at one address, and a memo says who paid. A payment in a custom token has no memo. Wira gives each customer an address of their own."
+  },
+  "book": {
+    "title": "What the exchange sees",
+    "number": "Your customer number",
+    "pay": "Pay on testnet",
+    "time": "About 30 seconds, no wallet.",
+    "label": "Testnet only, not audited. The token is a mock with no value, and the exchange is a new test address.",
+    "shared": "Everyone pays one address",
+    "sharedNote": "The money is there. Nothing says whose it is.",
+    "own": "Each customer has an address",
+    "ownNote": "Pay with your number and it shows up here.",
+    "from": "{amount} WMOCK from customer",
+    "paid": "Paid just now.",
+    "steps": "Each step, with its transactions"
+  },
+  "pick": {
     "title": "Which address should your customer pay?",
-    "lead": "A deposit address with a customer id works only if the token keeps the id.",
-    "count": "On Stellar mainnet {today} of the {total} active custom tokens do.",
-    "pick": "Pick a token and see which kind of address works."
+    "lead": "An address with a customer number inside works only if the token keeps the number. Pick a token and see which kind of address works."
   },
   "reach": {
     "today": "of the {total} name the customer today.",
-    "todayNote": "Paid to an M or W address, measured on mainnet.",
+    "todayNote": "Simulated payments to an M or W address on mainnet.",
     "withWira": "of the {total} with Wira, tested, not sent.",
     "withWiraNote": "A test on the real token code and balances, with the signature of the payer assumed. The contracts are on testnet and not audited."
   },
@@ -82,7 +98,7 @@
     }
   },
   "way": {
-    "column": "Way to pay an id, tested",
+    "column": "Way to pay, tested",
     "direct": "M or W address",
     "deposit": "Twin or plain address",
     "router": "Twin of the token",
@@ -196,7 +212,7 @@
   },
   "atlas": {
     "title": "The atlas",
-    "lead": "These are the custom tokens that moved between ledger {from} and ledger {to}. Most of them are small: {small} of the {total} had fewer than {below} transfers, and the table shows the number for each. The tokens that refuse both kinds of address emitted {share}% of the custom-token transfers counted. Open a row for its evidence and a page you can share.",
+    "lead": "The custom tokens that moved between ledger {from} and ledger {to}. {small} of the {total} had fewer than {below} transfers. The tokens that refuse both kinds of address emitted {share}% of the transfers counted. Open a row for its evidence and a page you can share.",
     "note": "This is a compatibility note. A token that takes only plain addresses works as designed, and accepting an id is a choice of each token team.",
     "token": "Token",
     "transfers": "Transfers",
@@ -441,14 +457,9 @@
     "visitor_limit": "You have used your runs for this hour. The next one is possible at {time}.",
     "site_limit": "This site has used its runs for this hour. The next one is possible at {time}.",
     "deposit": {
-      "title": "Pay a deposit address on testnet",
-      "lead": "One customer gets a plain address. It is computed from the address of the recipient and the customer number, and it can be paid before anything exists there. Then a third account moves the money to the recipient, and the event names the customer.",
-      "button": "Run it on testnet",
-      "time": "About 40 seconds, no wallet.",
-      "label": "Testnet only, not audited. The token is a mock, written to refuse W addresses, and has no value. The amount and the recipient are fixed.",
       "done": "Finished. Both payments arrived, and each event names the customer.",
       "funded": "Create a customer and a third account",
-      "fundedNote": "Friendbot gave both test XLM for fees, and the customer minted {amount} WMOCK. The W address of this customer, with a new id:",
+      "fundedNote": "Friendbot gave both test XLM for fees, and the customer minted {amount} WMOCK. The W address of this customer, with the number inside:",
       "refused": "Try the W address",
       "refusedEarlier": "Refused in simulation at ledger {ledger}, on {date}. The plain address was accepted.",
       "address": "Compute the plain address of this customer",
@@ -503,7 +514,13 @@
   },
   "wallet": {
     "title": "What a wallet does today",
-    "lead": "{name} (formerly {formerly}) is the wallet built by the Stellar Development Foundation. I read the source of release {version}, dated {released}, next to the measurements on this page. Then I used its send screen on testnet: it paid a plain deposit address, and it could not pay the twin of a token.",
+    "lead": "{name} (formerly {formerly}) is the wallet built by the Stellar Development Foundation. This is its send screen on testnet, release {version} of {released}, with a token that refuses customer numbers. It could not pay the twin of a token.",
+    "screen": {
+      "refused": "With the customer number inside the address, the wallet stops.",
+      "refusedAlt": "The send screen says: Muxed address not supported. This token does not support muxed address (M-) as a target destination.",
+      "paid": "It pays the plain address of customer {id}, and the event names {id}.",
+      "paidAlt": "The send screen says: Sent! 1.5 WMOCK was sent to CBXJ…4UMR."
+    },
     "rules": "Both rules, next to each result",
     "nameTitle": "M addresses and memos",
     "name": "The wallet looks for a parameter named {parameter}. {offered} of the {tokens} custom tokens have one. {dropped} of the {offered} leave the id out of the event, so the money arrives without a name. {named} tokens without that name do keep the id.",
@@ -519,11 +536,10 @@
     "point": "A name in the interface cannot say what a contract does with the id. A simulation of the payment can."
   },
   "demand": {
-    "title": "How many transfers carry a deposit tag",
-    "lead": "A deposit tag tells the receiver whose payment it is. It is a memo, or the id inside a muxed address. XLM and USDC can carry both. A custom token moves only by contract call, which has no memo, so its tag has to be in the address.",
-    "row": "{tagged} of the last {transfers} {code} transfers",
-    "kinds": "Text memo: {string}. Number (muxed id or memo): {u64}. Hash memo: {bytes}.",
-    "measured": "Read back from ledger {ledger}, {date}. A tag is not always a customer deposit: senders also write notes in memos.",
+    "title": "Exchanges rely on memos. Custom tokens have none.",
+    "exchanges": "{tagged} of the latest {payments} payments into {count} exchange addresses carried a memo or a customer number.",
+    "custom": "{tagged} of {payments} transfers of {count} custom tokens carried a customer number.",
+    "note": "Read on {date}. A public directory says that these addresses ask for a memo, so a high share is expected. None of them received one of the 35 tokens in 100,000 ledgers. No exchange took part.",
     "method": "How this was counted"
   },
   "evidence": {

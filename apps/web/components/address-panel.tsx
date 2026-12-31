@@ -286,7 +286,7 @@ function Payable({ address, muxed = false, customer: { to, id }, own }: Shown & 
   return (
     <div className="mt-2">
       {own ? <CopyCommand command={address} label={t("answer.copy")} /> : (
-        <p className="font-mono text-note break-all" data-testid="address">{muxed ? <MuxedAddress>{address}</MuxedAddress> : address}</p>
+        <p className="font-mono text-note break-all text-balance" data-testid="address">{muxed ? <MuxedAddress>{address}</MuxedAddress> : address}</p>
       )}
       <p className="mt-1 text-note text-muted">
         {!own && <b className="text-ink">{t("answer.example")} </b>}

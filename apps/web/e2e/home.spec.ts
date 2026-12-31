@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { atlas, builds, demand, en, expectLayout, followMenu, mentions, openEverything, recordWith, unfold, watch } from "./helpers";
+import { totalPaid } from "@wira/core";
+import { atlas, builds, customTags, en, exchanges, expectLayout, followMenu, mentions, openEverything, recordWith, unfold, watch } from "./helpers";
 import site from "../site.config.json" with { type: "json" };
 
 const NARROW = { width: 320, height: 640 };
@@ -156,17 +157,17 @@ test("the menu leads to who needs it, with a next step for each reader and the s
   log.expectClean();
 });
 
-test("the share of tagged transfers is drawn as wide as it is", async ({ page }) => {
+test("the share of payments that name a customer is drawn as wide as it is", async ({ page }) => {
   await page.goto("/");
-  await unfold(page, "#demand li");
-  const rows = page.locator("#demand li");
-  await expect(rows).toHaveCount(demand.assets.length);
-  for (const [i, { code, tagged, transfers }] of demand.assets.entries()) {
-    const text = `${tagged.toLocaleString("en-US")} of the last ${transfers.toLocaleString("en-US")} ${code} transfers`;
-    await expect(rows.nth(i)).toContainText(text);
-    const drawn = await rows.nth(i).locator("[data-meter]").evaluate((bar) => bar.firstElementChild!.getBoundingClientRect().width / bar.clientWidth);
-    expect(drawn).toBeCloseTo(tagged / transfers, 2);
+  const paid = totalPaid(exchanges.addresses);
+  for (const [name, tagged, payments] of [["exchanges", paid.memo + paid.muxed, paid.received], ["custom", customTags.tagged, customTags.transfers]] as const) {
+    const row = page.locator(`#demand [data-bar=${name}]`);
+    await expect(row).toContainText(tagged.toLocaleString("en-US"));
+    await expect(row).toContainText(payments.toLocaleString("en-US"));
+    const drawn = await row.locator("[data-meter]").evaluate((bar) => (bar.firstElementChild?.getBoundingClientRect().width ?? 0) / bar.clientWidth);
+    expect(drawn).toBeCloseTo(tagged / payments, 2);
   }
+  await expect(page.locator("#demand")).toContainText(`received one of the ${customTags.tokens.length} tokens`);
 });
 
 test("a check shows both verdicts, the ledger and the evidence", async ({ page }) => {

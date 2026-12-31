@@ -54,10 +54,11 @@ What Wira does not do, and what its results do not say.
 - The sample token after the change is a mock too, and not audited. It has no allowances and no burn, so it shows the
   change and is not a token to copy.
 - The demo pays a mock token. No third-party token was paid through the router.
-- **The two buttons on the site run fixed payments on testnet.** One pays a deposit address, the other pays through the
-  router. The server signs with test keys that it makes for the run and does not save. You cannot choose the token, the amount or the recipient.
-- The buttons share an hourly limit for each visitor and for the site, and one run at a time. When friendbot or testnet does
-  not answer, the page shows an earlier run, labelled "Recorded run" with its date.
+- **The two buttons on the site run set payments on testnet.** One pays a deposit address for a customer number that you choose, the other
+  pays through the router. The server signs with test keys that it makes for the run and does not save. You cannot choose the token, the
+  amount or the recipient. The recipient of a deposit run is a new address that nobody holds.
+- The buttons share an hourly limit for each visitor and for the site, and two runs at a time. When friendbot or testnet does
+  not answer, the page shows an earlier run, with its own number, labelled "Recorded run" with its date.
 - Testnet is reset from time to time. After that the links stop working, and `deployments/testnet-evidence/` keeps the
   recorded answers.
 

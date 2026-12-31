@@ -10,7 +10,7 @@
   --size-note: 0.9063rem;
   --size-small: 0.8125rem;
   --space-unit: 0.25rem;
-  --space-section: clamp(3.5rem, calc(2.7571rem + 3.0476vw), 5.5rem);
+  --space-section: clamp(2.5rem, calc(1.3857rem + 4.5714vw), 5.5rem);
   --page-width: 77.5rem;
   --measure: 41.25rem;
   --touch: 2.75rem;

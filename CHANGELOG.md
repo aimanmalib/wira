@@ -8,6 +8,8 @@
   `schema` 2.
 - `wira demand` counts how many of the latest XLM and USDC transfers carry a deposit tag (memo or muxed id). The result is
   in `docs/demand.md`, in the README and on the site.
+- The first screen asks whose payment it is and pays on testnet with a customer number that the visitor types. `POST /api/demo/deposit`
+  takes that number as `?id=`. The panel that answers for one token comes after it.
 - `npm run demand:exchanges` counts how many of the latest payments into exchange addresses carry a memo or a muxed id, at one
   ledger, and `-- --check` repeats the count. The result is `atlas/exchanges.json`, in `docs/demand.md` and in the README.
 - The README and the site say who needs this, with one thing to do for each reader. `npm run demand:github` counts the
