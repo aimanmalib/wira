@@ -497,7 +497,7 @@
     "walletDo": "Check the token before the payer signs, and warn when the payment would fail or arrive without its id.",
     "walletLink": "Ask from your wallet",
     "token": "Token teams",
-    "tokenDo": "Measure your own contract with one command. If you can upgrade it, the change is one type and one event field: the destination becomes a MuxedAddress, and the event names the id.",
+    "tokenDo": "Measure your own contract with one command. If you can upgrade it, the change is one type, one name and one event field: to_muxed: MuxedAddress, and an event that names the id.",
     "tokenCommand": "./wira check <your token contract>",
     "tokenLink": "See the change, before and after",
     "vault": "Teams building deposit vaults on W addresses",
@@ -621,7 +621,7 @@
   "fix": {
     "metaTitle": "{name}: the change that lets a Stellar token carry the id",
     "metaDescription": "The change that lets a Soroban token take a payment to an M or W address and name the id, measured on testnet before and after.",
-    "title": "Fix your token: one type, one event",
+    "title": "Fix your token: one type, one name, one event",
     "lead": "For a team whose token refuses an M or W address, or drops the id, and that can upgrade its contract. This change was made to a mock token on testnet and measured before and after.",
     "choice": "A token that takes only plain addresses works as designed. Whether to change it is the choice of its team.",
     "before": "Before the change",
@@ -631,6 +631,8 @@
     "answers": "All recorded answers",
     "paid": "A payment with an id was then sent straight to the second token, and its event names the id.",
     "paidLink": "See the transaction on testnet",
+    "wallet": "{wallet} {version} then paid the second token to an M address from its send screen, and the event names customer {id}.",
+    "walletLink": "See that payment",
     "change": "The change",
     "changeLead": "This is the difference between the two contracts. Their names, symbols, opening comments and unit tests differ too, and are left out here.",
     "hunkLabel": "Change at line {line} of the new contract",
@@ -639,10 +641,12 @@
     "hunk": {
       "import": "The import adds MuxedAddress.",
       "event": "A second event carries the id. It has the same name and topics as the first. SEP-41 allows both forms.",
-      "signature": "The destination of transfer becomes a MuxedAddress.",
+      "signature": "The destination of transfer becomes a MuxedAddress, and its name becomes to_muxed.",
       "body": "The function splits the destination. The balance goes to the base address, and the event names the id if there is one."
     },
-    "drops": "If your token already takes a MuxedAddress and drops the id, only the event is missing.",
+    "nameRule": "Call the parameter {parameter}. {wallet} offers a customer number only when it finds that name.",
+    "nameRuleLink": "The rule in its source",
+    "drops": "If your token already takes a MuxedAddress and drops the id, the event is missing, and the name if it is another one.",
     "other": "An allow list, a fee or a hook that uses the destination needs the base address, to.address(). In SEP-41, transfer_from keeps a plain address, so nothing changes there.",
     "callers": "What changes for existing callers",
     "caller": {
@@ -659,7 +663,7 @@
       "indexer": "A payment with an id has a map as its data, not a bare amount. The indexer has to read both forms.",
       "payer": "The authorization covers the muxed address with its id, so nobody else can change the id. A wallet rule that reads the destination has to know that type too.",
       "balances": "They stay under the base address. Ids have no balances of their own, and the sample changes no stored data.",
-      "clients": "The spec of transfer changes, so generate them again. In Rust, a call with a plain address still compiles."
+      "clients": "The spec of transfer changes, so generate them again. In Rust, a call with a plain address still compiles. A client that passes arguments by name says to_muxed where it said to."
     },
     "test": "Test it before and after",
     "testLead": "Clone the repository and run npm ci && npm run build. Checks only simulate, so they send nothing.",
@@ -668,7 +672,7 @@
     "unit": "Test the changed contract",
     "unitDo": "Start from the tests of the sample. They hold both events, the balances and the authorization. This needs Rust.",
     "build": "Read the build before you deploy it",
-    "buildDo": "This needs no network. The exit code is 0 when transfer takes M and W addresses, and 1 when it refuses them. It reads the declared type only, so the next step shows whether the id is kept.",
+    "buildDo": "This needs no network. The exit code is 0 when transfer takes M and W addresses, and 1 when it refuses them. It reads the declared type and the name only, so the next step shows whether the id is kept.",
     "testnet": "Deploy to testnet and measure that",
     "testnetDo": "Mint a few tokens to an address first. For the second sample the exit code is 0, because it accepts the payment and names the id.",
     "mainnet": "Measure once more after the upgrade",

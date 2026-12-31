@@ -22,6 +22,7 @@ import { creditedEvent } from "@wira/core/deposit-demo";
 import { TestnetClient } from "../../packages/core/dist/testnet-client.js";
 import { loadConfig, loadDeployment, saveEvidence } from "../../dist/scripts/testnet/files.js";
 import { openWallet, unpackWallet } from "./browser.mjs";
+import { FAILED, sendScreen } from "./send-screen.mjs";
 
 const FIXTURE = "fixtures/wallet/varial-5.55.0.json";
 const SYMBOL = "WMOCK";
@@ -30,7 +31,6 @@ const AMOUNT_UNITS = 15_000_000n;
 const MINTED = 1_000_000_000n;
 /** The customer number that each payment is for. */
 const ID = "1042";
-const FAILED = "Failed to fetch your transaction details";
 
 const { values } = parseArgs({ options: { out: { type: "string" }, record: { type: "boolean" } } });
 if (!values.out) {
@@ -60,64 +60,16 @@ async function capture(page, name) {
   await page.screenshot({ path: join(out, `${String(++shots).padStart(2, "0")}-${name}.png`) });
 }
 
-async function addToken({ page, home }, name, contract) {
-  step = `${name}: add the token`;
-  await page.goto(`${home}#/`);
-  await page.getByTestId("add-token-btn").click();
-  await page.getByTestId("search-asset-input").fill(contract);
-  await page.getByTestId("ManageAssetRowButton").first().click();
-  await page.getByTestId("ToggleToken__asset-add-remove").waitFor();
-  await page.waitForTimeout(500);
-  await capture(page, `${name}-add`);
-  await page.getByRole("button", { name: "Confirm" }).click();
-  await page.getByTestId("ToggleToken__asset-add-remove").waitFor({ state: "hidden" });
-}
-
-/** The send screen of one token, with a destination and an amount. */
-async function prepare({ page, home }, name, contract, to) {
-  step = `${name}: balance`;
-  await page.goto(`${home}#/`);
-  const price = page.getByTestId(`asset-price-delta-${SYMBOL}:${contract}`);
-  await page.getByTestId("account-assets-item").filter({ has: price }).click();
-  await page.getByTestId("asset-detail-send-button").click();
-  step = `${name}: destination`;
-  await page.getByTestId("send-to-input").fill(to);
-  await page.getByText("Continue").click();
-  step = `${name}: amount`;
-  await page.getByTestId("send-amount-amount-input").fill(AMOUNT);
-}
-
-/** The wallet asks its server to simulate the transfer. This is that request with the amount that was typed, and the answer. */
-async function simulation({ context }) {
-  const answer = await context.waitForEvent("response", {
-    predicate: (response) =>
-      response.url().endsWith("/simulate-token-transfer") &&
-      String(response.request().postDataJSON()?.params?.amount) === String(AMOUNT_UNITS),
-  });
-  const { params } = answer.request().postDataJSON();
-  return { asked_to: params.destination, status: answer.status(), answer: answer.ok() ? null : (await answer.json()).message };
-}
-
-/**
- * As soon as there is a destination, the wallet asks for the fee with an amount of 0, and both contracts refuse 0. Its send
- * settings ask again with the amount that was typed. Saving a memo does that too.
- */
-async function askAgain({ page }) {
-  await page.getByText(FAILED).waitFor();
-  await page.getByTestId("send-amount-btn-fee").click();
-}
-
 /** The twin, which the wallet accepts for this destination and its server does not. Nothing is signed. */
-async function sendTwin(opened, name, to, memo) {
-  const { page } = opened;
-  await prepare(opened, name, twin, to);
-  const asked = simulation(opened);
+async function sendTwin(send, page, name, to, memo) {
+  await send.prepare(name, twin, to);
+  const asked = send.simulation();
   if (memo) {
     await page.getByTestId("send-amount-btn-memo").click();
     await page.getByTestId("edit-memo-input").fill(memo);
     await page.getByTestId("edit-memo-input").press("Enter");
   } else {
-    await askAgain(opened);
+    await send.askAgain();
   }
   const { asked_to, status, answer } = await asked;
   if (status === 200) throw new Error("the server of the wallet prepared the payment, which it did not do before");
@@ -131,46 +83,15 @@ async function sendTwin(opened, name, to, memo) {
 }
 
 /** The token itself to the deposit address of the customer, signed and sent by the wallet. */
-async function payDeposit(opened, payer) {
-  const { page } = opened;
-  await prepare(opened, "deposit", token, deposit);
-  await askAgain(opened);
-  await page.getByRole("button", { name: "Cancel" }).click();
-  await page.getByTestId("send-amount-fee-display").filter({ hasText: /[0-9] XLM/ }).waitFor();
-  await page.waitForTimeout(800);
-  await capture(page, "deposit-amount");
-  const before = await latestHash(payer);
-  await page.getByTestId("send-amount-btn-continue").click();
-  step = "deposit: review";
-  const submit = page.getByTestId("SubmitAction");
-  await submit.waitFor();
-  await page.waitForTimeout(800);
-  await capture(page, "deposit-review");
-  step = "deposit: sign and send";
-  await submit.click();
-  let tx = before;
-  for (let tries = 0; tx === before && tries < 45; tries++) {
-    await page.waitForTimeout(1000);
-    tx = await latestHash(payer);
-  }
-  if (tx === before) throw new Error("no transaction of this account reached the network");
-  await page.getByText("Sent!").waitFor();
-  await page.waitForTimeout(800);
-  await capture(page, "deposit-sent");
-  const answer = await pool.call("getTransaction", (server) => server.getTransaction(tx));
-  if (answer.status !== "SUCCESS") throw new Error(`transaction ${tx}: ${answer.status}`);
-  show("deposit", tx);
-  return { tx, ledger: answer.ledger };
+async function payDeposit(send, payer) {
+  await send.prepare("deposit", token, deposit);
+  await send.askAgain();
+  const paid = await send.sign("deposit", payer, pool);
+  show("deposit", paid.tx);
+  return paid;
 }
 
 const sweep = (client) => client.call(factory, "sweep", new Address(token).toScVal(), new Address(customer).toScVal());
-
-async function latestHash(account) {
-  const url = `https://horizon-testnet.stellar.org/accounts/${account}/transactions?order=desc&limit=1`;
-  const answer = await fetch(url, { signal: AbortSignal.timeout(15_000) });
-  if (!answer.ok) throw new Error(`Horizon answered ${answer.status}`);
-  return (await answer.json())._embedded.records[0]?.hash;
-}
 
 const folder = mkdtempSync(join(tmpdir(), "wira-wallet-"));
 try {
@@ -190,10 +111,11 @@ try {
   if (scValToNative(await minter.read(token, "balance", new Address(deposit).toScVal())) > 0n) await sweep(minter);
 
   const opened = await openWallet(extension, words, (name) => (step = name));
+  const send = sendScreen(opened, { symbol: SYMBOL, amount: AMOUNT, units: AMOUNT_UNITS, capture, onStep: (name) => (step = name) });
   let refused, muxed, memo, paid;
   try {
-    await addToken(opened, "token", token);
-    await prepare(opened, "token", token, customer);
+    await send.addToken("token", token);
+    await send.prepare("token", token, customer);
     const banner = opened.page.getByTestId("send-amount-muxed-banner");
     const text = (await banner.innerText()).split("\n").at(-1).trim();
     await opened.page.waitForTimeout(800);
@@ -201,10 +123,10 @@ try {
     if (await opened.page.getByTestId("send-amount-btn-continue").isEnabled()) throw new Error("the wallet would send the token itself");
     refused = { contract: token, to: customer, text };
     show("token", text);
-    paid = await payDeposit(opened, payer);
-    await addToken(opened, "twin", twin);
-    muxed = await sendTwin(opened, "twin-muxed", customer);
-    memo = await sendTwin(opened, "twin-memo", receiver, ID);
+    paid = await payDeposit(send, payer);
+    await send.addToken("twin", twin);
+    muxed = await sendTwin(send, opened.page, "twin-muxed", customer);
+    memo = await sendTwin(send, opened.page, "twin-memo", receiver, ID);
   } finally {
     await opened.context.close();
   }
@@ -244,9 +166,10 @@ try {
         sweep_ledger: swept.ledger,
       },
     };
-    // The payment from the pay page is a run of its own: scripts/wallet/pay-page.mjs.
-    const { page } = existsSync(FIXTURE) ? JSON.parse(readFileSync(FIXTURE, "utf8")) : {};
+    // The payment from the pay page and that of the changed token are runs of their own: pay-page.mjs and changed-token.mjs.
+    const { page, fixed } = existsSync(FIXTURE) ? JSON.parse(readFileSync(FIXTURE, "utf8")) : {};
     if (page) run.page = page;
+    if (fixed) run.fixed = fixed;
     mkdirSync("fixtures/wallet", { recursive: true });
     writeFileSync(FIXTURE, `${JSON.stringify(run, null, 2)}\n`);
     console.log(`Recorded in ${FIXTURE}.`);

@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import deployment from "../../../deployments/testnet.json" with { type: "json" };
-import { HUNK_NOTES, samples } from "../lib/fix";
+import { fromWallet, HUNK_NOTES, samples } from "../lib/fix";
 import { sampleChange, SAMPLES } from "@wira/core/source-change";
 import { t } from "../lib/text";
+import { wallet } from "../lib/wallet";
 
 const root = new URL("../../../", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -23,6 +24,17 @@ describe("the page for token teams", () => {
     const [before, after] = samples.map(({ saved }) => saved.record);
     expect(before).toMatchObject({ contract: deployment.sample_token.contract, verdict: { w: "rejects", m: "rejects" } });
     expect(after).toMatchObject({ contract: deployment.sample_muxed_token.contract, verdict: { w: "tags_id", m: "tags_id" } });
+  });
+
+  it("names the parameter that the wallet looks for, as the changed contract does", () => {
+    const signature = sampleChange(read).flatMap(({ lines }) => lines).find(({ kind, text }) => kind === "added" && text.includes("pub fn transfer("))!;
+    expect(signature.text).toContain(` ${wallet.parameter}: MuxedAddress`);
+    expect(t("fix.nameRule", { wallet: wallet.name, parameter: wallet.parameter })).toMatch(new RegExp(`^Call the parameter ${wallet.parameter}\\. ${wallet.name} `));
+    expect(t("fix.hunk.signature")).toContain(wallet.parameter);
+  });
+
+  it("links the payment that the wallet made with the second token", () => {
+    expect(fromWallet.contract).toBe(deployment.sample_muxed_token.contract);
   });
 
   it("names a build that is in the repository", () => {

@@ -8,7 +8,7 @@ Deployer: `GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ`
 |---|---|
 | Router | [`CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G`](https://stellar.expert/explorer/testnet/contract/CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G) |
 | Sample token (mock, `WMOCK`) | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) |
-| Sample token after the change (mock, `WMOCKM`) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
+| Sample token after the change (mock, `WMOCKM`) | [`CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W`](https://stellar.expert/explorer/testnet/contract/CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W) |
 | Deposit factory | [`CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL`](https://stellar.expert/explorer/testnet/contract/CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL) |
 | Twin factory | [`CBMBKTEL4G4CDGBWEZ7HK2TPGTZAQSMDBZKIOJKG3S2DSW6JG77SYOMT`](https://stellar.expert/explorer/testnet/contract/CBMBKTEL4G4CDGBWEZ7HK2TPGTZAQSMDBZKIOJKG3S2DSW6JG77SYOMT) |
 | Twin of the sample token | [`CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH`](https://stellar.expert/explorer/testnet/contract/CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH) |
@@ -20,7 +20,7 @@ The sample tokens are fixtures written for this demo. They have no value and any
 |---|---|
 | `router.wasm` | `f60c378a68f500c92ffad2c4f81a7c50107821415d89704866aa2c397db23659` |
 | `sample_legacy_token.wasm` | `e9960d73efd1002fccfaae4aa5429a0f2004875170cc063fd553bae4d90e69c3` |
-| `sample_muxed_token.wasm` | `06a2a5b67cefd4f68d9d9c95a801f46b8acecb5601c0a7d76979d2fe68d13e0e` |
+| `sample_muxed_token.wasm` | `0c61571dc6bb5de4ba266127bd40113bdacbaf18b723dbcc73e25530bad4e9fe` |
 | `deposit_factory.wasm` | `2c9102675a265ec0fdeec3a3a702e62ee4a5d7ed4227612f0f74d779b3d60efa` |
 | `deposit.wasm`, which the factory deploys at each deposit address | `698336153acbc9499e2f362b5eaa73ed53f6d65cb593671ca4bef07de0011bd8` |
 | `twin_factory.wasm` | `060044d8dcdf62ea90bfc45129b9756bcfa68a0e2f8aeaa2e297f2e72105cc84` |
@@ -33,8 +33,8 @@ The sample tokens are fixtures written for this demo. They have no value and any
 | Router: create contract | [`e08b927b6d72900eb3b6d552a761b7ffb60952cb722faf8d6832e332e0e9435a`](https://stellar.expert/explorer/testnet/tx/e08b927b6d72900eb3b6d552a761b7ffb60952cb722faf8d6832e332e0e9435a) |
 | Sample token: upload code | [`f4a51fbcf06c3ad31a63f9e323796e1b441fd07a51fedc4057047e65b5a454d1`](https://stellar.expert/explorer/testnet/tx/f4a51fbcf06c3ad31a63f9e323796e1b441fd07a51fedc4057047e65b5a454d1) |
 | Sample token: create contract | [`67ff9f58b60f1934d095496986a5eef435f6d88c0bded0c9739a3b8921c1fca8`](https://stellar.expert/explorer/testnet/tx/67ff9f58b60f1934d095496986a5eef435f6d88c0bded0c9739a3b8921c1fca8) |
-| Sample token after the change: upload code | [`2485c55032ab3384204f574fc3d0f5e99f88bb824736e9297c70e514856cd693`](https://stellar.expert/explorer/testnet/tx/2485c55032ab3384204f574fc3d0f5e99f88bb824736e9297c70e514856cd693) |
-| Sample token after the change: create contract | [`a804fbc78aa6839a8bf4fd821eb346a39b4b366be9190e71bb4a723cf691cf07`](https://stellar.expert/explorer/testnet/tx/a804fbc78aa6839a8bf4fd821eb346a39b4b366be9190e71bb4a723cf691cf07) |
+| Sample token after the change: upload code | [`01ff133f9894e3e8712f6776c3556942d5d22c3cd5ca8fb86030495ec5c05a67`](https://stellar.expert/explorer/testnet/tx/01ff133f9894e3e8712f6776c3556942d5d22c3cd5ca8fb86030495ec5c05a67) |
+| Sample token after the change: create contract | [`5f0f8e54798128822fa9efe17b7cd57c39423d483ad17d5b02186315bbc25b36`](https://stellar.expert/explorer/testnet/tx/5f0f8e54798128822fa9efe17b7cd57c39423d483ad17d5b02186315bbc25b36) |
 | Deposit address: upload code | [`6fe0529ea83dd5390c3a0890111dbdaf429bd37698752908e7a5c9cb72d65e2f`](https://stellar.expert/explorer/testnet/tx/6fe0529ea83dd5390c3a0890111dbdaf429bd37698752908e7a5c9cb72d65e2f) |
 | Deposit factory: upload code | [`fe3f108ec85ca832e361aecbf5cd4f1e0ccc4d721d4bbafcf36e571fcc55868a`](https://stellar.expert/explorer/testnet/tx/fe3f108ec85ca832e361aecbf5cd4f1e0ccc4d721d4bbafcf36e571fcc55868a) |
 | Deposit factory: create contract | [`a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84`](https://stellar.expert/explorer/testnet/tx/a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84) |
@@ -63,11 +63,11 @@ The router payment carries the id in a `routed` event, the XLM payment in `to_mu
 
 ### The token after the change
 
-The second sample token takes a `MuxedAddress`. The payer `GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2`
+The second sample token takes `to_muxed: MuxedAddress`. The payer `GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53`
 sent 25 WMOCKM straight to the W address
-`WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSYVIOP4BQU3T6U3TUQ`, without the router:
-[`9b1813a87993ad93ef040d5e7212f914973185748895edabdcda2f663e86ea20`](https://stellar.expert/explorer/testnet/tx/9b1813a87993ad93ef040d5e7212f914973185748895edabdcda2f663e86ea20).
-Its `transfer` event names the id `6128975793934466726`.
+`WDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZIF6HZRLPDEUMXGTG`, without the router:
+[`bb1248cc46fdba07fb66af2ca2dd21fd78def41624ba7c4fc8b4110cc3741cc2`](https://stellar.expert/explorer/testnet/tx/bb1248cc46fdba07fb66af2ca2dd21fd78def41624ba7c4fc8b4110cc3741cc2).
+Its `transfer` event names the id `11582763885350655077`.
 
 The measurements of both tokens are in [`fixtures/testnet`](../fixtures/testnet), and the
 [README](../README.md#before-and-after-the-change) puts them side by side.
@@ -116,7 +116,14 @@ deployer's account. [wallets.md](wallets.md#the-run) shows the screen, and what 
 | 1.5 WMOCK from `GDMQ7TC6UQVN4LETNMA72RL47K7SASTRE5DARADQ7NTGTCWK4KDT3H55` to the deposit address `CBXJ4S3MZR7665IGBE6VFWXVZWIWT6Y5FZYVXDIOWBLCDBFCEX6K4UMR`, signed and sent by the wallet | [`574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414`](https://stellar.expert/explorer/testnet/tx/574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414), ledger 6529925 |
 | `sweep`, called by another account. The event names the customer | [`e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87`](https://stellar.expert/explorer/testnet/tx/e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87), ledger 6529945 |
 
-A second new account used a [payment link](wallets.md#from-a-payment-link) for the same customer. The page prepared the call and the
+Another new account sent the second sample token, whose parameter is called `to_muxed`, from the same screen to the M address of that
+customer.
+
+| Step | Result |
+|---|---|
+| 1.5 WMOCKM from `GCPPIT4FZEENAPAJKI3ZXN7FX57NJ5H3LU7LFF4TZLGKZDJDY3R2SFO7` to `MBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUAAAAAAAAAAECJ24C`. Its event names the customer 1042 | [`d182039d702ab88ae2b9d3b14c6ea0778d9bc4fc4d2a2d331410f288d1f2cd78`](https://stellar.expert/explorer/testnet/tx/d182039d702ab88ae2b9d3b14c6ea0778d9bc4fc4d2a2d331410f288d1f2cd78), ledger 6537790 |
+
+A third new account used a [payment link](wallets.md#from-a-payment-link) for the same customer. The page prepared the call and the
 wallet signed it.
 
 | Step | Result |

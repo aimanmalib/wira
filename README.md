@@ -197,7 +197,7 @@ Everything I deployed is on testnet. The mainnet tokens belong to other teams an
 | Twin of the sample token | [`CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH`](https://stellar.expert/explorer/testnet/contract/CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH) |
 | Router | [`CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G`](https://stellar.expert/explorer/testnet/contract/CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G) |
 | Sample token (mock) | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) |
-| Sample token after the change (mock) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
+| Sample token after the change (mock) | [`CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W`](https://stellar.expert/explorer/testnet/contract/CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W) |
 | Demo recipient | [`CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5`](https://stellar.expert/explorer/testnet/contract/CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5) |
 
 A customer paid a deposit address in
@@ -334,20 +334,20 @@ a new account gets test tokens there. Reasons: [decision 0035](docs/decisions/00
 ### Before and after the change
 
 For a token team that can upgrade: two mock tokens on testnet, equal except for this change and their names. In the
-second one, `transfer` takes a `MuxedAddress`, and its event names the id when there is one. Both were measured by the
-code behind `wira check`. `npm run readme:examples` writes this section from the saved answers.
+second one, `transfer` takes `to_muxed: MuxedAddress`, and its event names the id when there is one. Both were measured by
+the code behind `wira check`. `npm run readme:examples` writes this section from the saved answers.
 
 |  | Before: `WMOCK` | After: `WMOCKM` |
 | --- | --- | --- |
-| Contract | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
+| Contract | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) | [`CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W`](https://stellar.expert/explorer/testnet/contract/CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W) |
 | Source | [sample-legacy-token](contracts/sample-legacy-token/src/lib.rs) | [sample-muxed-token](contracts/sample-muxed-token/src/lib.rs) |
-| Spec | `transfer(from: address, to: address, amount: i128)` | `transfer(from: address, to: muxed_address, amount: i128)` |
+| Spec | `transfer(from: address, to: address, amount: i128)` | `transfer(from: address, to_muxed: muxed_address, amount: i128)` |
 | Pay a contract | Works. Event data: `1` | Works. Event data: `1` |
 | The same contract with an id | Fails: `Error(WasmVm, InvalidAction)` | Works. Event data: `amount: 1, to_muxed_id: 4815162342`, which names the id |
 | Pay an account | Works. Event data: `1` | Works. Event data: `1` |
 | The same account with an id | Fails: `Error(WasmVm, InvalidAction)` | Works. Event data: `amount: 1, to_muxed_id: 4815162342`, which names the id |
 | Verdict | W `rejects`, M `rejects` | W `tags_id`, M `tags_id` |
-| Ledger | 6513230 | 6513232 |
+| Ledger | 6537776 | 6537777 |
 | All answers | [sample_token.json](fixtures/testnet/sample_token.json) | [sample_muxed_token.json](fixtures/testnet/sample_muxed_token.json) |
 
 A payment without an id works as before, and the event it leaves is the same. `npm run compare:testnet` repeats both
@@ -360,7 +360,7 @@ what it means for existing callers and how to test it: [docs/fix.md](docs/fix.md
 |---|---|
 | Exchanges and custodians | Ask `./wira address` or the [API](docs/api.md) which kind of address to give a customer before you offer deposits in a token. If an M or W address does not work, the answer names [the way that did in the test](docs/routes.md) |
 | Wallets | Ask the [API](docs/api.md) or run `./wira check <contract> --json` before the payer signs. Warn when the payment would fail or arrive without its id |
-| Token teams | Before you deploy, read the build with `./wira check --wasm <file>`. Measure a deployed contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type and one event field: the destination of `transfer` becomes a `MuxedAddress`, and its event names the id. [Guide with the whole change](docs/fix.md) |
+| Token teams | Before you deploy, read the build with `./wira check --wasm <file>`. Measure a deployed contract with `./wira check <contract>`, or `stellar wira check <contract>`, or on each push with [the action](docs/api.md#a-check-in-your-workflow). If you can upgrade it, the change is one type, one name and one event field: the destination of `transfer` becomes `to_muxed: MuxedAddress`, and its event names the id. [Guide with the whole change](docs/fix.md) |
 | Teams building deposit vaults on W addresses | A vault can only take in tokens that accept its address. Choose from those, or give each depositor [a plain address](#the-deposit-address), which is on testnet |
 
 **Size.** Spiko is the largest platform for tokenised assets on Stellar: RWA.xyz showed $2.6B on 30 December 2026
@@ -403,6 +403,7 @@ token](docs/onchain.md) refuses such a number, as some tokens on mainnet do.
 - **The token, to an M address.** The wallet stops and says: "This token does not support muxed address (M-) as a target destination."
 - **The token, to the customer's [deposit address](docs/onchain.md#the-deposit-address).** [The wallet paid it](https://stellar.expert/explorer/testnet/tx/574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414). Another account then moved the money on, and [that event](https://stellar.expert/explorer/testnet/tx/e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87) names the customer.
 - **The token's twin.** This screen cannot pay it. The wallet takes the M address, and it turns a plain address with a memo into the same M address. Its server then [does not prepare a transfer that calls a second contract](https://github.com/stellar/freighter-backend/blob/bfd0074f291c4fa7202692c68435b5d07e222ea9/src/route/index.ts#L1490-L1492), which a twin has to do: "Transfer authorizes sub-invocations to another contract".
+- **A token with the parameter `to_muxed`, to the same M address.** [The wallet paid it](https://stellar.expert/explorer/testnet/tx/d182039d702ab88ae2b9d3b14c6ea0778d9bc4fc4d2a2d331410f288d1f2cd78), and the event names the customer. This is the sample token after [the change for token teams](docs/fix.md).
 - **The twin, from a [payment link](https://wira.sasateguh.com/pay).** The page prepares that call and the wallet signs it. [The payment](https://stellar.expert/explorer/testnet/tx/611dcc6f927d34ecce4ed31e3c2d22c81c7b93cd6430726178221b03498e11e7) went through the twin, and its event names the customer.
 
 I also read the source of [the release](https://github.com/stellar/freighter/releases/tag/5.55.0), dated 22 December 2026, next to the measurements in this repository:

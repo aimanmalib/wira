@@ -48,11 +48,11 @@ describe("the built contracts in fixtures/own-wasm", () => {
     expect(readTransferSpec(spec.funcs())).toMatchObject({ to_type: "address", sep41_shape: true });
   });
 
-  it("sample token after the change: only the destination of transfer differs", () => {
+  it("sample token after the change: only the destination of transfer differs, in type and name", () => {
     const before = functions("sample_legacy_token.wasm");
     const after = functions("sample_muxed_token.wasm");
-    expect(after).toEqual({ ...before, transfer: { ...before["transfer"], to: "muxed_address" } });
-    expect(before["transfer"]).toMatchObject({ to: "address" });
+    expect(after).toEqual({ ...before, transfer: { from: "address", to_muxed: "muxed_address", amount: "i128" } });
+    expect(before["transfer"]).toEqual({ from: "address", to: "address", amount: "i128" });
   });
 
   it("deposit factory: anyone can ask for an address and empty it, and nothing takes a destination for the money", () => {

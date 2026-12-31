@@ -13,7 +13,7 @@ test("the menu leads to the guide for token teams, which shows the change and bo
   await expect(after.getByRole("link", { name: deployment.sample_muxed_token.contract })).toBeVisible();
   const hunks = page.locator("#change pre");
   await expect(hunks).toHaveCount(Object.keys(en.fix.hunk).length);
-  await expect(hunks.locator("ins", { hasText: "to: MuxedAddress" })).toHaveCount(1);
+  await expect(hunks.locator("ins", { hasText: "to_muxed: MuxedAddress" })).toHaveCount(1);
   await expect(hunks.locator("del", { hasText: "to: Address" })).toHaveCount(1);
   await expectLayout(page);
   await page.setViewportSize({ width: 320, height: 640 });

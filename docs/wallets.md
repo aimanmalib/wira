@@ -10,6 +10,7 @@ token](onchain.md) refuses such a number, as some tokens on mainnet do.
 - **The token, to an M address.** The wallet stops and says: "This token does not support muxed address (M-) as a target destination."
 - **The token, to the customer's [deposit address](onchain.md#the-deposit-address).** [The wallet paid it](https://stellar.expert/explorer/testnet/tx/574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414). Another account then moved the money on, and [that event](https://stellar.expert/explorer/testnet/tx/e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87) names the customer.
 - **The token's twin.** This screen cannot pay it. The wallet takes the M address, and it turns a plain address with a memo into the same M address. Its server then [does not prepare a transfer that calls a second contract](https://github.com/stellar/freighter-backend/blob/bfd0074f291c4fa7202692c68435b5d07e222ea9/src/route/index.ts#L1490-L1492), which a twin has to do: "Transfer authorizes sub-invocations to another contract".
+- **A token with the parameter `to_muxed`, to the same M address.** [The wallet paid it](https://stellar.expert/explorer/testnet/tx/d182039d702ab88ae2b9d3b14c6ea0778d9bc4fc4d2a2d331410f288d1f2cd78), and the event names the customer. This is the sample token after [the change for token teams](fix.md).
 - **The twin, from a [payment link](https://wira.sasateguh.com/pay).** The page prepares that call and the wallet signs it. [The payment](https://stellar.expert/explorer/testnet/tx/611dcc6f927d34ecce4ed31e3c2d22c81c7b93cd6430726178221b03498e11e7) went through the twin, and its event names the customer.
 
 I also read the source of [the release](https://github.com/stellar/freighter/releases/tag/5.55.0), dated 22 December 2026, next to the measurements in this repository:
@@ -40,6 +41,12 @@ A second new account opened a payment link for the same customer. The page creat
 tokens, and then for 1.5 WMOCK through the twin. The wallet shows such a request as a contract call: its first window names the site, the network and
 the fee, and not the recipient, so the page shows the whole recipient, the number and the amount before the button. The wallet can also
 list the twin as a token, which it labels "Unverified". `npm run demo:pay-page -- --url <site> --out <folder>` repeats this.
+
+### The token with the name
+
+Another new account sent 1.5 WMOCKM, the second sample token, to the same M address from the send screen. The wallet accepted the
+destination, because the parameter is called `to_muxed`. This token calls no second contract, so the server prepared the payment.
+`npm run demo:wallet-fixed -- --out <folder>` repeats it.
 
 ## The name next to the measurement
 
@@ -98,7 +105,7 @@ A token that the wallet does not offer an id for can still be paid without one.
 
 ## What this does not say
 
-- **Two ways were tried.** One new account used the send screen, and another a payment link of this site, with one sample token on testnet and Varial 5.55.0. Mainnet, other
+- **Two ways were tried.** Two new accounts used the send screen, and another a payment link of this site, with two sample tokens on testnet and Varial 5.55.0. Mainnet, other
   tokens and the phone app were not tried. A later release, or a change on the server of the wallet, can change the result.
 - **The server's rule protects users.** A transfer that also signs for a second contract could hide something, and the wallet cannot tell.
 - **It is a compatibility note.** A wallet that blocks these payments protects its users from the tokens that refuse an id.

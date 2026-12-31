@@ -1,4 +1,4 @@
-# Fix your token: one type, one event
+# Fix your token: one type, one name, one event
 
 For a team whose token refuses an M or W address, or takes the payment and drops the id, and that can upgrade its
 contract. The change below was made to a mock token on testnet and measured before and after. The same guide is on
@@ -45,7 +45,7 @@ A token that takes only plain addresses works as designed. Whether to change it 
      }
 
 -    pub fn transfer(env: Env, from: Address, to: Address, amount: i128) {
-+    pub fn transfer(env: Env, from: Address, to: MuxedAddress, amount: i128) {
++    pub fn transfer(env: Env, from: Address, to_muxed: MuxedAddress, amount: i128) {
          from.require_auth();
          check_positive(&env, amount);
          let left = Self::balance(env.clone(), from.clone()) - amount;
@@ -53,7 +53,7 @@ A token that takes only plain addresses works as designed. Whether to change it 
              panic_with_error!(&env, Error::InsufficientBalance);
          }
          write_balance(&env, &from, left);
-+        let (to, id) = (to.address(), to.id());
++        let (to, id) = (to_muxed.address(), to_muxed.id());
          credit(&env, &to, amount);
 -        Transfer { from, to, amount }.publish(&env);
 +        match id {
@@ -70,14 +70,17 @@ A token that takes only plain addresses works as designed. Whether to change it 
    and `to_muxed_id`.
    [SEP-41](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md#transfer-event) allows both
    forms.
-3. The destination of `transfer` becomes a `MuxedAddress`.
+3. The destination of `transfer` becomes a `MuxedAddress`, and its name becomes `to_muxed`.
+   **Call the parameter `to_muxed`. Varial offers a customer number only when it [finds that name](https://github.com/stellar/freighter/blob/bad38ffc05714e10d5ea2298c2cec180337e25f2/extension/src/helpers/muxedAddress.ts#L51-L61).**
+   SEP-41 calls the parameter `to`, and a contract can use either name.
 4. The function splits the destination. The balance goes to the base address, and the event names the id if there is one.
 
 The two files also differ in the comment at the top, the name of the struct, the token's name and symbol, and the unit
 tests. `npm run readme:examples` writes the diff and the reports on this page, and `npm run check:numbers` fails when
 they no longer match the sources, the builds and the saved measurements.
 
-**If your token already takes a `MuxedAddress` and drops the id,** steps 1 and 3 are done. What is missing is the event.
+**If your token already takes a `MuxedAddress` and drops the id,** the type is there. What is missing is the event, and the name if
+it is another one.
 
 Two things the sample does not have, and your token may:
 
@@ -94,7 +97,7 @@ Two things the sample does not have, and your token may:
 | An indexer that reads `transfer` events | A payment with an id has a map as its data, not a bare amount. The indexer has to read both forms. [examples/receiver-indexer.ts](../examples/receiver-indexer.ts) does |
 | A payer, or a smart wallet with rules about whom it pays | The authorization covers the muxed address with its id, so nobody else can change the id. A rule that reads the destination has to know that type too |
 | Balances | They stay under the base address. No stored data changes, and ids have no balances of their own |
-| Generated clients | The spec of `transfer` changes, so generate them again. In Rust, a call with a plain `&Address` still compiles |
+| Generated clients | The spec of `transfer` changes, so generate them again. In Rust, a call with a plain `&Address` still compiles. A client that passes arguments by name, such as the TypeScript bindings or `stellar contract invoke`, says `to_muxed` where it said `to` |
 
 The [unit tests of the sample](../contracts/sample-muxed-token/src/lib.rs) hold the event of a plain payment, the event
 with an id for M and W, the balances and the authorization.
@@ -108,16 +111,16 @@ simulation sends nothing. `--holder` names an address with a balance to pay from
 looks for one among the latest transfers.
 
 ```text
-$ ./wira check CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL --network testnet --holder GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2
+$ ./wira check CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL --network testnet --holder GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53
 WMOCK (Wira sample token (mock))
 contract   CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL
-ledger     6513230
+ledger     6537776
 
 W address  Rejects [simulation]
 M address  Rejects [simulation]
 
 spec       transfer(address, address, i128)
-holder     GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2
+holder     GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53
 recipient  CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
 pay to C   succeeds
 pay to W   fails: Error(WasmVm, InvalidAction)
@@ -125,7 +128,7 @@ recipient  GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H
 pay to G   succeeds
 pay to M   fails: Error(WasmVm, InvalidAction)
 
-Reproduce: ./wira check CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL --network testnet --holder GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2
+Reproduce: ./wira check CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL --network testnet --holder GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53
 ```
 
 **2. Test the changed contract.** Start from the tests of the sample. This needs Rust:
@@ -153,39 +156,42 @@ W address  Rejects (spec only)
 M address  Rejects (spec only)
 
 spec       transfer(address, address, i128)
+parameter  to: Varial 5.55.0 offers no customer number. It looks for the name to_muxed.
 note       Read from the spec in the file. The contract was not run.
 note       A payment to an M or W address will fail, because transfer takes a plain address.
 
 $ ./wira check --wasm fixtures/own-wasm/sample_muxed_token.wasm
 file       fixtures/own-wasm/sample_muxed_token.wasm
-wasm hash  06a2a5b67cefd4f68d9d9c95a801f46b8acecb5601c0a7d76979d2fe68d13e0e
+wasm hash  0c61571dc6bb5de4ba266127bd40113bdacbaf18b723dbcc73e25530bad4e9fe
 
 W address  Accepts by spec, id not confirmed
 M address  Accepts by spec, id not confirmed
 
 spec       transfer(address, muxed_address, i128)
+parameter  to_muxed: Varial 5.55.0 finds the name it looks for, so it offers a customer number.
 note       Read from the spec in the file. The contract was not run.
 note       Whether the event names the id, the spec cannot say. Deploy to testnet and run wira check there.
 ```
 
 The exit code is 1 for the first and 0 for the second, so it can stop a release. It is 2 when the file is not a contract
-build, or has no standard `transfer`. This check reads only the declared type. A token that takes the payment and drops
-the id gets 0 too, which is why the next step runs the contract.
+build, or has no standard `transfer`. This check reads only the declared type and
+the name of the destination. The line `parameter` says what Varial does with that name, and it does not change the exit code. A
+token that takes the payment and drops the id gets 0 too, which is why the next step runs the contract.
 
 **4. Deploy the new build to testnet, mint a few tokens to an address, and measure that contract.** This is the second
 sample token:
 
 ```text
-$ ./wira check CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX --network testnet --holder GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2
+$ ./wira check CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W --network testnet --holder GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53
 WMOCKM (Wira sample token, changed (mock))
-contract   CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX
-ledger     6513232
+contract   CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W
+ledger     6537777
 
 W address  Accepts and tags the id [simulation]
 M address  Accepts and tags the id [simulation]
 
 spec       transfer(address, muxed_address, i128)
-holder     GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2
+holder     GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53
 recipient  CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
 pay to C   succeeds
 pay to W   succeeds, transfer event carries id 4815162342
@@ -193,7 +199,7 @@ recipient  GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H
 pay to G   succeeds
 pay to M   succeeds, transfer event carries id 4815162342
 
-Reproduce: ./wira check CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX --network testnet --holder GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2
+Reproduce: ./wira check CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W --network testnet --holder GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53
 ```
 
 To stop a release on the wrong answer, add `--fail-on rejects,rejects_static,drops_id`. The exit code is then 1 for the
@@ -209,9 +215,10 @@ To see the whole comparison with a new test key, and a payment with an id sent s
 
 | | Before | After |
 |---|---|---|
-| Contract on testnet | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) | [`CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX`](https://stellar.expert/explorer/testnet/contract/CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX) |
+| Contract on testnet | [`CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL`](https://stellar.expert/explorer/testnet/contract/CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL) | [`CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W`](https://stellar.expert/explorer/testnet/contract/CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W) |
 | All answers | [sample_token.json](../fixtures/testnet/sample_token.json) | [sample_muxed_token.json](../fixtures/testnet/sample_muxed_token.json) |
-| Payment with an id | refused in simulation, so none was sent | [`9b1813a87993ad93ef040d5e7212f914973185748895edabdcda2f663e86ea20`](https://stellar.expert/explorer/testnet/tx/9b1813a87993ad93ef040d5e7212f914973185748895edabdcda2f663e86ea20) |
+| Payment with an id | refused in simulation, so none was sent | [`bb1248cc46fdba07fb66af2ca2dd21fd78def41624ba7c4fc8b4110cc3741cc2`](https://stellar.expert/explorer/testnet/tx/bb1248cc46fdba07fb66af2ca2dd21fd78def41624ba7c4fc8b4110cc3741cc2) |
+| Sent from Varial 5.55.0 to an M address | refused by the wallet: [the screen](wallets.md#the-run) | [`d182039d702ab88ae2b9d3b14c6ea0778d9bc4fc4d2a2d331410f288d1f2cd78`](https://stellar.expert/explorer/testnet/tx/d182039d702ab88ae2b9d3b14c6ea0778d9bc4fc4d2a2d331410f288d1f2cd78), and the event names the customer |
 
 `./wira verify --offline` derives both verdicts again from the saved answers.
 

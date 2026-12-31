@@ -38,6 +38,9 @@
 - Payment links: `/pay?token=…&to=…&id=…` shows one customer the recipient, the number, the address to pay and its QR code. On testnet a
   button asks the wallet Varial to sign the payment, also through a twin, and the page reads the number from the event. The answer
   panel gives the link. `npm run demo:pay-page` pays one with the released wallet.
+- The second sample token calls its destination `to_muxed`, the name that Varial looks for, and is deployed again. The guide and `/fix`
+  say why, and `npm run demo:wallet-fixed` pays it to an M address from the send screen of the wallet. `wira check --wasm` prints
+  the name of the parameter and what the wallet does with it.
 - `npm run compare:wallet` puts the rule of a wallet next to the measurement of each custom token: the wallet looks at the
   name of a parameter. The result is `docs/wallets.md`, and a section of the README and the site.
 - `npm run demand:custom` reads the real transfers of the custom tokens again and counts the ids in them.

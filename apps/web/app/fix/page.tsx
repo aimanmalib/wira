@@ -4,10 +4,11 @@ import { Diff } from "@/components/diff";
 import { FontPreload } from "@/components/font-preload";
 import { Payments } from "@/components/payments";
 import { VerdictLabel } from "@/components/verdict";
-import { change, HUNK_NOTES, payment, samples } from "@/lib/fix";
+import { change, fromWallet, HUNK_NOTES, payment, samples } from "@/lib/fix";
 import { pageMetadata } from "@/lib/page-metadata";
 import { explorerUrl, repositoryFile, site } from "@/lib/site";
 import { t } from "@/lib/text";
+import { wallet } from "@/lib/wallet";
 
 export const dynamic = "force-static";
 export const metadata = pageMetadata("/fix", t("fix.metaTitle"), t("fix.metaDescription"));
@@ -33,12 +34,22 @@ export default function FixPage() {
       <p className="mt-6 max-w-measure text-note">
         {t("fix.paid")} <a href={explorerUrl("testnet", "tx", payment)} className="underline">{t("fix.paidLink")}</a>
       </p>
+      <p className="mt-2 max-w-measure text-note">
+        {t("fix.wallet", { wallet: wallet.name, version: wallet.version, id: fromWallet.id })}{" "}
+        <a href={explorerUrl("testnet", "tx", fromWallet.tx)} className="underline">{t("fix.walletLink")}</a>
+      </p>
 
       <Section id="change" title={t("fix.change")} lead={t("fix.changeLead")}>
         <ol className="mt-8 grid gap-8">
           {change().map((hunk, at) => (
             <li key={hunk.after} className="grid grid-cols-1 gap-y-3">
               <p className="max-w-measure">{t(`fix.hunk.${HUNK_NOTES[at]}`)}</p>
+              {HUNK_NOTES[at] === "signature" && (
+                <p className="max-w-measure">
+                  <b>{t("fix.nameRule", { wallet: wallet.name, parameter: wallet.parameter })}</b>{" "}
+                  <a href={wallet.sources.nameRule} className="underline">{t("fix.nameRuleLink")}</a>
+                </p>
+              )}
               <Diff hunk={hunk} label={t("fix.hunkLabel", { line: hunk.after })} />
             </li>
           ))}

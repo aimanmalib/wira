@@ -6,8 +6,8 @@ const HEADING = "### Before and after the change";
 const EXPLORER = "https://stellar.expert/explorer/testnet/contract";
 
 const INTRODUCTION = `For a token team that can upgrade: two mock tokens on testnet, equal except for this change and their names. In the
-second one, \`transfer\` takes a \`MuxedAddress\`, and its event names the id when there is one. Both were measured by the
-code behind \`wira check\`. \`npm run readme:examples\` writes this section from the saved answers.`;
+second one, \`transfer\` takes \`to_muxed: MuxedAddress\`, and its event names the id when there is one. Both were measured by
+the code behind \`wira check\`. \`npm run readme:examples\` writes this section from the saved answers.`;
 
 const AFTER = `A payment without an id works as before, and the event it leaves is the same. \`npm run compare:testnet\` repeats both
 measurements with a new test key, then sends a payment with an id straight to the second token. The change line by line,

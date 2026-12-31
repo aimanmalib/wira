@@ -12,7 +12,7 @@ const { before, after } = loadComparison();
 describe("the guide for token teams", () => {
   it("shows the change and the reports that the sources and the saved measurements give", () => {
     expect(placeFix(guide)).toBe(guide);
-    expect(guide).toContain("+    pub fn transfer(env: Env, from: Address, to: MuxedAddress, amount: i128) {");
+    expect(guide).toContain("+    pub fn transfer(env: Env, from: Address, to_muxed: MuxedAddress, amount: i128) {");
     for (const { record } of [before, after]) expect(guide).toContain(`$ ${record.reproduce}\n`);
   });
 

@@ -1,15 +1,15 @@
 {
  "evidence": {
   "network": "testnet",
-  "contract": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
-  "ledger": 6513232,
+  "contract": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
+  "ledger": 6537777,
   "probe": {
    "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
    "account": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
    "id": "4815162342"
   },
   "kind": "custom",
-  "wasm_hash": "06a2a5b67cefd4f68d9d9c95a801f46b8acecb5601c0a7d76979d2fe68d13e0e",
+  "wasm_hash": "0c61571dc6bb5de4ba266127bd40113bdacbaf18b723dbcc73e25530bad4e9fe",
   "transfer_spec": {
    "name": "transfer",
    "inputs": [
@@ -18,7 +18,7 @@
      "type": "address"
     },
     {
-     "name": "to",
+     "name": "to_muxed",
      "type": "muxed_address"
     },
     {
@@ -30,7 +30,7 @@
   "symbol": "WMOCKM",
   "name": "Wira sample token, changed (mock)",
   "decimals": 7,
-  "holder": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2",
+  "holder": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53",
   "holders_tried": 1,
   "contract_dest": {
    "control": {
@@ -50,7 +50,7 @@
             "symbol": "fn_call"
            },
            {
-            "bytes": "cb9301922eb915da9a6b2233f76b52d0180af612275548fcca6bd9df7464fd6d"
+            "bytes": "53e1573f69ccae0ca47ccd21ef9923123027b4702190653fce75c0a93fbc42e0"
            },
            {
             "symbol": "transfer"
@@ -59,7 +59,7 @@
           "data": {
            "vec": [
             {
-             "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
+             "address": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53"
             },
             {
              "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
@@ -77,7 +77,7 @@
        "in_successful_contract_call": true,
        "event": {
         "ext": "v0",
-        "contract_id": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+        "contract_id": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
         "type": "contract",
         "body": {
          "v0": {
@@ -86,7 +86,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
+            "address": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53"
            },
            {
             "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
@@ -103,7 +103,7 @@
        "in_successful_contract_call": true,
        "event": {
         "ext": "v0",
-        "contract_id": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+        "contract_id": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
         "type": "diagnostic",
         "body": {
          "v0": {
@@ -140,7 +140,7 @@
             "symbol": "fn_call"
            },
            {
-            "bytes": "cb9301922eb915da9a6b2233f76b52d0180af612275548fcca6bd9df7464fd6d"
+            "bytes": "53e1573f69ccae0ca47ccd21ef9923123027b4702190653fce75c0a93fbc42e0"
            },
            {
             "symbol": "transfer"
@@ -149,7 +149,7 @@
           "data": {
            "vec": [
             {
-             "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
+             "address": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53"
             },
             {
              "address": "WDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCAAAAAAR6AML42BDO"
@@ -167,7 +167,7 @@
        "in_successful_contract_call": true,
        "event": {
         "ext": "v0",
-        "contract_id": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+        "contract_id": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
         "type": "contract",
         "body": {
          "v0": {
@@ -176,7 +176,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
+            "address": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53"
            },
            {
             "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
@@ -210,7 +210,7 @@
        "in_successful_contract_call": true,
        "event": {
         "ext": "v0",
-        "contract_id": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+        "contract_id": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
         "type": "diagnostic",
         "body": {
          "v0": {
@@ -249,7 +249,7 @@
             "symbol": "fn_call"
            },
            {
-            "bytes": "cb9301922eb915da9a6b2233f76b52d0180af612275548fcca6bd9df7464fd6d"
+            "bytes": "53e1573f69ccae0ca47ccd21ef9923123027b4702190653fce75c0a93fbc42e0"
            },
            {
             "symbol": "transfer"
@@ -258,7 +258,7 @@
           "data": {
            "vec": [
             {
-             "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
+             "address": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53"
             },
             {
              "address": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H"
@@ -276,7 +276,7 @@
        "in_successful_contract_call": true,
        "event": {
         "ext": "v0",
-        "contract_id": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+        "contract_id": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
         "type": "contract",
         "body": {
          "v0": {
@@ -285,7 +285,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
+            "address": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53"
            },
            {
             "address": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H"
@@ -302,7 +302,7 @@
        "in_successful_contract_call": true,
        "event": {
         "ext": "v0",
-        "contract_id": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+        "contract_id": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
         "type": "diagnostic",
         "body": {
          "v0": {
@@ -339,7 +339,7 @@
             "symbol": "fn_call"
            },
            {
-            "bytes": "cb9301922eb915da9a6b2233f76b52d0180af612275548fcca6bd9df7464fd6d"
+            "bytes": "53e1573f69ccae0ca47ccd21ef9923123027b4702190653fce75c0a93fbc42e0"
            },
            {
             "symbol": "transfer"
@@ -348,7 +348,7 @@
           "data": {
            "vec": [
             {
-             "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
+             "address": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53"
             },
             {
              "address": "MBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OAAAAAAR6AML43JZW"
@@ -366,7 +366,7 @@
        "in_successful_contract_call": true,
        "event": {
         "ext": "v0",
-        "contract_id": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+        "contract_id": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
         "type": "contract",
         "body": {
          "v0": {
@@ -375,7 +375,7 @@
             "symbol": "transfer"
            },
            {
-            "address": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2"
+            "address": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53"
            },
            {
             "address": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H"
@@ -409,7 +409,7 @@
        "in_successful_contract_call": true,
        "event": {
         "ext": "v0",
-        "contract_id": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
+        "contract_id": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
         "type": "diagnostic",
         "body": {
          "v0": {
@@ -432,13 +432,13 @@
   }
  },
  "record": {
-  "contract": "CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX",
-  "ledger": 6513232,
+  "contract": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
+  "ledger": 6537777,
   "kind": "custom",
   "symbol": "WMOCKM",
   "name": "Wira sample token, changed (mock)",
   "decimals": 7,
-  "wasm_hash": "06a2a5b67cefd4f68d9d9c95a801f46b8acecb5601c0a7d76979d2fe68d13e0e",
+  "wasm_hash": "0c61571dc6bb5de4ba266127bd40113bdacbaf18b723dbcc73e25530bad4e9fe",
   "label": null,
   "activity": null,
   "static": {
@@ -451,7 +451,7 @@
    "sep41_shape": true
   },
   "dynamic": {
-   "holder": "GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2",
+   "holder": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53",
    "holders_tried": 1,
    "contract_dest": {
     "to": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
@@ -531,7 +531,7 @@
    "m": "simulation"
   },
   "conflict": false,
-  "reproduce": "./wira check CDFZGAMSF24RLWU2NMRDH53LKLIBQCXWCITVKSH4ZJV5TX3UMT6W3LJX --network testnet --holder GA437VRTKXXNFOGORD2R6XIYOCZ3AW5QW3OHCHWL2EABHXV246GHZKC2",
+  "reproduce": "./wira check CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W --network testnet --holder GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53",
   "notes": []
  }
 }

@@ -8,6 +8,7 @@ describe("reading a contract build", () => {
   it("says that a plain destination refuses the address", () => {
     expect(readWasm(build("sample_legacy_token"))).toEqual({
       static: { transfer_params: ["address", "address", "i128"], to_type: "address", sep41_shape: true },
+      parameter: "to",
       verdict: "rejects_static",
       basis: "spec",
     });
@@ -16,6 +17,7 @@ describe("reading a contract build", () => {
   it("says that a muxed destination takes it, and never that the id is kept", () => {
     expect(readWasm(build("sample_muxed_token"))).toEqual({
       static: { transfer_params: ["address", "muxed_address", "i128"], to_type: "muxed_address", sep41_shape: true },
+      parameter: "to_muxed",
       verdict: "accepts_static",
       basis: "spec",
     });

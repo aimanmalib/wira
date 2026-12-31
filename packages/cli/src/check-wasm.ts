@@ -1,9 +1,10 @@
 /** `wira check --wasm <file>`: a contract that is built but not deployed yet, judged by its spec. */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { WasmError, errorMessage, printable, readWasm, type WasmReport } from "@wira/core";
+import { WasmError, errorMessage, printable, readWalletConfig, readWasm, type WalletConfig, type WasmReport } from "@wira/core";
 import { label } from "./describe.js";
 import { ExitCode, UsageError } from "./exit.js";
+import { repoPath } from "./files.js";
 import type { Flags } from "./flags.js";
 
 const NOTES = {
@@ -29,7 +30,17 @@ export function wasmHash(code: Uint8Array): string {
   return createHash("sha256").update(code).digest("hex");
 }
 
-export function describeWasm(file: string, hash: string, { static: spec, verdict, basis }: WasmReport): string {
+/** The wallet decides by the name alone: it does not read the type, and SEP-41 allows any name. */
+export function nameNote(parameter: string, wallet: Pick<WalletConfig, "name" | "version" | "parameter">): string {
+  const app = `${wallet.name} ${wallet.version}`;
+  return parameter === wallet.parameter
+    ? `${app} finds the name it looks for, so it offers a customer number.`
+    : `${app} offers no customer number. It looks for the name ${wallet.parameter}.`;
+}
+
+const loadWalletSettings = () => readWalletConfig(JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")));
+
+export function describeWasm(file: string, hash: string, { static: spec, parameter, verdict, basis }: WasmReport, wallet = loadWalletSettings()): string {
   return [
     `file       ${printable(file)}`,
     `wasm hash  ${hash}`,
@@ -38,6 +49,7 @@ export function describeWasm(file: string, hash: string, { static: spec, verdict
     `M address  ${label(verdict, basis)}`,
     "",
     `spec       transfer(${spec.transfer_params.join(", ")})`,
+    `parameter  ${printable(parameter)}: ${nameNote(parameter, wallet)}`,
     "note       Read from the spec in the file. The contract was not run.",
     `note       ${NOTES[verdict]}`,
   ].join("\n");

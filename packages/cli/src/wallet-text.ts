@@ -22,6 +22,7 @@ token](docs/onchain.md) refuses such a number, as some tokens on mainnet do.
 - **The token, to an M address.** The wallet stops and says: "${run.refused.text}"
 - **The token, to the customer's [deposit address](docs/onchain.md#the-deposit-address).** [The wallet paid it](${tx(run.deposit.tx)}). Another account then moved the money on, and [that event](${tx(run.deposit.sweep_tx)}) names the customer.
 - **The token's twin.** This screen cannot pay it. The wallet takes the M address, and it turns a plain address with a memo into the same M address. Its server then [does not prepare a transfer that calls a second contract](${sources.serverRule}), which a twin has to do: "${run.muxed.answer}".
+- **A token with the parameter \`${parameter}\`, to the same M address.** [The wallet paid it](${tx(run.fixed.tx)}), and the event names the customer. This is the sample token after [the change for token teams](docs/fix.md).
 - **The twin, from a [payment link](https://wira.sasateguh.com/pay).** The page prepares that call and the wallet signs it. [The payment](${tx(run.page.tx)}) went through the twin, and its event names the customer.
 
 I also read the source of [the release](${sources.release}), dated ${released}, next to the measurements in this repository:
@@ -109,6 +110,12 @@ tokens, and then for ${fromUnits(run.page.amount, 7)} WMOCK through the twin. Th
 the fee, and not the recipient, so the page shows the whole recipient, the number and the amount before the button. The wallet can also
 list the twin as a token, which it labels "Unverified". \`npm run demo:pay-page -- --url <site> --out <folder>\` repeats this.
 
+### The token with the name
+
+Another new account sent ${fromUnits(run.fixed.amount, 7)} WMOCKM, the second sample token, to the same M address from the send screen. The wallet accepted the
+destination, because the parameter is called \`${parameter}\`. This token calls no second contract, so the server prepared the payment.
+\`npm run demo:wallet-fixed -- --out <folder>\` repeats it.
+
 ## The name next to the measurement
 
 For ${compared.differ} of the ${compared.tokens} custom tokens the name and the measurement say different things.
@@ -127,7 +134,7 @@ A token that the wallet does not offer an id for can still be paid without one.
 
 ## What this does not say
 
-- **Two ways were tried.** One new account used the send screen, and another a payment link of this site, with one sample token on testnet and ${name} ${version}. Mainnet, other
+- **Two ways were tried.** Two new accounts used the send screen, and another a payment link of this site, with two sample tokens on testnet and ${name} ${version}. Mainnet, other
   tokens and the phone app were not tried. A later release, or a change on the server of the wallet, can change the result.
 - **The server's rule protects users.** A transfer that also signs for a second contract could hide something, and the wallet cannot tell.
 - **It is a compatibility note.** A wallet that blocks these payments protects its users from the tokens that refuse an id.

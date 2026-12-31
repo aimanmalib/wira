@@ -4,10 +4,23 @@ import { Networks, TransactionBuilder, xdr, type Transaction } from "@stellar/st
 import type { Api } from "@stellar/stellar-sdk/rpc";
 import { depositAddress, encodeMuxed, type WalletConfig } from "@wira/core";
 import { creditedEvent } from "@wira/core/deposit-demo";
+import { idEvent } from "@wira/core/router-demo";
 import { twinEvent } from "@wira/core/twin-demo";
 import { repoPath } from "./files.js";
 
 export const WALLET_RUN = "fixtures/wallet/varial-5.55.0.json";
+
+/** A payment that the wallet signed, and whose event names the customer. */
+interface Paid {
+  recorded_at: string;
+  payer: string;
+  contract: string;
+  to: string;
+  id: string;
+  amount: string;
+  tx: string;
+  ledger: number;
+}
 
 /** The twin as the token to send. The wallet took the destination, and its server did not prepare the payment. */
 export interface TwinAttempt {
@@ -45,13 +58,16 @@ export interface WalletRun {
     sweep_ledger: number;
   };
   /** A payment link of the site, for the same customer. The page prepared the call of the twin, and the wallet signed it. */
-  page: { recorded_at: string; payer: string; contract: string; to: string; id: string; amount: string; tx: string; ledger: number };
+  page: Paid;
+  /** The second sample token, whose parameter has the name that the wallet looks for, to the M address of the customer. */
+  fixed: Paid;
 }
 
 /** The contracts of `deployments/testnet.json` that the run used. */
 export interface RunContracts {
   deployer: string;
   sample_token: { contract: string };
+  sample_muxed_token: { contract: string };
   sample_twin: { contract: string };
   deposit_factory: { contract: string };
 }
@@ -77,7 +93,7 @@ export function walletRunProblems(
   const expect = (holds: boolean, problem: string) => {
     if (!holds) problems.push(problem);
   };
-  const { wallet, payer, refused, twin, muxed, memo, deposit, page } = run;
+  const { wallet, payer, refused, twin, muxed, memo, deposit, page, fixed } = run;
   const { id } = deposit;
   const customer = encodeMuxed(contracts.deployer, BigInt(id));
   const factory = contracts.deposit_factory.contract;
@@ -102,6 +118,13 @@ export function walletRunProblems(
   expect(fromPage?.source === page.payer && fromPage.ledger === page.ledger, "no saved payment from the page by the wallet's account");
   const named = fromPage && twinEvent(fromPage, contracts.sample_twin.contract);
   expect(named?.id === page.id && named.amount === page.amount, "the event of the twin names another customer or amount");
+
+  const direct = readAnswer(fixed.tx, answerOf);
+  const changed = contracts.sample_muxed_token.contract;
+  expect(fixed.contract === changed && fixed.to === customer && fixed.id === id, "the payment of the changed token is not to this customer");
+  expect(direct?.source === fixed.payer && direct.ledger === fixed.ledger, "no saved payment of the changed token by the wallet's account");
+  const tagged = direct && idEvent(direct, changed, "transfer");
+  expect(tagged?.id === fixed.id && tagged.amount === fixed.amount, "the event of the changed token names another customer or amount");
   return problems;
 }
 

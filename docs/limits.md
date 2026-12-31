@@ -34,13 +34,13 @@ What Wira does not do, and what its results do not say.
 - Payers are found in events the endpoints still keep, about seven days. A token without a recent transfer or mint gets a
   verdict from its spec.
 - The site keeps an answer for ten minutes and limits how many checks a visitor can start.
-- `wira check --wasm` reads the declared type in a build and does not run the contract. It cannot tell a token that names
-  the id from one that drops it.
+- `wira check --wasm` reads the declared type and the name of the destination in a build and does not run the contract. It cannot
+  tell a token that names the id from one that drops it.
 
 ## The wallet
 
-- **One screen of one wallet was tried.** The send screen of Varial 5.55.0 paid a deposit address on testnet, and it could not pay a
-  twin ([wallets.md](wallets.md#the-run)). That was one new account with one sample token. Nothing was tried on mainnet.
+- **One screen of one wallet was tried.** The send screen of Varial 5.55.0 paid a deposit address on testnet, and the second sample
+  token to an M address. It could not pay a twin ([wallets.md](wallets.md#the-run)). Those were new accounts with mock tokens. Nothing was tried on mainnet.
 - **Two rules were read in the source** and compared with the atlas. A later release may have other rules.
 
 ## The router

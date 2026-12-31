@@ -1,7 +1,7 @@
 //! The mock token of the Wira testnet demo after the change. It has no value and anyone can mint it.
 //!
-//! The same contract as `sample-legacy-token`, except that `transfer` takes `to: MuxedAddress` and names the id in its
-//! event. A payment to a plain address works as before and emits the same event as before.
+//! The same contract as `sample-legacy-token`, except that `transfer` takes `to_muxed: MuxedAddress` and names the id in
+//! its event. A payment to a plain address works as before and emits the same event as before.
 #![no_std]
 
 use soroban_sdk::{
@@ -66,7 +66,7 @@ impl SampleMuxedToken {
         Mint { to, amount }.publish(&env);
     }
 
-    pub fn transfer(env: Env, from: Address, to: MuxedAddress, amount: i128) {
+    pub fn transfer(env: Env, from: Address, to_muxed: MuxedAddress, amount: i128) {
         from.require_auth();
         check_positive(&env, amount);
         let left = Self::balance(env.clone(), from.clone()) - amount;
@@ -74,7 +74,7 @@ impl SampleMuxedToken {
             panic_with_error!(&env, Error::InsufficientBalance);
         }
         write_balance(&env, &from, left);
-        let (to, id) = (to.address(), to.id());
+        let (to, id) = (to_muxed.address(), to_muxed.id());
         credit(&env, &to, amount);
         match id {
             Some(to_muxed_id) => TransferWithId { from, to, amount, to_muxed_id }.publish(&env),
