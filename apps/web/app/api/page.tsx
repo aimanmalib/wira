@@ -7,10 +7,10 @@ import { FontPreload } from "@/components/font-preload";
 import { VerdictLabel } from "@/components/verdict";
 import { example as asked } from "@/lib/answers";
 import { atlas } from "@/lib/atlas";
-import type { CheckFailure } from "@/lib/check-handler";
 import { pageMetadata } from "@/lib/page-metadata";
 import { repositoryFile, site } from "@/lib/site";
 import { t } from "@/lib/text";
+import type { TryFailure } from "@/lib/try-handler";
 
 export const dynamic = "force-static";
 export const metadata = pageMetadata("/api", t("api.metaTitle"), t("api.metaDescription"));
@@ -23,9 +23,9 @@ const WAYS: AddressAnswer["route"][] = [...ROUTES, "not_measured"];
 
 const VERDICTS: Verdict[] = ["tags_id", "drops_id", "rejects", "rejects_static", "accepts_static", "not_sep41", "unknown"];
 
-const FAILURES: { status: number; codes: CheckFailure[]; text: string }[] = [
-  { status: 400, codes: ["missing_token", "invalid_address", "account_address", "muxed_address", "unknown_network"], text: t("api.wrongInput") },
-  { status: 404, codes: ["not_found"], text: t("api.notFound") },
+const FAILURES: { status: number; codes: TryFailure[]; text: string }[] = [
+  { status: 400, codes: ["missing_token", "invalid_address", "account_address", "muxed_address", "unknown_network", "invalid_id"], text: t("api.wrongInput") },
+  { status: 404, codes: ["not_found", "no_holder"], text: t("api.notFound") },
   { status: 429, codes: ["rate_limited"], text: t("api.rateLimited") },
   { status: 500, codes: ["failed"], text: t("api.failed") },
   { status: 502, codes: ["unreachable", "timeout"], text: t("api.unreachable") },
@@ -62,6 +62,7 @@ export default function ApiPage() {
           <p className="mt-3 text-note">{t("api.twin")}</p>
         </section>
         <Endpoint id="check" schema="check" title={t("api.check")} lead={t("api.checkLead")} path={`/api/check?token=${atlas.sample.custom[0]}`} />
+        <Endpoint id="try" schema="try" title={t("api.try")} lead={t("api.tryLead")} path={`/api/try?token=${site.tryPicks[0]}&id=${site.customer}`} />
         <Endpoint id="atlas" schema="atlas" title={t("api.atlas")} lead={t("api.atlasLead")} path="/api/atlas.json" />
       </div>
 

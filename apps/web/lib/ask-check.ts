@@ -1,18 +1,18 @@
 import type { TokenRecord } from "@wira/core";
-import type { CheckFailure } from "./check-handler";
-import type { CheckAnswer } from "./check-service";
+import type { CheckAnswer, Checked } from "./check-service";
 import { t } from "./text";
+import type { TryAnswer } from "./try-answer";
+import type { TryFailure } from "./try-handler";
 
 export interface Failure {
-  failure: CheckFailure | "offline";
+  failure: TryFailure | "offline";
   seconds: number;
 }
 
-/** Asks this site to measure a token on mainnet. */
-export async function askCheck(token: string): Promise<{ answer: CheckAnswer } | Failure> {
+async function ask<Answer extends object>(path: string, question: Record<string, string>): Promise<{ answer: Answer } | Failure> {
   try {
-    const response = await fetch(`/api/check?${new URLSearchParams({ token: token.trim() })}`);
-    const body = (await response.json()) as CheckAnswer | { error: CheckFailure };
+    const response = await fetch(`${path}?${new URLSearchParams(question)}`);
+    const body = (await response.json()) as Answer | { error: TryFailure };
     if ("error" in body) {
       return { failure: body.error, seconds: Number(response.headers.get("Retry-After") ?? 0) };
     }
@@ -21,6 +21,12 @@ export async function askCheck(token: string): Promise<{ answer: CheckAnswer } |
     return { failure: "offline", seconds: 0 };
   }
 }
+
+/** Asks this site to measure a token on mainnet. */
+export const askCheck = (token: string) => ask<CheckAnswer>("/api/check", { token: token.trim() });
+
+/** Asks this site to pay one unit of a token on mainnet in a simulation, with the contracts of this repository. */
+export const askTry = (token: string, id: string) => ask<Checked<TryAnswer>>("/api/try", { token, id });
 
 /** When and where the result on show was simulated. */
 export function measuredAt(record: TokenRecord | CheckAnswer, minutes: number): string {

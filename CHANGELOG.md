@@ -38,6 +38,8 @@
 - `npm run pack:cli` makes one file that holds the command, the packages it uses and the atlas, for use without a clone. It is tested
   from an empty folder. `npm run gate` does this too.
 - `docs/api.md` shows what the live site answered.
+- Two buttons on the site run `wira try` on mainnet in a simulation: one token of four, or all 35 while the signs fill in. They need no wallet,
+  and nothing is signed or sent. `GET /api/try` and `GET /api/try/all` give the same answers in JSON.
 - A second sample token on testnet shows the change for token teams: `transfer` takes a `MuxedAddress` and its event names
   the id. `npm run compare:testnet` measures the token before and after it. `docs/examples.md` holds the result.
 - A guide for token teams, `docs/fix.md` and the page `/fix`: the change line by line, what it means for existing callers,

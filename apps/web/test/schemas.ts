@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 const load = (name: string) => JSON.parse(readFileSync(new URL(`../../../docs/schema/${name}.schema.json`, import.meta.url), "utf8"));
 
-const schemas = { token: load("token"), check: load("check"), atlas: load("atlas"), address: load("address") };
+const schemas = { token: load("token"), check: load("check"), atlas: load("atlas"), address: load("address"), try: load("try") };
 const ajv = new Ajv2020({ allErrors: true, allowUnionTypes: true });
 for (const schema of Object.values(schemas)) ajv.addSchema(schema);
 

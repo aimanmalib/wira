@@ -1,12 +1,13 @@
 # API for wallets
 
-Three addresses answer in JSON, so a wallet can ask before the payer signs, and a service can ask which address to show. You need no
+Four addresses answer in JSON, so a wallet can ask before the payer signs, and a service can ask which address to show. You need no
 key, and a page on any site can call them from the browser. They only read: nothing is sent to the network.
 
 | Address | Answer | Schema |
 |---|---|---|
 | `GET /api/check?token=<contract>` | One token, simulated on mainnet when you ask. Add `network=testnet` for a testnet token | [check.schema.json](schema/check.schema.json) |
 | `GET /api/address?token=<contract>&to=<address>&id=<id>` | Which address this customer should pay. Add `network=testnet` for a sample token | [address.schema.json](schema/address.schema.json) |
+| `GET /api/try?token=<contract>&id=<id>` | One unit of the token, paid on mainnet in a simulation, as the token is today and with the contracts of Wira | [try.schema.json](schema/try.schema.json) |
 | `GET /api/atlas.json` | Every token of the last scan. The same file as [atlas/mainnet.json](../atlas/mainnet.json) | [atlas.schema.json](schema/atlas.schema.json) |
 
 ## Two calls
@@ -248,6 +249,31 @@ export async function addressForCustomer(token: string, treasury: string, custom
 }
 ```
 
+## A try with the contracts of Wira
+
+The contracts are not on mainnet. A public node can still run them there: one simulated call brings the builds along, creates the
+contracts, pays one unit of the token to a customer in each way, and is forgotten.
+
+```sh
+curl "https://wira.sasateguh.com/api/try?token=$CONTRACT&id=1042"
+```
+
+| Field | Meaning |
+|---|---|
+| `today` | The token as it is: `plain` is a payment to a plain address, `muxed` one to an address with the number inside |
+| `with_wira` | `deposit` is a payment to an address of this customer alone, `twin` one through a twin of the token |
+| `arrived`, `named`, `error` | The balance of the recipient grew. An event has the customer number. What the contract said when it failed |
+| `signed_by` | Who would have to sign a real payment: `payer`, `nobody` or `others`. No signature is checked in a simulation |
+| `ledger`, `seconds` | When it ran and how long it took |
+
+- **No address of the simulation is in the answer.** The contracts exist inside that call alone, and money sent to such an address could be lost.
+- Without `id` the customer number is 1042. The two payments through the twin, to a contract and to an account, both have to work.
+- The payer is somebody who holds the token now. When nobody is found, the answer is `no_holder`. The limits are those of a check.
+- `GET /api/try/all` tries every custom token of the atlas for customer 1042. It sends one JSON object a line as the answers come,
+  `{"token":"C…","today":false,"with_wira":true}`, and ends with `{"ended":"done","ledger":…,"seconds":…,"checked_at":"…"}` or with
+  `{"ended":"failed"}`. There is one run at a time: everybody who asks watches the same one, and it is kept as long as a check.
+- From a clone, `./wira try <contract>` does the same, and `./wira try --all` every custom token of the atlas.
+
 ## A badge for your token
 
 `https://wira.sasateguh.com/badge/<contract>.svg` is an image with the result of the last scan. In the README of a token:
@@ -296,12 +322,14 @@ public RPC endpoint answers, the action leaves a notice, the job goes on and bot
 
 ## Errors
 
-From `/api/check`, every other status has the same `schema` and a code in `error`, for example `{"schema":2,"error":"not_found"}`.
+From `/api/check` and `/api/try`, every other status has the same `schema` and a code in `error`, for example `{"schema":2,"error":"not_found"}`.
 
 | Status | `error` | Meaning |
 |---|---|---|
 | 400 | `missing_token`, `invalid_address`, `account_address`, `muxed_address`, `unknown_network` | The request is wrong. Asking again gives the same answer |
+| 400 | `invalid_id` | From `/api/try`: the id is not a whole number below 2^64 |
 | 404 | `not_found` | There is no contract at this address on that network |
+| 404 | `no_holder` | From `/api/try`: nobody was found who holds the token, so nobody can pay it |
 | 429 | `rate_limited` | Too many checks. The `Retry-After` header gives the seconds to wait |
 | 500 | `failed` | The check stopped on an answer it could not read |
 | 502 | `unreachable`, `timeout` | The public RPC endpoints did not answer in time. Ask again in a minute |

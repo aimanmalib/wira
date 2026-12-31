@@ -8,10 +8,10 @@ export interface CheckLimits {
   timeoutMs: number;
 }
 
-export interface CheckAnswer extends TokenRecord {
-  checked_at: string;
-  cache: "hit" | "miss";
-}
+/** A result with the time when it was measured, and whether it is a recent one from memory. */
+export type Checked<Result> = Result & { checked_at: string; cache: "hit" | "miss" };
+
+export type CheckAnswer = Checked<TokenRecord>;
 
 export class RateLimitedError extends Error {
   override readonly name = "RateLimitedError";
@@ -24,8 +24,7 @@ export class CheckTimeoutError extends Error {
   override readonly name = "CheckTimeoutError";
 }
 
-type Measured = { record: TokenRecord; at: number };
-type Measure = (network: string, token: string) => Promise<TokenRecord>;
+type Measured<Result> = { result: Result; at: number };
 
 const MINUTE_MS = 60_000;
 /** How soon to come back when all places are taken: about the length of one check. */
@@ -35,29 +34,30 @@ const BUSY_RETRY_SECONDS = 5;
  * Live checks for many visitors over a few public RPC endpoints.
  *
  * A recent answer is repeated from memory, and two visitors asking for the same token share one measurement.
- * Only a new measurement counts against a visitor's limit.
+ * Only a new measurement counts against a visitor's limit. `scope` is what a result depends on besides the token: the
+ * network of a check, or the customer number of a try.
  */
-export class CheckService {
-  private readonly cache = new Map<string, Measured>();
-  private readonly running = new Map<string, Promise<Measured>>();
+export class CheckService<Result extends object = TokenRecord> {
+  private readonly cache = new Map<string, Measured<Result>>();
+  private readonly running = new Map<string, Promise<Measured<Result>>>();
   private readonly used = new Map<string, number>();
   private minute = 0;
 
   constructor(
-    private readonly measure: Measure,
+    private readonly measure: (scope: string, token: string) => Promise<Result>,
     private readonly limits: CheckLimits,
     private readonly now: () => number = Date.now,
   ) {}
 
-  async check(network: string, token: string, client: string): Promise<CheckAnswer> {
-    const key = `${network}:${token}`;
+  async check(scope: string, token: string, client: string): Promise<Checked<Result>> {
+    const key = `${scope}:${token}`;
     const saved = this.cache.get(key);
     if (saved && this.now() - saved.at < this.limits.cacheMs) return answer(saved, "hit");
 
     let job = this.running.get(key);
     if (!job) {
       this.admit(client);
-      job = this.start(key, network, token);
+      job = this.start(key, scope, token);
     }
     return answer(await this.inTime(job), "miss");
   }
@@ -78,10 +78,10 @@ export class CheckService {
   }
 
   /** The place is held until the measurement ends, also when the visitor has stopped waiting. */
-  private start(key: string, network: string, token: string): Promise<Measured> {
-    const job = this.measure(network, token)
-      .then((record) => {
-        const measured = { record, at: this.now() };
+  private start(key: string, scope: string, token: string): Promise<Measured<Result>> {
+    const job = this.measure(scope, token)
+      .then((result) => {
+        const measured = { result, at: this.now() };
         this.cache.delete(key);
         this.cache.set(key, measured);
         if (this.cache.size > this.limits.cacheEntries) this.cache.delete(this.cache.keys().next().value!);
@@ -92,7 +92,7 @@ export class CheckService {
     return job;
   }
 
-  private async inTime(job: Promise<Measured>): Promise<Measured> {
+  private async inTime(job: Promise<Measured<Result>>): Promise<Measured<Result>> {
     let timer: NodeJS.Timeout | undefined;
     const late = new Promise<never>((_, reject) => {
       timer = setTimeout(() => reject(new CheckTimeoutError("The check took too long")), this.limits.timeoutMs);
@@ -105,6 +105,6 @@ export class CheckService {
   }
 }
 
-function answer({ record, at }: Measured, cache: "hit" | "miss"): CheckAnswer {
-  return { ...record, checked_at: new Date(at).toISOString(), cache };
+function answer<Result>({ result, at }: Measured<Result>, cache: "hit" | "miss"): Checked<Result> {
+  return { ...result, checked_at: new Date(at).toISOString(), cache };
 }

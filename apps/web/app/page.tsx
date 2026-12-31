@@ -16,15 +16,17 @@ import { Reach } from "@/components/reach";
 import { RouterRun } from "@/components/router-run";
 import { RouterSection } from "@/components/router-section";
 import { Tally } from "@/components/tally";
+import { TryPanel } from "@/components/try-panel";
 import { WalletNote } from "@/components/wallet-note";
 import { WhoSection } from "@/components/who-section";
 import { Wired } from "@/components/wired";
-import { example, exampleAnswers, payExample, wayOf } from "@/lib/answers";
+import { example, exampleAnswers, payExample, reach, routes, wayOf } from "@/lib/answers";
 import { atlas, buildsFinding, examples, headline, rows, tally, utc } from "@/lib/atlas";
 import { entryOf } from "@/lib/atlas-filter";
 import { recordedDeposit, recordedRun } from "@/lib/recorded-run";
 import { repositoryFile, site } from "@/lib/site";
 import { t } from "@/lib/text";
+import { displaySymbol } from "@/lib/token-name";
 
 const MINUTE_MS = 60_000;
 
@@ -41,9 +43,10 @@ export default function Home() {
         <h1 id="page-title" className="text-title">{t("hero.title")}</h1>
         <p className="mt-2 max-w-measure text-pretty md:mt-5 md:text-lead">{t("hero.lead")}</p>
       </DepositRun>
+      <TryPanel picks={rows(atlas, site.tryPicks).map(({ contract, symbol }) => ({ contract, name: displaySymbol(symbol) }))} id={site.customer} />
       <DemandSection />
       <div className="mt-10 md:mt-14">
-        <Reach />
+        <Reach {...reach(routes)} />
         <p className="mt-3">
           <a href="#film" className="inline-flex min-h-touch items-center font-bold underline">{t("film.link", { seconds: site.film.seconds })}</a>
         </p>

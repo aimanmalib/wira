@@ -50,6 +50,10 @@
       "types": "./dist/testnet-client.d.ts",
       "default": "./dist/testnet-client.js"
     },
+    "./try-files": {
+      "types": "./dist/try-files.d.ts",
+      "default": "./dist/try-files.js"
+    },
     "./twin-demo": {
       "types": "./dist/twin-demo.d.ts",
       "default": "./dist/twin-demo.js"

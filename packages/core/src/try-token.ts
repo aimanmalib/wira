@@ -6,9 +6,11 @@
  * The node throws everything away afterwards. Nothing is signed or sent, and no address in here can receive money.
  */
 import { Account, Address, Contract, TransactionBuilder, hash, nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
-import type { NetworkConfig, TryConfig } from "./config.js";
+import type { TokenRecord } from "./atlas.js";
+import type { NetworkConfig, TryConfig, WiraConfig } from "./config.js";
 import { depositAddress } from "./deposit-address.js";
 import { deployedAddress } from "./deployed-address.js";
+import { Participants } from "./holders.js";
 import { field, toPlain, type Json } from "./json.js";
 import type { RouteOutcome } from "./routes.js";
 import type { RpcPool } from "./rpc.js";
@@ -213,4 +215,32 @@ export async function balancesOf(pool: RpcPool, network: NetworkConfig, config: 
     .map((holder, index) => ({ holder, balance: BigInt(String(field(values[index], "i128") ?? "0")) }))
     .filter(({ balance }) => balance > 0n)
     .sort((a, b) => (a.balance < b.balance ? 1 : a.balance > b.balance ? -1 : 0));
+}
+
+/** A payment to try, with what the atlas knows about the token already. */
+export interface TryQuestion {
+  token: string;
+  /** The customer number that has to arrive. */
+  id: string;
+  record?: Pick<TokenRecord, "dynamic"> | undefined;
+  /** Pays, instead of somebody who is found here. */
+  holder?: string | undefined;
+}
+
+/** Finds somebody who holds the token, and pays one unit from there. Null when nobody was found. */
+export async function tryPayment(
+  pool: RpcPool, config: WiraConfig, network: NetworkConfig, builds: TryBuilds, { token, id, record, holder }: TryQuestion,
+): Promise<{ holder: string; result: TryResult } | null> {
+  // A token with an allow list refuses the probe address, so the atlas noted recipients that it lets take part.
+  const to = {
+    contract: record?.dynamic.contract_dest?.to ?? network.probe.contract,
+    account: record?.dynamic.account_dest?.to ?? network.probe.account,
+  };
+  const richest = async (holders: string[]) => (await balancesOf(pool, network, config.try, token, holders))[0]?.holder;
+  const known = holder ?? record?.dynamic.holder;
+  let payer = known ? await richest([known]) : undefined;
+  // The holder in the atlas can have sold since. The latest recipients have not had long to do so.
+  if (!payer && !holder) payer = await richest(await new Participants(pool, token, config.holders, [to.contract, to.account]).payers());
+  if (!payer) return null;
+  return { holder: payer, result: await tryToken(pool, network, config.try, builds, { token, holder: payer, to, id }) };
 }

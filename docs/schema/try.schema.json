@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aimanmalib/wira/main/docs/schema/try.schema.json",
+  "title": "Answer of GET /api/try",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/answer"
+    },
+    {
+      "$ref": "#/$defs/failure"
+    }
+  ],
+  "$defs": {
+    "answer": {
+      "description": "Status 200.",
+      "type": "object",
+      "required": [
+        "schema",
+        "network",
+        "token",
+        "symbol",
+        "id",
+        "ledger",
+        "today",
+        "with_wira",
+        "signed_by",
+        "seconds",
+        "checked_at",
+        "cache"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "network": {
+          "const": "mainnet"
+        },
+        "token": {
+          "type": "string",
+          "pattern": "^C[A-Z2-7]{55}$"
+        },
+        "symbol": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null for a token that is not in the atlas."
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^\\d{1,20}$",
+          "description": "The customer number, as text: it can be larger than a JavaScript number holds exactly."
+        },
+        "ledger": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Latest ledger when the payments were simulated."
+        },
+        "today": {
+          "description": "The token as it is.",
+          "type": "object",
+          "required": [
+            "plain",
+            "muxed"
+          ],
+          "properties": {
+            "plain": {
+              "$ref": "#/$defs/outcome"
+            },
+            "muxed": {
+              "$ref": "#/$defs/outcome"
+            }
+          },
+          "additionalProperties": false
+        },
+        "with_wira": {
+          "description": "The same payment with the contracts of this repository, which are not on mainnet: at the address of one customer, and through a twin of the token.",
+          "type": "object",
+          "required": [
+            "deposit",
+            "twin"
+          ],
+          "properties": {
+            "deposit": {
+              "$ref": "#/$defs/outcome"
+            },
+            "twin": {
+              "$ref": "#/$defs/outcome"
+            }
+          },
+          "additionalProperties": false
+        },
+        "signed_by": {
+          "enum": [
+            "payer",
+            "nobody",
+            "others"
+          ],
+          "description": "Who would have to sign a real payment, besides the account that pays the fee. No signature is checked in a simulation."
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "checked_at": {
+          "type": "string",
+          "description": "ISO 8601 time in UTC.",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+        },
+        "cache": {
+          "enum": [
+            "hit",
+            "miss"
+          ],
+          "description": "`hit` repeats a recent answer."
+        }
+      },
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "arrived",
+        "named",
+        "error"
+      ],
+      "properties": {
+        "arrived": {
+          "type": "boolean",
+          "description": "The balance of the recipient grew."
+        },
+        "named": {
+          "type": "boolean",
+          "description": "An event of the payment has the customer number."
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The error of the contract as XDR-JSON."
+        }
+      },
+      "additionalProperties": false
+    },
+    "failure": {
+      "type": "object",
+      "description": "Any other status.",
+      "required": [
+        "schema",
+        "error"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "error": {
+          "enum": [
+            "missing_token",
+            "invalid_address",
+            "account_address",
+            "muxed_address",
+            "invalid_id",
+            "not_found",
+            "no_holder",
+            "rate_limited",
+            "unreachable",
+            "timeout",
+            "failed"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

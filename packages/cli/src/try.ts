@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import {
-  Participants, balancesOf, credited, parseAddress, printable, tryToken,
-  type RouteOutcome, type RpcPool, type TokenRoute, type TryBuilds, type TryResult, type WiraConfig,
+  credited, parseAddress, printable, tryPayment,
+  type RouteOutcome, type TokenRoute, type TryResult,
 } from "@wira/core";
+import { loadTryBuilds } from "@wira/core/try-files";
 import { loadAtlas } from "./atlas-files.js";
 import { ExitCode, UsageError } from "./exit.js";
 import { loadConfig, repoPath } from "./files.js";
@@ -25,40 +26,25 @@ export interface Tried {
 /** Pays one unit of each token on mainnet as it is now, in a simulation, with the builds of this repository. */
 export async function runTry(args: string[], flags: Flags): Promise<number> {
   const config = loadConfig();
-  const custom = loadAtlas().tokens.filter((token) => token.kind === "custom");
+  const atlas = loadAtlas().tokens;
+  const custom = atlas.filter((token) => token.kind === "custom");
   if (flags.all ? args.length > 0 || flags.holder !== undefined : args.length === 0) throw new UsageError('"try" needs a token contract, or --all alone');
   if (flags.holder !== undefined && args.length !== 1) throw new UsageError("--holder belongs to one token");
   const contracts = flags.all ? custom.map((token) => token.contract) : args;
   for (const contract of contracts) if (parseAddress(contract).kind !== "C") throw new UsageError(`A token contract starts with C, got "${contract}"`);
 
   const pool = openPool(config, NETWORK, flags);
-  const builds = loadBuilds();
-  const measured = await Promise.all(contracts.map((contract) => tryOne(pool, config, builds, contract, flags.holder)));
+  const builds = loadTryBuilds(repoPath("."));
+  const tryOne = async (contract: string): Promise<Tried> => {
+    const record = atlas.find((token) => token.contract === contract);
+    const paid = await tryPayment(pool, config, config.networks[NETWORK]!, builds, { token: contract, id: config.probe.id, record, holder: flags.holder });
+    const row = { contract, symbol: record?.symbol ?? null };
+    return paid ? { ...row, ...paid, error: null } : { ...row, holder: null, result: null, error: "nobody was found who holds it; name a holder with --holder" };
+  };
+  const measured = await Promise.all(contracts.map(tryOne));
   if (flags.json) console.log(JSON.stringify(flags.all ? measured : measured[0], null, 2));
   else for (const row of measured) console.log(describe(row));
   return flags.all ? compare(measured) : measured.every((row) => row.result) ? ExitCode.ok : ExitCode.differs;
-}
-
-function loadBuilds(): TryBuilds {
-  const build = (name: string) => readFileSync(repoPath(`fixtures/own-wasm/${name}.wasm`));
-  return { deposit: build("deposit"), deposit_factory: build("deposit_factory"), twin: build("twin"), twin_factory: build("twin_factory") };
-}
-
-async function tryOne(pool: RpcPool, config: WiraConfig, builds: TryBuilds, contract: string, given?: string): Promise<Tried> {
-  const network = config.networks[NETWORK]!;
-  const saved = loadAtlas().tokens.find((token) => token.contract === contract);
-  // A token with an allow list refuses the probe address, so the atlas noted recipients that it lets take part.
-  const to = {
-    contract: saved?.dynamic?.contract_dest?.to ?? network.probe.contract,
-    account: saved?.dynamic?.account_dest?.to ?? network.probe.account,
-  };
-  const row = { contract, symbol: saved?.symbol ?? null };
-  const recent = given ? [given] : await new Participants(pool, contract, config.holders, [to.contract, to.account]).payers();
-  if (!given && saved?.dynamic?.holder) recent.push(saved.dynamic.holder);
-  const [richest] = await balancesOf(pool, network, config.try, contract, [...new Set(recent)]);
-  if (!richest) return { ...row, holder: null, result: null, error: "nobody was found who holds it; name a holder with --holder" };
-  const result = await tryToken(pool, network, config.try, builds, { token: contract, holder: richest.holder, to, id: config.probe.id });
-  return { ...row, holder: richest.holder, result, error: null };
 }
 
 const word = ({ arrived, named }: RouteOutcome) => (named ? "names the customer" : arrived ? "arrives without the number" : "fails");

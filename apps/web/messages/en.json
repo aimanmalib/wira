@@ -35,6 +35,38 @@
     "paid": "Paid just now.",
     "steps": "Each step, with its transactions"
   },
+  "try": {
+    "title": "Now a real token, on mainnet",
+    "lead": "The contracts of Wira are not on mainnet yet. A public node can still run them there, on a real token and its real balances, in a simulation that leaves nothing behind.",
+    "tokens": "Tokens on mainnet",
+    "button": "Simulate on mainnet",
+    "time": "No wallet. Nothing is signed or sent.",
+    "book": "{name}, simulated on mainnet",
+    "today": "The token today",
+    "todayNote": "Paid to an address with customer number {id} inside.",
+    "withWira": "With Wira",
+    "result": {
+      "tags_id": "Arrives, from customer",
+      "drops_id": "Arrives, and the number is gone",
+      "rejects": "The payment fails"
+    },
+    "way": {
+      "waiting": "Paid with the contracts of this repository.",
+      "token": "This token keeps the number by itself, so it needs no contract of mine.",
+      "both": "Paid to an address of this customer alone, and once more through a twin of the token.",
+      "deposit": "Paid to an address of this customer alone.",
+      "twin": "Paid through a twin of the token. An address of this customer alone did not work here.",
+      "none": "Neither contract could name the customer."
+    },
+    "facts": "Simulated at ledger {ledger}, in {seconds} s. Nothing was signed or sent.",
+    "earlier": "Simulated at {time}, ledger {ledger}, in {seconds} s. Nothing was signed or sent.",
+    "signedBy": {
+      "payer": "In a real payment only the payer signs.",
+      "nobody": "This token asked for no signature.",
+      "others": "A real payment needs another signature besides the one of the payer."
+    },
+    "command": "The same from a clone of the repository:"
+  },
   "pick": {
     "title": "Which address should your customer pay?",
     "lead": "An address with a customer number inside works only if the token keeps the number. Pick a token and see which kind of address works."
@@ -43,7 +75,11 @@
     "today": "of the {total} name the customer today.",
     "todayNote": "Simulated payments to an M or W address on mainnet.",
     "withWira": "of the {total} with Wira, tested, not sent.",
-    "withWiraNote": "A test on the real token code and balances, with the signature of the payer assumed. The contracts are on testnet and not audited."
+    "withWiraNote": "A test on the real token code and balances, with the signature of the payer assumed. The contracts are on testnet and not audited.",
+    "run": "Run all {total} on mainnet now",
+    "time": "A simulation. Nothing is signed or sent.",
+    "progress": "{done} of {total} tokens",
+    "failed": "The endpoints did not answer for each token. The result above is the saved one."
   },
   "answer": {
     "label": "The address for one customer",
@@ -203,7 +239,9 @@
     "account_address": "This is an account. Enter the contract address of a token, which starts with C.",
     "muxed_address": "This is a muxed address, the kind that receives a payment. Enter the token contract, which starts with C.",
     "unknown_network": "This network is not known here. Use mainnet or testnet.",
+    "invalid_id": "Enter a whole number from 0 to 18446744073709551615.",
     "not_found": "There is no contract at this address on mainnet. Check that it is not a testnet address.",
+    "no_holder": "Nobody was found on mainnet who holds this token, so there is no payment to try.",
     "rate_limited": "Too many checks at the moment. Wait {seconds} seconds and check again.",
     "unreachable": "None of the public RPC endpoints answered. Wait a minute and check again, or run the command line tool with your own endpoint.",
     "timeout": "The endpoints are slow and the check ran out of time. Check again in a minute: the answer may be ready by then.",
@@ -609,6 +647,8 @@
     "atlasNote": "Measured on mainnet once, on {date}. It does not refresh by itself.",
     "check": "Token check",
     "checkNote": "Asks public mainnet RPC endpoints when you press the button.",
+    "try": "Simulation with a real token",
+    "tryNote": "Creates the contracts inside one simulated call on public mainnet RPC endpoints. No signature is checked, and nothing stays there.",
     "deposit": "Deposit addresses",
     "depositNote": "The factory is on testnet, not audited, not on mainnet. The result for the {total} mainnet tokens is a test.",
     "router": "Router contract",
@@ -690,7 +730,7 @@
   },
   "api": {
     "metaTitle": "{name} API: which address a customer should pay",
-    "metaDescription": "Three addresses that answer in JSON: which address a customer should pay in a Stellar token, whether the token keeps an id, and the whole atlas. No key is needed.",
+    "metaDescription": "Four addresses that answer in JSON: which address a customer should pay in a Stellar token, whether the token keeps an id, the same payment with Wira, and the whole atlas. No key is needed.",
     "title": "Ask before you give out an address, or send",
     "lead": "A deposit page can ask which address to show to a customer. A wallet can ask before the payer signs, and warn when the payment would fail or arrive without its id. The answers are JSON. You need no key, and a page on any site can call them from the browser.",
     "address": "Which address should a customer pay?",
@@ -706,6 +746,8 @@
     "twin": "The field twin is the way from an app that calls contracts: the contract to call, and the address to pay. On mainnet both are null for now. When twin is null, no twin was shown to work for this token.",
     "check": "One token, measured now",
     "checkLead": "Simulates transfers of the token on mainnet, as the form on the home page does. Nothing is sent. Add network=testnet to ask about a testnet token.",
+    "try": "The same payment with Wira",
+    "tryLead": "Pays one unit of the token on mainnet in a simulation: as the token is today, at an address of one customer, and through a twin of the token. The answer names no address, because the contracts exist in that call alone.",
     "atlas": "The atlas",
     "atlasLead": "Every token of the last scan in one file, for a wallet that keeps its own copy. It does not refresh by itself: compare its ledger with the current one.",
     "schemaOf": "JSON Schema of this answer",
@@ -725,7 +767,7 @@
     "errors": "When there is no verdict",
     "errorsLead": "Every other status has a code in the field error.",
     "wrongInput": "The request is wrong. Asking again gives the same answer.",
-    "notFound": "There is no contract at this address on that network.",
+    "notFound": "There is no contract at this address on that network, or nobody was found who holds the token.",
     "rateLimited": "Too many checks. The Retry-After header gives the seconds to wait.",
     "failed": "The check stopped on an answer it could not read.",
     "unreachable": "The public RPC endpoints did not answer in time. Ask again in a minute.",

@@ -46,7 +46,7 @@ describe("sources", () => {
   });
 
   it("has a sentence for each failure of the check", () => {
-    const { text } = sources.find(({ file }) => file === "lib/check-handler.ts")!;
+    const { text } = sources.find(({ file }) => file === "lib/check-failure.ts")!;
     const union = /export type CheckFailure =([^;]+);/.exec(text)![1]!;
     const failures = [...union.matchAll(/"(\w+)"/g)].map(([, name]) => name!);
     expect(failures.length).toBeGreaterThan(5);
