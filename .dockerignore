@@ -14,5 +14,8 @@ contracts
 !contracts/sample-muxed-token/src/lib.rs
 deploy
 docs
+# The home page shows these two screenshots.
+!docs/images/wallet-paid.png
+!docs/images/wallet-refused.png
 video
 *.md
