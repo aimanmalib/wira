@@ -39,18 +39,18 @@ and [the event that names 1042](https://stellar.expert/explorer/testnet/tx/e7979
 
 | Claim | Command | Takes | Needs |
 |---|---|---|---|
-| The tests, the recorded results, three tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 79 s | Node 22.12, network |
+| The tests, the recorded results, three tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 89 s | Node 22.12, network |
 | 5 of the 35 tokens keep the number | `./wira verify --offline` | 1 s | Node |
-| A payment to a customer's own address names that customer | `npm run demo:deposit` | 33 s | Node, network |
-| A twin carries the number | `npm run demo:twin` | 26 s | Node, network |
-| 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 9 s | Node, network |
-| 33 of the 35 name the customer, in the test | `npm run fork` | 6 min 54 s | Rust, network |
+| A payment to a customer's own address names that customer | `npm run demo:deposit` | 32 s | Node, network |
+| A twin carries the number | `npm run demo:twin` | 25 s | Node, network |
+| 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 16 s | Node, network |
+| 33 of the 35 name the customer, in the test | `npm run fork` | 5 min 13 s | Rust, network |
 
 The site needs no install: [wira.sasateguh.com](https://wira.sasateguh.com) pays on testnet with a number you type, without a wallet.
 
 ## Test results
 
-Each time above is one run on 31 December 2026, from a clean clone on a machine with 2 CPUs. `npm run fork` includes the Rust build. The
+Each time above is one run on 31 December 2026, from a clean clone with a limit of 2 CPUs. `npm run fork` includes the Rust build. The
 tests, the browser runs, the clean clones on Node 22, 24 and 26, and more commands: [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md).
 
 ## What is new here
