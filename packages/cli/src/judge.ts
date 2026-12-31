@@ -2,9 +2,9 @@
  * Checks the project from a clean clone. No key, account or funds.
  *
  *   npm run judge
- *   npm run judge -- --rpc <url>    another mainnet endpoint for the live step
+ *   npm run judge -- --rpc <url>    another mainnet endpoint for the fourth step
  */
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { repoPath } from "./files.js";
@@ -26,19 +26,45 @@ const steps: Step[] = [
     live: true,
     timeoutMs: judge.liveTimeoutMs,
   },
+  {
+    name: "contracts and transactions in the texts are on testnet as described",
+    run: [repoPath("packages/cli/dist/judge-claims.js")],
+    live: true,
+    timeoutMs: judge.liveTimeoutMs,
+  },
 ];
 
-const results = steps.map((step) => {
-  console.log(`\n== ${step.name}`);
-  const start = performance.now();
-  const { status, error } = spawnSync(process.execPath, step.run, {
+interface Finished {
+  status: number | null;
+  output: string;
+  seconds: number;
+}
+
+/** Runs a step. A live one keeps its output for later, because it runs next to the offline steps. */
+function start({ run, live, timeoutMs }: Step): Promise<Finished> {
+  const begun = performance.now();
+  const child = spawn(process.execPath, run, {
     cwd: repoPath("."),
-    stdio: "inherit",
-    ...(step.timeoutMs && { timeout: step.timeoutMs }),
+    stdio: live ? ["ignore", "pipe", "pipe"] : "inherit",
+    ...(timeoutMs && { timeout: timeoutMs }),
   });
-  if (error && (error as NodeJS.ErrnoException).code !== "ETIMEDOUT") throw error;
-  return { step, outcome: outcome(step, status), seconds: (performance.now() - start) / 1000 };
-});
+  let output = "";
+  for (const stream of [child.stdout, child.stderr]) stream?.setEncoding("utf8").on("data", (text: string) => (output += text));
+  return new Promise((resolve, reject) => {
+    child.on("error", reject);
+    child.on("close", (status) => resolve({ status, output, seconds: (performance.now() - begun) / 1000 }));
+  });
+}
+
+// The live steps wait for the network most of the time, and each asks another network.
+const live = new Map(steps.filter((step) => step.live).map((step) => [step, start(step)]));
+const results: Parameters<typeof summary>[0] = [];
+for (const step of steps) {
+  console.log(`\n== ${step.name}`);
+  const { status, output, seconds } = await (live.get(step) ?? start(step));
+  process.stdout.write(output);
+  results.push({ step, outcome: outcome(step, status), seconds });
+}
 
 const { text, ok } = summary(results);
 console.log(`\n${text}`);

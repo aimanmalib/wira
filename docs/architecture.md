@@ -28,7 +28,7 @@ flowchart TD
 | Part | Role |
 |---|---|
 | `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code, `router-demo.ts` runs the router on testnet, `deposit-address.ts` computes a deposit address without a node, `deposit-demo.ts` runs one on testnet, `twin-address.ts` and `twin-demo.ts` do the same for the twin of a token, `address-answer.ts` says which address a customer should pay, `payment.ts` pays one customer from an account that signs somewhere else, `supply.ts` reads what each token says about its supply |
-| `packages/cli` | The `wira` command, the figures check and `npm run judge` |
+| `packages/cli` | The `wira` command, the figures check and `npm run judge`. `onchain-claims.ts` compares `deployments/claims.json` with what testnet answers |
 | `apps/web` | A Next.js site: which address to pay for each token, the atlas, a page and a badge for each token, a payment link for each customer (`app/pay`), and a page about the [API](api.md). The table comes from files at build time, the check, the address and the testnet runs call the same functions as the commands. The payment link runs `payment.ts` in the browser and the wallet signs |
 | `contracts/router` | `pay` moves a token from payer to base address and publishes the id |
 | `contracts/deposit-factory`, `contracts/deposit` | A plain address for each customer id, and the call that empties it to the base address and publishes the id |

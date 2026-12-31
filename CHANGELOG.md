@@ -12,6 +12,8 @@
   takes that number as `?id=`. The panel that answers for one token comes after it.
 - `npm run demand:exchanges` counts how many of the latest payments into exchange addresses carry a memo or a muxed id, at one
   ledger, and `-- --check` repeats the count. The result is `atlas/exchanges.json`, in `docs/demand.md` and in the README.
+- `npm run judge` also asks testnet about each contract and transaction that these texts name, with one line for each claim.
+  `npm run judge:claims` does only that. The claims are in `deployments/claims.json`.
 - `npm run demand:fan-in` counts how many different payers share one address when they pay in one of the 35 custom tokens, how
   many of those payments carry an id, and how many exchange addresses received one. `-- --check` repeats the saved count.
 - The README and the site say who needs this, with one thing to do for each reader. `npm run demand:github` counts the

@@ -4,7 +4,7 @@ export interface Step {
   name: string;
   /** Arguments for Node: a script and what follows it. */
   run: string[];
-  /** Needs a Stellar RPC. Without one the step is skipped, and the offline steps still count. */
+  /** Needs the network. Without an answer the step is skipped, and the offline steps still count. */
   live?: boolean;
   timeoutMs?: number;
 }
@@ -25,7 +25,7 @@ export function summary(results: { step: Step; outcome: Outcome; seconds: number
   // Nothing run is not a pass.
   const ok = run > 0 && count("failed") === 0;
   if (count("skipped") > 0) {
-    rows.push(`LIVE SKIPPED (no Stellar RPC answered in time${ok ? "; every offline step passed" : ""})`);
+    rows.push(`LIVE SKIPPED (no Stellar endpoint answered in time${ok ? "; every offline step passed" : ""})`);
   }
   rows.push(`${ok ? "PASS" : "FAIL"} ${count("passed")}/${run}`);
   return { text: rows.join("\n"), ok };

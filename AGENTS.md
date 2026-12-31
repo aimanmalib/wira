@@ -15,7 +15,8 @@ npm run build
 
 | Command | Network | Result |
 |---|---|---|
-| `npm run judge` | mainnet RPC, last step only | last line starts with `PASS`; exit code 0 |
+| `npm run judge` | mainnet and testnet, last two steps only | last line starts with `PASS`; exit code 0 |
+| `npm run judge:claims` | testnet RPC and Horizon | one line for each claim in `deployments/claims.json`; exit code 0 when all hold, 1 when one is refuted, 3 when nobody answered for one |
 | `npm test` | none | unit tests; run `npm run build` first |
 | `./wira verify --offline` | none | recorded verdicts derived again; exit code 0 |
 | `npm run check:numbers` | none | figures in the texts compared with the atlas |

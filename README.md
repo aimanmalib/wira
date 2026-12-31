@@ -112,8 +112,9 @@ npm ci && npm run judge
 ```
 
 `judge` builds the tools, runs the unit tests, derives the recorded verdicts again, compares the figures in these texts
-with the atlas, and measures three atlas tokens again on mainnet. The last line starts with `PASS`. If no public RPC
-endpoint answers, the mainnet step says `LIVE SKIPPED` and the offline steps still count. To name an endpoint, use
+with the atlas, measures three atlas tokens again on mainnet, and asks testnet about each contract and transaction in
+[deployments/claims.json](deployments/claims.json). The last line starts with `PASS`. If no public endpoint answers, the two
+network steps say `LIVE SKIPPED` and the offline steps still count. To name a mainnet endpoint, use
 `npm run judge -- --rpc <url>`. Times from clean clones: [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md).
 
 Then check any token:
@@ -168,6 +169,7 @@ Besides those [at the top](#check-each-claim):
 | Claim | Command | What you should see |
 |---|---|---|
 | Three reference tokens refuse, tag and drop the id | `npm run judge` | SolvBTC `rejects`, XAUM `tags_id`, CPAL `drops_id` |
+| The testnet contracts and transactions named here exist, and their events name these ids | `npm run judge:claims` | one line for each claim, with who answered, then `PASS` and the count |
 | The tokens report this supply | `npm run supply` | the four supplies in [Who needs this](#who-needs-this), as they are now. It writes the new readings to `atlas/supply.json` |
 | Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |

@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "network": "testnet",
+  "contracts": [
+    {
+      "claim": "The router runs the listed build router.wasm",
+      "contract": "CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G",
+      "wasm": "router.wasm",
+      "wasm_hash": "f60c378a68f500c92ffad2c4f81a7c50107821415d89704866aa2c397db23659",
+      "tx": "e08b927b6d72900eb3b6d552a761b7ffb60952cb722faf8d6832e332e0e9435a",
+      "ledger": 6492699
+    },
+    {
+      "claim": "The sample token runs the listed build sample_legacy_token.wasm",
+      "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+      "wasm": "sample_legacy_token.wasm",
+      "wasm_hash": "e9960d73efd1002fccfaae4aa5429a0f2004875170cc063fd553bae4d90e69c3",
+      "tx": "67ff9f58b60f1934d095496986a5eef435f6d88c0bded0c9739a3b8921c1fca8",
+      "ledger": 6492702
+    },
+    {
+      "claim": "The sample token after the change runs the listed build sample_muxed_token.wasm",
+      "contract": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
+      "wasm": "sample_muxed_token.wasm",
+      "wasm_hash": "0c61571dc6bb5de4ba266127bd40113bdacbaf18b723dbcc73e25530bad4e9fe",
+      "tx": "5f0f8e54798128822fa9efe17b7cd57c39423d483ad17d5b02186315bbc25b36",
+      "ledger": 6537769
+    },
+    {
+      "claim": "The demo recipient runs the listed build omnibus_demo.wasm",
+      "contract": "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5",
+      "wasm": "omnibus_demo.wasm",
+      "wasm_hash": "8a6821937b8386dda877169c2fc89c838a39c4ae7d8e25210373c61cab44627b",
+      "tx": "61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d",
+      "ledger": 6492705
+    },
+    {
+      "claim": "The deposit factory runs the listed build deposit_factory.wasm",
+      "contract": "CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL",
+      "wasm": "deposit_factory.wasm",
+      "wasm_hash": "2c9102675a265ec0fdeec3a3a702e62ee4a5d7ed4227612f0f74d779b3d60efa",
+      "tx": "a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84",
+      "ledger": 6520855
+    },
+    {
+      "claim": "The twin factory runs the listed build twin_factory.wasm",
+      "contract": "CBMBKTEL4G4CDGBWEZ7HK2TPGTZAQSMDBZKIOJKG3S2DSW6JG77SYOMT",
+      "wasm": "twin_factory.wasm",
+      "wasm_hash": "060044d8dcdf62ea90bfc45129b9756bcfa68a0e2f8aeaa2e297f2e72105cc84",
+      "tx": "c6b3685de53193a0db85050933798706386a235a55b79942c84522fa198d90a3",
+      "ledger": 6528480
+    },
+    {
+      "claim": "The twin of the sample token runs the listed build twin.wasm",
+      "contract": "CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH",
+      "wasm": "twin.wasm",
+      "wasm_hash": "9a323dc29aa0e57941987841c1c39ef120db041aacab417207ae51462cbfe974",
+      "tx": "939b308a0d0574318f9986bd06b3bbdbdad329a615b9dcaa3364fd9bd7f0e995",
+      "ledger": 6528482
+    },
+    {
+      "claim": "The deposit address of the demo runs the listed build deposit.wasm",
+      "contract": "CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF",
+      "wasm": "deposit.wasm",
+      "wasm_hash": "698336153acbc9499e2f362b5eaa73ed53f6d65cb593671ca4bef07de0011bd8",
+      "tx": "1745ae07c24a5609d22b19e18642f33c69d05682b6e460adfd8cfb6bc30cbeea",
+      "ledger": 6520876
+    }
+  ],
+  "transactions": [
+    {
+      "claim": "Upload of the code of the router",
+      "tx": "b0b43b550d8f6564c5f0d9be5687e06c4401c42993fe1c20a2f427559027d385",
+      "ledger": 6492698,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "f60c378a68f500c92ffad2c4f81a7c50107821415d89704866aa2c397db23659",
+      "events": []
+    },
+    {
+      "claim": "Creation of the router",
+      "tx": "e08b927b6d72900eb3b6d552a761b7ffb60952cb722faf8d6832e332e0e9435a",
+      "ledger": 6492699,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G",
+      "events": []
+    },
+    {
+      "claim": "Upload of the code of the sample token",
+      "tx": "f4a51fbcf06c3ad31a63f9e323796e1b441fd07a51fedc4057047e65b5a454d1",
+      "ledger": 6492701,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "e9960d73efd1002fccfaae4aa5429a0f2004875170cc063fd553bae4d90e69c3",
+      "events": []
+    },
+    {
+      "claim": "Creation of the sample token",
+      "tx": "67ff9f58b60f1934d095496986a5eef435f6d88c0bded0c9739a3b8921c1fca8",
+      "ledger": 6492702,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+      "events": []
+    },
+    {
+      "claim": "Upload of the code of the sample token after the change",
+      "tx": "01ff133f9894e3e8712f6776c3556942d5d22c3cd5ca8fb86030495ec5c05a67",
+      "ledger": 6537768,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "0c61571dc6bb5de4ba266127bd40113bdacbaf18b723dbcc73e25530bad4e9fe",
+      "events": []
+    },
+    {
+      "claim": "Creation of the sample token after the change",
+      "tx": "5f0f8e54798128822fa9efe17b7cd57c39423d483ad17d5b02186315bbc25b36",
+      "ledger": 6537769,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
+      "events": []
+    },
+    {
+      "claim": "Upload of the code of the demo recipient",
+      "tx": "2248ed0a701ca526bcc2e8e9c96a51ccea0a5186ca5eaf5b82bc5210171d2fa1",
+      "ledger": 6492704,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "8a6821937b8386dda877169c2fc89c838a39c4ae7d8e25210373c61cab44627b",
+      "events": []
+    },
+    {
+      "claim": "Creation of the demo recipient",
+      "tx": "61e5ee55c771d05ee55c0724127a63f2576a9cacbd1abc6d3455430ef5646b7d",
+      "ledger": 6492705,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5",
+      "events": []
+    },
+    {
+      "claim": "Upload of the code of the deposit factory",
+      "tx": "fe3f108ec85ca832e361aecbf5cd4f1e0ccc4d721d4bbafcf36e571fcc55868a",
+      "ledger": 6520854,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "2c9102675a265ec0fdeec3a3a702e62ee4a5d7ed4227612f0f74d779b3d60efa",
+      "events": []
+    },
+    {
+      "claim": "Creation of the deposit factory",
+      "tx": "a44bc147719f2dd97edcbf513b56571dea0a4fdb873df7d96913677585f0ec84",
+      "ledger": 6520855,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL",
+      "events": []
+    },
+    {
+      "claim": "Upload of the code of the twin factory",
+      "tx": "2f5f6b099f10d84d9ce95b987b773bedb400a5973a863faadbee508fe3c67f4f",
+      "ledger": 6528479,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "060044d8dcdf62ea90bfc45129b9756bcfa68a0e2f8aeaa2e297f2e72105cc84",
+      "events": []
+    },
+    {
+      "claim": "Creation of the twin factory",
+      "tx": "c6b3685de53193a0db85050933798706386a235a55b79942c84522fa198d90a3",
+      "ledger": 6528480,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "CBMBKTEL4G4CDGBWEZ7HK2TPGTZAQSMDBZKIOJKG3S2DSW6JG77SYOMT",
+      "events": []
+    },
+    {
+      "claim": "Upload of the code of the deposit address",
+      "tx": "6fe0529ea83dd5390c3a0890111dbdaf429bd37698752908e7a5c9cb72d65e2f",
+      "ledger": 6520848,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "698336153acbc9499e2f362b5eaa73ed53f6d65cb593671ca4bef07de0011bd8",
+      "events": []
+    },
+    {
+      "claim": "Upload of the code of the twin",
+      "tx": "7334b12f62a22175753a547077e7f64b227b76d35d8caa04e988b3a11451e603",
+      "ledger": 6528477,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "9a323dc29aa0e57941987841c1c39ef120db041aacab417207ae51462cbfe974",
+      "events": []
+    },
+    {
+      "claim": "The twin factory opened the twin of the sample token",
+      "tx": "939b308a0d0574318f9986bd06b3bbdbdad329a615b9dcaa3364fd9bd7f0e995",
+      "ledger": 6528482,
+      "source": "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+      "returns": "CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH",
+      "events": []
+    },
+    {
+      "claim": "Mint for the payer of the router demo",
+      "tx": "e58029341b1577bcde92de3178113bc0cb302630948aa32bc5963ae600079590",
+      "ledger": 6492709,
+      "source": "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "mint",
+          "addresses": [
+            "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y"
+          ],
+          "amount": "250000000",
+          "id": null
+        }
+      ]
+    },
+    {
+      "claim": "The router payment names the id 12999349670986092161",
+      "tx": "efa8d7bd5829e6ab0bf5fa8315206f7b4ee0058dbda5ac8e607d6bdb53406a23",
+      "ledger": 6492710,
+      "source": "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y",
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5"
+          ],
+          "amount": "250000000",
+          "id": null
+        },
+        {
+          "contract": "CASYGVVVY4CRDJAQ32ANUCEE6DB474NIIHWIDAXQP7HPEHKEM43Q7M7G",
+          "name": "routed",
+          "addresses": [
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5",
+            "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL"
+          ],
+          "amount": "250000000",
+          "id": "12999349670986092161"
+        }
+      ]
+    },
+    {
+      "claim": "The XLM payment names the same id 12999349670986092161",
+      "tx": "92a5370595c710623b420e500248bee45337bbfc9621ecaf5c3921db4b3147bd",
+      "ledger": 6492711,
+      "source": "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y",
+      "events": [
+        {
+          "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+          "name": "transfer",
+          "addresses": [
+            "GCN5RBFBFXNPKFNJ75MW55XY47SFO7SFMOWMZA3PX4AWBZPCEIVPBX6Y",
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5"
+          ],
+          "amount": "20000000",
+          "id": "12999349670986092161"
+        }
+      ]
+    },
+    {
+      "claim": "The token after the change names the id 11582763885350655077 without the router",
+      "tx": "bb1248cc46fdba07fb66af2ca2dd21fd78def41624ba7c4fc8b4110cc3741cc2",
+      "ledger": 6537778,
+      "source": "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53",
+      "events": [
+        {
+          "contract": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
+          "name": "transfer",
+          "addresses": [
+            "GDAVG52SWD23W5ECT5XZ6TU3DRMIPY2XZNAISM5TYO2L3OJIXQEM3C53",
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5"
+          ],
+          "amount": "250000000",
+          "id": "11582763885350655077"
+        }
+      ]
+    },
+    {
+      "claim": "Mint for the payer of the deposit address",
+      "tx": "f00c3a65900231f53a7e0af34afad12725ada4930cbccb3aae5df2871b2e74f4",
+      "ledger": 6520872,
+      "source": "GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "mint",
+          "addresses": [
+            "GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K"
+          ],
+          "amount": "500000000",
+          "id": null
+        }
+      ]
+    },
+    {
+      "claim": "First plain payment to the deposit address, without an id",
+      "tx": "d1dc3f47fc2cbc1ee1a8a367c5ad4a7dca500cf7efcd3f7cc2f920697b4ce137",
+      "ledger": 6520874,
+      "source": "GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K",
+            "CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF"
+          ],
+          "amount": "250000000",
+          "id": null
+        }
+      ]
+    },
+    {
+      "claim": "First sweep of the deposit address names the id 17975793608560197000",
+      "tx": "1745ae07c24a5609d22b19e18642f33c69d05682b6e460adfd8cfb6bc30cbeea",
+      "ledger": 6520876,
+      "source": "GBBO7P6KAWGNFSMV7QQL7POVBFYIJZ7RHHYNCTKEP27UPNB44QCEGUCD",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF",
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5"
+          ],
+          "amount": "250000000",
+          "id": null
+        },
+        {
+          "contract": "CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL",
+          "name": "credited",
+          "addresses": [
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5",
+            "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL"
+          ],
+          "amount": "250000000",
+          "id": "17975793608560197000"
+        }
+      ]
+    },
+    {
+      "claim": "Second plain payment to the deposit address, without an id",
+      "tx": "333aea7fcd8de32d1853f942090844bf11a244af161a6c3dfc25f868170a35f9",
+      "ledger": 6520877,
+      "source": "GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K",
+            "CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF"
+          ],
+          "amount": "250000000",
+          "id": null
+        }
+      ]
+    },
+    {
+      "claim": "Second sweep of the deposit address names the id 17975793608560197000",
+      "tx": "7e900fe7ad9bd11fb7765cea6241569fc84f674e495bea28b16324188acbc0aa",
+      "ledger": 6520878,
+      "source": "GBBO7P6KAWGNFSMV7QQL7POVBFYIJZ7RHHYNCTKEP27UPNB44QCEGUCD",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF",
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5"
+          ],
+          "amount": "250000000",
+          "id": null
+        },
+        {
+          "contract": "CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL",
+          "name": "credited",
+          "addresses": [
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5",
+            "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL"
+          ],
+          "amount": "250000000",
+          "id": "17975793608560197000"
+        }
+      ]
+    },
+    {
+      "claim": "Someone who is neither the payer nor the recipient called sweep, and the money went to the recipient",
+      "tx": "1745ae07c24a5609d22b19e18642f33c69d05682b6e460adfd8cfb6bc30cbeea",
+      "ledger": 6520876,
+      "source": "GBBO7P6KAWGNFSMV7QQL7POVBFYIJZ7RHHYNCTKEP27UPNB44QCEGUCD",
+      "not_from": [
+        "GBXQR4XMM6RLFOOKELGDJKNFS2ECFXAQF3BHTNQ276WJADPTHDAQOB6K",
+        "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5"
+      ],
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "CDNLY75A6N4ONOHGYRR4Q44DBWWMPHCAHJ3JJWIN7WUSFZ4CISDAYVMF",
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5"
+          ],
+          "amount": "250000000",
+          "id": null
+        },
+        {
+          "contract": "CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL",
+          "name": "credited",
+          "addresses": [
+            "CDQYISQ33KNOL2IVGHD5FTWNU3YLN5PAG5JY6UUZ6WFPPUZUBSNSZ6J5",
+            "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL"
+          ],
+          "amount": "250000000",
+          "id": "17975793608560197000"
+        }
+      ]
+    },
+    {
+      "claim": "Mint for the payer of the twin",
+      "tx": "45943c2d7dda00bf9e93f017c96a177b40aa020c20d17254744ec1f913a8681c",
+      "ledger": 6528500,
+      "source": "GDM2H66K2ONYSLA4D3TOVGSKPZSGO5EJQ6UQM57WV2XDAOPK65TTKHF7",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "mint",
+          "addresses": [
+            "GDM2H66K2ONYSLA4D3TOVGSKPZSGO5EJQ6UQM57WV2XDAOPK65TTKHF7"
+          ],
+          "amount": "250000000",
+          "id": null
+        }
+      ]
+    },
+    {
+      "claim": "The plain transfer of the twin names the id 10999763887797823610",
+      "tx": "ed8af280283065c49f64948c1080a1a3b3340258798bf0c76061dea28d57be63",
+      "ledger": 6528502,
+      "source": "GDM2H66K2ONYSLA4D3TOVGSKPZSGO5EJQ6UQM57WV2XDAOPK65TTKHF7",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "GDM2H66K2ONYSLA4D3TOVGSKPZSGO5EJQ6UQM57WV2XDAOPK65TTKHF7",
+            "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ"
+          ],
+          "amount": "250000000",
+          "id": null
+        },
+        {
+          "contract": "CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH",
+          "name": "transfer",
+          "addresses": [
+            "GDM2H66K2ONYSLA4D3TOVGSKPZSGO5EJQ6UQM57WV2XDAOPK65TTKHF7",
+            "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ"
+          ],
+          "amount": "250000000",
+          "id": "10999763887797823610"
+        }
+      ]
+    },
+    {
+      "claim": "The send screen of the wallet paid a plain deposit address",
+      "tx": "574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414",
+      "ledger": 6529925,
+      "source": "GDMQ7TC6UQVN4LETNMA72RL47K7SASTRE5DARADQ7NTGTCWK4KDT3H55",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "GDMQ7TC6UQVN4LETNMA72RL47K7SASTRE5DARADQ7NTGTCWK4KDT3H55",
+            "CBXJ4S3MZR7665IGBE6VFWXVZWIWT6Y5FZYVXDIOWBLCDBFCEX6K4UMR"
+          ],
+          "amount": "15000000",
+          "id": null
+        }
+      ]
+    },
+    {
+      "claim": "The sweep of that payment names the customer 1042",
+      "tx": "e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87",
+      "ledger": 6529945,
+      "source": "GDNIZO56NELMQM76G5C6JZP2DCI6OCCTNXWIM4UMBIEWP7CKU7FUQINU",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "CBXJ4S3MZR7665IGBE6VFWXVZWIWT6Y5FZYVXDIOWBLCDBFCEX6K4UMR",
+            "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ"
+          ],
+          "amount": "15000000",
+          "id": null
+        },
+        {
+          "contract": "CBXUO7TOTOESRBN6UKHAXXDDTFPDMFUI2CKX2EMP7F7H5ZJHQMWBKFOL",
+          "name": "credited",
+          "addresses": [
+            "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ",
+            "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL"
+          ],
+          "amount": "15000000",
+          "id": "1042"
+        }
+      ]
+    },
+    {
+      "claim": "The payment link, signed in the wallet, names the customer 1042",
+      "tx": "611dcc6f927d34ecce4ed31e3c2d22c81c7b93cd6430726178221b03498e11e7",
+      "ledger": 6535601,
+      "source": "GDWHQ6IGX3ALQ6L5GBB2JNAOTNZXY7MFC7YWYXB6UGALIQOR6ALGTI6N",
+      "events": [
+        {
+          "contract": "CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL",
+          "name": "transfer",
+          "addresses": [
+            "GDWHQ6IGX3ALQ6L5GBB2JNAOTNZXY7MFC7YWYXB6UGALIQOR6ALGTI6N",
+            "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ"
+          ],
+          "amount": "15000000",
+          "id": null
+        },
+        {
+          "contract": "CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH",
+          "name": "transfer",
+          "addresses": [
+            "GDWHQ6IGX3ALQ6L5GBB2JNAOTNZXY7MFC7YWYXB6UGALIQOR6ALGTI6N",
+            "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ"
+          ],
+          "amount": "15000000",
+          "id": "1042"
+        }
+      ]
+    },
+    {
+      "claim": "The send screen of the wallet paid an M address of the token after the change, and the event names 1042",
+      "tx": "d182039d702ab88ae2b9d3b14c6ea0778d9bc4fc4d2a2d331410f288d1f2cd78",
+      "ledger": 6537790,
+      "source": "GCPPIT4FZEENAPAJKI3ZXN7FX57NJ5H3LU7LFF4TZLGKZDJDY3R2SFO7",
+      "events": [
+        {
+          "contract": "CBJ6CVZ7NHGK4DFEPTGSD34ZEMJDAJ5UOAQZAZJ7ZZ24BKJ7XRBOBV3W",
+          "name": "transfer",
+          "addresses": [
+            "GCPPIT4FZEENAPAJKI3ZXN7FX57NJ5H3LU7LFF4TZLGKZDJDY3R2SFO7",
+            "GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ"
+          ],
+          "amount": "15000000",
+          "id": "1042"
+        }
+      ]
+    }
+  ]
+}

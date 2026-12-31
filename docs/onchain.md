@@ -132,6 +132,11 @@ wallet signed it.
 
 ### Check it yourself
 
+`npm run judge:claims` asks testnet about every contract and transaction above: the code of each contract, and the sender, the
+ledger and the events of each transaction. The list is [`deployments/claims.json`](../deployments/claims.json), and `npm run judge`
+includes it. When Stellar RPC has forgotten a transaction, Horizon confirms it. The events then come from the saved answer, which
+counts only when its hash is the result that Horizon reports.
+
 `npm run demo:testnet` repeats the run with a new payer key and a new id, funded by friendbot. The key stays in memory:
 it is neither printed nor saved.
 `npm run compare:testnet` does the same for the two sample tokens, `npm run demo:deposit` for the deposit address,

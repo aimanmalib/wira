@@ -34,7 +34,7 @@ describe("summary", () => {
   it("does not count a skipped live step as passed, and says so", () => {
     const { text, ok } = summary([result(offline, "passed"), result(live, "skipped")]);
     expect(ok).toBe(true);
-    expect(text).toContain("LIVE SKIPPED (no Stellar RPC answered in time; every offline step passed)");
+    expect(text).toContain("LIVE SKIPPED (no Stellar endpoint answered in time; every offline step passed)");
     expect(text.split("\n").at(-1)).toBe("PASS 1/1");
   });
 

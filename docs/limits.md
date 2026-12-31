@@ -60,7 +60,7 @@ What Wira does not do, and what its results do not say.
 - The buttons share an hourly limit for each visitor and for the site, and two runs at a time. When friendbot or testnet does
   not answer, the page shows an earlier run, with its own number, labelled "Recorded run" with its date.
 - Testnet is reset from time to time. After that the links stop working, and `deployments/testnet-evidence/` keeps the
-  recorded answers.
+  recorded answers. `npm run judge:claims` then says "skipped" for each claim, and does not count it as passed.
 
 ## The deposit addresses
 

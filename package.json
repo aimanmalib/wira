@@ -19,6 +19,7 @@
     "test": "vitest run",
     "test:live": "vitest run --config vitest.live.config.ts",
     "judge": "npm run --silent build && node packages/cli/dist/judge.js",
+    "judge:claims": "npm run --silent build && node packages/cli/dist/judge-claims.js",
     "demo:testnet": "npm run --silent build && node dist/scripts/testnet/demo.js",
     "demo:deposit": "npm run --silent build && node dist/scripts/testnet/deposit.js",
     "demo:twin": "npm run --silent build && node dist/scripts/testnet/twin.js",
