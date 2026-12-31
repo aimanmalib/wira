@@ -6,7 +6,7 @@
 
 <p align="center"><b>Whose payment is this?</b><br>
 An address for each customer of an exchange on Stellar, also in tokens that lose the customer number.<br>
-<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/75iHJkT5HsI">▶︎ video, 78 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
+<a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/AFyUgxFxD-g">▶︎ video, 79 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Exchanges take everyone's deposits at one Stellar address, and a memo says who paid. A payment in

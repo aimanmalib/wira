@@ -4,11 +4,15 @@ The words of the demo film, and what is on screen. `npm run check:numbers` compa
 
 | On screen | Words |
 |---|---|
-| Terminal: `./wira check` on SolvBTC, and the W address the check pays | On Stellar mainnet, this token can be paid to a plain address. Put a customer id in the address, and the same payment fails. |
-| Three W addresses of the demo recipient with ids 1001, 1002 and 1003, and a line from the Stellar docs about the memo | Exchanges and vaults take deposits from many people at one address. The id says whose money it is. A contract call has no memo to fall back on. |
-| The first screen of the live site, then its three groups of tokens one after the other | So I measured every custom token that moved in the last 100,000 ledgers. 5 of the 35 deliver the id. 16 refuse the payment: 15 confirmed by simulation, 1 by the contract spec alone. 13 take it and drop the id. |
-| The atlas on the live site, by build, with the three busiest builds lit | Three contract builds carry 98.9% of those transfers, and all three refuse. |
-| The page of SolvBTC: both results, the command that repeats them, and the badge. Then the address of the API | Each token has a page with its evidence, and one command that measures it again from your own machine. There is a badge for a README, and an API for wallets. |
-| The lines that change in the sample token, and what `npm run compare:testnet` found for the token before and after | For token teams, the fix is one type and one event. Here is the same mock token on testnet, before and after. The first refuses. The second carries the id. |
-| How a payment goes through the router, with the recorded testnet payment | Until a token changes, a small router on testnet gets it paid. The token goes straight to the receiver, and the router records the id. It never holds the funds. You can run it from the site, without a wallet. |
-| Name, site and repository | No wallet needed. Enter a token and see for yourself. Wira. |
+| A drawing, labelled "Illustration": seven payers, one address, and one memo that lights up | You send tokens to an exchange. Everyone pays the same address, and a memo says which payment is yours. |
+| Two bars from the site: the share of the latest payments into 42 exchange addresses with a memo or a customer number, and the same for the transfers of the 35 custom tokens. Below them: "None of them received one of the 35 tokens in 100,000 ledgers." | I read the latest payments into 42 exchange addresses. 98 in 100 had a memo. |
+| The second bar, which is empty | A payment in a custom token cannot carry one. |
+| The address of customer 1042 with the number marked in it, then the three signs | So the customer number goes inside the address, and each token decides what happens to the number. |
+| The 35 tokens by name, each with the sign of its result | I measured the 35 custom tokens that moved on mainnet in six days. 5 keep the number. 13 lose it. 16 refuse the payment. One I could not confirm. |
+| The send screen of Varial on testnet: an address with the number inside, and the answer of the wallet | This is a real wallet, on the test network. With the number inside the address, the wallet refuses. |
+| The same screen with the address of customer 1042 | Wira gives customer 1042 an address of their own. |
+| The review, "Sent!", and the event with the number 1042 | The same wallet pays it, and the event names 1042. |
+| The pay page on testnet: the wallet signs, and the page says that the event names customer 1042 | Some tokens pay approved addresses only. There, the customer pays a second contract. It sends the money straight to the approved address and adds the number. |
+| Terminal: `npm run fork`, one row for each token | Then I ran the contracts against the real code of all 35 tokens. |
+| 5 becomes 33, with the words "in a test" | 33 named the customer, up from 5. That is a test. Nothing was sent on mainnet. |
+| The first screen of the live site while a number is typed, then name, site and repository | It is not audited yet. Type your own number at wira.sasateguh.com. |
