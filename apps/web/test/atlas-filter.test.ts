@@ -52,15 +52,15 @@ describe("the choice of tokens", () => {
   });
 
   it("starts with the first rows of any order, and hides nothing that was asked for", () => {
-    const first = (choice: Partial<Choice>) => {
+    const first = (choice: Partial<Choice>, count = 2) => {
       const now = { ...EVERYTHING, ...choice };
-      return [...firstRows(choose(entries, now), now, 2)];
+      return [...firstRows(choose(entries, now), now, count)];
     };
     expect(first({})).toEqual(["CAAA", "CBBB"]);
     expect(first({ order: "fewest" })).toEqual(["CCCC", "CAAA"]);
     expect(first({ query: "c" })).toEqual(shown({ query: "c" }));
     expect(first({ query: "c" }).length).toBeGreaterThan(2);
-    expect(first({ result: "other" })).toEqual(["CDXYZDDD"]);
+    expect(first({ result: "refuses" }, 1)).toEqual(["CAAA", "CCCC"]);
     expect(first({ atLeast: 10 })).toEqual(["CAAA", "CBBB", "CDXYZDDD"]);
   });
 
