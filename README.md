@@ -54,13 +54,13 @@ and [the event that names 1042](https://stellar.expert/explorer/testnet/tx/e7979
 
 | Claim | Command | Takes | Needs |
 |---|---|---|---|
-| The tests, the recorded results, the 35 tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 2 min 18 s | Node 22.12, network |
+| The tests, the recorded results, the 35 tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 1 min 29 s | Node 22.12, network |
 | 5 of the 35 tokens keep the number | `./wira verify --offline` | 1 s | Node |
-| A payment to a customer's own address names that customer | `npm run demo:deposit` | 33 s | Node, network |
-| A twin carries the number | `npm run demo:twin` | 19 s | Node, network |
-| 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 8 s | Node, network |
-| 33 of the 35 name the customer on mainnet now, in a simulation | `./wira try --all` | 16 s | Node, network |
-| The same 33 of the 35, in the test in a local host | `npm run fork` | 5 min 13 s | Rust, network |
+| A payment to a customer's own address names that customer | `npm run demo:deposit` | 31 s | Node, network |
+| A twin carries the number | `npm run demo:twin` | 21 s | Node, network |
+| 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 12 s | Node, network |
+| 33 of the 35 name the customer on mainnet now, in a simulation | `./wira try --all` | 8 s | Node, network |
+| The same 33 of the 35, in the test in a local host | `npm run fork` | 6 min 19 s | Rust, network |
 
 The site needs no install: [wira.sasateguh.com](https://wira.sasateguh.com) pays on testnet with a number you type, without a wallet.
 

@@ -1,6 +1,6 @@
 # Test results
 
-Measured on 31 December 2026 (UTC). The clean clones ran at commit `296fdd1`, everything below them at `3796808`.
+Measured on 31 December 2026 (UTC). Everything ran at commit `06d12a7`, except where a row names another one.
 
 ## From a clean clone
 
@@ -9,9 +9,9 @@ Measured on 31 December 2026 (UTC). The clean clones ran at commit `296fdd1`, ev
 
 | Node | `npm ci` | `npm run judge` | Result |
 |---|---|---|---|
-| 22.24.0 | 17 s | 121 s | `PASS 6/6` |
-| 24.24.0 | 40 s | 73 s | `PASS 6/6` |
-| 26.15.1 | 22 s | 90 s | `PASS 6/6` |
+| 22.24.0 | 13 s | 76 s | `PASS 6/6` |
+| 24.24.0 | 27 s | 74 s | `PASS 6/6` |
+| 26.15.1 | 62 s | 186 s | `PASS 6/6` |
 
 The times in the [README](../README.md#check-each-claim) are from the run on Node 22. In each, the last step found all 39 claims in
 [deployments/claims.json](../deployments/claims.json) on testnet.
@@ -24,14 +24,14 @@ With an endpoint that does not answer (`npm run judge -- --rpc https://127.0.0.1
 | Suite | Command | Result |
 |---|---|---|
 | All offline checks and the site build | `npm run gate`, on Node 22 | `GATE PASSED` |
-| Unit tests | `npm test` | 1,051 passed in 78 files |
+| Unit tests | `npm test` | 1,151 passed in 85 files |
 | Recorded measurements | `./wira verify --offline` | 9/9 give the same record; the atlas follows from its evidence |
 | Atlas against mainnet | `./wira verify --sample 5` | 5/5 agree |
 | Router on testnet | `npm run demo:testnet` | direct payment refused, two payments credited to one id |
 | Deposit address on testnet | `npm run demo:deposit` | W address refused, two payments to a plain address credited to one id |
 | Contracts | `cd contracts && cargo test --locked` | 43 passed: deposit factory 13, router 10, twin 7, twin factory 5, sample tokens 3 and 4, demo recipient 1 |
-| The contracts on the code and balances of the mainnet tokens | `npm run fork` | a way to pay an id worked for 33 of the 35 tokens in this test, at ledger 66287539 |
-| Site, WebKit iPhone 13 and Chromium 1440 px | `npm run e2e --workspace @wira/web` | 71 passed in each |
+| The contracts on the code and balances of the mainnet tokens | `npm run fork` | a way to pay an id worked for 33 of the 35 tokens in this test, at ledger 66293123 |
+| Site, WebKit iPhone 13 and Chromium 1440 px | `npm run e2e --workspace @wira/web` | 77 passed in each |
 | GitHub action, on SolvBTC | [`wira-check`](../.github/actions/wira-check/action.yml), its script in a clean copy | `rejects` for W and M; exit code 0 with `fail-on: none`, 1 with the default |
 
 The saved run of `npm run fork` ([routes.md](routes.md), ledger 66274153) gave the same count for each way. An earlier one, at ledger 66271049,
@@ -72,7 +72,7 @@ Besides those in the [README](../README.md#check-each-claim):
 | Many payers pay one account without an id | `npm run demand:fan-in -- --check` | the saved count again, at its own ledgers, in about a minute, while the endpoints keep them (seven days) |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
-| The command runs without a clone, and without the npm registry | `npm run pack:cli` | `9/9` recorded results and one address, from an empty folder, then `dist/wira-1.1.0.tgz` and its sha256 |
+| The command runs without a clone, and without the npm registry | `npm run pack:cli` | `9/9` recorded results and the answer for one address request, from an empty folder, then `dist/wira-1.1.0.tgz` and its sha256 |
 | The Stellar CLI finds the plugin | `stellar plugin ls`, with the `PATH` from [How to run](../README.md#how-to-run) | `wira` in the list |
 | The change makes a token accept and name the id | `npm run compare:testnet` | the first sample token `rejects`, the second `tags_id`, then a payment credited to its id |
 | The site pays a deposit address on testnet | `curl -N -X POST https://wira.sasateguh.com/api/demo/deposit` | one line for each step: `refused`, `address`, then `paid` and `credited` twice, with new transactions |
