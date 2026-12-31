@@ -1,8 +1,10 @@
 import { answerAddress, labelledFirst, type AddressAnswer, type Route, type Routes } from "@wira/core";
 import { loadAddressSources } from "@wira/core/address-files";
 import tested from "../../../atlas/routes.json" with { type: "json" };
+import testnet from "../../../deployments/testnet.json" with { type: "json" };
 import { atlas, rows } from "./atlas";
 import { config } from "./rpc-pools";
+import { site } from "./site";
 import { displaySymbol } from "./token-name";
 
 export const routes = tested as Routes;
@@ -35,3 +37,6 @@ export function exampleAnswers(root = `${/* turbopackIgnore: true */ process.cwd
 export function reach({ totals }: Routes) {
   return { total: totals.tokens, today: totals.direct, withWira: totals.direct + totals.deposit + totals.router };
 }
+
+/** A payment link that works today: a test token on testnet, to an account of this project. */
+export const payExample = { token: testnet.sample_token.contract, to: testnet.deployer, ...site.pay.example };

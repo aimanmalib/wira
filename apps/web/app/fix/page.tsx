@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CopyCommand } from "@/components/copy-command";
 import { Diff } from "@/components/diff";
+import { FontPreload } from "@/components/font-preload";
 import { Payments } from "@/components/payments";
 import { VerdictLabel } from "@/components/verdict";
 import { change, HUNK_NOTES, payment, samples } from "@/lib/fix";
@@ -21,6 +22,7 @@ export default function FixPage() {
   const [before, after] = samples;
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
+      <FontPreload />
       <h1 className="pt-6 text-title md:pt-10">{t("fix.title")}</h1>
       <p className="mt-5 max-w-measure text-lead">{t("fix.lead")}</p>
       <p className="mt-3 max-w-measure">{t("fix.choice")}</p>

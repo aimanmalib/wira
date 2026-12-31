@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ROUTES, type AddressAnswer, type Verdict } from "@wira/core";
 import settings from "../../../../wira.config.json" with { type: "json" };
 import { CopyCommand } from "@/components/copy-command";
+import { FontPreload } from "@/components/font-preload";
 import { VerdictLabel } from "@/components/verdict";
 import { example as asked } from "@/lib/answers";
 import { atlas } from "@/lib/atlas";
@@ -36,6 +37,7 @@ export default function ApiPage() {
   const { checksPerMinute, cacheMs, timeoutMs } = settings.web;
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
+      <FontPreload />
       <h1 className="pt-6 text-title md:pt-10">{t("api.title")}</h1>
       <p className="mt-5 max-w-measure text-lead">{t("api.lead")}</p>
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import settings from "../../../../../wira.config.json" with { type: "json" };
 import { CopyCommand } from "@/components/copy-command";
 import { Fact, Facts } from "@/components/evidence";
+import { FontPreload } from "@/components/font-preload";
 import { Sign } from "@/components/sign";
 import { SupplyFacts } from "@/components/supply-facts";
 import { TokenMeasurement } from "@/components/token-measurement";
@@ -46,6 +47,7 @@ export default async function TokenPage({ params }: Props) {
   const outcomes = [verdict.w, verdict.m].map(outcomeOf);
   return (
     <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
+      <FontPreload />
       <a href="/#atlas" className={`${LINK} mt-2 text-note md:mt-6`}>{t("token.back")}</a>
       <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 md:gap-x-6">
         <span className={`pt-0.5 md:pt-1 ${TONE[verdict.w]}`}><Sign verdict={verdict.w} className="size-8 md:size-12" /></span>

@@ -28,6 +28,7 @@
   --yes: #0a6645;
   --partial: #874a00;
   --no: #a5231c;
+  --paper: #ffffff;
 }
 /* Dark follows the device, unless the visitor chose with the button in the header (data-theme). */
 @media (prefers-color-scheme: dark) {
@@ -45,6 +46,7 @@
     --yes: #5fd0a0;
     --partial: #f0a95a;
     --no: #ff9188;
+    --paper: #ffffff;
   }
 }
 :root[data-theme=dark] {
@@ -61,4 +63,5 @@
   --yes: #5fd0a0;
   --partial: #f0a95a;
   --no: #ff9188;
+  --paper: #ffffff;
 }

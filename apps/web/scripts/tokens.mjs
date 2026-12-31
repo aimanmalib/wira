@@ -40,6 +40,7 @@ function checkContrast(scheme, color) {
       [name, "panel", TEXT_CONTRAST],
     ]),
     ["on-id", "id", TEXT_CONTRAST],
+    ["on-id", "paper", TEXT_CONTRAST],
     ["field", "panel", FIELD_CONTRAST],
   ];
   for (const [front, back, floor] of pairs) {

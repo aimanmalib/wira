@@ -44,13 +44,13 @@
     "testnet": "See it work on testnet",
     "twin": {
       "title": "From an app that calls contracts: the twin of the token",
-      "lead": "The app calls transfer on the twin, to the {kind} address with the customer number. The token itself moves straight to you. The send screen of the wallet I tried did not pay a twin.",
+      "lead": "The app calls transfer on the twin, to the {kind} address with the customer number. The token itself moves straight to you. A payment link makes this call, because the send screen of the wallet I tried did not.",
       "contract": "Call transfer on this contract",
       "address": "With this address as the recipient",
       "never": "Do not pay this address with the token itself. The number can get lost.",
       "memo": "An app that turns a memo into the number can take {to} with this memo:",
       "copyContract": "Copy contract",
-      "shown": "See it paid on testnet"
+      "shown": "Pay one on testnet"
     },
     "plain": {
       "title": "From a wallet: a plain address for each customer",
@@ -317,6 +317,113 @@
     "hash": "Code hash",
     "transfers": "Transfers: {transfers}"
   },
+  "pay": {
+    "metaTitle": "{name}: pay with your customer number",
+    "metaDescription": "A payment link for one customer: the address to pay, its QR code, and a button that pays from the Varial wallet on Stellar testnet.",
+    "title": "Pay as customer",
+    "who": "What this link asks for",
+    "to": "Recipient",
+    "id": "Customer number",
+    "token": "Token",
+    "network": "Network",
+    "amount": "Amount",
+    "contract": "Contract",
+    "anyAmount": "You choose",
+    "mainnet": "Stellar mainnet",
+    "testnet": "Stellar testnet. The tokens there have no value.",
+    "compare": "Anyone can write a link like this. Before you pay, compare the whole recipient with the one you know.",
+    "plain": {
+      "title": "Send it from your wallet",
+      "lead": "This address belongs to you as a customer. Send {token} to it like any other payment. The recipient then moves the money on, and that event names your number."
+    },
+    "direct": {
+      "title": "Send it from your wallet",
+      "lead": "Your number is part of this address. Send {token} to it from a wallet that takes {kind} addresses."
+    },
+    "qr": "QR code of the address",
+    "wallet": {
+      "title": "Pay on this page with {wallet}",
+      "twin": "This goes through the twin, a second contract that moves the token straight to the recipient and adds your number. The send screen of {wallet} cannot pay a twin, so this page prepares the payment and {wallet} asks you to sign it.",
+      "token": "This page prepares the payment, and {wallet} asks you to sign it.",
+      "only": "This works on testnet only.",
+      "amount": "Amount in {token}",
+      "wrongAmount": "Enter an amount above 0, such as 1.5.",
+      "review": "You pay {amount} {token} to",
+      "forId": "for customer",
+      "twinAt": "Through the twin",
+      "never": "Do not send the token to the twin itself.",
+      "pay": "Pay with {wallet}",
+      "stop": "Stop waiting",
+      "add": "Show the twin in {wallet}",
+      "added": "The twin is in your list of tokens. It shows the same balance as the token, because there is one balance.",
+      "looking": "Looking for {wallet}",
+      "missing": "{wallet} was not found in this browser.",
+      "get": "Get {wallet}",
+      "missingPlain": "The address on this page works without it.",
+      "missingOther": "Open this page in a browser that has it.",
+      "step": {
+        "connect": "{wallet} asks for access to your address",
+        "check": "Reading your balance",
+        "sign": "Check the payment in {wallet} and sign it",
+        "send": "Waiting for the network",
+        "mint": "{wallet} asks you to sign for the test tokens. If it says that the balance is too low, press Got it and confirm: the account is only seconds old"
+      },
+      "failure": {
+        "stopped": "Nothing was sent. If a request is still open in {wallet}, close it.",
+        "declined": "You closed the request in {wallet}. Nothing was sent.",
+        "wallet": "{wallet} answered: {message}",
+        "network": "{wallet} is on another network. Choose {network} in its settings, then press the button again.",
+        "changed": "{wallet} returned another transaction than the one on this page, so it was not sent.",
+        "unfunded": "This account is not on {network} yet.",
+        "balance": "This account does not have that much {token}.",
+        "decimals": "{token} has fewer decimals than that. Enter a shorter amount.",
+        "refused": "The contract refused this payment: {message}. Nothing was sent.",
+        "offline": "{network} could not be reached. Nothing was sent.",
+        "unconfirmed": "The payment was signed, and the network did not confirm it. Look at your account before you pay again.",
+        "unnamed": "The payment went through, but its event does not name the customer. Tell the recipient which transaction it was."
+      },
+      "networkName": {
+        "testnet": "Test Net",
+        "mainnet": "Main Net"
+      },
+      "top": "Get {amount} test {token}",
+      "topped": "The account now has test tokens. You can pay.",
+      "paid": "Paid. The event names customer",
+      "paidAmount": "{amount} {token} went straight to the recipient.",
+      "seePaid": "See the transaction"
+    },
+    "none": {
+      "title": "There is no address to pay yet",
+      "notYet": "This token needs a contract of {name}, and that is not on mainnet yet.",
+      "try": "Try the same link with a test token"
+    },
+    "form": {
+      "title": "Make a payment link",
+      "lead": "One link for each customer. It holds everything in the address of the page, and the site saves nothing.",
+      "wrong": "This link cannot be used",
+      "fix": "Correct it here, or ask for a new link.",
+      "token": "Token contract",
+      "tokenHint": "C…",
+      "to": "Recipient",
+      "toHint": "G… or C…",
+      "id": "Customer number",
+      "amount": "Amount, if it is fixed",
+      "submit": "Open the link",
+      "example": "Or open an example on testnet, for a test token."
+    },
+    "failure": {
+      "invalid_token": "The token is not a contract address. It starts with C and has 56 characters.",
+      "invalid_to": "The recipient is not an address that can be paid. It starts with G or C and has 56 characters, and it cannot be a token.",
+      "invalid_id": "The customer number is not a whole number from 0 to 18446744073709551615.",
+      "unknown_network": "The network is not known here. Use mainnet or testnet.",
+      "invalid_amount": "The amount is not a number above 0, such as 1.5."
+    },
+    "link": {
+      "title": "Payment link for this customer",
+      "copy": "Copy link",
+      "open": "Open it"
+    }
+  },
   "run": {
     "again": "Run it again",
     "working": "Running…",
@@ -482,7 +589,6 @@
     "works": "Works",
     "testnet": "Testnet only",
     "mock": "Mock",
-    "missing": "Not done",
     "atlas": "Atlas",
     "atlasNote": "Measured on mainnet once, on {date}. It does not refresh by itself.",
     "check": "Token check",
@@ -493,8 +599,8 @@
     "routerNote": "Deployed on testnet, not audited, not on mainnet.",
     "sample": "Token in the testnet runs",
     "sampleNote": "Written for the demo so that something refuses a W address. It has no value.",
-    "wallet": "Wallet connection",
-    "walletNote": "The site never asks for a signature. The buttons above pay from test accounts that the server makes for each run."
+    "wallet": "Paying from your wallet",
+    "walletNote": "A payment link asks Varial to sign, on testnet only. The site saves nothing and never sees a key. The buttons above pay from test accounts that the server makes for each run."
   },
   "fix": {
     "metaTitle": "{name}: the change that lets a Stellar token carry the id",

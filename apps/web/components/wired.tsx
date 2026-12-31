@@ -1,7 +1,7 @@
 import { routes } from "@/lib/answers";
 import { t } from "@/lib/text";
 
-type State = "works" | "testnet" | "mock" | "missing";
+type State = "works" | "testnet" | "mock";
 
 const PARTS: [part: string, state: State][] = [
   ["atlas", "works"],
@@ -9,10 +9,10 @@ const PARTS: [part: string, state: State][] = [
   ["deposit", "testnet"],
   ["router", "testnet"],
   ["sample", "mock"],
-  ["wallet", "missing"],
+  ["wallet", "testnet"],
 ];
 
-const TONE: Record<State, string> = { works: "text-yes", testnet: "text-partial", mock: "text-partial", missing: "text-no" };
+const TONE: Record<State, string> = { works: "text-yes", testnet: "text-partial", mock: "text-partial" };
 
 export function Wired({ date }: { date: string }) {
   return (

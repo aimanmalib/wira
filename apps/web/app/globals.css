@@ -36,6 +36,7 @@
   --color-yes: var(--yes);
   --color-partial: var(--partial);
   --color-no: var(--no);
+  --color-paper: var(--paper);
 
   --font-sans: var(--face-sans);
   --font-mono: var(--face-mono);

@@ -21,8 +21,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* Before the first paint, so that a chosen theme does not flash. It sets data-theme, which React must not question. */}
         <script dangerouslySetInnerHTML={{ __html: APPLY_CHOICE }} />
-        <link rel="preload" href="/fonts/b612-latin-700.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/b612-latin-400.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <a

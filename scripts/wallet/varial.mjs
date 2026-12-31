@@ -11,19 +11,17 @@
  * account. Its recovery phrase stays in the memory of this process: until the import is over nothing is captured, and an
  * error there prints the name of the step only.
  */
-import { execFileSync } from "node:child_process";
-import { createHash, randomBytes } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { chromium } from "@playwright/test";
 import { Address, Keypair, nativeToScVal, scValToNative } from "@stellar/stellar-sdk/base";
 import HDWallet from "stellar-hd-wallet";
 import { depositAddress, encodeMuxed, RpcPool } from "@wira/core";
 import { creditedEvent } from "@wira/core/deposit-demo";
 import { TestnetClient } from "../../packages/core/dist/testnet-client.js";
 import { loadConfig, loadDeployment, saveEvidence } from "../../dist/scripts/testnet/files.js";
+import { openWallet, unpackWallet } from "./browser.mjs";
 
 const FIXTURE = "fixtures/wallet/varial-5.55.0.json";
 const SYMBOL = "WMOCK";
@@ -57,65 +55,6 @@ const deposit = depositAddress(passphrase, factory, receiver, BigInt(ID));
 const show = (label, value) => console.log(`  ${label.padEnd(12)} ${value}`);
 let step = "download";
 let shots = 0;
-
-/** The unpacked release, or an error when it is not the build that was named. */
-async function unpackWallet(folder) {
-  const answer = await fetch(wallet.build.url, { signal: AbortSignal.timeout(120_000) });
-  if (!answer.ok) throw new Error(`the release answered ${answer.status}`);
-  const zip = Buffer.from(await answer.arrayBuffer());
-  const sha256 = createHash("sha256").update(zip).digest("hex");
-  if (sha256 !== wallet.build.sha256) throw new Error(`the build has the hash ${sha256}`);
-  writeFileSync(join(folder, "wallet.zip"), zip);
-  const extension = join(folder, "extension");
-  execFileSync("unzip", ["-q", join(folder, "wallet.zip"), "-d", extension]);
-  return extension;
-}
-
-/** A browser with the wallet on testnet. The first capture is after the import. */
-async function openWallet(extension, words) {
-  const context = await chromium.launchPersistentContext("", {
-    channel: "chromium",
-    colorScheme: "light",
-    viewport: { width: 400, height: 640 },
-    deviceScaleFactor: 2,
-    args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
-  });
-  try {
-    context.setDefaultTimeout(30_000);
-    const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
-    const home = `chrome-extension://${worker.url().split("/")[2]}/index.html`;
-    const page = await context.newPage();
-
-    step = "import";
-    const password = `Aa1-${randomBytes(12).toString("hex")}`;
-    await page.goto(home);
-    await page.getByText("Import wallet").click();
-    await page.locator("#new-password-input").fill(password);
-    await page.locator("#confirm-password-input").fill(password);
-    await page.locator("#termsOfUse-input").check({ force: true });
-    await page.getByText("Confirm").click();
-    for (const [i, word] of words.split(" ").entries()) await page.locator(`#MnemonicPhrase-${i + 1}`).fill(word);
-    await page.getByRole("button", { name: "Import" }).click();
-    await page.getByText("You’re all set!").waitFor();
-    context.setDefaultTimeout(15_000);
-
-    step = "choose testnet";
-    await page.goto(`${home}#/`);
-    await page.getByTestId("account-chip").click();
-    await page.getByTestId("account-sheet-settings").click();
-    await page.getByTestId("settings-network-link").click();
-    await page.getByTestId("network-settings-select").selectOption("Test Net");
-    await page.getByTestId("BackButton").click();
-    await page.getByTestId("settings-network-link").waitFor();
-    await page.getByTestId("BackButton").click();
-    await page.getByTestId("account-view").waitFor();
-
-    return { context, page, home };
-  } catch (error) {
-    await context.close();
-    throw error;
-  }
-}
 
 async function capture(page, name) {
   await page.screenshot({ path: join(out, `${String(++shots).padStart(2, "0")}-${name}.png`) });
@@ -235,7 +174,7 @@ async function latestHash(account) {
 
 const folder = mkdtempSync(join(tmpdir(), "wira-wallet-"));
 try {
-  const extension = await unpackWallet(folder);
+  const extension = await unpackWallet(wallet.build, folder);
   const { version } = JSON.parse(readFileSync(join(extension, "manifest.json"), "utf8"));
   show("wallet", `${wallet.name} ${version}`);
 
@@ -250,7 +189,7 @@ try {
   // An earlier run that stopped halfway can have left money there, and the event would then name both amounts.
   if (scValToNative(await minter.read(token, "balance", new Address(deposit).toScVal())) > 0n) await sweep(minter);
 
-  const opened = await openWallet(extension, words);
+  const opened = await openWallet(extension, words, (name) => (step = name));
   let refused, muxed, memo, paid;
   try {
     await addToken(opened, "token", token);
@@ -305,6 +244,9 @@ try {
         sweep_ledger: swept.ledger,
       },
     };
+    // The payment from the pay page is a run of its own: scripts/wallet/pay-page.mjs.
+    const { page } = existsSync(FIXTURE) ? JSON.parse(readFileSync(FIXTURE, "utf8")) : {};
+    if (page) run.page = page;
     mkdirSync("fixtures/wallet", { recursive: true });
     writeFileSync(FIXTURE, `${JSON.stringify(run, null, 2)}\n`);
     console.log(`Recorded in ${FIXTURE}.`);

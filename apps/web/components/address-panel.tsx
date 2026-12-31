@@ -6,6 +6,7 @@ import type { Verdict } from "@wira/core/classify";
 import { shortAddress } from "@/lib/address";
 import type { ExampleAnswer } from "@/lib/answers";
 import { askAddress, type AskFailure } from "@/lib/ask-address";
+import { payPath } from "@/lib/pay-path";
 import { t } from "@/lib/text";
 import { CopyCommand } from "./copy-command";
 import { Fold } from "./fold";
@@ -24,19 +25,21 @@ type State =
   | { step: "own"; answer: AddressAnswer; customer: Customer }
   | { step: "failed"; failure: AskFailure };
 
+type PayExample = Customer & { token: string; amount: string };
+
 interface Props {
   tokens: ExampleAnswer[];
   /** Contracts with a button of their own. The first is chosen at the start. */
   picks: string[];
   example: Customer;
-  /** A recorded payment through a twin, on testnet. */
-  twinShown: string;
+  /** A payment link that works on testnet. */
+  payExample: PayExample;
 }
 
 const FIELD = "h-12 w-full min-w-0 rounded-control border border-field bg-panel px-3 text-body text-ink";
 
 /** Pick a token, and the way to pay one customer in it is there at once. */
-export function AddressPanel({ tokens, picks, example, twinShown }: Props) {
+export function AddressPanel({ tokens, picks, example, payExample }: Props) {
   const find = (contract: string) => tokens.find((token) => token.contract === contract)!;
   const [chosen, setChosen] = useState(picks[0]!);
   const [state, setState] = useState<State>({ step: "example", answer: find(chosen).answer });
@@ -109,8 +112,8 @@ export function AddressPanel({ tokens, picks, example, twinShown }: Props) {
             {t(`answer.failure.${failure}`)}
           </p>
         )}
-        {state.step === "example" && <Answer answer={state.answer} customer={example} own={false} twinShown={twinShown} />}
-        {state.step === "own" && <Answer answer={state.answer} customer={state.customer} own twinShown={twinShown} />}
+        {state.step === "example" && <Answer answer={state.answer} customer={example} own={false} token={chosen} payExample={payExample} />}
+        {state.step === "own" && <Answer answer={state.answer} customer={state.customer} own token={chosen} payExample={payExample} />}
       </div>
 
       <Fold title={t("answer.ownTitle")} as="h2" wideTitle className="mt-4 md:border-t md:border-rule md:pt-3">
@@ -181,12 +184,15 @@ interface Shown {
   own: boolean;
 }
 
-function Answer({ answer, customer, own, twinShown }: Shown & { answer: AddressAnswer; twinShown: string }) {
+function Answer({ answer, customer, own, token, payExample }: Shown & { answer: AddressAnswer; token: string; payExample: PayExample }) {
   const { route, address, reason, evidence, twin } = answer;
   const sign = SIGNS[route];
   const plain = route === "deposit";
   // The event of these tokens loses the id, so the way is a contract of Wira. The others need none of them.
   const ways = plain || route === "router";
+  // The visitor's own customer, on testnet, where the contracts are.
+  const tryPay = payPath(own ? { ...payExample, ...customer } : payExample);
+  const payable = address !== null || Boolean(twin?.address);
   return (
     <div data-route={route} data-own={own}>
       <p className={`flex items-start gap-2.5 text-lead leading-snug font-bold ${sign === "plain" ? "text-partial" : TONE[sign]}`}>
@@ -196,7 +202,7 @@ function Answer({ answer, customer, own, twinShown }: Shown & { answer: AddressA
       {ways ? (
         <>
           <ul className="mt-2 border-b border-rule">
-            {twin && <TwinWay twin={twin} customer={customer} own={own} shown={twinShown} />}
+            {twin && <TwinWay twin={twin} customer={customer} own={own} shown={tryPay} />}
             {plain && <PlainWay answer={answer} customer={customer} own={own} />}
           </ul>
           {route === "router" && (
@@ -212,6 +218,7 @@ function Answer({ answer, customer, own, twinShown }: Shown & { answer: AddressA
           <p className="mt-2 text-note">{reason}</p>
         </>
       )}
+      {own && payable && <PayLinkOf path={payPath({ token, ...customer, network: answer.network })} />}
       {evidence && evidence.ledger !== null && (
         <p className="mt-1 text-small text-muted">{t(`answer.evidence.${evidence.kind}`, { ledger: String(evidence.ledger) })}</p>
       )}
@@ -252,6 +259,17 @@ function PlainWay({ answer: { address, call }, customer, own }: Shown & { answer
         </p>
       )}
     </li>
+  );
+}
+
+/** The link to send to this customer. It is on the site that the visitor is on. */
+function PayLinkOf({ path }: { path: string }) {
+  return (
+    <div className="mt-3 border-t border-rule pt-3">
+      <h3 className="mb-2 text-note font-bold">{t("pay.link.title")}</h3>
+      <CopyCommand command={`${window.location.origin}${path}`} label={t("pay.link.copy")} />
+      <a href={path} className={`${LINK} text-note`}>{t("pay.link.open")}</a>
+    </div>
   );
 }
 

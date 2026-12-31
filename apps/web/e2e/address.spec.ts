@@ -56,7 +56,7 @@ test("a token whose contract is not on mainnet gets the way and no address, also
     await expect(answer(page).locator("[data-own=false]")).toHaveAttribute("data-route", route);
     expect(await answer(page).locator("[data-way]").evaluateAll((found) => found.map((way) => way.getAttribute("data-way")))).toEqual(ways);
     for (const way of ways) await expect(answer(page).locator(`[data-way=${way}]`)).toContainText(en.answer.notYet);
-    await expect(answer(page).getByRole("link", { name: en.answer.twin.shown })).toHaveAttribute("href", new RegExp(`/testnet/tx/${deployment.twin_demo.pay_tx}$`));
+    await expect(answer(page).getByRole("link", { name: en.answer.twin.shown })).toHaveAttribute("href", new RegExp(`^/pay\\?token=${deployment.sample_token.contract}&to=${deployment.deployer}&id=`));
     await expect(answer(page).getByText(en.answer.software)).toHaveCount(route === "router" ? 1 : 0);
     await expectLayout(page);
     await expect(answer(page).getByRole("link", { name: en.answer.testnet })).toHaveAttribute("href", section);
@@ -91,7 +91,7 @@ test("where the contracts are on the network, both ways have their address, down
   await expect(twin).toContainText(en.answer.twin.never);
   await expect(twin).toContainText("with this memo");
   await expect(plain.locator("code").first()).toHaveText(live.address!);
-  await expect(answer(page).getByRole("button")).toHaveText([en.answer.twin.copyContract, en.answer.copy, en.answer.copy]);
+  await expect(answer(page).getByRole("button")).toHaveText([en.answer.twin.copyContract, en.answer.copy, en.answer.copy, en.pay.link.copy]);
   await expect(answer(page)).not.toContainText(en.answer.notYet);
   await expectLayout(page);
 });
