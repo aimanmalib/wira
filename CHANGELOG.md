@@ -2,6 +2,9 @@
 
 ## 1.1.0
 
+- `wira try <token>` pays one unit of a real mainnet token to a customer in each way, in one simulation on a public node that also creates
+  the contracts of this repository. `wira try --all` runs the 35 custom tokens and compares them with `atlas/routes.json`. `npm run judge` runs it.
+- `npm run demand:exchanges` also counts the payments whose sender paid for two or more customers of the same exchange.
 - The atlas covers each custom token that moved in the last 100,000 ledgers, instead of the 10 most active, and eight
   Stellar Asset Contracts instead of three.
 - Contracts that are passed over are listed with their transfers and what their `transfer` declares. The atlas file got

@@ -38,6 +38,7 @@ describe("docs/routes.md", () => {
       expect(routeFacts(routes)).toContain(`${count} of ${all}`);
       expect(untestedClaims(`It works for ${count} of the ${all}.`, routes)).toHaveLength(1);
       expect(untestedClaims(`It works for ${count} of the ${all} in the test.`, routes)).toEqual([]);
+      expect(untestedClaims(`On mainnet now, in a simulation, it works for ${count} of the ${all}.`, routes)).toEqual([]);
     }
     const one = structuredClone(routes);
     one.tokens.find(({ twin_m }) => twin_m.named)!.twin_m.named = false;

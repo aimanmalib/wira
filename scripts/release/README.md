@@ -6,11 +6,12 @@ This package is the `wira` command with the measurements it needs: the atlas of 
 the test of the contracts. Source, method and limits: https://github.com/aimanmalib/wira
 
 ```sh
+wira try <token contract>
 wira check <token contract>
 wira verify --offline
 wira address --token <token contract> --to <G or C address> --id <customer number>
 ```
 
-Needs Node 22.12 or later. `check` only simulates a payment on public endpoints, and the other two need no network.
+Needs Node 22.12 or later. `try` and `check` only simulate payments on public endpoints, and the other two need no network.
 The Stellar SDK is inside, without its builds for browsers and CommonJS, and with a newer `axios` than it names:
 https://github.com/aimanmalib/wira/blob/main/docs/decisions/0021-axios-override.md. The package is attached to a release on GitHub and is not published on npm.

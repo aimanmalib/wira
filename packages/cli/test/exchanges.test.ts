@@ -3,18 +3,18 @@ import { describe, expect, it } from "vitest";
 import { loadAtlas } from "../src/atlas-files.js";
 import { unsupportedClaims } from "../src/claims.js";
 import { loadExchanges, savedDemandReport } from "../src/demand.js";
-import { customContrast, exchangesFacts, exchangesHeadline, exchangesReport, exchangesTable, sharedHeadline } from "../src/exchanges-text.js";
+import { customContrast, exchangesFacts, exchangesHeadline, exchangesReport, exchangesTable, sendersHeadline, sharedHeadline } from "../src/exchanges-text.js";
 
 const times = { oldest: "2026-12-30T00:00:00Z", newest: "2026-12-30T10:00:00Z" };
 const exchanges: ExchangePayments = {
   schema: 1, generated_at: "2026-12-31T06:00:00.000Z", ledger: 70000100, ledger_closed_at: "2026-12-31T05:59:00Z",
   directory: "https://directory.test", tags: ["exchange", "memo-required"], listed: 9, active_days: 7,
   addresses: [
-    { address: "A", name: "Beta", received: 1500, memo: 1400, muxed: 60, neither: 40, ...times },
-    { address: "B", name: "Alpha", received: 300, memo: 290, muxed: 0, neither: 10, ...times },
-    { address: "C", name: "Beta", received: 200, memo: 200, muxed: 0, neither: 0, ...times },
+    { address: "A", name: "Beta", received: 1500, memo: 1400, muxed: 60, neither: 40, shared_sender: 700, ...times },
+    { address: "B", name: "Alpha", received: 300, memo: 290, muxed: 0, neither: 10, shared_sender: 0, ...times },
+    { address: "C", name: "Beta", received: 200, memo: 200, muxed: 0, neither: 0, shared_sender: 100, ...times },
   ],
-  shared: { address: "A", name: "Beta", received: 1100, memo: 1000, muxed: 89, neither: 11, ...times, source: "https://beta.test/memo" },
+  shared: { address: "A", name: "Beta", received: 1100, memo: 1000, muxed: 89, neither: 11, shared_sender: 300, ...times, source: "https://beta.test/memo" },
 };
 const atlas = loadAtlas();
 const { pairs, shares, ledgers } = exchangesFacts(exchanges);
@@ -30,6 +30,12 @@ describe("texts about payments into exchange addresses", () => {
     );
     expect(sharedHeadline(exchanges)).toContain("1,089 of the 1,100 latest payments into that address (99%) carried");
     expect(sharedHeadline(exchanges)).toContain("[says](https://beta.test/memo)");
+  });
+
+  it("say why the sender is not enough", () => {
+    expect(sendersHeadline(exchanges)).toBe(
+      "800 of the 2,000 came from an address that paid for two or more memos or ids at the same exchange address, so the sender does not say who the customer is.",
+    );
   });
 
   it("add up the addresses under one name", () => {
@@ -60,8 +66,9 @@ describe("the saved count", () => {
     const saved = loadExchanges();
     expect(saved.addresses.length).toBeGreaterThan(0);
     expect(saved.addresses.length).toBeLessThanOrEqual(saved.listed);
-    for (const { received, memo, muxed, neither, newest } of [...saved.addresses, saved.shared]) {
+    for (const { received, memo, muxed, neither, shared_sender, newest } of [...saved.addresses, saved.shared]) {
       expect(memo + muxed + neither).toBe(received);
+      expect(shared_sender).toBeLessThanOrEqual(received);
       expect(Date.parse(saved.ledger_closed_at) - Date.parse(newest)).toBeLessThan(saved.active_days * 86_400_000);
     }
     expect(savedDemandReport()).toContain(exchangesHeadline(saved));

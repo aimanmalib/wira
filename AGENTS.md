@@ -15,7 +15,7 @@ npm run build
 
 | Command | Network | Result |
 |---|---|---|
-| `npm run judge` | mainnet and testnet, last two steps only | last line starts with `PASS`; exit code 0 |
+| `npm run judge` | mainnet and testnet, last three steps only | last line starts with `PASS`; exit code 0 |
 | `npm run judge:claims` | testnet RPC and Horizon | one line for each claim in `deployments/claims.json`; exit code 0 when all hold, 1 when one is refuted, 3 when nobody answered for one |
 | `npm test` | none | unit tests; run `npm run build` first |
 | `./wira verify --offline` | none | recorded verdicts derived again; exit code 0 |
@@ -25,6 +25,7 @@ npm run build
 | `npm run test:live` | mainnet RPC | three tokens, one for each kind of verdict |
 | `./wira check <contract>` | mainnet RPC | verdict for W and M, 2 to 20 seconds |
 | `./wira check <contract> --fail-on rejects,drops_id` | mainnet RPC | the same, with exit code 1 when a verdict is one of these |
+| `./wira try <contract>` | mainnet RPC | one unit of a real token paid in each way, in one simulation that also creates the contracts of this repository; `--all` runs the custom tokens of the atlas and compares them with `atlas/routes.json`, under a minute |
 | `./wira check --wasm <file>` | none | what a contract build declares, before it is deployed; exit code 0 when `transfer` takes M and W addresses, 1 when it refuses them. The line `parameter` says whether Varial offers a customer number for that name |
 | `./wira address --token <contract> --to <G or C address> --id <id> --json` | none | which address this customer should pay, or `null` with the reason; add `--network testnet` for the sample tokens. `twin` in the answer is the way through the twin of the token |
 | `stellar wira check <contract>` | mainnet RPC | the same command as a Stellar CLI plugin; needs `node_modules/.bin` on the `PATH` |

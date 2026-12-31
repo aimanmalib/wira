@@ -48,6 +48,17 @@ describe("countReceived", () => {
     expect(countReceived(A, "Alpha", [memo(A, "text", { to_muxed: "MA" })])).toMatchObject({ received: 1, memo: 0, muxed: 1, neither: 0 });
   });
 
+  it("counts the payments of a sender that paid for several customers, with or without a number", () => {
+    const from = (sender: string, number?: string, rest: object = {}) => pay(A, { from: sender, ...(number && { transaction: { memo_type: "text", memo: number } }), ...rest });
+    const counted = countReceived(A, "Alpha", [
+      from(B, "1"), from(B, "2"), from(B),
+      from(C, "7"), from(C, "7"),
+      from("D"), from("E", undefined, { to_muxed: "M1" }), from("E", undefined, { to_muxed: "M2" }),
+    ]);
+    // Three from B and two from E. C paid twice for one customer, and D named nobody.
+    expect(counted.shared_sender).toBe(5);
+  });
+
   it("gives no share for an address that received nothing", () => expect(namedShare(countReceived(A, "Alpha", []))).toBe(0));
 });
 
@@ -62,7 +73,7 @@ describe("measureExchanges", () => {
     const result = await measureExchanges(config, options);
     expect(result).toMatchObject({ ledger: 100, ledger_closed_at: CLOSED, listed: 2 });
     expect(result.addresses.map(({ name }) => name)).toEqual(["Alpha"]);
-    expect(totalPaid(result.addresses)).toEqual({ received: 2, memo: 1, muxed: 0, neither: 1 });
+    expect(totalPaid(result.addresses)).toEqual({ received: 2, memo: 1, muxed: 0, neither: 1, shared_sender: 0 });
     expect(asked.some(({ pathname }) => pathname.includes(C))).toBe(false);
     for (const url of asked.filter(({ pathname }) => pathname.endsWith("/payments")).slice(0, 2)) {
       expect(url.searchParams.get("cursor")).toBe(String(101n << 32n));

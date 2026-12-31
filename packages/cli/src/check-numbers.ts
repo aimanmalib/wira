@@ -11,7 +11,7 @@ import { comparisonTable, placeComparison } from "./comparison.js";
 import { FIX_GUIDE, placeFix } from "./fix-guide.js";
 import { repoPath } from "./files.js";
 import { loadDemand, loadExchanges, loadFanIn, loadMentions, savedDemandReport } from "./demand.js";
-import { customContrast, exchangesFacts, exchangesHeadline } from "./exchanges-text.js";
+import { customContrast, exchangesFacts, exchangesHeadline, sendersHeadline } from "./exchanges-text.js";
 import { FAN_IN_FILE, fanInHeadline, fanInProblems, noneReceived, wrongPayers } from "./fan-in-text.js";
 import { FILM_TEXTS, filmSentences, missingFromFilm } from "./film-text.js";
 import { buildsHeadline } from "./builds-text.js";
@@ -81,7 +81,7 @@ if (readFileSync(repoPath(SUPPLY_GUIDE), "utf8").trimEnd() !== supplyReport.trim
   problems.push(`${SUPPLY_GUIDE} is not what ${SUPPLY_FILE} gives. Run npm run supply -- --text`);
 }
 const readme = written.replace(/\s+/g, " ");
-for (const sentence of [exchangesHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(fanIn), fanInHeadline(fanIn), buildsHeadline(atlas), supplySentence]) {
+for (const sentence of [exchangesHeadline(exchanges), sendersHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(fanIn), fanInHeadline(fanIn), buildsHeadline(atlas), supplySentence]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }
 for (const file of FILM_TEXTS) {

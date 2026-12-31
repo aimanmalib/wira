@@ -69,6 +69,8 @@ What Wira does not do, and what its results do not say.
 - **They were tested on the mainnet tokens, not used there.** [routes.md](routes.md) is a test in a local host with the payer's signature
   assumed. Nothing was sent. It pays from the holder that the atlas names, or from a recent one if that address is empty now. A new
   run reads mainnet as it is then, so its counts can differ.
+- **`wira try` is a simulation as well.** One public node runs it on the state of mainnet at that ledger. Two contracts of other teams carry
+  it, a multicall and the Stellar Registry. The node notes that the payer has to sign and checks no signature.
 - **Not for each token.** The token has to let a contract send its own balance. A token that calls another contract in the
   name of the sender, or pays approved holders only, can refuse. Money sent in such a token could stay at the address.
 - **`wira address` and `/api/address` do not look at the recipient.** The test paid one contract address. A token with approved holders can

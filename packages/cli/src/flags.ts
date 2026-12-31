@@ -13,6 +13,7 @@ export const OPTIONS = {
   json: { type: "boolean" },
   save: { type: "string" },
   offline: { type: "boolean" },
+  all: { type: "boolean" },
   sample: { type: "string" },
   ledger: { type: "string" },
   markdown: { type: "boolean" },

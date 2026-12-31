@@ -18,6 +18,7 @@
    "memo": 117,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 16,
    "oldest": "2026-11-18T11:14:52Z",
    "newest": "2026-12-30T17:36:10Z"
   },
@@ -28,6 +29,7 @@
    "memo": 171,
    "muxed": 14,
    "neither": 0,
+   "shared_sender": 57,
    "oldest": "2026-12-30T13:48:58Z",
    "newest": "2026-12-31T06:06:03Z"
   },
@@ -38,6 +40,7 @@
    "memo": 159,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 91,
    "oldest": "2026-12-31T03:43:27Z",
    "newest": "2026-12-31T06:08:03Z"
   },
@@ -48,6 +51,7 @@
    "memo": 113,
    "muxed": 0,
    "neither": 8,
+   "shared_sender": 63,
    "oldest": "2026-12-23T10:57:10Z",
    "newest": "2026-12-31T04:00:52Z"
   },
@@ -58,6 +62,7 @@
    "memo": 108,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 69,
    "oldest": "2026-11-25T23:18:37Z",
    "newest": "2026-12-30T19:10:27Z"
   },
@@ -68,6 +73,7 @@
    "memo": 157,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 56,
    "oldest": "2026-12-18T12:13:49Z",
    "newest": "2026-12-31T00:54:35Z"
   },
@@ -78,6 +84,7 @@
    "memo": 199,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 10,
    "oldest": "2026-12-16T20:02:12Z",
    "newest": "2026-12-31T04:05:52Z"
   },
@@ -88,6 +95,7 @@
    "memo": 93,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 13,
    "oldest": "2026-12-31T01:14:15Z",
    "newest": "2026-12-31T06:08:18Z"
   },
@@ -98,6 +106,7 @@
    "memo": 155,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 0,
    "oldest": "2026-12-29T00:55:12Z",
    "newest": "2026-12-31T05:33:48Z"
   },
@@ -108,6 +117,7 @@
    "memo": 160,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 104,
    "oldest": "2026-09-25T13:27:09Z",
    "newest": "2026-12-25T09:00:48Z"
   },
@@ -118,6 +128,7 @@
    "memo": 174,
    "muxed": 0,
    "neither": 3,
+   "shared_sender": 148,
    "oldest": "2026-09-16T08:37:25Z",
    "newest": "2026-12-30T16:53:05Z"
   },
@@ -128,6 +139,7 @@
    "memo": 105,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 38,
    "oldest": "2026-12-23T11:50:41Z",
    "newest": "2026-12-31T03:51:12Z"
   },
@@ -138,6 +150,7 @@
    "memo": 140,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 54,
    "oldest": "2026-12-30T17:22:40Z",
    "newest": "2026-12-31T05:43:58Z"
   },
@@ -148,6 +161,7 @@
    "memo": 127,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 70,
    "oldest": "2026-11-09T15:57:17Z",
    "newest": "2026-12-30T13:37:58Z"
   },
@@ -158,6 +172,7 @@
    "memo": 113,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 77,
    "oldest": "2026-12-25T20:59:20Z",
    "newest": "2026-12-31T04:45:07Z"
   },
@@ -168,6 +183,7 @@
    "memo": 184,
    "muxed": 0,
    "neither": 6,
+   "shared_sender": 26,
    "oldest": "2026-12-28T16:14:33Z",
    "newest": "2026-12-30T14:57:29Z"
   },
@@ -178,6 +194,7 @@
    "memo": 94,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 42,
    "oldest": "2025-11-24T11:26:32Z",
    "newest": "2026-12-29T12:32:13Z"
   },
@@ -188,6 +205,7 @@
    "memo": 101,
    "muxed": 0,
    "neither": 4,
+   "shared_sender": 38,
    "oldest": "2026-12-24T04:16:00Z",
    "newest": "2026-12-31T02:29:01Z"
   },
@@ -198,6 +216,7 @@
    "memo": 98,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 33,
    "oldest": "2026-12-29T08:44:41Z",
    "newest": "2026-12-31T05:22:33Z"
   },
@@ -208,6 +227,7 @@
    "memo": 104,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 48,
    "oldest": "2026-12-23T00:05:45Z",
    "newest": "2026-12-31T04:43:07Z"
   },
@@ -218,6 +238,7 @@
    "memo": 135,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 39,
    "oldest": "2026-12-30T16:20:44Z",
    "newest": "2026-12-31T05:29:03Z"
   },
@@ -228,6 +249,7 @@
    "memo": 165,
    "muxed": 0,
    "neither": 2,
+   "shared_sender": 72,
    "oldest": "2026-02-20T20:59:14Z",
    "newest": "2026-12-30T14:32:09Z"
   },
@@ -238,6 +260,7 @@
    "memo": 110,
    "muxed": 0,
    "neither": 2,
+   "shared_sender": 57,
    "oldest": "2026-12-25T00:38:38Z",
    "newest": "2026-12-31T05:08:43Z"
   },
@@ -248,6 +271,7 @@
    "memo": 123,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 24,
    "oldest": "2026-07-17T19:03:07Z",
    "newest": "2026-12-29T20:05:43Z"
   },
@@ -258,6 +282,7 @@
    "memo": 102,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 37,
    "oldest": "2026-12-22T09:30:27Z",
    "newest": "2026-12-31T05:37:48Z"
   },
@@ -268,6 +293,7 @@
    "memo": 131,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 53,
    "oldest": "2026-12-05T22:48:15Z",
    "newest": "2026-12-28T10:42:04Z"
   },
@@ -278,6 +304,7 @@
    "memo": 93,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 29,
    "oldest": "2026-12-29T21:01:29Z",
    "newest": "2026-12-31T05:56:58Z"
   },
@@ -288,6 +315,7 @@
    "memo": 101,
    "muxed": 0,
    "neither": 5,
+   "shared_sender": 36,
    "oldest": "2026-12-22T17:13:35Z",
    "newest": "2026-12-31T03:21:22Z"
   },
@@ -298,6 +326,7 @@
    "memo": 100,
    "muxed": 0,
    "neither": 3,
+   "shared_sender": 37,
    "oldest": "2026-12-21T01:45:12Z",
    "newest": "2026-12-31T03:55:02Z"
   },
@@ -308,6 +337,7 @@
    "memo": 101,
    "muxed": 0,
    "neither": 3,
+   "shared_sender": 47,
    "oldest": "2026-12-23T04:57:33Z",
    "newest": "2026-12-31T05:32:08Z"
   },
@@ -318,6 +348,7 @@
    "memo": 164,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 89,
    "oldest": "2026-10-19T11:37:08Z",
    "newest": "2026-12-29T08:47:06Z"
   },
@@ -328,6 +359,7 @@
    "memo": 200,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 165,
    "oldest": "2026-08-31T08:43:38Z",
    "newest": "2026-12-31T01:28:26Z"
   },
@@ -338,6 +370,7 @@
    "memo": 56,
    "muxed": 0,
    "neither": 11,
+   "shared_sender": 0,
    "oldest": "2026-12-27T16:47:53Z",
    "newest": "2026-12-30T15:37:54Z"
   },
@@ -348,6 +381,7 @@
    "memo": 131,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 51,
    "oldest": "2026-12-29T21:28:49Z",
    "newest": "2026-12-31T06:03:18Z"
   },
@@ -358,6 +392,7 @@
    "memo": 109,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 45,
    "oldest": "2026-12-29T21:46:30Z",
    "newest": "2026-12-31T05:49:08Z"
   },
@@ -368,6 +403,7 @@
    "memo": 105,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 39,
    "oldest": "2026-12-23T14:52:37Z",
    "newest": "2026-12-31T06:04:38Z"
   },
@@ -378,6 +414,7 @@
    "memo": 148,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 49,
    "oldest": "2026-12-30T17:28:00Z",
    "newest": "2026-12-31T06:03:08Z"
   },
@@ -388,6 +425,7 @@
    "memo": 122,
    "muxed": 0,
    "neither": 1,
+   "shared_sender": 61,
    "oldest": "2026-12-23T12:09:46Z",
    "newest": "2026-12-31T02:52:26Z"
   },
@@ -398,6 +436,7 @@
    "memo": 11,
    "muxed": 0,
    "neither": 20,
+   "shared_sender": 0,
    "oldest": "2026-12-30T16:47:05Z",
    "newest": "2026-12-31T02:32:51Z"
   },
@@ -408,6 +447,7 @@
    "memo": 146,
    "muxed": 0,
    "neither": 0,
+   "shared_sender": 48,
    "oldest": "2026-12-28T09:04:09Z",
    "newest": "2026-12-31T05:41:33Z"
   },
@@ -418,6 +458,7 @@
    "memo": 168,
    "muxed": 0,
    "neither": 4,
+   "shared_sender": 89,
    "oldest": "2026-10-23T08:27:28Z",
    "newest": "2026-12-31T01:12:10Z"
   },
@@ -428,6 +469,7 @@
    "memo": 104,
    "muxed": 0,
    "neither": 3,
+   "shared_sender": 42,
    "oldest": "2026-12-24T22:20:37Z",
    "newest": "2026-12-31T02:51:41Z"
   }
@@ -439,6 +481,7 @@
   "memo": 1029,
   "muxed": 86,
   "neither": 6,
+  "shared_sender": 550,
   "oldest": "2026-12-27T21:56:10Z",
   "newest": "2026-12-31T06:06:03Z",
   "source": "https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-"

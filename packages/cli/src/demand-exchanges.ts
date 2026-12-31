@@ -9,14 +9,14 @@ import { measureExchanges, readExchangesConfig, toPlain } from "@wira/core";
 import { loadExchanges, savedDemandReport } from "./demand.js";
 import { differences } from "./differences.js";
 import { ExitCode } from "./exit.js";
-import { EXCHANGES_FILE, exchangesHeadline, exchangesTable, sharedHeadline } from "./exchanges-text.js";
+import { EXCHANGES_FILE, exchangesHeadline, exchangesTable, sendersHeadline, sharedHeadline } from "./exchanges-text.js";
 import { repoPath } from "./files.js";
 
 const config = readExchangesConfig(JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")));
 const check = process.argv.includes("--check");
 const saved = check ? loadExchanges() : undefined;
 const measured = await measureExchanges(config, {}, saved);
-console.log(`${exchangesTable(measured)}\n\n${exchangesHeadline(measured)}\n${sharedHeadline(measured)}`);
+console.log(`${exchangesTable(measured)}\n\n${exchangesHeadline(measured)}\n${sendersHeadline(measured)}\n${sharedHeadline(measured)}`);
 if (saved) {
   const same = { ...measured, generated_at: saved.generated_at };
   const changed = differences(toPlain(saved), toPlain(same));

@@ -1,7 +1,7 @@
 /**
  * `npm run pack:cli`: writes `dist/wira-<version>.tgz`, which runs without a clone:
  *   npm exec --allow-remote=root --package=<URL of the file> -- wira check <token contract>
- * It then runs that file from an empty folder in this way, without the npm registry. With `--live` it also measures a token on mainnet.
+ * It then runs that file from an empty folder in this way, without the npm registry. With `--live` it also measures a token on mainnet and tries a payment in it.
  */
 import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -45,7 +45,7 @@ try {
   if (command === undefined) throw new Error("npm installed no wira command");
   const others = [
     ["address", "--token", judge.tokens[0]!, "--to", receiver.contract, "--id", "42"],
-    ...(process.argv.includes("--live") ? [["check", judge.tokens[0]!]] : []),
+    ...(process.argv.includes("--live") ? ["check", "try"].map((action) => [action, judge.tokens[0]!]) : []),
   ];
   const answers = await Promise.all(others.map((args) => run(join(work, command), args, empty, env)));
   console.log([installed, ...answers].join("\n"));

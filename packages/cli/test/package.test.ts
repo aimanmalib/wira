@@ -32,6 +32,10 @@ describe("the package that runs without a clone", () => {
     expect(status).toBe(0);
   });
 
+  it("holds the contract builds that a try on mainnet creates", () => {
+    expect(files).toEqual(expect.arrayContaining(["deposit_factory", "twin_factory", "twin", "deposit"].map((name) => `fixtures/own-wasm/${name}.wasm`)));
+  });
+
   it("has the version and the commands of the repository", () => {
     const { version, bin, private: unpublished } = readJson(join(stage, "package.json"));
     expect(version).toBe(readJson(repoPath("package.json")).version);

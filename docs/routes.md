@@ -115,6 +115,7 @@ control. The errors are those of the host or the token.
 ## Repeat it
 
 ```sh
+./wira try --all                   # every token on mainnet as it is now, one simulation for each; no Rust, under a minute
 npm run fork                       # every token, a few minutes; needs Rust, writes atlas/routes.json
 WIRA_TOKEN=<contract> npm run fork # one token; writes nothing
 npm run routes                     # writes this page again

@@ -104,6 +104,16 @@ export interface WatchConfig {
   maxFee: number;
 }
 
+/** `wira try`: the contracts on mainnet that carry our builds into one simulation. */
+export interface TryConfig {
+  /** `exec` of the Stellar Router v1 of Creit Tech: several calls in one. */
+  multicall: string;
+  /** The open part of the Stellar Registry, where anyone may publish a build. */
+  registry: string;
+  /** Account in whose name the call is simulated. It signs nothing and does not have to exist. */
+  caller: string;
+}
+
 export interface WiraConfig {
   networks: Record<string, NetworkConfig>;
   rpc: RpcConfig;
@@ -114,6 +124,7 @@ export interface WiraConfig {
   supply: SupplyConfig;
   routerDemo: RouterDemoConfig;
   watch: WatchConfig;
+  try: TryConfig;
   probe: { id: string };
 }
 
@@ -151,6 +162,9 @@ export function readConfig(json: unknown): WiraConfig {
   if (!Array.isArray(functions) || functions.length === 0) throw new ConfigError("supply.functions is empty");
   if (!Array.isArray(quoted) || quoted.some((contract) => parseAddress(contract).kind !== "C")) {
     throw new ConfigError("supply.quoted has to be a list of C addresses");
+  }
+  for (const [key, kind] of [["multicall", "C"], ["registry", "C"], ["caller", "G"]] as const) {
+    if (parseAddress(String(config.try?.[key])).kind !== kind) throw new ConfigError(`try.${key} must be a ${kind} address`);
   }
   parseMuxedId(String(config.probe?.id));
   if (Object.keys(config.networks ?? {}).length === 0) throw new ConfigError("networks is empty");

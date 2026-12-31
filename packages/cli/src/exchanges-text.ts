@@ -13,6 +13,13 @@ export function exchangesHeadline({ ledger, ledger_closed_at, active_days, addre
     `${count(total.memo + total.muxed)} of the ${count(total.received)} latest payments into them (${namedShare(total)}%) carried a memo or a muxed id.`;
 }
 
+/** Why the sender is not enough: exchanges and wallet services pay for many customers from one address. */
+export function sendersHeadline({ addresses }: ExchangePayments): string {
+  const { received, shared_sender } = totalPaid(addresses);
+  return `${count(shared_sender)} of the ${count(received)} came from an address that paid for two or more memos or ids at the same exchange address, ` +
+    "so the sender does not say who the customer is.";
+}
+
 /** One exchange that says in public that its customers share one address. */
 export function sharedHeadline({ shared }: ExchangePayments): string {
   return `${shared.name} [says](${shared.source}) that all its accounts use a single Stellar address, and that it takes muxed addresses. ` +
@@ -43,7 +50,7 @@ function row(name: string, addresses: number, { received, memo, muxed, neither }
 export function exchangesReport(exchanges: ExchangePayments, tags: CustomTags, fanIn: FanIn): string {
   return `## How exchanges know whose money arrived
 
-${exchangesHeadline(exchanges)} ${sharedHeadline(exchanges)}
+${exchangesHeadline(exchanges)} ${sendersHeadline(exchanges)} ${sharedHeadline(exchanges)}
 
 ${noneReceived(fanIn)}
 
@@ -71,7 +78,8 @@ ${exchangesTable(exchanges)}
 export function exchangesFacts({ addresses, shared, ledger }: ExchangePayments) {
   const groups = [totalPaid(addresses), shared];
   return {
-    pairs: groups.flatMap(({ received, memo, muxed, neither }) => [memo + muxed, memo, muxed, neither].map((n) => `${n} of ${received}`)),
+    pairs: groups.flatMap(({ received, memo, muxed, neither, shared_sender }) =>
+      [memo + muxed, memo, muxed, neither, shared_sender].map((n) => `${n} of ${received}`)),
     shares: groups.map(namedShare),
     ledgers: [ledger],
   };

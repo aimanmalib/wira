@@ -31,6 +31,8 @@ export interface PaidAddress {
   muxed: number;
   /** Neither a memo nor an id: the address alone does not say whose money it is. */
   neither: number;
+  /** Sent by an address that paid for two or more memos or ids here, so the sender does not say who the customer is. */
+  shared_sender: number;
   oldest: string;
   newest: string;
 }
@@ -63,9 +65,10 @@ interface DirectoryRecord { address: string; name: string; tags: string[] }
 interface HorizonPayment {
   type: string;
   created_at: string;
+  from?: string;
   to?: string;
   to_muxed?: string;
-  transaction?: { memo_type?: string };
+  transaction?: { memo_type?: string; memo?: string };
 }
 
 const INCOMING = new Set(["payment", "path_payment_strict_receive", "path_payment_strict_send"]);
@@ -90,9 +93,9 @@ export const namedShare = ({ received, memo, muxed }: Pick<PaidAddress, "receive
   received === 0 ? 0 : Math.round(((memo + muxed) / received) * 1000) / 10;
 
 /** The payments into all these addresses together. */
-export function totalPaid(addresses: Pick<PaidAddress, "received" | "memo" | "muxed" | "neither">[]) {
-  const sum = (key: "received" | "memo" | "muxed" | "neither") => addresses.reduce((total, address) => total + address[key], 0);
-  return { received: sum("received"), memo: sum("memo"), muxed: sum("muxed"), neither: sum("neither") };
+export function totalPaid(addresses: Pick<PaidAddress, "received" | "memo" | "muxed" | "neither" | "shared_sender">[]) {
+  const sum = (key: "received" | "memo" | "muxed" | "neither" | "shared_sender") => addresses.reduce((total, address) => total + address[key], 0);
+  return { received: sum("received"), memo: sum("memo"), muxed: sum("muxed"), neither: sum("neither"), shared_sender: sum("shared_sender") };
 }
 
 /**
@@ -125,7 +128,20 @@ export function countReceived(address: string, name: string, payments: HorizonPa
   // A payment to an M address cannot have a memo as well as an id for the receiver, so an id is counted first.
   const memo = received.filter(({ to_muxed, transaction }) => to_muxed === undefined && (transaction?.memo_type ?? "none") !== "none").length;
   const times = received.map(({ created_at }) => created_at).sort();
-  return { address, name, received: received.length, memo, muxed, neither: received.length - memo - muxed, oldest: times[0] ?? "", newest: times.at(-1) ?? "" };
+  return {
+    address, name, received: received.length, memo, muxed, neither: received.length - memo - muxed, shared_sender: fromSharedSenders(received),
+    oldest: times[0] ?? "", newest: times.at(-1) ?? "",
+  };
+}
+
+/** Payments whose sender paid for more than one customer among these. An exchange or a wallet service pays for many. */
+function fromSharedSenders(received: HorizonPayment[]): number {
+  const customers = new Map<string, Set<string>>();
+  for (const { from = "", to_muxed, transaction } of received) {
+    const customer = to_muxed ?? ((transaction?.memo_type ?? "none") === "none" ? undefined : `${transaction!.memo_type} ${transaction!.memo}`);
+    if (customer !== undefined) customers.set(from, (customers.get(from) ?? new Set()).add(customer));
+  }
+  return received.filter(({ from = "" }) => (customers.get(from)?.size ?? 0) > 1).length;
 }
 
 /** `missing` is the answer when the server has nothing at this address. Without it that is an error. */

@@ -4,15 +4,29 @@
 
 <p align="center"><a href="https://github.com/aimanmalib/wira/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/wira/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-13211f" alt="Licence: Apache-2.0"></a></p>
 
-<p align="center"><b>Whose payment is this?</b><br>
+<p align="center"><b>Know which customer paid.</b><br>
 An address for each customer of an exchange on Stellar, also in tokens that lose the customer number.<br>
 <a href="https://wira.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/AFyUgxFxD-g">▶︎ video, 79 s</a> · <a href="#how-to-run">how to run</a> · <a href="#who-needs-this">who needs it</a> · <a href="docs/findings.md">findings</a> · <a href="docs/onchain.md">on-chain references</a> · <a href="docs/limits.md">limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-Exchanges take everyone's deposits at one Stellar address, and a memo says who paid. A payment in
-a custom token has no memo. Wira gives each customer an address of their own, and measures which kind works for each token.
+Exchanges take everyone's deposits at one Stellar address, and a memo says who paid. A payment in a custom token has no memo.
+The customer number can go inside the address instead, but each token decides what happens to it. Of the 35 custom tokens
+that moved lately on mainnet, 5 name the customer. With Wira 33 of the 35 do, in a simulation on mainnet that you can run:
 
-On mainnet today, 5 of the 35 custom tokens that moved lately name the customer. In a test with Wira, 33 of the 35 do.
+```console
+$ npm ci && npm run build
+$ ./wira try CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP
+eurSAFO     CBOO...7FZP
+  number in the address   fails
+  the customer's address  fails
+  the twin of the token   names the customer
+  who has to sign         the payer only
+```
+
+My contracts are on testnet only, and this still runs them with the real tokens. A public node simulates one transaction and
+throws it away, so nothing is signed or sent. In it, the builds of this repository go into the
+[Stellar Registry](https://github.com/stellar-registry/contracts), the contracts are created, and someone who holds the token now
+pays one unit to one customer. No key, no wallet, no XLM. `./wira try --all` does it for the 35 tokens in about 30 seconds.
 
 ![The first screen of the Wira site: whose payment is this? A field holds customer number 1042, with a button that pays on testnet. Beside it, what the exchange sees: a payment to the shared address from an unknown customer, and one to an own address from customer 1042](docs/images/site.png)
 
@@ -23,10 +37,10 @@ On mainnet today, 5 of the 35 custom tokens that moved lately name the customer.
 | The payment fails | 16 | 2 |
 | Not confirmed | 1 | 0 |
 
-"Today" comes from simulated payments on mainnet; for 2 tokens it is only what their code declares. "With Wira" is a test:
-the contracts in this repository ran against the real code and balances of each token, with the payer's signature assumed.
-Nothing was sent on mainnet. The contracts are on testnet only and are not audited. The 35 are the custom tokens that moved
-on mainnet in 100,000 ledgers, and "id" is the customer number inside an M or W address.
+"Today" comes from simulated payments on mainnet; for 2 tokens it is only what their code declares. "With Wira" was measured twice
+with the same result for each token: by `wira try` on a mainnet node, and by `npm run fork` in a local host with a copy of the
+state. Both assume the signature of the payer. The contracts are not audited. The 35 are the custom tokens that moved on mainnet
+in 100,000 ledgers, and "id" is the customer number inside an M or W address.
 
 | The wallet refuses the customer number | The same wallet pays that customer's address |
 |---|---|
@@ -39,12 +53,13 @@ and [the event that names 1042](https://stellar.expert/explorer/testnet/tx/e7979
 
 | Claim | Command | Takes | Needs |
 |---|---|---|---|
-| The tests, the recorded results, three tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 89 s | Node 22.12, network |
+| The tests, the recorded results, the 35 tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 95 s | Node 22.12, network |
 | 5 of the 35 tokens keep the number | `./wira verify --offline` | 1 s | Node |
 | A payment to a customer's own address names that customer | `npm run demo:deposit` | 32 s | Node, network |
 | A twin carries the number | `npm run demo:twin` | 25 s | Node, network |
 | 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 16 s | Node, network |
-| 33 of the 35 name the customer, in the test | `npm run fork` | 5 min 13 s | Rust, network |
+| 33 of the 35 name the customer on mainnet now, in a simulation | `./wira try --all` | 22 s | Node, network |
+| The same 33 of the 35, in the test in a local host | `npm run fork` | 5 min 13 s | Rust, network |
 
 The site needs no install: [wira.sasateguh.com](https://wira.sasateguh.com) pays on testnet with a number you type, without a wallet.
 
@@ -59,7 +74,8 @@ tests, the browser runs, the clean clones on Node 22, 24 and 26, and more comman
   interface of a contract is not enough: 13 of the 35 take the number and leave it out of the event.
 - **The twin.** Tokens that pay approved addresses only cannot use a new address for each customer. The twin holds nothing, moves
   the token straight to the approved address and names the customer.
-- **The test.** `npm run fork` runs the contracts against the real code and balances of all 35 tokens, not against a mock.
+- **The run on mainnet.** `wira try` runs contracts that are not deployed there with the real tokens, in one read-only call to a
+  public node. [How it works](docs/decisions/0043-a-run-on-mainnet.md).
 
 An address for each customer is an old idea from other chains. Here it is used only where the measurement says that it is needed.
 
@@ -138,33 +154,19 @@ npm ci && npm run judge
 ```
 
 `judge` builds the tools, runs the unit tests, derives the recorded verdicts again, compares the figures in these texts
-with the atlas, measures three atlas tokens again on mainnet, and asks testnet about each contract and transaction in
-[deployments/claims.json](deployments/claims.json). The last line starts with `PASS`. If no public endpoint answers, the two
-network steps say `LIVE SKIPPED` and the offline steps still count. To name a mainnet endpoint, use
+with the atlas, measures three atlas tokens again on mainnet, runs `./wira try --all`, and asks testnet about each contract
+and transaction in [deployments/claims.json](deployments/claims.json). The last line starts with `PASS`. If no public endpoint
+answers, the network steps say `LIVE SKIPPED` and the offline steps still count. To name a mainnet endpoint, use
 `npm run judge -- --rpc <url>`.
 
-Then check any token:
+Then ask about any token, or about a build that is not deployed yet. The tool is not on npm, so it runs from a clone. It is also
+a plugin for the [Stellar CLI](https://developers.stellar.org/docs/tools/cli), tried with version 30.1.0:
 
 ```sh
 ./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
+./wira check --wasm fixtures/own-wasm/sample_legacy_token.wasm    # reads the declared type only; exits with 1 when it refuses an id
+export PATH="$PWD/node_modules/.bin:$PATH" && stellar wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
 ```
-
-The same tool is a plugin for the [Stellar CLI](https://developers.stellar.org/docs/tools/cli), which finds it on your
-`PATH`. From the clone, after `npm run judge` or `npm run build`:
-
-```sh
-export PATH="$PWD/node_modules/.bin:$PATH"
-stellar wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
-```
-
-I tried it with Stellar CLI 30.1.0. The tool is not published on npm, so it runs from a clone only. A contract that is not deployed yet can be read from its build, without a network. This one is the sample token before the
-change, so the command says that it refuses the address and exits with 1. The sample after the change gives 0:
-
-```sh
-./wira check --wasm fixtures/own-wasm/sample_legacy_token.wasm
-```
-
-It reads the declared type only. Whether the token keeps the id shows once it runs, for example on testnet.
 
 To measure a token of your own on each push, add the action to a GitHub workflow. It fails the job when the token refuses
 the address or drops the id:
@@ -201,14 +203,14 @@ and ledger 66270150, the contracts reported a supply of 1,952,053,907.74 eurSAFO
 SAFO and 272.97 SolvBTC. These are different currencies, so they cannot be added up. Each token: [docs/supply.md](docs/supply.md).
 
 **Exchanges.** On 2026-12-31, before ledger 66281156, 42 exchange addresses that ask for a memo had been paid in the
-last 7 days. 5,311 of the 5,394 latest payments into them (98.5%) carried a memo or a muxed id. In 100,000 ledgers
-none of the exchange addresses I read received one of the 35 tokens. Kraken
+last 7 days. 5,311 of the 5,394 latest payments into them (98.5%) carried a memo or a muxed id. 2,162 of the 5,394 came
+from an address that paid for two or more memos or ids at the same exchange address, so the sender does not say who the
+customer is. In 100,000 ledgers none of the exchange addresses I read received one of the 35 tokens. This is for the day
+an exchange opens deposits in one of them. Kraken
 [says](https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-) that all its
-accounts use a single Stellar address, and that it takes muxed addresses. 1,115 of the 1,121 latest payments into that
-address (99.5%) carried a memo or a muxed id. Of the 36,650 transfers of the 35 custom tokens in the atlas, none carried
-one. A custom token moves by contract call, which has no memo, so the id has to be in the address. Names, method and
-limits: [docs/demand.md](docs/demand.md).
-This is for the day an exchange opens deposits in one of these tokens.
+accounts use a single Stellar address, and that it takes muxed addresses. Of the 36,650 transfers of the 35 custom tokens
+in the atlas, none carried one. A custom token moves by contract call, which has no memo, so the id has to be in the
+address. Names, method and limits: [docs/demand.md](docs/demand.md).
 
 **Many payers, one account.** In the 100,000 ledgers before ledger 66281156, 1,146 different payers sent custom tokens to
 one account, in 1,566 payments. None of those payments carried a customer id. I do not know whose account it is, or how

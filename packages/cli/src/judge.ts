@@ -2,7 +2,7 @@
  * Checks the project from a clean clone. No key, account or funds.
  *
  *   npm run judge
- *   npm run judge -- --rpc <url>    another mainnet endpoint for the fourth step
+ *   npm run judge -- --rpc <url>    another mainnet endpoint for the two mainnet steps
  */
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -23,6 +23,12 @@ const steps: Step[] = [
   {
     name: `${judge.tokens.length} atlas tokens measured again on mainnet`,
     run: [wira, "verify", ...judge.tokens, ...(values.rpc ? ["--rpc", values.rpc] : [])],
+    live: true,
+    timeoutMs: judge.liveTimeoutMs,
+  },
+  {
+    name: "every custom token of the atlas paid on mainnet now, in a simulation with these contracts",
+    run: [wira, "try", "--all", ...(values.rpc ? ["--rpc", values.rpc] : [])],
     live: true,
     timeoutMs: judge.liveTimeoutMs,
   },

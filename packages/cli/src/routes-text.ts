@@ -124,6 +124,7 @@ ${Object.entries(wasm).sort().map(([name, hash]) => `| \`${name}.wasm\` | \`${ha
 ## Repeat it
 
 \`\`\`sh
+./wira try --all                   # every token on mainnet as it is now, one simulation for each; no Rust, under a minute
 npm run fork                       # every token, a few minutes; needs Rust, writes atlas/routes.json
 WIRA_TOKEN=<contract> npm run fork # one token; writes nothing
 npm run routes                     # writes this page again
@@ -137,7 +138,7 @@ export function routeFacts(routes: Routes): string[] {
   return [...all, `${totals.router} of ${reached(routes)}`];
 }
 
-/** Sentences and table rows that give the number of tokens that a contract of this repository reached and do not say that it comes from a test. */
+/** Sentences and table rows that give the number of tokens that a contract of this repository reached and do not say that it comes from a test or a simulation. */
 export function untestedClaims(text: string, routes: Routes): string[] {
   const counts = [...new Set([reached(routes), ...Object.values(worksFor(routes))])].join("|");
   const claim = new RegExp(`\\b(?:${counts})(?: (?:out )?of (?:the |these |those )?|/)${routes.totals.tokens}\\b`);
@@ -145,8 +146,8 @@ export function untestedClaims(text: string, routes: Routes): string[] {
     .replace(/\*+/g, "")
     .split(/\n(?=\s*(?:$|[|#"-]))/m)
     .flatMap((block) => block.replace(/\s+/g, " ").split(/(?<=[.!?])\s+/))
-    .filter((sentence) => claim.test(sentence) && !/\btest(?:s|ed)?\b/i.test(sentence))
-    .map((sentence) => `"${sentence.trim()}" does not say that this was a test`);
+    .filter((sentence) => claim.test(sentence) && !/\b(?:test(?:s|ed)?|simulat(?:ions?|ed))\b/i.test(sentence))
+    .map((sentence) => `"${sentence.trim()}" does not say that this was a test or a simulation`);
 }
 
 /** "5 became 33", as the film says it, with other figures than the test gave. */

@@ -2,7 +2,7 @@
 
 ## How exchanges know whose money arrived
 
-On 2026-12-31, before ledger 66281156, 42 exchange addresses that ask for a memo had been paid in the last 7 days. 5,311 of the 5,394 latest payments into them (98.5%) carried a memo or a muxed id. Kraken [says](https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-) that all its accounts use a single Stellar address, and that it takes muxed addresses. 1,115 of the 1,121 latest payments into that address (99.5%) carried a memo or a muxed id.
+On 2026-12-31, before ledger 66281156, 42 exchange addresses that ask for a memo had been paid in the last 7 days. 5,311 of the 5,394 latest payments into them (98.5%) carried a memo or a muxed id. 2,162 of the 5,394 came from an address that paid for two or more memos or ids at the same exchange address, so the sender does not say who the customer is. Kraken [says](https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-) that all its accounts use a single Stellar address, and that it takes muxed addresses. 1,115 of the 1,121 latest payments into that address (99.5%) carried a memo or a muxed id.
 
 In 100,000 ledgers none of the exchange addresses I read received one of the 35 tokens.
 

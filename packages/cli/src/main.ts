@@ -9,6 +9,7 @@ import { ExitCode, UsageError } from "./exit.js";
 import { OPTIONS, type Flags } from "./flags.js";
 import { runScan } from "./scan.js";
 import { runStats } from "./stats.js";
+import { runTry } from "./try.js";
 import { runVerify } from "./verify.js";
 import { runWatch } from "./watch.js";
 
@@ -16,6 +17,8 @@ const USAGE = `Usage:
   wira check <token contract> [--network mainnet|testnet] [--holder <address>] [--recipient <address>]...
              [--fail-on <verdict>,...] [--rpc <url>] [--json] [--save <file>]
   wira check --wasm <contract build> [--json]
+  wira try <token contract>... [--holder <address>] [--rpc <url>] [--json]
+  wira try --all [--rpc <url>] [--json]
   wira verify --offline
   wira verify [<token contract>... | --sample <n>] [--rpc <url>]
   wira stats [--json | --markdown]
@@ -36,6 +39,7 @@ const COMMANDS: Record<string, { flags: (keyof Flags)[]; run: (args: string[], f
   demand: { flags: ["ledger", "save", "rpc", "markdown"], run: runDemand },
   scan: { flags: ["out", "rpc"], run: runScan },
   stats: { flags: ["json", "markdown"], run: runStats },
+  try: { flags: ["all", "holder", "rpc", "json"], run: runTry },
   verify: { flags: ["offline", "sample", "rpc"], run: runVerify },
   watch: { flags: ["out", "ledger", "rpc"], run: runWatch },
 };
