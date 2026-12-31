@@ -22,6 +22,8 @@ had to open each link to see that the network says the same.
   `npm run judge`. A transaction that the network does not know, or that differs in any part, is a failure.
 - **One claim is about the caller:** an account that is neither the payer nor the recipient called `sweep`, without any authorization, and
   the money went to the recipient.
+- **Tests that replace nothing share the modules they load,** so that `npm run judge` stays short with one more step. A test file that
+  replaces a module, a clock or `fetch` still runs alone. `vitest.config.ts` reads the files to tell them apart.
 
 ## Consequences
 
