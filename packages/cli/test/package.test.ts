@@ -12,6 +12,7 @@ describe("the package that runs without a clone", () => {
   let folder: string;
   let stage: string;
   let files: string[];
+  // More than a thousand files, which a busy machine does not copy in the ten seconds that a hook gets.
   beforeAll(() => {
     folder = mkdtempSync(join(tmpdir(), "wira-package-"));
     stage = join(folder, "package");
@@ -20,7 +21,7 @@ describe("the package that runs without a clone", () => {
     files = readdirSync(stage, { recursive: true, withFileTypes: true })
       .filter((entry) => entry.isFile())
       .map((entry) => join(entry.parentPath, entry.name).slice(stage.length + 1));
-  });
+  }, 120_000);
   afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
   it("runs from another folder with nothing but its own files", () => {
