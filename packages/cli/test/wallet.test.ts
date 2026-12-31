@@ -43,7 +43,7 @@ describe("the texts about the wallet", () => {
       expect(text).toContain(`"${run.refused.text}"`);
       expect(text).toContain("This screen cannot pay it.");
       expect(text).toContain(`"${run.muxed.answer}"`);
-      for (const hash of [run.deposit.tx, run.deposit.sweep_tx]) expect(text).toContain(`/testnet/tx/${hash}`);
+      for (const hash of [run.deposit.tx, run.deposit.sweep_tx, run.page.tx]) expect(text).toContain(`/testnet/tx/${hash}`);
       expect(text).not.toMatch(/\b(bugs?|broken|wrong|vulnerab\w*)\b/i);
     }
   });

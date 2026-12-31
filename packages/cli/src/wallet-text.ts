@@ -1,5 +1,5 @@
 /** Texts and figures about the rule of a wallet and the measurements next to it, so that none of them is typed by hand. */
-import { VERDICT_LABELS, type Atlas, type CustomTags, type WalletComparison, type WalletConfig, type WalletRow } from "@wira/core";
+import { fromUnits, VERDICT_LABELS, type Atlas, type CustomTags, type WalletComparison, type WalletConfig, type WalletRow } from "@wira/core";
 import { cell } from "./markdown.js";
 import { WALLET_RUN, type WalletRun } from "./wallet-run.js";
 import { placeSection } from "./worked-examples.js";
@@ -22,6 +22,7 @@ token](docs/onchain.md) refuses such a number, as some tokens on mainnet do.
 - **The token, to an M address.** The wallet stops and says: "${run.refused.text}"
 - **The token, to the customer's [deposit address](docs/onchain.md#the-deposit-address).** [The wallet paid it](${tx(run.deposit.tx)}). Another account then moved the money on, and [that event](${tx(run.deposit.sweep_tx)}) names the customer.
 - **The token's twin.** This screen cannot pay it. The wallet takes the M address, and it turns a plain address with a memo into the same M address. Its server then [does not prepare a transfer that calls a second contract](${sources.serverRule}), which a twin has to do: "${run.muxed.answer}".
+- **The twin, from a [payment link](https://wira.sasateguh.com/pay).** The page prepares that call and the wallet signs it. [The payment](${tx(run.page.tx)}) went through the twin, and its event names the customer.
 
 I also read the source of [the release](${sources.release}), dated ${released}, next to the measurements in this repository:
 
@@ -101,6 +102,13 @@ again with the amount that was typed. After that the deposit address could be pa
 The run, with the answers of the server and both transactions, is [${WALLET_RUN}](../${WALLET_RUN}). \`./wira verify --offline\`
 checks it against the saved transactions, and \`npm run demo:wallet -- --out <folder>\` repeats it.
 
+### From a payment link
+
+A second new account opened a payment link for the same customer. The page created the account on testnet, had the wallet sign for test
+tokens, and then for ${fromUnits(run.page.amount, 7)} WMOCK through the twin. The wallet shows such a request as a contract call: its first window names the site, the network and
+the fee, and not the recipient, so the page shows the whole recipient, the number and the amount before the button. The wallet can also
+list the twin as a token, which it labels "Unverified". \`npm run demo:pay-page -- --url <site> --out <folder>\` repeats this.
+
 ## The name next to the measurement
 
 For ${compared.differ} of the ${compared.tokens} custom tokens the name and the measurement say different things.
@@ -119,7 +127,7 @@ A token that the wallet does not offer an id for can still be paid without one.
 
 ## What this does not say
 
-- **One screen was tried.** One new account sent one sample token and its twin on testnet, with ${name} ${version}. Mainnet, other
+- **Two ways were tried.** One new account used the send screen, and another a payment link of this site, with one sample token on testnet and ${name} ${version}. Mainnet, other
   tokens and the phone app were not tried. A later release, or a change on the server of the wallet, can change the result.
 - **The server's rule protects users.** A transfer that also signs for a second contract could hide something, and the wallet cannot tell.
 - **It is a compatibility note.** A wallet that blocks these payments protects its users from the tokens that refuse an id.

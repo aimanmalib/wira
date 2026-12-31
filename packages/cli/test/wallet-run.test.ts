@@ -33,6 +33,11 @@ describe("the recorded run of the wallet", () => {
     ["no saved payment of the wallet's account", (copy) => { copy.payer = contracts.deployer; }],
     ["no saved sweep by another account", (copy) => { copy.deposit.sweep_tx = copy.deposit.tx; }],
     ["names another customer or amount", (copy) => { copy.deposit.amount = "1"; }],
+    ["not to the twin for this customer", (copy) => { copy.page.contract = copy.refused.contract; }],
+    ["not to the twin for this customer", (copy) => { copy.page.to = copy.memo.to; }],
+    ["no saved payment from the page", (copy) => { copy.page.tx = copy.deposit.tx; }],
+    ["no saved payment from the page", (copy) => { copy.page.ledger += 1; }],
+    ["the event of the twin names another customer or amount", (copy) => { copy.page.amount = "1"; }],
   ])("is refused when it is not so: %s", (problem, change) => {
     expect(after(change).join("\n")).toContain(problem);
   });

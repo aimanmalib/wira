@@ -116,6 +116,13 @@ deployer's account. [wallets.md](wallets.md#the-run) shows the screen, and what 
 | 1.5 WMOCK from `GDMQ7TC6UQVN4LETNMA72RL47K7SASTRE5DARADQ7NTGTCWK4KDT3H55` to the deposit address `CBXJ4S3MZR7665IGBE6VFWXVZWIWT6Y5FZYVXDIOWBLCDBFCEX6K4UMR`, signed and sent by the wallet | [`574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414`](https://stellar.expert/explorer/testnet/tx/574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414), ledger 6529925 |
 | `sweep`, called by another account. The event names the customer | [`e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87`](https://stellar.expert/explorer/testnet/tx/e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87), ledger 6529945 |
 
+A second new account used a [payment link](wallets.md#from-a-payment-link) for the same customer. The page prepared the call and the
+wallet signed it.
+
+| Step | Result |
+|---|---|
+| 1.5 WMOCK from `GDWHQ6IGX3ALQ6L5GBB2JNAOTNZXY7MFC7YWYXB6UGALIQOR6ALGTI6N` through the twin. Its event names the customer 1042 | [`611dcc6f927d34ecce4ed31e3c2d22c81c7b93cd6430726178221b03498e11e7`](https://stellar.expert/explorer/testnet/tx/611dcc6f927d34ecce4ed31e3c2d22c81c7b93cd6430726178221b03498e11e7), ledger 6535601 |
+
 ### Check it yourself
 
 `npm run demo:testnet` repeats the run with a new payer key and a new id, funded by friendbot. The key stays in memory:

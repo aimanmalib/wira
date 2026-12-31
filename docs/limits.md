@@ -104,6 +104,21 @@ What Wira does not do, and what its results do not say.
   same and ask for a signature that moves the token somewhere else.
 - **It cannot be changed.** A fix means a new factory, with new addresses.
 
+## The payment link
+
+- **Its button pays on testnet only.** For a mainnet token that keeps the id, the page gives the address to pay. For the others it says that
+  the contract is not on mainnet yet, and gives no address.
+- **A link can name anybody.** The site checks that the values are valid, not whose they are. A payer has to compare the whole
+  recipient with the one they know. The page shows it before the button.
+- **One wallet is wired:** Varial in a desktop browser. It was tried once from a new account, with version 5.55.0 and the sample token
+  ([wallets.md](wallets.md#from-a-payment-link)). On a phone the address and its QR code are there, and the button is not.
+- **The wallet does not show the customer number in its first window.** It shows a contract call. The page refuses to send a transaction
+  that differs from the one it prepared.
+- **Only the twin that the factory gives.** The page computes its address from the token and the factory. It takes no contract to
+  call from the link, because a contract that looks like a twin could ask for a signature that moves the token somewhere else.
+- **The site keeps no record.** The page talks to the testnet endpoint from the browser. The values of the link are in its address, so
+  they reach the server of the site and its logs as any address of a page does.
+
 ## The supply of a token
 
 - **It is what the contract answered,** at a later ledger than the atlas. Nobody compared it with reserves.
@@ -113,7 +128,7 @@ What Wira does not do, and what its results do not say.
 
 ## Not done
 
-- Wallet connection on the site. You cannot pay from your own account there.
+- Paying from your own wallet on mainnet. The [payment link](#the-payment-link) signs on testnet only.
 - Automatic refresh of the atlas.
 - Packages on npm or crates.io. Use a clone.
 - Use by an exchange, a wallet or a token team.

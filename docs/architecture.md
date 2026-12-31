@@ -27,15 +27,16 @@ flowchart TD
 
 | Part | Role |
 |---|---|
-| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code, `router-demo.ts` runs the router on testnet, `deposit-address.ts` computes a deposit address without a node, `deposit-demo.ts` runs one on testnet, `twin-address.ts` and `twin-demo.ts` do the same for the twin of a token, `address-answer.ts` says which address a customer should pay, `supply.ts` reads what each token says about its supply |
+| `packages/core` | All logic. `rpc.ts` spreads requests over endpoints, `measure.ts` collects evidence for a token, `classify.ts` decides, `stats.ts` makes the totals, `builds.ts` groups tokens by code, `router-demo.ts` runs the router on testnet, `deposit-address.ts` computes a deposit address without a node, `deposit-demo.ts` runs one on testnet, `twin-address.ts` and `twin-demo.ts` do the same for the twin of a token, `address-answer.ts` says which address a customer should pay, `payment.ts` pays one customer from an account that signs somewhere else, `supply.ts` reads what each token says about its supply |
 | `packages/cli` | The `wira` command, the figures check and `npm run judge` |
-| `apps/web` | A Next.js site: which address to pay for each token, the atlas, a page and a badge for each token, and a page about the [API](api.md). The table comes from files at build time, the check, the address and the testnet runs call the same functions as the commands |
+| `apps/web` | A Next.js site: which address to pay for each token, the atlas, a page and a badge for each token, a payment link for each customer (`app/pay`), and a page about the [API](api.md). The table comes from files at build time, the check, the address and the testnet runs call the same functions as the commands. The payment link runs `payment.ts` in the browser and the wallet signs |
 | `contracts/router` | `pay` moves a token from payer to base address and publishes the id |
 | `contracts/deposit-factory`, `contracts/deposit` | A plain address for each customer id, and the call that empties it to the base address and publishes the id |
 | `contracts/twin-factory`, `contracts/twin` | A second contract for a token: the same balances, and a `transfer` that names the customer id. The factory gives each token one, at an address that follows from the token |
 | `contracts/fork` | A test of these contracts on the code and balances of the mainnet tokens. It writes `atlas/routes.json`, the source of [routes.md](routes.md) |
 | `contracts/sample-legacy-token`, `contracts/sample-muxed-token` | A mock token that refuses W, and the same token after the change that lets it take W and name the id |
 | `contracts/omnibus-demo` | An address to receive at |
+| `scripts/wallet` | Drives the released wallet in a browser: its send screen, and a payment link |
 | `scripts/testnet`, `examples` | Deploy and demo on testnet, and a recipient that credits deposits by id |
 
 Two rules hold it together:

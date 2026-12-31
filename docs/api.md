@@ -208,7 +208,7 @@ the same balances, whose `transfer` moves the token itself and names the id:
 
 | Field of `twin` | What it is |
 |---|---|
-| `contract` | The twin. The customer calls its `transfer` from an app that calls contracts. Not an address to send to. The [send screen of one wallet](wallets.md#the-run) did not pay it |
+| `contract` | The twin. The customer calls its `transfer` from an app that calls contracts. Not an address to send to. The [send screen of one wallet](wallets.md#the-run) did not pay it, and the [payment link](wallets.md#from-a-payment-link) of the site does |
 | `address` | The M or W address to pay with the twin. Do not pay it with the token itself, which can drop the id |
 | `memo` | The same payment as a G address and a memo, for an app that turns the memo into the id of an M address. In a contract call without that step the memo is lost. `null` when the recipient is a contract |
 | `factory` | Opens the twin with `open(token)`. Anyone can call it, and nothing happens when the twin is open |

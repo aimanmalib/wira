@@ -285,7 +285,7 @@ All answers: [the evidence file](atlas/evidence/CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQC
 | Stellar mainnet | Reads of contract specs and events, and simulated transfers: `wira check`, `wira scan`, `wira verify` and the form on the site | Never |
 | Stellar testnet | [The deposit factory, the twin factory with one twin, the router, two sample tokens and the demo recipient](docs/onchain.md), all deployed. `npm run demo:deposit`, `npm run demo:twin` and `npm run demo:testnet` pay through the first three. The two buttons on the site pay a deposit address and the router. `npm run compare:testnet` pays the changed token directly | Yes, with test keys and test funds |
 | Your computer, no network | `./wira verify --offline` derives each verdict again from [atlas/evidence](atlas/evidence), with the same code as a live check | No |
-| [wira.sasateguh.com](https://wira.sasateguh.com) | The atlas as measured at the ledger shown, a live check when you ask, and the testnet buttons | On testnet only |
+| [wira.sasateguh.com](https://wira.sasateguh.com) | The atlas as measured at the ledger shown, a live check when you ask, payment links, and the testnet buttons | On testnet only |
 
 ### The deposit address
 
@@ -313,11 +313,23 @@ A twin is a second contract for one token. It holds nothing: its balances, symbo
 The recipient credits events only from a twin whose address its factory gives;
 [examples/receiver-indexer.ts](examples/receiver-indexer.ts) shows how. There is no administrator, no allowance and no
 upgrade path. The send screen of the wallet I tried [does not pay a twin](#what-a-wallet-does-today), so the call has to come from
-an app that calls contracts. Code: [contracts/twin/src/lib.rs](contracts/twin/src/lib.rs). Reasons:
+an app that calls contracts. A [payment link](#a-payment-link-for-each-customer) makes it. Code: [contracts/twin/src/lib.rs](contracts/twin/src/lib.rs). Reasons:
 [decision 0031](docs/decisions/0031-token-twin.md).
 
 **The router** does the same for software that calls contracts itself, with one function, `pay(token, from, to, amount)`:
 [contracts/router/src/lib.rs](contracts/router/src/lib.rs).
+
+### A payment link for each customer
+
+`/pay?token=…&to=…&id=…` on the site is a page for one customer. The answer panel gives the link. The page shows the whole
+recipient, the number and the amount, then:
+
+- the address to pay and its QR code, for a wallet that sends to such an address. This part needs no wallet in the browser;
+- a button that asks Varial to sign the payment, also through a twin, on testnet. The page then reads the customer number from
+  the event. [One such payment](https://stellar.expert/explorer/testnet/tx/611dcc6f927d34ecce4ed31e3c2d22c81c7b93cd6430726178221b03498e11e7).
+
+Open [an example on testnet](https://wira.sasateguh.com/pay?token=CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL&to=GBFRJUZISH7UKZSOSS6L6URCU553MMFTL2ATHVPWS3ZUJVYPY7ICUMEJ&id=1042&amount=1.5):
+a new account gets test tokens there. Reasons: [decision 0035](docs/decisions/0035-payment-link.md).
 
 ### Before and after the change
 
@@ -387,6 +399,7 @@ token](docs/onchain.md) refuses such a number, as some tokens on mainnet do.
 - **The token, to an M address.** The wallet stops and says: "This token does not support muxed address (M-) as a target destination."
 - **The token, to the customer's [deposit address](docs/onchain.md#the-deposit-address).** [The wallet paid it](https://stellar.expert/explorer/testnet/tx/574e8c3179343afead87acce4886d36f6e32433fc6367e0f47e5658c85438414). Another account then moved the money on, and [that event](https://stellar.expert/explorer/testnet/tx/e797964d6afe465ee9f0e5968a7b67c07d577d4523f4a75fd39b4fddb4536d87) names the customer.
 - **The token's twin.** This screen cannot pay it. The wallet takes the M address, and it turns a plain address with a memo into the same M address. Its server then [does not prepare a transfer that calls a second contract](https://github.com/stellar/freighter-backend/blob/bfd0074f291c4fa7202692c68435b5d07e222ea9/src/route/index.ts#L1490-L1492), which a twin has to do: "Transfer authorizes sub-invocations to another contract".
+- **The twin, from a [payment link](https://wira.sasateguh.com/pay).** The page prepares that call and the wallet signs it. [The payment](https://stellar.expert/explorer/testnet/tx/611dcc6f927d34ecce4ed31e3c2d22c81c7b93cd6430726178221b03498e11e7) went through the twin, and its event names the customer.
 
 I also read the source of [the release](https://github.com/stellar/freighter/releases/tag/5.55.0), dated 22 December 2026, next to the measurements in this repository:
 
@@ -421,7 +434,7 @@ Checked on 29 December 2026. I found no published list of which mainnet tokens a
 | Token after the change | Mock on testnet, not audited. It shows the change, and is not a complete token to copy |
 | Demo recipient | Only an address to receive at. It cannot send tokens on |
 | The two buttons on the site that pay on testnet | Real testnet transactions, paid by test keys the server makes for each run |
-| Wallet connection on the site | Not done. You cannot pay from your own account there |
+| Payment link, `/pay` | Pays from your own Varial wallet, on testnet only. On mainnet it gives an address where the token keeps the id, and no button |
 
 More, including what a verdict does not tell you: [docs/limits.md](docs/limits.md).
 

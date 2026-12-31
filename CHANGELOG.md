@@ -31,6 +31,9 @@
   and how to test it before and after. The diff is taken from the source of the two sample tokens.
 - `npm run demo:wallet` drives the send screen of Varial 5.55.0 on testnet. It refused the sample token to an M address, paid a
   deposit address, and could not pay the twin of the token. `docs/wallets.md` shows the run, and `wira verify --offline` checks it.
+- Payment links: `/pay?token=…&to=…&id=…` shows one customer the recipient, the number, the address to pay and its QR code. On testnet a
+  button asks the wallet Varial to sign the payment, also through a twin, and the page reads the number from the event. The answer
+  panel gives the link. `npm run demo:pay-page` pays one with the released wallet.
 - `npm run compare:wallet` puts the rule of a wallet next to the measurement of each custom token: the wallet looks at the
   name of a parameter. The result is `docs/wallets.md`, and a section of the README and the site.
 - `npm run demand:custom` reads the real transfers of the custom tokens again and counts the ids in them.

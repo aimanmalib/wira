@@ -1,9 +1,10 @@
-/** The recorded run of `npm run demo:wallet`: what the send screen of a wallet did with a customer number on testnet. */
+/** The recorded run of `npm run demo:wallet`: what a wallet did with a customer number on testnet. */
 import { existsSync, readFileSync } from "node:fs";
 import { Networks, TransactionBuilder, xdr, type Transaction } from "@stellar/stellar-sdk/base";
 import type { Api } from "@stellar/stellar-sdk/rpc";
 import { depositAddress, encodeMuxed, type WalletConfig } from "@wira/core";
 import { creditedEvent } from "@wira/core/deposit-demo";
+import { twinEvent } from "@wira/core/twin-demo";
 import { repoPath } from "./files.js";
 
 export const WALLET_RUN = "fixtures/wallet/varial-5.55.0.json";
@@ -43,6 +44,8 @@ export interface WalletRun {
     sweep_tx: string;
     sweep_ledger: number;
   };
+  /** A payment link of the site, for the same customer. The page prepared the call of the twin, and the wallet signed it. */
+  page: { recorded_at: string; payer: string; contract: string; to: string; id: string; amount: string; tx: string; ledger: number };
 }
 
 /** The contracts of `deployments/testnet.json` that the run used. */
@@ -74,7 +77,7 @@ export function walletRunProblems(
   const expect = (holds: boolean, problem: string) => {
     if (!holds) problems.push(problem);
   };
-  const { wallet, payer, refused, twin, muxed, memo, deposit } = run;
+  const { wallet, payer, refused, twin, muxed, memo, deposit, page } = run;
   const { id } = deposit;
   const customer = encodeMuxed(contracts.deployer, BigInt(id));
   const factory = contracts.deposit_factory.contract;
@@ -93,6 +96,12 @@ export function walletRunProblems(
   expect(swept !== null && swept.source !== payer && swept.ledger === deposit.sweep_ledger, "no saved sweep by another account");
   const credited = swept && creditedEvent(swept, factory);
   expect(credited?.id === id && credited.amount === deposit.amount, "the event of the factory names another customer or amount");
+
+  const fromPage = readAnswer(page.tx, answerOf);
+  expect(page.contract === twin && page.to === customer && page.id === id, "the payment from the page is not to the twin for this customer");
+  expect(fromPage?.source === page.payer && fromPage.ledger === page.ledger, "no saved payment from the page by the wallet's account");
+  const named = fromPage && twinEvent(fromPage, contracts.sample_twin.contract);
+  expect(named?.id === page.id && named.amount === page.amount, "the event of the twin names another customer or amount");
   return problems;
 }
 
