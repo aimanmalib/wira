@@ -38,10 +38,14 @@ export function coverageGaps(atlas: Atlas): string[] {
 
 /**
  * One line for each statement that neither the atlas nor the count of deposit tags supports. `ledgers` are those of other
- * saved measurements that a text may name, and `pairs` the counts of other comparisons, such as "12 of 35".
+ * saved measurements that a text may name, `pairs` the counts of other comparisons, such as "12 of 35", and `shares` their
+ * percentages.
  */
-export function unsupportedClaims(text: string, atlas: Atlas, demand?: Demand, mentions?: Mentions, ledgers: number[] = [], pairs: string[] = []): string[] {
+export function unsupportedClaims(
+  text: string, atlas: Atlas, demand?: Demand, mentions?: Mentions, ledgers: number[] = [], pairs: string[] = [], shares: number[] = [],
+): string[] {
   const known = facts(atlas);
+  for (const share of shares) known.shares.add(share);
   for (const ledger of ledgers) known.ledgers.add(ledger);
   for (const pair of pairs) known.pairs.add(pair);
   let repositories = new Set<number>();

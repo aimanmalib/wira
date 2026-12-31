@@ -31,6 +31,7 @@
     "demand": "npm run --silent build && ./wira demand --save atlas/demand.json && ./wira demand --markdown > docs/demand.md",
     "demand:github": "npm run --silent build && node packages/cli/dist/demand-github.js",
     "demand:custom": "npm run --silent build && node packages/cli/dist/demand-custom.js",
+    "demand:exchanges": "npm run --silent build && node packages/cli/dist/demand-exchanges.js",
     "supply": "npm run --silent build && node packages/cli/dist/supply.js",
     "compare:wallet": "npm run --silent build && node packages/cli/dist/compare-wallet.js",
     "fork": "cd contracts && WIRA_ROUTES=../../atlas/routes.json cargo test --locked -p fork -- --nocapture",

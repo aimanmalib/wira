@@ -126,6 +126,12 @@ What Wira does not do, and what its results do not say.
 - **"No public label" says nothing about a token.** The directory has no entry for that contract. Some tokens name their issuer
   themselves and still have none.
 
+## The count of payments into exchanges
+
+- **It is about XLM and issued assets.** In the 100,000 ledgers before ledger 66281156, none of these addresses received one
+  of the 35 tokens. The count shows how exchanges tell customers apart, and not that one takes a custom token.
+- **The addresses ask for a memo,** so a high share is expected. How it was counted: [demand.md](demand.md).
+
 ## Not done
 
 - Paying from your own wallet on mainnet. The [payment link](#the-payment-link) signs on testnet only.

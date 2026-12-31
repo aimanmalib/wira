@@ -10,8 +10,9 @@ import { loadAtlas, loadComparison, loadExampleEvidence, loadSnapshot } from "./
 import { comparisonTable, placeComparison } from "./comparison.js";
 import { FIX_GUIDE, placeFix } from "./fix-guide.js";
 import { repoPath } from "./files.js";
-import { loadDemand, loadMentions } from "./demand.js";
-import { demandHeadline, demandReport, mentionsHeadline } from "./demand-text.js";
+import { loadDemand, loadExchanges, loadMentions, savedDemandReport } from "./demand.js";
+import { mentionsHeadline } from "./demand-text.js";
+import { customContrast, exchangesFacts, exchangesHeadline, noneReceived } from "./exchanges-text.js";
 import { buildsHeadline } from "./builds-text.js";
 import { findings } from "./stats.js";
 import { placeExamples, workedExamples } from "./worked-examples.js";
@@ -29,6 +30,7 @@ const { claims } = JSON.parse(readFileSync(repoPath("wira.config.json"), "utf8")
 const atlas = loadAtlas();
 const demand = loadDemand();
 const mentions = loadMentions();
+const exchanges = loadExchanges();
 const problems: string[] = [];
 
 if (Date.parse(atlas.generated_at) < Date.parse(claims.measuredSince)) {
@@ -38,8 +40,8 @@ problems.push(...coverageGaps(atlas).map((gap) => `atlas: ${gap}, so it does not
 if (readFileSync(repoPath("docs/findings.md"), "utf8").trimEnd() !== findings(atlas).trimEnd()) {
   problems.push("docs/findings.md is not what the atlas gives. Run npm run findings");
 }
-if (readFileSync(repoPath("docs/demand.md"), "utf8").trimEnd() !== demandReport(demand, mentions).trimEnd()) {
-  problems.push("docs/demand.md is not what atlas/demand.json and atlas/github-mentions.json give. Run npm run demand");
+if (readFileSync(repoPath("docs/demand.md"), "utf8").trimEnd() !== savedDemandReport().trimEnd()) {
+  problems.push("docs/demand.md is not what the saved counts in atlas/ give. Run npm run demand");
 }
 // The figures alone would also fit the wrong asset, so the README has to hold the sentences themselves.
 const written = readFileSync(repoPath("README.md"), "utf8");
@@ -74,13 +76,14 @@ if (readFileSync(repoPath(SUPPLY_GUIDE), "utf8").trimEnd() !== supplyReport.trim
   problems.push(`${SUPPLY_GUIDE} is not what ${SUPPLY_FILE} gives. Run npm run supply -- --text`);
 }
 const readme = written.replace(/\s+/g, " ");
-for (const sentence of [demandHeadline(demand), mentionsHeadline(mentions), buildsHeadline(atlas), supplySentence]) {
+for (const sentence of [exchangesHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(exchanges, atlas.totals.custom_tokens), mentionsHeadline(mentions), buildsHeadline(atlas), supplySentence]) {
   if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }
 // A listed file that does not exist is an error: a check that skips silently checks nothing.
 const { before, after } = loadComparison();
-const otherLedgers = [before.record.ledger, after.record.ledger, routes.ledger, ...supply.tokens.map(({ ledger }) => ledger)];
-const otherPairs = [...walletFacts(compared), ...routeFacts(routes), ...supplyFacts(supply, atlas)];
+const paid = exchangesFacts(exchanges);
+const otherLedgers = [before.record.ledger, after.record.ledger, routes.ledger, ...paid.ledgers, ...supply.tokens.map(({ ledger }) => ledger)];
+const otherPairs = [...walletFacts(compared), ...routeFacts(routes), ...supplyFacts(supply, atlas), ...paid.pairs];
 const inRepo = (source: Atlas, counted?: Demand) => (file: string) => ({ name: file, path: repoPath(file), source, counted });
 const texts = [
   ...claims.files.map(inRepo(atlas, demand)),
@@ -91,7 +94,7 @@ for (const { name, path, source, counted } of texts) {
   const text = readFileSync(path, "utf8");
   // The wallet, the routes and the supplies were read for the tokens of the current atlas, so they fit a snapshot of that ledger too.
   const pairs = source.ledger === atlas.ledger ? otherPairs : undefined;
-  const unsupported = unsupportedClaims(text, source, counted, counted && mentions, otherLedgers, pairs);
+  const unsupported = unsupportedClaims(text, source, counted, counted && mentions, otherLedgers, pairs, counted && paid.shares);
   problems.push(...[...unsupported, ...untestedClaims(text, routes), ...wrongGrowth(text, routes)].map((problem) => `${name}: ${problem}`));
 }
 

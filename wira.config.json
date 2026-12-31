@@ -100,6 +100,24 @@
     "resetMs": 61000,
     "timeoutMs": 15000
   },
+  "exchanges": {
+    "directory": "https://api.stellar.expert/explorer/directory",
+    "horizon": "https://horizon.stellar.org",
+    "tags": ["exchange", "memo-required"],
+    "without": ["malicious", "unsafe"],
+    "payments": 200,
+    "activeDays": 7,
+    "shared": {
+      "address": "GA5XIGA5C7QTPTWXQHY6MCJRMTRZDOSHR6EFIBNDQTCQHG262N4GGKTM",
+      "name": "Kraken",
+      "pages": 6,
+      "source": "https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-"
+    },
+    "concurrency": 2,
+    "attempts": 4,
+    "backoffMs": 1000,
+    "timeoutMs": 25000
+  },
   "probe": {
     "id": "4815162342"
   },

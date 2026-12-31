@@ -1,0 +1,446 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-31T06:08:58.290Z",
+ "ledger": 66281156,
+ "ledger_closed_at": "2026-12-31T06:08:23Z",
+ "directory": "https://api.stellar.expert/explorer/directory",
+ "tags": [
+  "exchange",
+  "memo-required"
+ ],
+ "listed": 91,
+ "active_days": 7,
+ "addresses": [
+  {
+   "address": "GA3NTBDIKQVDDM6ZDKJLGXJFESWJ636AGRIW34RH5WL24LUMX3YASKX2",
+   "name": "Bitstamp",
+   "received": 117,
+   "memo": 117,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-11-18T11:14:52Z",
+   "newest": "2026-12-30T17:36:10Z"
+  },
+  {
+   "address": "GA5XIGA5C7QTPTWXQHY6MCJRMTRZDOSHR6EFIBNDQTCQHG262N4GGKTM",
+   "name": "Kraken",
+   "received": 185,
+   "memo": 171,
+   "muxed": 14,
+   "neither": 0,
+   "oldest": "2026-12-30T13:48:58Z",
+   "newest": "2026-12-31T06:06:03Z"
+  },
+  {
+   "address": "GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6",
+   "name": "Binance Deposits",
+   "received": 160,
+   "memo": 159,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-31T03:43:27Z",
+   "newest": "2026-12-31T06:08:03Z"
+  },
+  {
+   "address": "GABRNO3RCFT5VS3JZ5K6A5PBVI47BKKNO6SH3XFQQHIPCW5AWIU3F4SL",
+   "name": "Bitpanda Deposits",
+   "received": 121,
+   "memo": 113,
+   "muxed": 0,
+   "neither": 8,
+   "oldest": "2026-12-23T10:57:10Z",
+   "newest": "2026-12-31T04:00:52Z"
+  },
+  {
+   "address": "GAJ4BSGJE6UQHZAZ5U5IUOABPDCYPKPS3RFS2NVNGFGFXGVQDLBQJW2P",
+   "name": "KuCoin",
+   "received": 108,
+   "memo": 108,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-11-25T23:18:37Z",
+   "newest": "2026-12-30T19:10:27Z"
+  },
+  {
+   "address": "GAL2IMMFZQD2MDT4GOMTPFIB6HQSVNY7PZRWELUMJYJTH7JLLZWG2QBH",
+   "name": "SideShift",
+   "received": 158,
+   "memo": 157,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-18T12:13:49Z",
+   "newest": "2026-12-31T00:54:35Z"
+  },
+  {
+   "address": "GALKEUDKJYXIAWPB2W4L6CP44ZRZR5KD2IQOUIXIO6U2FFTUL4MNTDVK",
+   "name": "NDAX",
+   "received": 199,
+   "memo": 199,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-16T20:02:12Z",
+   "newest": "2026-12-31T04:05:52Z"
+  },
+  {
+   "address": "GAQZU7Y7GB3E4XOA3ZXEZDOTIEIWQRYOAIVJ6STY2YTUQAGZL3GYJCXG",
+   "name": "Kraken",
+   "received": 93,
+   "memo": 93,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-31T01:14:15Z",
+   "newest": "2026-12-31T06:08:18Z"
+  },
+  {
+   "address": "GAWPTHY6233GRWZZ7JXDMVXDUDCVQVVQ2SXCSTG3R3CNP5LQPDAHNBKL",
+   "name": "Bitfinex",
+   "received": 155,
+   "memo": 155,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-29T00:55:12Z",
+   "newest": "2026-12-31T05:33:48Z"
+  },
+  {
+   "address": "GB2ES2N326MZK4EGJBKN3ZARCQ5RTFQSAWIJAAKFVIIIJSCC35TXIMLB",
+   "name": "Robinhood",
+   "received": 160,
+   "memo": 160,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-09-25T13:27:09Z",
+   "newest": "2026-12-25T09:00:48Z"
+  },
+  {
+   "address": "GB3RMPTL47E4ULVANHBNCXSXM2ZA5JFY5ISDRERPCXNJUDEO73QFZUNK",
+   "name": "CEX.IO",
+   "received": 177,
+   "memo": 174,
+   "muxed": 0,
+   "neither": 3,
+   "oldest": "2026-09-16T08:37:25Z",
+   "newest": "2026-12-30T16:53:05Z"
+  },
+  {
+   "address": "GB5CLRWUCBQ6DFK2LR5ZMWJ7QCVEB3XKMPTQUYCDIYB4DRZJBEW6M26D",
+   "name": "Coinbase Deposits",
+   "received": 106,
+   "memo": 105,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-23T11:50:41Z",
+   "newest": "2026-12-31T03:51:12Z"
+  },
+  {
+   "address": "GBC6NRTTQLRCABQHIR5J4R4YDJWFWRAO4ZRQIM2SVI5GSIZ2HZ42RINW",
+   "name": "GateIO",
+   "received": 140,
+   "memo": 140,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-30T17:22:40Z",
+   "newest": "2026-12-31T05:43:58Z"
+  },
+  {
+   "address": "GBGII2C7M4TOEC2MVAZYG3TRFM3ATCCEWANSN4Q3AHEX3NRKXJCVZDEV",
+   "name": "OKEX",
+   "received": 127,
+   "memo": 127,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-11-09T15:57:17Z",
+   "newest": "2026-12-30T13:37:58Z"
+  },
+  {
+   "address": "GBOYDKMW7MKSXV3UAPTEWVF3IX2EIJ4YOCEH6MOO5XTYOJKIH73YESVB",
+   "name": "Coinbase Deposits",
+   "received": 114,
+   "memo": 113,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-25T20:59:20Z",
+   "newest": "2026-12-31T04:45:07Z"
+  },
+  {
+   "address": "GBQYTZQHIHEP4GAACBCDM4X7OGMHULRUMX5B7L5WANGVXISDWJTUPM25",
+   "name": "Changelly",
+   "received": 190,
+   "memo": 184,
+   "muxed": 0,
+   "neither": 6,
+   "oldest": "2026-12-28T16:14:33Z",
+   "newest": "2026-12-30T14:57:29Z"
+  },
+  {
+   "address": "GBZLHGDYMSVF4X6DYAGKLIQX3F64W3MXNDVGHKQPR226TCJ5QJ2ZQKVA",
+   "name": "Paribu",
+   "received": 94,
+   "memo": 94,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2025-11-24T11:26:32Z",
+   "newest": "2026-12-29T12:32:13Z"
+  },
+  {
+   "address": "GC23BCI644P66PPNRGRMKFFVQZZXE3CSCGMFIYFV5OW4WCPM2XICKWQZ",
+   "name": "Coinbase Deposits",
+   "received": 105,
+   "memo": 101,
+   "muxed": 0,
+   "neither": 4,
+   "oldest": "2026-12-24T04:16:00Z",
+   "newest": "2026-12-31T02:29:01Z"
+  },
+  {
+   "address": "GC4KAS6W2YCGJGLP633A6F6AKTCV4WSLMTMIQRSEQE5QRRVKSX7THV6S",
+   "name": "IndoDax",
+   "received": 98,
+   "memo": 98,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-29T08:44:41Z",
+   "newest": "2026-12-31T05:22:33Z"
+  },
+  {
+   "address": "GC5PFAXPL3BYIRHLMUFD3E353DINA6A52DXJIXLKQEVO2GA7WFWGWCFS",
+   "name": "Coinbase Deposits",
+   "received": 104,
+   "memo": 104,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-23T00:05:45Z",
+   "newest": "2026-12-31T04:43:07Z"
+  },
+  {
+   "address": "GCDBX7GTQWJFTAJCJUGV4KXJZE6Q527YRLW75GYDJ2ODSVBOXCS4W7VS",
+   "name": "MEXC",
+   "received": 135,
+   "memo": 135,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-30T16:20:44Z",
+   "newest": "2026-12-31T05:29:03Z"
+  },
+  {
+   "address": "GCFFCV3WBRVRFJM7EEIZRK2IQHLIMBIAADYUZ62J264FGETCUJKCL3RK",
+   "name": "Mercado Bitcoin",
+   "received": 167,
+   "memo": 165,
+   "muxed": 0,
+   "neither": 2,
+   "oldest": "2026-02-20T20:59:14Z",
+   "newest": "2026-12-30T14:32:09Z"
+  },
+  {
+   "address": "GCFN6RGQLZXK4XTIL524EXXAFHTAQMNEEI5P5VBWDME5JEXPNSVTIH3V",
+   "name": "Coinbase Deposits",
+   "received": 112,
+   "memo": 110,
+   "muxed": 0,
+   "neither": 2,
+   "oldest": "2026-12-25T00:38:38Z",
+   "newest": "2026-12-31T05:08:43Z"
+  },
+  {
+   "address": "GCGMJ63NTBSQKW7OEQ3J2RZH6PYXSTEUK4TVE35IPXLB7XWNI2PUDCY6",
+   "name": "Uphold",
+   "received": 123,
+   "memo": 123,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-07-17T19:03:07Z",
+   "newest": "2026-12-29T20:05:43Z"
+  },
+  {
+   "address": "GCIL6JNOVODHIZGZBYKWSRDRYUVXWF5ZEVMISJQQJBQRMF5FAH6YOD7U",
+   "name": "Coinbase Desposits",
+   "received": 102,
+   "memo": 102,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-22T09:30:27Z",
+   "newest": "2026-12-31T05:37:48Z"
+  },
+  {
+   "address": "GCLDH6L6FBLTD3H3B23D6TIFVVTFBLZMNBC3ZOI6FGI5GPQROL4FOXIN",
+   "name": "RippleFox",
+   "received": 132,
+   "memo": 131,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-05T22:48:15Z",
+   "newest": "2026-12-28T10:42:04Z"
+  },
+  {
+   "address": "GCMUIH5THNEHBN6D26HVBCDWGYSX3D42D2CCTERNJLMRFFR2YI7H3IXJ",
+   "name": "ChangeHero",
+   "received": 94,
+   "memo": 93,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-29T21:01:29Z",
+   "newest": "2026-12-31T05:56:58Z"
+  },
+  {
+   "address": "GCR5X5Z7ETS4DLGPMBD6BGCBO5QZIL2O3CLKLGE6NEH5L55FDZFFLXFD",
+   "name": "Coinbase",
+   "received": 106,
+   "memo": 101,
+   "muxed": 0,
+   "neither": 5,
+   "oldest": "2026-12-22T17:13:35Z",
+   "newest": "2026-12-31T03:21:22Z"
+  },
+  {
+   "address": "GCVEON7LARMBNCCJCYLXO4FNFENL6R74NWCC2V6YZN5Z6L5W4GUZDMWC",
+   "name": "Coinbase Deposits",
+   "received": 103,
+   "memo": 100,
+   "muxed": 0,
+   "neither": 3,
+   "oldest": "2026-12-21T01:45:12Z",
+   "newest": "2026-12-31T03:55:02Z"
+  },
+  {
+   "address": "GCVLELPP5ZIDS6B4VFVZDNUEIGAYSRH3QHFJUO75XSCK3RSBY5FEXJ5N",
+   "name": "Coinbase Deposits",
+   "received": 104,
+   "memo": 101,
+   "muxed": 0,
+   "neither": 3,
+   "oldest": "2026-12-23T04:57:33Z",
+   "newest": "2026-12-31T05:32:08Z"
+  },
+  {
+   "address": "GCXDR4QZ4OTVX6433DPTXELCSEWQ4E5BIPVRRJMUR6M3NT4JCVIDALZO",
+   "name": "GOPAX",
+   "received": 164,
+   "memo": 164,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-10-19T11:37:08Z",
+   "newest": "2026-12-29T08:47:06Z"
+  },
+  {
+   "address": "GCZLCMUM4Q4H324CTT3753P6656CYR4KPLHYFPGYPGE6JVHONGLNRDI5",
+   "name": "Upbit Deposits",
+   "received": 200,
+   "memo": 200,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-08-31T08:43:38Z",
+   "newest": "2026-12-31T01:28:26Z"
+  },
+  {
+   "address": "GD5NP74FP22VVRVPUFWONJVXTMK64R4Y6EEJZYW6JNKDTPK4TR6HR6OT",
+   "name": "HitBTC",
+   "received": 67,
+   "memo": 56,
+   "muxed": 0,
+   "neither": 11,
+   "oldest": "2026-12-27T16:47:53Z",
+   "newest": "2026-12-30T15:37:54Z"
+  },
+  {
+   "address": "GDBK3AHPQ7AO2U7JYEBFGJ2PBDVVFANHH4NQANDX6Q4GZ266WZ3IOIXN",
+   "name": "Bitstamp",
+   "received": 131,
+   "memo": 131,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-29T21:28:49Z",
+   "newest": "2026-12-31T06:03:18Z"
+  },
+  {
+   "address": "GDQP2KPQGKIHYJGXNUIYOMHARUARCA7DJT5FO2FFOOKY3B2WSQHG4W37",
+   "name": "Coinbase Deposits",
+   "received": 109,
+   "memo": 109,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-29T21:46:30Z",
+   "newest": "2026-12-31T05:49:08Z"
+  },
+  {
+   "address": "GDS2WFLIJID6BDM64FGUD7MNOVZUEWHJ5VJPO2GQ32KOZCYIYIRIQTG6",
+   "name": "Coinbase Deposits",
+   "received": 106,
+   "memo": 105,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-23T14:52:37Z",
+   "newest": "2026-12-31T06:04:38Z"
+  },
+  {
+   "address": "GDT7ARDYZRBXXYOCSQ3MUMISTITSSRWZI6KR2A5L5Q3KB4QIZHGYMTIH",
+   "name": "Bybit",
+   "received": 149,
+   "memo": 148,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-30T17:28:00Z",
+   "newest": "2026-12-31T06:03:08Z"
+  },
+  {
+   "address": "GDTSOI56XNVAKJNJBLJGRNZIVOCIZJRBIDKTWSCYEYNFAZEMBLN75RMN",
+   "name": "WhiteBIT",
+   "received": 123,
+   "memo": 122,
+   "muxed": 0,
+   "neither": 1,
+   "oldest": "2026-12-23T12:09:46Z",
+   "newest": "2026-12-31T02:52:26Z"
+  },
+  {
+   "address": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+   "name": "Coinbase",
+   "received": 31,
+   "memo": 11,
+   "muxed": 0,
+   "neither": 20,
+   "oldest": "2026-12-30T16:47:05Z",
+   "newest": "2026-12-31T02:32:51Z"
+  },
+  {
+   "address": "GDUST544JNATIO2VI3L7LXHVJFZXNYRWIKNMGRV2RZFZOOBE635SEI4C",
+   "name": "Bitrue",
+   "received": 146,
+   "memo": 146,
+   "muxed": 0,
+   "neither": 0,
+   "oldest": "2026-12-28T09:04:09Z",
+   "newest": "2026-12-31T05:41:33Z"
+  },
+  {
+   "address": "GDXK7IBK4S63WLVVCW66GFJSWS7YXIJTFTN4ZI2WQ4DLKSKB55GSCYKJ",
+   "name": "Coinhako",
+   "received": 172,
+   "memo": 168,
+   "muxed": 0,
+   "neither": 4,
+   "oldest": "2026-10-23T08:27:28Z",
+   "newest": "2026-12-31T01:12:10Z"
+  },
+  {
+   "address": "GDZHDOITT5W2S35LVJZRLUAUXLU7UEDEAN4R7O4VA5FFGKG7RHC4NPSC",
+   "name": "Coinbase Deposits",
+   "received": 107,
+   "memo": 104,
+   "muxed": 0,
+   "neither": 3,
+   "oldest": "2026-12-24T22:20:37Z",
+   "newest": "2026-12-31T02:51:41Z"
+  }
+ ],
+ "shared": {
+  "address": "GA5XIGA5C7QTPTWXQHY6MCJRMTRZDOSHR6EFIBNDQTCQHG262N4GGKTM",
+  "name": "Kraken",
+  "received": 1121,
+  "memo": 1029,
+  "muxed": 86,
+  "neither": 6,
+  "oldest": "2026-12-27T21:56:10Z",
+  "newest": "2026-12-31T06:06:03Z",
+  "source": "https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-"
+ }
+}

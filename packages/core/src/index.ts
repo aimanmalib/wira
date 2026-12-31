@@ -9,6 +9,7 @@ export * from "./custom-tags.js";
 export * from "./deposit-address.js";
 export * from "./discover.js";
 export * from "./evidence.js";
+export * from "./exchange-payments.js";
 export * from "./holders.js";
 export * from "./json.js";
 export * from "./measure.js";

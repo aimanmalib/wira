@@ -370,10 +370,14 @@ SAFO and 272.97 SolvBTC. These are different currencies, so they cannot be added
 the public directory; the site lists those first and marks the others. Supply of each token:
 [docs/supply.md](docs/supply.md).
 
-**Deposits.** XLM and USDC show how often a payment says whose it is. Before ledger 66248472, 470 of the last 5,000 XLM
-transfers (9.4%) and 522 of the last 5,000 USDC transfers (10.4%) carried a deposit tag (memo or muxed id). A tag is not
-always a customer deposit, because senders also write notes in memos. A custom token has no memo to use, so its tag has
-to be in the address. Method and limits: [docs/demand.md](docs/demand.md).
+**Exchanges.** On 2026-12-31, before ledger 66281156, 42 exchange addresses that ask for a memo had been paid in the
+last 7 days. 5,311 of the 5,394 latest payments into them (98.5%) carried a memo or a muxed id. In the 100,000 ledgers
+before ledger 66281156, none of these addresses received one of the 35 tokens. Kraken
+[says](https://support.kraken.com/articles/360000184543-what-is-the-memo-for-stellar-lumens-xlm-deposits-) that all its
+accounts use a single Stellar address, and that it takes muxed addresses. 1,115 of the 1,121 latest payments into that
+address (99.5%) carried a memo or a muxed id. Of the 36,650 transfers of the 35 custom tokens in the atlas, none carried
+one. A custom token moves by contract call, which has no memo, so the id has to be in the address. Names, method and
+limits: [docs/demand.md](docs/demand.md).
 
 **New projects.** On 2026-12-29, GitHub searches found 232 public repositories created since 2026-12-14 with "muxed" and
 "stellar" in the README, and 121 public repositories with "W address" and "stellar" in the README. A README that names

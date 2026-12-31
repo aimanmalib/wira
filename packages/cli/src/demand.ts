@@ -1,11 +1,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { measureDemand, toPlain, type Demand, type Mentions } from "@wira/core";
+import { measureDemand, toPlain, type Demand, type ExchangePayments, type Mentions } from "@wira/core";
+import { loadAtlas } from "./atlas-files.js";
 import { demandHeadline, demandReport, demandTable } from "./demand-text.js";
 import { differences } from "./differences.js";
+import { EXCHANGES_FILE, exchangesReport } from "./exchanges-text.js";
 import { ExitCode, UsageError } from "./exit.js";
 import { loadConfig, repoPath } from "./files.js";
 import type { Flags } from "./flags.js";
 import { openPool } from "./pool.js";
+import { loadCustomTags } from "./wallet-files.js";
 
 const NETWORK = "mainnet";
 const SAVED = "atlas/demand.json";
@@ -13,6 +16,11 @@ export const MENTIONS = "atlas/github-mentions.json";
 
 export const loadDemand = () => JSON.parse(readFileSync(repoPath(SAVED), "utf8")) as Demand;
 export const loadMentions = () => JSON.parse(readFileSync(repoPath(MENTIONS), "utf8")) as Mentions;
+export const loadExchanges = () => JSON.parse(readFileSync(repoPath(EXCHANGES_FILE), "utf8")) as ExchangePayments;
+
+/** `docs/demand.md` from the saved counts. */
+export const savedDemandReport = () =>
+  demandReport(loadDemand(), loadMentions(), exchangesReport(loadExchanges(), loadCustomTags(), loadAtlas().totals.custom_tokens));
 
 /**
  * Counts deposit tags in the latest transfers. `--ledger` counts back from an earlier ledger, and the one of the
@@ -22,7 +30,7 @@ export async function runDemand(args: string[], flags: Flags): Promise<number> {
   if (args.length > 0) throw new UsageError(`Unexpected argument "${args[0]}"`);
   if (flags.markdown) {
     if (Object.keys(flags).length > 1) throw new UsageError("--markdown prints the saved count and takes no other option");
-    console.log(demandReport(loadDemand(), loadMentions()));
+    console.log(savedDemandReport());
     return ExitCode.ok;
   }
   if (flags.ledger !== undefined && !/^[1-9]\d{0,9}$/.test(flags.ledger)) throw new UsageError("--ledger needs a ledger number");
