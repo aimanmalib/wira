@@ -2,6 +2,7 @@ import { Contract, Keypair, nativeToScVal, Networks, type Transaction } from "@s
 import type { Server } from "@stellar/stellar-sdk/rpc";
 import { describe, expect, it } from "vitest";
 import { depositAddress } from "../src/deposit-address.js";
+import type { EventFilter } from "../src/deposits.js";
 import { RpcPool } from "../src/rpc.js";
 import { encodeMuxed, parseAddress } from "../src/strkey.js";
 import { twinAddress } from "../src/twin-address.js";
@@ -33,14 +34,40 @@ const topic = (name: string) => nativeToScVal(name, { type: "symbol" });
 const withId = (amount: bigint, id: string) =>
   nativeToScVal({ amount, to_muxed_id: BigInt(id) }, { type: { amount: ["symbol", "i128"], to_muxed_id: ["symbol", "u64"] } });
 
+type ScVal = ReturnType<typeof nativeToScVal>;
+interface Emitted {
+  id: string;
+  ledger: number;
+  contractId: Contract;
+  topic: ScVal[];
+  value: ScVal;
+  txHash: string;
+}
+interface EventRequest {
+  cursor: string;
+  limit: number;
+  filters: EventFilter[];
+}
+
+/** As an endpoint does it: `*` is any one topic, and `**` at the end is any number of them. */
+function matches({ contractId, topic }: Emitted, { contractIds, topics }: EventFilter): boolean {
+  if (!contractIds.includes(contractId.contractId())) return false;
+  return topics.some((pattern) => {
+    const open = pattern.at(-1) === "**";
+    const fixed = open ? pattern.slice(0, -1) : pattern;
+    if (open ? topic.length < fixed.length : topic.length !== fixed.length) return false;
+    return fixed.every((segment, index) => segment === "*" || segment === topic[index]!.toXDR("base64"));
+  });
+}
+
 /** A network in memory: each call closes one ledger. */
 class Network {
-  readonly events: { id: string; ledger: number; contractId: Contract; topic: unknown[]; value: unknown; txHash: string }[] = [];
+  readonly events: Emitted[] = [];
   readonly balances = new Map<string, bigint>();
   ledger = START;
   oldest = 1;
 
-  private emit(contract: string, topics: unknown[], value: unknown) {
+  private emit(contract: string, topics: ScVal[], value: ScVal) {
     const id = `${String((BigInt(this.ledger) << 32n) + 4096n).padStart(19, "0")}-${String(this.events.length).padStart(10, "0")}`;
     this.events.push({ id, ledger: this.ledger, contractId: new Contract(contract), topic: topics, value, txHash: `tx${this.ledger}` });
   }
@@ -80,8 +107,9 @@ class Network {
   /** What the deposit addresses still hold. */
   waiting = () => [...this.balances].filter(([key, amount]) => !key.startsWith(list.receiver) && amount > 0n);
 
-  getEvents = async ({ cursor, limit }: { cursor: string; limit: number }) => {
-    const events = this.events.filter(({ id }) => id > cursor).slice(0, limit);
+  getEvents = async ({ cursor, limit, filters }: EventRequest) => {
+    const asked = (event: Emitted) => filters.some((filter) => matches(event, filter));
+    const events = this.events.filter((event) => event.id > cursor && asked(event)).slice(0, limit);
     const end = `${(BigInt(this.ledger + 1) << 32n) - 1n}`.padStart(19, "0") + "-4294967295";
     return { events, cursor: events.length === limit ? events.at(-1)!.id : end, latestLedger: this.ledger };
   };
@@ -116,7 +144,7 @@ function optionsFor({ network, store }: World, step: () => void = () => undefine
   };
   const server = {
     getHealth: async () => ({ oldestLedger: network.oldest, latestLedger: network.ledger }),
-    getEvents: async (request: { cursor: string; limit: number }) => around(() => network.getEvents(request)),
+    getEvents: async (request: EventRequest) => around(() => network.getEvents(request)),
   };
   const pool = new RpcPool(["https://rpc.example"], { timeoutMs: 1, concurrency: 1, retries: 0, backoffMs: 0 }, { connect: () => server as unknown as Server });
   const sweeper: Sweeper = {
@@ -331,7 +359,10 @@ describe("watch", () => {
     options.store.save = () => {
       throw new Error("disk full");
     };
-    await expect(watch(watcher, async () => undefined, new AbortController().signal, () => undefined)).rejects.toThrow("disk full");
+    // Without the error, it would ask again until it is stopped.
+    const stop = new AbortController();
+    const pause = async () => stop.abort();
+    await expect(watch(watcher, pause, stop.signal, () => undefined)).rejects.toThrow("disk full");
   });
 });
 
