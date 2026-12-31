@@ -74,6 +74,8 @@ describe("a run over every token", () => {
     expect(await lines).toEqual([{ ended: "failed" }]);
     expect(onError).toHaveBeenCalledExactlyOnceWith(late);
     await settle("deposit", answer(8, fails, names, fails));
+    // Time enough for the other worker to take the next token.
+    await new Promise((resolve) => setTimeout(resolve));
     expect(tryOne).toHaveBeenCalledTimes(2);
     void all(service.watch());
     expect(tryOne).toHaveBeenCalledTimes(4);

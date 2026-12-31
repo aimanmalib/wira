@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ContractNotFoundError, RpcUnreachableError, encodeMuxed, type RouteOutcome, type RpcPool, type TryResult } from "@wira/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import settings from "../../../wira.config.json" with { type: "json" };
+import robots from "../app/robots";
 import { TryPanel } from "../components/try-panel";
 import { atlas } from "../lib/atlas";
 import { CheckService, CheckTimeoutError, RateLimitedError } from "../lib/check-service";
@@ -75,6 +76,8 @@ describe("GET /api/try", () => {
     expect(body.with_wira.twin).toEqual(fails);
     expect(body.signed_by).toBe("others");
     expect(JSON.stringify(body).match(/[GCMW][A-Z2-7]{55,}/g)).toEqual([fund]);
+    paid.mockResolvedValue({ holder: HOLDER, result: { ...spiko, signers: [SIMULATED] } });
+    expect((await api().get({ token: fund })).body.signed_by).toBe("others");
     paid.mockResolvedValue({ holder: HOLDER, result: { ...spiko, signers: [] } });
     expect((await api().get({ token: fund })).body.signed_by).toBe("nobody");
   });
@@ -114,6 +117,10 @@ describe("GET /api/try", () => {
     const { status, body } = await api().get({ token: fund });
     expect([status, body]).toEqual([404, { schema: 1, error: "no_holder" }]);
     await expect(tryWith({ pool: {} as RpcPool, config, network: "mainnet", builds: {} as never, records: [] })("1", fund)).rejects.toBeInstanceOf(NoHolderError);
+  });
+
+  it("is not for search engines, which would spend the calls of the public endpoints", () => {
+    expect(robots().rules).toEqual([expect.objectContaining({ disallow: expect.arrayContaining(["/api/try"]) })]);
   });
 
   it("limits the tries of one visitor", async () => {

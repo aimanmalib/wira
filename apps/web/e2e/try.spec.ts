@@ -21,10 +21,10 @@ const row = (page: Page, way: "today" | "withWira") => panel(page).locator(`[dat
 const signs = async (page: Page) => [await row(page, "today").getAttribute("data-verdict"), await row(page, "withWira").getAttribute("data-verdict")];
 const button = (page: Page, name: string) => panel(page).getByRole("button", { name, exact: true });
 
-/** The first press can come before the script of the page is ready. */
+/** The first press can come before the script of the page is ready. A press that is shown late is not made again: its button has another name by then. */
 async function press(page: Page, name: string) {
   await expect(async () => {
-    await button(page, name).click({ timeout: 1000 });
+    if ((await panel(page).getAttribute("data-step")) === "idle") await button(page, name).click({ timeout: 1000 });
     await expect(panel(page)).not.toHaveAttribute("data-step", "idle", { timeout: 500 });
   }).toPass();
 }
