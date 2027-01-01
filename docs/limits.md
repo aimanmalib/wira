@@ -71,6 +71,8 @@ What Wira does not do, and what its results do not say.
   run reads mainnet as it is then, so its counts can differ.
 - **`wira try` is a simulation as well.** One public node runs it on the state of mainnet at that ledger. Two contracts of other teams carry
   it, a multicall and the Stellar Registry. The node notes that the payer has to sign and checks no signature.
+- **`wira try --all` skips a token when it finds nobody who holds it.** On 1 January 2027 that was `xvXLMUSDC`: the output says
+  "not tried", and the token counts as one that does not name the customer. In the saved test no payment of it worked either.
 - **Not for each token.** The token has to let a contract send its own balance. A token that calls another contract in the
   name of the sender, or pays approved holders only, can refuse. Money sent in such a token could stay at the address.
 - **`wira address` and `/api/address` do not look at the recipient.** The test paid one contract address. A token with approved holders can

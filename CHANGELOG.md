@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0
+## 1.1.0 (2027-01-01)
 
 - `wira try <token>` pays one unit of a real mainnet token to a customer in each way, in one simulation on a public node that also creates
   the contracts of this repository. `wira try --all` runs the 35 custom tokens and compares them with `atlas/routes.json`. `npm run judge` runs it.

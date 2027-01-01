@@ -2,6 +2,8 @@ name: ci
 on:
   push:
     branches: [main]
+  # The jobs are skipped while the repository is private, so opening it starts them.
+  public:
   pull_request:
   workflow_dispatch:
 permissions:
