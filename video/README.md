@@ -1,6 +1,6 @@
 # Demo film
 
-[Watch it on YouTube](https://youtu.be/AFyUgxFxD-g): 79 seconds, 1920 × 1080, with sound. The file is not kept in Git.
+[Watch it on YouTube](https://youtu.be/mdnie9Tz5HU): 81 seconds, 1920 × 1080, with sound. The file is not kept in Git.
 
 - [narration.md](narration.md): the words, and what is on screen.
 - [captions.srt](captions.srt): the captions with their times.
@@ -18,9 +18,10 @@ Where the pictures come from:
   The send screen of the wallet does not pay the second contract, and [docs/wallets.md](../docs/wallets.md) says why.
 - The two bars are [docs/demand.md](../docs/demand.md). None of the exchange addresses received one of the 35 tokens.
 - The signs are the atlas at ledger 66255376, kept in [atlas/snapshots](../atlas/snapshots/66255376.json).
-- The rows after `npm run fork` are the output of one run on 31 December 2026, with the addresses shortened. "33, up from 5"
-  is that test, described in [docs/routes.md](../docs/routes.md): it runs on the code and balances of mainnet, assumes the
-  signature of the payer, and sends nothing.
+- The terminal shows the whole output of one run of `./wira try --all` on 1 January 2027, played faster
+  than it ran. "33" is the result of that simulation, described in [docs/routes.md](../docs/routes.md): it runs the contracts
+  on the code and balances of mainnet, assumes the signature of the payer, and sends nothing.
+- The last scene is the first screen of the site on 1 January 2027.
 
 An earlier film with the first, smaller atlas is attached to the
 [v1.0.0 release](https://github.com/aimanmalib/wira/releases/tag/v1.0.0).

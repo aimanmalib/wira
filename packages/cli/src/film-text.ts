@@ -14,9 +14,9 @@ export function filmSentences({ totals: { custom_tokens, w } }: Atlas, routes: R
     `${w.verdicts.tags_id} keep the number.`,
     `${w.verdicts.drops_id} lose it.`,
     `${w.cannot_be_paid} refuse the payment.`,
-    `all ${custom_tokens} tokens.`,
-    `${reached(routes)} named the customer, up from ${w.verdicts.tags_id}.`,
-    "That is a test. Nothing was sent on mainnet.",
+    "My contracts are not on mainnet yet.",
+    `One command simulates a payment in each of the ${custom_tokens} tokens.`,
+    `${w.verdicts.tags_id} name the customer. With Wira, ${reached(routes)} do. Nothing is sent.`,
   ];
 }
 

@@ -31,101 +31,93 @@ So the customer number goes inside the address,
 and each token decides what happens to the number.
 
 9
-00:00:25,420 --> 00:00:28,910
-I measured the 35 custom tokens that moved on mainnet in six
+00:00:25,420 --> 00:00:29,810
+I measured the 35 custom tokens that moved on mainnet in six days.
 
 10
-00:00:28,920 --> 00:00:29,180
-days.
-
-11
-00:00:29,180 --> 00:00:30,590
+00:00:29,820 --> 00:00:30,590
 5 keep the number.
 
-12
+11
 00:00:30,600 --> 00:00:31,940
 13 lose it.
 
-13
+12
 00:00:31,950 --> 00:00:33,460
 16 refuse the payment.
 
-14
+13
 00:00:33,470 --> 00:00:35,960
 One I could not confirm.
 
-15
+14
 00:00:36,740 --> 00:00:37,430
 This is a real wallet,
 
-16
+15
 00:00:37,440 --> 00:00:38,170
 on the test network.
 
-17
+16
 00:00:38,180 --> 00:00:40,310
 With the number inside the address,
 
-18
+17
 00:00:40,320 --> 00:00:42,640
 the wallet refuses.
 
-19
+18
 00:00:43,430 --> 00:00:47,250
 Wira gives customer 1042 an address of their own.
 
-20
+19
 00:00:48,030 --> 00:00:49,340
 The same wallet pays it,
 
-21
+20
 00:00:49,350 --> 00:00:51,690
 and the event names 1042.
 
-22
+21
 00:00:52,480 --> 00:00:55,000
 Some tokens pay approved addresses only.
 
-23
-00:00:55,010 --> 00:00:57,400
+22
+00:00:55,010 --> 00:00:57,240
 There, the customer pays a second contract.
 
+23
+00:00:57,250 --> 00:01:01,260
+It sends the money straight to the approved address and adds the number.
+
 24
-00:00:57,410 --> 00:01:00,250
-It sends the money straight to the approved address and adds the
+00:01:02,040 --> 00:01:03,430
+My contracts are not on mainnet yet.
 
 25
-00:01:00,260 --> 00:01:01,260
-number.
+00:01:03,440 --> 00:01:04,550
+You can still run them there.
 
 26
-00:01:02,040 --> 00:01:04,780
-Then I ran the contracts against the real code of all 35
+00:01:04,560 --> 00:01:08,660
+One command simulates a payment in each of the 35 tokens.
 
 27
-00:01:04,790 --> 00:01:06,180
-tokens.
+00:01:09,440 --> 00:01:11,000
+5 name the customer.
 
 28
-00:01:06,960 --> 00:01:08,740
-33 named the customer,
+00:01:11,010 --> 00:01:12,470
+With Wira, 33 do.
 
 29
-00:01:08,750 --> 00:01:09,690
-up from 5.
+00:01:12,480 --> 00:01:14,300
+Nothing is sent.
 
 30
-00:01:09,700 --> 00:01:10,080
-That is a test.
-
-31
-00:01:10,080 --> 00:01:12,220
-Nothing was sent on mainnet.
-
-32
-00:01:13,000 --> 00:01:14,250
+00:01:15,090 --> 00:01:16,340
 It is not audited yet.
 
-33
-00:01:14,260 --> 00:01:18,180
+31
+00:01:16,350 --> 00:01:20,270
 Type your own number at wira.sasateguh.com.

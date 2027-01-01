@@ -108,7 +108,7 @@
 - A check on the site shows how long it has been running. When it fails, the earlier result stays and the check can be
   tried once more.
 - A new demo film: what a memo does for an exchange, the answer of the 35 tokens, Varial 5.55.0 refusing a numbered address
-  and paying the address of customer 1042 on testnet, the pay page, and the test of the contracts.
+  and paying the address of customer 1042 on testnet, the pay page, and one run of `./wira try --all`, a simulation on mainnet.
 
 ## 1.0.1 (2026-12-29)
 
