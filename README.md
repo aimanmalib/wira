@@ -160,13 +160,13 @@ and transaction in [deployments/claims.json](deployments/claims.json). The last 
 answers, the network steps say `LIVE SKIPPED` and the offline steps still count. To name a mainnet endpoint, use
 `npm run judge -- --rpc <url>`.
 
-Then ask about any token, or about a build that is not deployed yet. The tool is not on npm, so it runs from a clone. It is also
-a plugin for the [Stellar CLI](https://developers.stellar.org/docs/tools/cli), tried with version 30.1.0:
+Then ask about any token, or about a build that is not deployed yet. The tool is not on npm. The last line runs the file of the release, without a clone. It is also a plugin for the [Stellar CLI](https://developers.stellar.org/docs/tools/cli), tried with version 30.1.0:
 
 ```sh
 ./wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
 ./wira check --wasm fixtures/own-wasm/sample_legacy_token.wasm    # reads the declared type only; exits with 1 when it refuses an id
 export PATH="$PWD/node_modules/.bin:$PATH" && stellar wira check CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN
+npm exec --yes --allow-remote=root --package=https://github.com/aimanmalib/wira/releases/download/v1.1.0/wira-1.1.0.tgz -- wira try CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP
 ```
 
 To measure a token of your own on each push, add the action to a GitHub workflow. It fails the job when the token refuses

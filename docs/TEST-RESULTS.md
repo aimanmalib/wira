@@ -38,7 +38,8 @@ With an endpoint that does not answer (`npm run judge -- --rpc https://127.0.0.1
 The saved run of `npm run fork` ([routes.md](routes.md), ledger 66274153) gave the same count for each way. An earlier one, at ledger 66271049,
 had 32: the saved holder of `EUTBL` had spent its balance. The test now pays from another holder in that case.
 
-The jobs of [ci.yml](../.github/workflows/ci.yml) were run by hand in Linux containers. The macOS job has not run yet.
+The jobs of [ci.yml](../.github/workflows/ci.yml) passed on GitHub at commit `40f7f89`, on Linux with Node 22, 24 and 26 and on macOS:
+[the run](https://github.com/aimanmalib/wira/actions/runs/53143092017).
 
 ## Do the tests notice a mistake?
 
