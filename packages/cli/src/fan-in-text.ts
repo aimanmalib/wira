@@ -1,5 +1,5 @@
 /** Texts and figures made from `atlas/fan-in.json`, so that none of them is typed by hand. */
-import type { Atlas, ExchangePayments, FanIn } from "@wira/core";
+import { firstAccount, type Atlas, type ExchangePayments, type FanIn } from "@wira/core";
 
 export const FAN_IN_FILE = "atlas/fan-in.json";
 const count = (n: number) => n.toLocaleString("en-US");
@@ -11,9 +11,6 @@ export function noneReceived(fanIn: FanIn): string {
   return `In ${covered(fanIn)} ledgers ${received === 0 ? "none" : count(received)} of the exchange addresses I read received one of the ${fanIn.tokens} tokens.`;
 }
 
-/** A contract knows who paid when the payer calls it. An account sees a payer only when the payment says so, so it is the account that counts here. */
-const firstAccount = ({ addresses }: FanIn) => addresses.find(({ address }) => address.startsWith("G"));
-
 /** What does happen: many payers, one account, no customer id. */
 export function fanInHeadline(fanIn: FanIn): string {
   const { to_ledger, tokens, min_payers } = fanIn;
@@ -22,6 +19,43 @@ export function fanInHeadline(fanIn: FanIn): string {
   if (!account) return `${period} no account received the ${tokens} tokens from ${min_payers} or more different payers.`;
   return `${period} ${count(account.payers)} different payers sent custom tokens to one account, in ${count(account.transfers)} payments. ` +
     `${account.tagged === 0 ? "None" : count(account.tagged)} of those payments carried a customer id.`;
+}
+
+/** Who the payers belong to, for the README. Nothing when the directory has no name for the account that opened it. */
+export function openedSentence({ opened }: Pick<FanIn, "opened">): string | undefined {
+  if (!opened?.label) return undefined;
+  const { label, sample } = opened;
+  return `The account that opened it is labelled ${label} on StellarExpert, and the same account opened ${sampled(sample)} payers I looked at. ` +
+    `${everyOne(sample) ? `So ${label} can tell them apart by account. ` : ""}${ONE_ADDRESS}`;
+}
+
+type Sample = NonNullable<FanIn["opened"]>["sample"];
+const ONE_ADDRESS = "A business with one approved address sees only the sender.";
+const everyOne = ({ same, payers }: Sample) => payers.length > 0 && same === payers.length;
+const sampled = (sample: Sample) => `${everyOne(sample) ? "each" : count(sample.same)} of the ${count(sample.payers.length)}`;
+
+/** The same for `docs/demand.md`, with what stays unknown. */
+function ownerReport(fanIn: FanIn): string {
+  const { opened } = fanIn;
+  const more = "[limits.md](limits.md#the-count-of-payers-that-share-an-address)";
+  if (!opened?.label) return `- **What it does not say.** Who owns the account, why it was paid, or that a payment was lost. Its owner can know the payers in
+  another way, such as a list of approved addresses. More in ${more}.`;
+  const { label, labels, sample } = opened;
+  const first = labels.find(({ address }) => address === fanIn.addresses[0]?.address)?.label;
+  return `- **Whose account it is.** The account with ${count(firstAccount(fanIn)!.payers)} payers was opened by an account that StellarExpert labels ${label}${first ? `, and the
+  first address in the table is labelled ${first}` : ""}. The same account opened ${sampled(sample)} payers I looked
+  at${everyOne(sample) ? `, so ${label} can tell its payers apart by account` : ""}. ${ONE_ADDRESS}
+- **What it does not say.** Why the account was paid, or that a payment was lost. The ${count(sample.payers.length)} payers are a sample.
+  More in ${more}.`;
+}
+
+/** Holds in `docs/limits.md`. */
+export function openedLimits(fanIn: FanIn): string | undefined {
+  const { opened } = fanIn;
+  if (!opened?.label) return undefined;
+  const { label, sample } = opened;
+  return `StellarExpert labels the account that opened the account with the most payers ${label}. ` +
+    `I looked at ${count(sample.payers.length)} of its ${count(firstAccount(fanIn)!.payers)} payers, picked with a fixed seed, and the same account opened ${everyOne(sample) ? "each" : count(sample.same)} of them.`;
 }
 
 export function fanInTable({ addresses }: FanIn, atlas: Pick<Atlas, "tokens">): string {
@@ -46,8 +80,7 @@ ${fanInTable(fanIn, atlas)}
   who paid. An account, which starts with G, only sees what the payment says.
 - **How an id was looked for.** In the event. A token that drops the id does not show it there, so for those the ${count(fanIn.calls_read)}
   signed transactions were read too.
-- **What it does not say.** Who owns the account, why it was paid, or that a payment was lost. Its owner can know the payers in
-  another way, such as a list of approved addresses. More in [limits.md](limits.md#the-count-of-payers-that-share-an-address).
+${ownerReport(fanIn)}
 
 \`npm run demand:fan-in\` counts again now. \`npm run demand:fan-in -- --check\` repeats the saved count at its own ledgers, while the
 endpoints keep them (about seven days).`;
@@ -59,6 +92,19 @@ export function fanInProblems({ tokens, exchanges }: FanIn, atlas: Pick<Atlas, "
   if (tokens !== atlas.totals.custom_tokens) problems.push(`it covers ${tokens} tokens, and the atlas ${atlas.totals.custom_tokens}`);
   if (exchanges.ledger !== ledger || exchanges.addresses !== addresses.length) problems.push("it looked for other exchange addresses than those saved");
   return problems;
+}
+
+/** A statement about the sample: "each of the 40 payers I looked at", "all 40 accounts I looked at", "39 of the 40 payers I looked at". */
+const SAMPLE = /\b(?:(each|\d+) of the|(all)) (\d+) (?:payers|accounts) I looked at\b/gi;
+
+/** Statements about who opened the payers that the saved sample does not support. */
+export function wrongOpened(text: string, { opened }: Pick<FanIn, "opened">): string[] {
+  return [...text.replace(/[*\s]+/g, " ").matchAll(SAMPLE)]
+    .filter(([, some, all, size]) => {
+      const same = all || some!.toLowerCase() === "each" ? Number(size) : Number(some);
+      return !opened?.label || opened.sample.payers.length !== Number(size) || opened.sample.same !== same;
+    })
+    .map(([claim]) => `"${claim}" is not what ${FAN_IN_FILE} has`);
 }
 
 const PAYERS = /\b(\d[\d,]*) different payers\b/gi;

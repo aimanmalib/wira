@@ -158,6 +158,9 @@ What Wira does not do, and what its results do not say.
   it is a key that prevents duplicate calls. The event does not show it. I do not know whether the owner of the account also
   uses it to match payments.
 - **Different payers are different addresses.** One person can have several.
+- **The owner is read from a label.** StellarExpert labels the account that opened the account with the most payers Spiko.
+  I looked at 40 of its 1,146 payers, picked with a fixed seed, and the same account opened each of them. I did not look at
+  the others.
 
 ## Not done
 

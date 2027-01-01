@@ -213,9 +213,9 @@ accounts use a single Stellar address, and that it takes muxed addresses. Of the
 in the atlas, none carried one. A custom token moves by contract call, which has no memo, so the id has to be in the
 address. Names, method and limits: [docs/demand.md](docs/demand.md).
 
-**Many payers, one account.** In the 100,000 ledgers before ledger 66281156, 1,146 different payers sent custom tokens to
-one account, in 1,566 payments. None of those payments carried a customer id. I do not know whose account it is, or how
-its owner tells the payers apart. `npm run demand:fan-in` counts again.
+**Many payers, one account.** In the 100,000 ledgers before ledger 66281156, 1,146 different payers sent custom tokens to one account, in 1,566 payments.
+None of those payments carried a customer id. The account that opened it is labelled Spiko on StellarExpert, and the same account opened each of the 40 payers I looked at.
+So Spiko can tell them apart by account. A business with one approved address sees only the sender. `npm run demand:fan-in` counts again.
 
 **Others say so too.** The README of
 [Muxflow](https://github.com/TS-mfon/muxflow/blob/b60bd7f1aabc5f64eb3e29e8060b367992f4deb9/README.md#L48), which attributes

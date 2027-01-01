@@ -78,8 +78,11 @@ In the 100,000 ledgers before ledger 66281156, 1,146 different payers sent custo
   who paid. An account, which starts with G, only sees what the payment says.
 - **How an id was looked for.** In the event. A token that drops the id does not show it there, so for those the 159
   signed transactions were read too.
-- **What it does not say.** Who owns the account, why it was paid, or that a payment was lost. Its owner can know the payers in
-  another way, such as a list of approved addresses. More in [limits.md](limits.md#the-count-of-payers-that-share-an-address).
+- **Whose account it is.** The account with 1,146 payers was opened by an account that StellarExpert labels Spiko, and the
+  first address in the table is labelled Spiko - Redemption Manager. The same account opened each of the 40 payers I looked
+  at, so Spiko can tell its payers apart by account. A business with one approved address sees only the sender.
+- **What it does not say.** Why the account was paid, or that a payment was lost. The 40 payers are a sample.
+  More in [limits.md](limits.md#the-count-of-payers-that-share-an-address).
 
 `npm run demand:fan-in` counts again now. `npm run demand:fan-in -- --check` repeats the saved count at its own ledgers, while the
 endpoints keep them (about seven days).

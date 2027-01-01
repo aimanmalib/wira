@@ -145,11 +145,11 @@ function fromSharedSenders(received: HorizonPayment[]): number {
 }
 
 /** `missing` is the answer when the server has nothing at this address. Without it that is an error. */
-type Get = <T>(url: string, missing?: T) => Promise<T>;
+export type Get = <T>(url: string, missing?: T) => Promise<T>;
 
 interface PaymentPage { _embedded: { records: (HorizonPayment & { paging_token: string })[] } }
 
-function reader({ attempts, backoffMs, timeoutMs }: ExchangesConfig, options: ExchangeOptions): Get {
+export function reader({ attempts, backoffMs, timeoutMs }: Pick<ExchangesConfig, "attempts" | "backoffMs" | "timeoutMs">, options: ExchangeOptions): Get {
   const { fetch: request = fetch, wait = (ms) => new Promise((done) => setTimeout(done, ms)) } = options;
   return async <T>(url: string, missing?: T) => {
     let reason = "";
@@ -201,7 +201,7 @@ async function latestPayments({ horizon, payments }: ExchangesConfig, get: Get, 
 }
 
 /** Runs `work` on each item, `limit` at a time, and keeps the order. */
-async function inTurn<T, R>(items: readonly T[], limit: number, work: (item: T) => Promise<R>): Promise<R[]> {
+export async function inTurn<T, R>(items: readonly T[], limit: number, work: (item: T) => Promise<R>): Promise<R[]> {
   const results = new Array<R>(items.length);
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {

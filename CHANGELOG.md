@@ -22,7 +22,8 @@
 - `npm run judge` also asks testnet about each contract and transaction that these texts name, with one line for each claim.
   `npm run judge:claims` does only that. The claims are in `deployments/claims.json`.
 - `npm run demand:fan-in` counts how many different payers share one address when they pay in one of the 35 custom tokens, how
-  many of those payments carry an id, and how many exchange addresses received one. `-- --check` repeats the saved count.
+  many of those payments carry an id, and how many exchange addresses received one. It also looks up who opened the account with
+  the most payers, and a sample of 40 of those payers. `-- --check` repeats the saved count and the lookups.
 - The README and the site say who needs this, with one thing to do for each reader. `npm run demand:github` counts the
   public repositories created since 14 December whose README names a muxed or W address.
 - Tokens are also grouped by build, which is the contract code they run: `./wira stats --json`, `docs/findings.md`, and a

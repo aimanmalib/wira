@@ -119,7 +119,9 @@
     "timeoutMs": 25000
   },
   "fanIn": {
-    "payers": 10
+    "payers": 10,
+    "sample": 40,
+    "seed": "wira"
   },
   "probe": {
     "id": "4815162342"

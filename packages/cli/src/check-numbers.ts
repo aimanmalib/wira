@@ -12,7 +12,7 @@ import { FIX_GUIDE, placeFix } from "./fix-guide.js";
 import { repoPath } from "./files.js";
 import { loadDemand, loadExchanges, loadFanIn, loadMentions, savedDemandReport } from "./demand.js";
 import { customContrast, exchangesFacts, exchangesHeadline, sendersHeadline } from "./exchanges-text.js";
-import { FAN_IN_FILE, fanInHeadline, fanInProblems, noneReceived, wrongPayers } from "./fan-in-text.js";
+import { FAN_IN_FILE, fanInHeadline, fanInProblems, noneReceived, openedLimits, openedSentence, wrongOpened, wrongPayers } from "./fan-in-text.js";
 import { FILM_TEXTS, filmSentences, missingFromFilm } from "./film-text.js";
 import { buildsHeadline } from "./builds-text.js";
 import { findings } from "./stats.js";
@@ -63,8 +63,8 @@ if (readFileSync(repoPath(WALLET_GUIDE), "utf8").trimEnd() !== report.trimEnd())
   problems.push(`${WALLET_GUIDE} is not what the atlas gives. Run npm run compare:wallet -- --save`);
 }
 const limits = readFileSync(repoPath("docs/limits.md"), "utf8").replace(/\s+/g, " ");
-for (const [file, sentence] of [["atlas/custom-tags.json", customTagsSentence(tags)], [FAN_IN_FILE, noneReceived(fanIn)]] as const) {
-  if (!limits.includes(sentence)) problems.push(`docs/limits.md does not hold the sentence that ${file} gives: "${sentence}"`);
+for (const [file, sentence] of [["atlas/custom-tags.json", customTagsSentence(tags)], [FAN_IN_FILE, noneReceived(fanIn)], [FAN_IN_FILE, openedLimits(fanIn)]] as const) {
+  if (sentence !== undefined && !limits.includes(sentence)) problems.push(`docs/limits.md does not hold the sentence that ${file} gives: "${sentence}"`);
 }
 problems.push(...fanInProblems(fanIn, atlas, exchanges).map((problem) => `${FAN_IN_FILE}: ${problem}. Run npm run demand:fan-in`));
 const { routes, problems: routeProblems, report: routesReport } = loadRoutes(atlas);
@@ -81,8 +81,8 @@ if (readFileSync(repoPath(SUPPLY_GUIDE), "utf8").trimEnd() !== supplyReport.trim
   problems.push(`${SUPPLY_GUIDE} is not what ${SUPPLY_FILE} gives. Run npm run supply -- --text`);
 }
 const readme = written.replace(/\s+/g, " ");
-for (const sentence of [exchangesHeadline(exchanges), sendersHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(fanIn), fanInHeadline(fanIn), buildsHeadline(atlas), supplySentence]) {
-  if (!readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
+for (const sentence of [exchangesHeadline(exchanges), sendersHeadline(exchanges), customContrast(tags, atlas.totals.custom_tokens), noneReceived(fanIn), fanInHeadline(fanIn), openedSentence(fanIn), buildsHeadline(atlas), supplySentence]) {
+  if (sentence !== undefined && !readme.includes(sentence)) problems.push(`README.md does not hold the sentence that the saved figures give: "${sentence}"`);
 }
 for (const file of FILM_TEXTS) {
   const missing = missingFromFilm(readFileSync(repoPath(file), "utf8"), filmSentences(atlas, routes, exchanges));
@@ -104,7 +104,7 @@ for (const { name, path, source, counted } of texts) {
   // The wallet, the routes and the supplies were read for the tokens of the current atlas, so they fit a snapshot of that ledger too.
   const pairs = source.ledger === atlas.ledger ? otherPairs : undefined;
   const unsupported = unsupportedClaims(text, source, counted, counted && mentions, otherLedgers, pairs, counted && paid.shares);
-  problems.push(...[...unsupported, ...untestedClaims(text, routes), ...wrongGrowth(text, routes), ...wrongPayers(text, fanIn)].map((problem) => `${name}: ${problem}`));
+  problems.push(...[...unsupported, ...untestedClaims(text, routes), ...wrongGrowth(text, routes), ...wrongPayers(text, fanIn), ...wrongOpened(text, fanIn)].map((problem) => `${name}: ${problem}`));
 }
 
 for (const problem of problems) console.error(problem);

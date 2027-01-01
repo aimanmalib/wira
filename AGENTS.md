@@ -31,7 +31,7 @@ npm run build
 | `stellar wira check <contract>` | mainnet RPC | the same command as a Stellar CLI plugin; needs `node_modules/.bin` on the `PATH` |
 | `./wira demand` | mainnet RPC | share of the latest XLM and USDC transfers that carry a deposit tag, about 30 seconds |
 | `npm run demand:exchanges` | public directory, Horizon | payments into exchange addresses that carry a memo or an id, about 30 seconds; `-- --check` repeats the saved count |
-| `npm run demand:fan-in` | mainnet RPC | different payers for each address that the custom tokens went to, about a minute; `-- --check` repeats the saved count |
+| `npm run demand:fan-in` | mainnet RPC | different payers for each address that the custom tokens went to, and who opened the account with the most, in about two minutes; `-- --check` repeats the saved count |
 | `npm run demand:github` | GitHub search, no key | public repositories whose README names these addresses, under a minute |
 | `npm run compare:wallet` | none | the rule of a wallet next to the measurement of each custom token |
 | `npm run demand:custom` | mainnet RPC | ids in the real transfers of the custom tokens, over the ledgers of the atlas, about a minute |
