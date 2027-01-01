@@ -8,6 +8,8 @@
   testnet. `npm run demo:contracts` runs them again.
 - The site shows who needs this and answers six questions before the tools and the list. The list starts with five rows on each
   screen, and one button shows the others. The first screen says what a visitor gets.
+- On a wide screen three long parts of the site are folded under their titles: what a wallet does today, how the router works, and
+  the router run on testnet. A link to one opens it.
 - `npm run demand:exchanges` also counts the payments whose sender paid for two or more customers of the same exchange.
 - The atlas covers each custom token that moved in the last 100,000 ledgers, instead of the 10 most active, and eight
   Stellar Asset Contracts instead of three.

@@ -122,6 +122,20 @@
   }
 }
 
+/* Closed on a wide screen only. */
+@utility wide-folded {
+  @media (width >= 48rem) and (scripting: enabled) {
+    display: none;
+  }
+}
+
+/* Closed at every width. */
+@utility always-folded {
+  @media (scripting: enabled) {
+    display: none;
+  }
+}
+
 /* A row that a button brings. Without JavaScript there is no button to press, so then every row is in the page. */
 @utility list-folded {
   @media (scripting: enabled) {

@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { isMeasurementFile, summarizeBuilds, type Atlas, type CustomTags, type ExchangePayments, type Mentions, type Routes, type SavedMeasurement, type TokenRecord, type Verdict } from "@wira/core";
 
 const repository = join(import.meta.dirname, "..", "..", "..");
@@ -42,13 +42,16 @@ export async function followMenu(page: Page, name: string) {
   await page.getByRole("banner").getByRole("link", { name, exact: true }).click();
 }
 
-/** On a phone, opens the folded part that holds `inside`. A wide screen shows it already. */
+/** Opens each folded part that holds `inside`, the outer one first. Does nothing where this width shows it already. */
 export async function unfold(page: Page, inside: string) {
-  const button = page.locator(inside).first().locator("xpath=ancestor::*[@data-fold][1]/*[self::h2 or self::h3]/button");
-  if (!(await button.isVisible())) return;
-  // The first press can come before the script of the page is ready.
+  const buttons = page.locator(inside).first().locator("xpath=ancestor::*[@data-fold]/*[self::h2 or self::h3]/button");
+  for (const button of await buttons.all()) if (await button.isVisible()) await pressOpen(button, "click");
+}
+
+/** The first press can come before the script of the page is ready. */
+export async function pressOpen(button: Locator, how: "click" | "Enter") {
   await expect(async () => {
-    if ((await button.getAttribute("aria-expanded")) === "false") await button.click();
+    if ((await button.getAttribute("aria-expanded")) === "false") await (how === "click" ? button.click() : button.press(how));
     await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
   }).toPass();
 }

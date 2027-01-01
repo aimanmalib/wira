@@ -138,7 +138,8 @@ export default function Home() {
         </p>
       </section>
 
-      <RouterSection>{settings.routerDemo.enabled && <RouterRun recorded={recordedRun()} />}</RouterSection>
+      <RouterSection />
+      {settings.routerDemo.enabled && <RouterRun recorded={recordedRun()} />}
       <Wired date={atlas.generated_at.slice(0, 10)} />
     </main>
   );

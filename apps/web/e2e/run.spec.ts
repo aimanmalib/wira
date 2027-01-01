@@ -28,7 +28,7 @@ test("the button runs four steps, and each shows as soon as it is done", async (
   await expect(section(page).getByText(en.run.router.label)).toBeVisible();
   await expect(section(page).getByText(en.run.router.time)).toBeVisible();
   await press(page);
-  await expect(section(page).getByRole("button")).toBeDisabled();
+  await expect(section(page).getByRole("button", { name: en.run.working })).toBeDisabled();
   await run.send({ step: "waiting", ahead: 2 });
   await expect(section(page).getByRole("status")).toHaveText(en.run.waiting.replace("{ahead}", "2"));
   await run.send({ step: "started" });

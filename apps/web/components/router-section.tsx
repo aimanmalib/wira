@@ -15,12 +15,11 @@ const CONTRACTS = [
   { name: "router.receiverId", ...receiver },
 ];
 
-/** `children` is the run on testnet. A phone folds it with the rest. */
-export function RouterSection({ children }: { children: ReactNode }) {
+export function RouterSection() {
   return (
     <section id="router" aria-labelledby="router-title" className="mt-section scroll-mt-4">
-      <Fold title={t("router.title")} as="h2" size="text-heading" titleId="router-title" wideTitle>
-        <p className="mb-5 max-w-measure text-lead md:mt-3 md:mb-8">{t("router.lead")}</p>
+      <Fold title={t("router.title")} as="h2" size="text-heading" titleId="router-title" folds="always">
+        <p className="mb-5 max-w-measure text-lead md:mb-8">{t("router.lead")}</p>
         <Flow />
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
           <div>
@@ -44,7 +43,6 @@ export function RouterSection({ children }: { children: ReactNode }) {
             </div>
           ))}
         </dl>
-        {children}
       </Fold>
     </section>
   );

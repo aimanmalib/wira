@@ -9,6 +9,7 @@ import { readJsonLines } from "@/lib/json-lines";
 import type { RecordedRun } from "@/lib/recorded-run";
 import { explorerUrl } from "@/lib/site";
 import { t } from "@/lib/text";
+import { Fold } from "./fold";
 import { Sign } from "./sign";
 import { TONE } from "./verdict";
 
@@ -62,30 +63,31 @@ export function DemoRun<Step>(props: Props<Step>) {
   const { state, start } = useRun<Step>(order.length);
   const running = state.phase === "running";
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-section scroll-mt-4" data-phase={state.phase}>
-      <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-        <div>
-          <h2 id={`${id}-title`} className="text-heading">{t(`${texts}.title`)}</h2>
-          <p className="mt-3 max-w-measure">{t(`${texts}.lead`)}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <button
-              type="button"
-              onClick={() => void start(endpoint)}
-              disabled={running}
-              className="h-12 shrink-0 rounded-control bg-ink px-5 text-note font-bold text-panel hover:bg-muted disabled:bg-muted max-sm:w-full"
-            >
-              {running ? t("run.working") : state.phase === "idle" ? t(`${texts}.button`) : t("run.again")}
-            </button>
-            <p className="text-note font-bold">{t(`${texts}.time`)}</p>
+    <section id={id} aria-labelledby={`${id}-title`} className="-mt-px scroll-mt-4" data-phase={state.phase}>
+      <Fold title={t(`${texts}.title`)} as="h2" size="text-heading" titleId={`${id}-title`} folds="always">
+        <div className="grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+          <div>
+            <p className="max-w-measure">{t(`${texts}.lead`)}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <button
+                type="button"
+                onClick={() => void start(endpoint)}
+                disabled={running}
+                className="h-12 shrink-0 rounded-control bg-ink px-5 text-note font-bold text-panel hover:bg-muted disabled:bg-muted max-sm:w-full"
+              >
+                {running ? t("run.working") : state.phase === "idle" ? t(`${texts}.button`) : t("run.again")}
+              </button>
+              <p className="text-note font-bold">{t(`${texts}.time`)}</p>
+            </div>
+            <p className="mt-3 max-w-measure text-note text-muted">{t(`${texts}.label`)}</p>
+            <p role="status" className="mt-5 max-w-measure text-note font-bold">{runMessage(state, texts, order)}</p>
           </div>
-          <p className="mt-3 max-w-measure text-note text-muted">{t(`${texts}.label`)}</p>
-          <p role="status" className="mt-5 max-w-measure text-note font-bold">{runMessage(state, texts, order)}</p>
+          {/* On a phone the steps would be a screen of empty boxes before anything has run. */}
+          <div className={state.phase === "idle" ? "phone-folded" : ""}>
+            <RunSteps {...props} state={state} />
+          </div>
         </div>
-        {/* On a phone the steps would be a screen of empty boxes before anything has run. */}
-        <div className={state.phase === "idle" ? "phone-folded" : ""}>
-          <RunSteps {...props} state={state} />
-        </div>
-      </div>
+      </Fold>
     </section>
   );
 }
