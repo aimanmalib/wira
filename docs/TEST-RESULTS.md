@@ -69,7 +69,7 @@ Besides those in the [README](../README.md#check-each-claim):
 | The tokens report this supply | `npm run supply` | the four supplies in the [README](../README.md#who-needs-this), as they are now. It writes the new readings to `atlas/supply.json` |
 | Three builds emit nearly all of these transfers | `./wira stats --json` | `builds`: each code hash with its tokens, transfers and verdicts |
 | Transfers of XLM and USDC carry deposit tags | `./wira demand` | the share in the latest transfers now, in about half a minute |
-| Many payers pay one account without an id | `npm run demand:fan-in -- --check` | the saved count again, at its own ledgers, and who opened 40 of the payers, in about two minutes, while the endpoints keep them (seven days) |
+| Many payers pay one account without an id | `npm run demand:fan-in -- --check` | the saved count again, at its own ledgers, and who opened 40 of the payers, in about a minute, while the endpoints keep them (seven days) |
 | New repositories name these addresses | `npm run demand:github` | the two GitHub searches now; the numbers change from day to day |
 | Any site can ask the API | `curl -sD - -o /dev/null https://wira.sasateguh.com/api/atlas.json` | `access-control-allow-origin: *` |
 | The command runs without a clone, and without the npm registry | `npm run pack:cli` | `9/9` recorded results and the answer for one address request, from an empty folder, then `dist/wira-1.1.0.tgz` and its sha256 |
