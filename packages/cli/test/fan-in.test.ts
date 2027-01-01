@@ -82,7 +82,7 @@ describe("texts about who opened the account", () => {
   it("are refused when the sample says something else", () => {
     for (const right of ["opened each of the 3 payers I looked at", "opened **all 3**\naccounts I looked at"]) expect(wrongOpened(right, fanIn)).toEqual([]);
     expect(wrongOpened("2 of the 3 payers I looked at", oneOther)).toEqual([]);
-    for (const wrong of ["each of the 4 payers I looked at", "all 4 accounts I looked at", "2 of the 3 payers I looked at"]) expect(wrongOpened(wrong, fanIn)).toHaveLength(1);
+    for (const wrong of ["each of the 4 payers I looked at", "all 4 accounts I looked at", "3 of the 4 payers I looked at", "2 of the 3 payers I looked at"]) expect(wrongOpened(wrong, fanIn)).toHaveLength(1);
     expect(wrongOpened("all 3 accounts I looked at", oneOther)).toHaveLength(1);
   });
 });

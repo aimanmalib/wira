@@ -44,6 +44,10 @@ describe("readOpened", () => {
     await expect(read({ operations: (_, funder) => [{ type: "create_account", account: "GELSE", funder }] }).opened).rejects.toThrow("none of its first operations");
   });
 
+  it("does not take another operation of the same account", async () => {
+    await expect(read({ operations: (account, funder) => [{ type: "payment", account, funder }] }).opened).rejects.toThrow("none of its first operations");
+  });
+
   it("leaves contracts out of the sample", async () => {
     expect((await read({ payers: ["GA", "CPOOL"] }).opened).sample).toMatchObject({ of: 1, payers: ["GA"], same: 1 });
   });
