@@ -54,19 +54,19 @@ and [the event that names 1042](https://stellar.expert/explorer/testnet/tx/e7979
 
 | Claim | Command | Takes | Needs |
 |---|---|---|---|
-| The tests, the recorded results, the 35 tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 1 min 29 s | Node 22.12, network |
+| The tests, the recorded results, the 35 tokens on mainnet, and each contract and transaction named here | `npm ci && npm run judge` | 3 min 20 s | Node 22.12, network |
 | 5 of the 35 tokens keep the number | `./wira verify --offline` | 1 s | Node |
-| A payment to a customer's own address names that customer | `npm run demo:deposit` | 31 s | Node, network |
+| A payment to a customer's own address names that customer | `npm run demo:deposit` | 30 s | Node, network |
 | A twin carries the number | `npm run demo:twin` | 21 s | Node, network |
-| 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 12 s | Node, network |
-| 33 of the 35 name the customer on mainnet now, in a simulation | `./wira try --all` | 8 s | Node, network |
-| The same 33 of the 35, in the test in a local host | `npm run fork` | 6 min 19 s | Rust, network |
+| 5,311 of the latest 5,394 payments into 42 exchange addresses carry a memo or a customer number | `npm run demand:exchanges -- --check` | 10 s | Node, network |
+| 33 of the 35 name the customer on mainnet now, in a simulation | `./wira try --all` | 12 s | Node, network |
+| The same 33 of the 35, in the test in a local host | `npm run fork` | 6 min 39 s | Rust, network |
 
 The site needs no install: [wira.sasateguh.com](https://wira.sasateguh.com) pays on testnet with a number you type, without a wallet.
 
 ## Test results
 
-Each time above is one run on 31 December 2026, from a clean clone with a limit of 2 CPUs. `npm run fork` includes the Rust build. The
+Each time above is one run on 1 January 2027, from a clean clone with a limit of 2 CPUs. `npm run fork` includes the Rust build. The
 tests, the browser runs, the clean clones on Node 22, 24 and 26, and more commands: [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md).
 
 ## What is new here
@@ -233,7 +233,7 @@ same wallet signs it. What it did, screen by screen: [docs/wallets.md](docs/wall
 
 ## What already exists
 
-Checked on 29 December 2026. I found no published list of which mainnet tokens accept a muxed payment.
+Checked on 1 January 2027. I found no published list of which mainnet tokens accept a muxed payment.
 
 | Project | What it does | What Wira adds |
 |---|---|---|
@@ -241,7 +241,7 @@ Checked on 29 December 2026. I found no published list of which mainnet tokens a
 | [soroindex](https://github.com/Soroban-CII/soroindex) | Indexes contracts by the interfaces they match. Since 22 December a self-hosted index can list the tokens that declare `MuxedAddress` | A simulated payment beside the declared type, which shows the tokens that take the id and drop it, and published results for mainnet tokens |
 | [sepcheck41](https://github.com/mxrtins01/sepcheck41), [soroban-guard](https://github.com/sorobanguard-dev/soroban-guard) | Test a token against SEP-41 | A verdict on the id, for tokens already on mainnet |
 | [muxbook](https://github.com/muxbook/muxbook-contracts) | One contract holding funds for many customers, each with a W address | Its README notes that tokens with a plain `Address` reject W. Wira shows which, and routes around it |
-| `stellar contract info interface` | Prints the interface of a contract | A verdict, and evidence from simulation |
+| `stellar contract info interface`, [bellcheck](https://github.com/bellcheck-org/bellcheck) | Print the interface of a contract; find what Protocol 30 affects in its source or its interface | A verdict, and evidence from simulation |
 
 ## On-chain references
 
