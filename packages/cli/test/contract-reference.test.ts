@@ -68,7 +68,9 @@ describe("the examples in docs/contracts.md", () => {
     expect(calls.calls.map(({ command }) => command)).toEqual(EXAMPLES.map(({ command }) => command));
     const [first, ...others] = calls.calls;
     expect(() => loadReference({ ...calls, calls: [{ ...first!, command: `${first!.command} ` }, ...others] })).toThrow("not the recorded command");
-    expect(() => loadReference({ ...calls, calls: others })).toThrow("recorded");
+    const counts = (recorded: number) => `${EXAMPLES.length} examples, ${recorded} recorded`;
+    expect(() => loadReference({ ...calls, calls: others })).toThrow(counts(others.length));
+    expect(() => loadReference({ ...calls, calls: [...calls.calls, first!] })).toThrow(counts(EXAMPLES.length + 1));
   });
 
   it("call each public function that a reader can call", () => {
