@@ -1,0 +1,73 @@
+{
+  "recorded_at": "2027-01-01T00:08:50.033Z",
+  "cli": "30.1.0",
+  "payer": "GCB7OWZTDZHNZ7D2XAMH3WQEIZ66SDNX5QEAKYTTQSSESPT2PU6QKWF6",
+  "mint_tx": "8c3a753ab025b05142f5990230c2f17149fff8acf9c42659adb4308965e1a07c",
+  "calls": [
+    {
+      "command": "stellar contract invoke --id \"$FACTORY\" -- address_of --to \"$CUSTOMER\"",
+      "output": "\"CBUQOC2SKJTWYLTN4OY26ITFN6MU4GCZPWCPO57L5I5VPHRRHOBBBMGC\"",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$WMOCK\" -- transfer --from wira-reader --to \"$DEPOSIT\" --amount 15000000",
+      "output": "",
+      "tx": "be6f77dc52b8e4684b351c973e7ca5974ad2f37abcf1f48ceaf7d5a42bfb7a14"
+    },
+    {
+      "command": "stellar contract invoke --id \"$FACTORY\" -- sweep --token \"$WMOCK\" --to \"$CUSTOMER\"",
+      "output": "\"15000000\"",
+      "tx": "b1fd431eccc8685f96766c59e2573a4085809897dc4bcb97d5728449c1ee55e1"
+    },
+    {
+      "command": "stellar contract info interface --id \"$DEPOSIT\"",
+      "output": "#[soroban_sdk::contractargs(name = \"Args\")]\n#[soroban_sdk::contractclient(name = \"Client\")]\npub trait Contract {\n    fn flush(env: soroban_sdk::Env, token: soroban_sdk::Address);\n    fn __constructor(\n        env: soroban_sdk::Env,\n        factory: soroban_sdk::Address,\n        owner: soroban_sdk::Address,\n    );\n}",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$TWIN_FACTORY\" -- twin_of --token \"$WMOCK\"",
+      "output": "\"CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH\"",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$TWIN_FACTORY\" -- open --token \"$WMOCK\"",
+      "output": "\"CBJSWLIZ2O26MWZ3CWIAKVS4RPKXTPZHYXIXBEDPABF2LB5C3X64TSDH\"",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$TWIN\" -- token",
+      "output": "\"CBD55N6T4FQ5R45PYKYSW36CY5TIB7UQIGYABAWMTPTUXASBGMMUQITL\"",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$TWIN\" -- name",
+      "output": "\"Wira sample token (mock), with customer id\"",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$TWIN\" -- symbol",
+      "output": "\"WMOCK\"",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$TWIN\" -- decimals",
+      "output": "7",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$TWIN\" -- balance --id wira-reader",
+      "output": "\"45000000\"",
+      "tx": null
+    },
+    {
+      "command": "stellar contract invoke --id \"$TWIN\" -- transfer --from wira-reader --to_muxed \"$CUSTOMER\" --amount 15000000",
+      "output": "",
+      "tx": "d92ef5d74eeac9c3a78fcd55aee3f85abfae0b52e23609e1e9b32b7cae0d65b2"
+    },
+    {
+      "command": "stellar contract invoke --id \"$ROUTER\" -- pay --token \"$WMOCK\" --from wira-reader --to \"$CUSTOMER\" --amount 15000000",
+      "output": "\"15000000\"",
+      "tx": "4dfb3b125138630444c69a5024a8a213d3c2479c1c7e579f105c13a4e3218262"
+    }
+  ]
+}

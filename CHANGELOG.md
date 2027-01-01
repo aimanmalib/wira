@@ -4,6 +4,8 @@
 
 - `wira try <token>` pays one unit of a real mainnet token to a customer in each way, in one simulation on a public node that also creates
   the contracts of this repository. `wira try --all` runs the 35 custom tokens and compares them with `atlas/routes.json`. `npm run judge` runs it.
+- `docs/contracts.md` lists each function, event and error of the five contracts, with who signs and Stellar CLI commands that ran on
+  testnet. `npm run demo:contracts` runs them again.
 - The site shows who needs this and answers six questions before the tools and the list. The list starts with five rows on each
   screen, and one button shows the others. The first screen says what a visitor gets.
 - `npm run demand:exchanges` also counts the payments whose sender paid for two or more customers of the same exchange.

@@ -1,7 +1,8 @@
 # How the addresses work
 
 Which of them a token needs: [routes.md](routes.md). What none of them can do: [limits.md](limits.md). All contracts are on testnet only
-and not audited; their ids are in [onchain.md](onchain.md).
+and not audited; their ids are in [onchain.md](onchain.md). Each function, event and error, with commands to
+try: [contracts.md](contracts.md).
 
 ## The deposit address
 

@@ -288,7 +288,7 @@ and the contracts were made during the event. Two things are not original event 
 
 ## Documentation
 
-[Method](docs/method.md) · [API](docs/api.md) · [Fix your token](docs/fix.md) · [Wallets](docs/wallets.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) ·
+[Method](docs/method.md) · [API](docs/api.md) · [Fix your token](docs/fix.md) · [Wallets](docs/wallets.md) · [Limits](docs/limits.md) · [Architecture](docs/architecture.md) · [Contracts](docs/contracts.md) ·
 [Test results](docs/TEST-RESULTS.md) · [Findings](docs/findings.md) · [On-chain references](docs/onchain.md) ·
 [Decisions](docs/decisions) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
