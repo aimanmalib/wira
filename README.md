@@ -29,7 +29,7 @@ eurSAFO     CBOO...7FZP
 My contracts are on testnet only, and this still runs them with the real tokens. A public node simulates one transaction and
 throws it away, so nothing is signed or sent. In it, the builds of this repository go into the
 [Stellar Registry](https://github.com/stellar-registry/contracts), the contracts are created, and someone who holds the token now
-pays one unit to one customer. No key, no wallet, no XLM. `./wira try --all` does it for the 35 tokens in about 30 seconds.
+pays one unit to one customer. No key, no wallet, no XLM. `./wira try --all` does it for the 35 tokens in about 15 seconds.
 
 | A payment with a customer id, 35 custom tokens | To an M or W address, today | With Wira, tested |
 |---|---|---|
